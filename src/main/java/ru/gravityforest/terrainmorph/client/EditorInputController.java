@@ -255,10 +255,11 @@ final class EditorInputController {
             }
             int i=host.sliderAt(click.x(),click.y());
             if(i>=0) {host.sliderDrag=i;host.updateSlider(i,click.x());return true;}
-            if(host.isWorld(click.x(),click.y())) {host.cameraController.capture(host.mc(),click);return true;}
+            if(host.isWorld(click.x(),click.y())) {host.setFocused(null);host.cameraController.capture(host.mc(),click);return true;}
         }
         if (host.gradientEditorOpen) return true;
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT && host.isWorld(click.x(),click.y())) {
+            host.setFocused(null);
             if(!TerrainMorphClient.paintBusy())TerrainMorphClient.startPaint(click.x(),click.y());
             return true;
         }
@@ -427,6 +428,17 @@ final class EditorInputController {
     }
 
     boolean keyPressed(KeyInput input) {
+        boolean ctrl=(input.modifiers()&GLFW.GLFW_MOD_CONTROL)!=0;
+        boolean alt=(input.modifiers()&GLFW.GLFW_MOD_ALT)!=0;
+        boolean shift=(input.modifiers()&GLFW.GLFW_MOD_SHIFT)!=0;
+        var history=ru.gravityforest.terrainmorph.core.HistoryAction.shortcut(input.key(),ctrl,shift);
+        boolean typing=host.textInputActive() || (host.picker.mode!=null&&host.maskSearch!=null&&host.maskSearch.isFocused());
+        if(history!=null&&!typing&&host.rebindAction==null){
+            if(alt){
+                if(history==ru.gravityforest.terrainmorph.core.HistoryAction.UNDO)host.undoPalette();else host.redoPalette();
+            } else TerrainMorphClient.requestHistory(history);
+            return true;
+        }
         if (input.key() == GLFW.GLFW_KEY_F9 && host.controlDown()) {
             EditorRenderMetrics.toggle();
             if (!EditorRenderMetrics.isEnabled()) EditorGpuBlitTimer.close();
@@ -462,8 +474,6 @@ final class EditorInputController {
                 host.gradientEditorOpen=false;host.refreshLayout();return true;
             }
             if (host.presetName != null && host.presetName.isFocused()) return host.presetName.keyPressed(input);
-            if (host.controlDown() && host.altDown() && input.key()==GLFW.GLFW_KEY_Z) {host.undoPalette();return true;}
-            if (host.controlDown() && host.altDown() && input.key()==GLFW.GLFW_KEY_Y) {host.redoPalette();return true;}
             if (input.key()==GLFW.GLFW_KEY_DELETE && !host.multiSelectedStops.isEmpty())
                 host.removeSelectedGradientStops();
             return true;
@@ -519,24 +529,10 @@ final class EditorInputController {
         
         
         if (input.key() == GLFW.GLFW_KEY_SPACE && !host.textInputActive()) return true;
-        if (host.controlDown() && !host.textInputActive() && host.mc()!=null &&
-                (GLFW.glfwGetKey(host.mc().getWindow().getHandle(), GLFW.GLFW_KEY_LEFT_ALT)==GLFW.GLFW_PRESS ||
-                 GLFW.glfwGetKey(host.mc().getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_ALT)==GLFW.GLFW_PRESS) &&
-                (input.key()==GLFW.GLFW_KEY_Z || input.key()==GLFW.GLFW_KEY_Y)) {
-            if(input.key()==GLFW.GLFW_KEY_Z)host.undoPalette();else host.redoPalette();
-            return true;
-        }
         if(input.key()==GLFW.GLFW_KEY_B && !host.controlDown() && !host.textInputActive()) {
             host.sampleWorldBlock(); return true;
         }
-        if (host.controlDown() && (input.key() == GLFW.GLFW_KEY_Z || input.key() == GLFW.GLFW_KEY_Y)
-                && !host.textInputActive()) {
-            
-            if(TerrainMorphClient.paintBusy())return true;
-            TerrainMorphClient.finishBeforeHistory();
-            TerrainMorphScreen.SETTINGS.send(input.key() == GLFW.GLFW_KEY_Z ? "terrainfx undo" : "terrainfx redo");
-            return true;
-        }
+        // History shortcuts are routed once, before modal handling.
         
         if (input.key() == GLFW.GLFW_KEY_I && !host.controlDown()
                 && !host.textInputActive()) {

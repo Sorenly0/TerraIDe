@@ -221,7 +221,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.76")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.77")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
         return SETTINGS.tool;
@@ -1050,8 +1050,7 @@ public final class TerrainMorphScreen extends Screen {
     @Override public boolean mouseDragged(Click click,double dx,double dy) {return inputController.mouseDragged(click,dx,dy);}
     @Override public boolean mouseReleased(Click click) {return inputController.mouseReleased(click);}
     boolean textInputActive() {
-        return (search != null && search.isFocused()) || (rightSearch != null && rightSearch.isFocused())
-                || (presetName != null && presetName.isFocused());
+        return getFocused() instanceof TextFieldWidget field && field.isFocused() && field.visible && field.active;
     }
     @Override public void tick() {
 

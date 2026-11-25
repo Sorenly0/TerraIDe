@@ -15,7 +15,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import ru.gravityforest.terrainmorph.core.BoundedHistory;
 import ru.gravityforest.terrainmorph.core.CompactChangeLog;
-import ru.gravityforest.terrainmorph.core.HistoryBatchCursor;
+import ru.gravityforest.terrainmorph.core.HistoryReplay;
 import ru.gravityforest.terrainmorph.core.NeighborUpdatePolicy;
 import static ru.gravityforest.terrainmorph.TerrainMorphMod.*;
 
@@ -58,8 +58,7 @@ final class TerrainEditHistory {
         final Undo entry;
         final BoundedHistory<Undo> log;
         final boolean undo;
-        final HistoryBatchCursor cursor;
-        final CompactChangeLog.Builder<BlockState> applied;
+        final HistoryReplay<BlockState> replay;
         final int flags;
         final LoadedWorldChunkCache chunks = new LoadedWorldChunkCache();
         final PaintChunkWindow window;
@@ -67,7 +66,6 @@ final class TerrainEditHistory {
         // Reuse the world-edit cursor across the slice: the journal already
         // stores packed coordinates and never retains a BlockPos object.
         final BlockPos.Mutable editPos = new BlockPos.Mutable();
-        int skipped;
         int displayedQuarter;
 
         HistoryTask(UUID playerId, Undo entry, BoundedHistory<Undo> log, boolean undo,ServerWorld world) {
@@ -76,10 +74,7 @@ final class TerrainEditHistory {
             this.entry = entry;
             this.log = log;
             this.undo = undo;
-            this.cursor = new HistoryBatchCursor(entry.changes().size());
-            // Grow only when writes succeed: conflicted/absent blocks must not
-            // cause a second giant temporary allocation during undo/redo.
-            this.applied = new CompactChangeLog.Builder<>(Math.min(entry.changes().size(), 4096));
+            this.replay=new HistoryReplay<>(entry.changes(),undo);
             this.flags = NeighborUpdatePolicy.flags(entry.affectOtherBlocks());
         }
         void beginPass(){waiting=false;window.beginPass();}
@@ -138,7 +133,7 @@ final class TerrainEditHistory {
                 + " для Ctrl+Y; максимум " + MAX_UNDO_ACTIONS
                 + " действий суммарно. Биомы в историю не входят."
                 + (running == null ? "" : " §eОбработка " + (running.undo ? "Ctrl+Z" : "Ctrl+Y")
-                + ": " + running.cursor.percent() + "%"));
+                + ": " + running.replay.percent() + "%"));
         return undoCount;
     }
 
@@ -186,9 +181,9 @@ final class TerrainEditHistory {
             task.beginPass();
             try {
                 processSlice(source.getWorld(),task,ASYNC_THRESHOLD,System.nanoTime()+2_000_000L);
-                if(!task.cursor.hasNext()){
+                if(!task.replay.hasNext()){
                     finishTask(source,task,false);ACTIVE.remove(id);task.close();
-                    return task.applied.size();
+                    return task.replay.changed();
                 }
             } catch(RuntimeException ex) {
                 ACTIVE.remove(id);task.close();finishTask(source,task,true);throw ex;
@@ -237,7 +232,7 @@ final class TerrainEditHistory {
                         finishTask(player.getCommandSource(), task, true);
                         continue;
                     }
-                    int before = task.cursor.processed();
+                    int before = task.replay.processed();
                     try {
                         processSlice(player.getEntityWorld(), task, HISTORY_SLICE_BLOCKS, deadline);
                     } catch (RuntimeException ex) {
@@ -247,14 +242,14 @@ final class TerrainEditHistory {
                         error(player.getCommandSource(), "Не удалось продолжить историю: " + ex.getMessage());
                         continue;
                     }
-                    editedThisTick += task.cursor.processed() - before;
-                    int quarter=task.cursor.percent()/25;
+                    editedThisTick += task.replay.processed() - before;
+                    int quarter=task.replay.percent()/25;
                     if (quarter > task.displayedQuarter && quarter < 4) {
                         task.displayedQuarter=quarter;
                         info(player.getCommandSource(),"§8[TerraIDE:history] §7"
                                 + (task.undo ? "Отмена" : "Повтор") + ": " + (quarter*25) + "%.");
                     }
-                    if (!task.cursor.hasNext()) {
+                    if (!task.replay.hasNext()) {
                         task.close();
                         it.remove();
                         finishTask(player.getCommandSource(), task, false);
@@ -275,44 +270,38 @@ final class TerrainEditHistory {
     private static void processSlice(ServerWorld world, HistoryTask task, int maxBlocks, long deadline) {
         LoadedWorldChunkCache chunks = task.chunks;
         int processed = 0;
-        CompactChangeLog<BlockState> journal = task.entry.changes();
-        BlockPos.Mutable pos = task.editPos;
-        boolean undo = task.undo;
-        while (task.cursor.hasNext() && processed < maxBlocks) {
-            if ((processed & 31) == 0 && System.nanoTime() >= deadline) break;
-            int index = task.cursor.peek();
-            BlockState before = journal.beforeAt(index);
-            BlockState after = journal.afterAt(index);
-            BlockState expected = undo ? after : before;
-            BlockState target = undo ? before : after;
-            long packed = journal.coordinateAt(index);
-            pos.set(BlockPos.unpackLongX(packed), BlockPos.unpackLongY(packed),
-                    BlockPos.unpackLongZ(packed));
-            task.window.prepareHistory(pos);
-            if(!task.window.ready()) {task.waiting=true;break;}
-            BlockState actual = chunks.read(world, pos);
-            if(actual==null)throw new IllegalStateException("Чанк истории недоступен после загрузки.");
-            task.cursor.take();
-            if (!actual.equals(expected)) task.skipped++;
-            else if (world.setBlockState(pos, target, task.flags))
-                task.applied.add(packed, before, after);
-            else task.skipped++;
+        BlockPos.Mutable pos=task.editPos;
+        var replay=task.replay;
+        while(replay.hasNext()&&processed<maxBlocks){
+            if((processed&31)==0&&System.nanoTime()>=deadline)break;
+            long packed=replay.coordinate();
+            pos.set(BlockPos.unpackLongX(packed),BlockPos.unpackLongY(packed),BlockPos.unpackLongZ(packed));
+            // Existing chunks use the tick-local cache without extra tickets.
+            BlockState actual=chunks.read(world,pos);
+            if(actual==null){
+                task.window.prepareHistory(pos);
+                if(!task.window.ready()){task.waiting=true;break;}
+                chunks.clear();
+                actual=chunks.read(world,pos);
+                if(actual==null)throw new IllegalStateException("Чанк истории недоступен после загрузки.");
+            }
+            boolean changed=actual.equals(replay.expected())&&world.setBlockState(pos,replay.target(),task.flags);
+            replay.complete(changed);
             processed++;
         }
     }
 
     private static void finishTask(ServerCommandSource source, HistoryTask task, boolean interrupted) {
-        if (!task.applied.isEmpty()) {
-            Undo completed = new Undo(task.entry.worldKey(), task.applied.build(),
+        if (task.replay.changed()>0) {
+            Undo completed = new Undo(task.entry.worldKey(), task.replay.completed(),
                     task.entry.affectOtherBlocks());
-            if (task.undo) task.log.pushRedo(completed, task.applied.size());
-            else task.log.pushUndo(completed, task.applied.size());
+            if (task.undo) task.log.pushRedo(completed, task.replay.changed());
+            else task.log.pushUndo(completed, task.replay.changed());
         }
-        if (interrupted && task.cursor.hasNext()) {
+        if (interrupted && task.replay.hasNext()) {
             // Preserve the untouched prefix as a separate action. All entries
             // have the same original ordering, so subsequent undo/redo is safe.
-            CompactChangeLog<BlockState> remaining = task.entry.changes()
-                    .prefix(task.cursor.remainingEndExclusive());
+            CompactChangeLog<BlockState> remaining=task.replay.remaining();
             if (!remaining.isEmpty()) {
                 Undo unfinished = new Undo(task.entry.worldKey(), remaining, task.entry.affectOtherBlocks());
                 if (task.undo) task.log.pushUndo(unfinished, remaining.size());
@@ -321,8 +310,8 @@ final class TerrainEditHistory {
         }
         String action = task.undo ? "undo" : "redo";
         info(source, "§8[TerraIDE:" + action + "] §a" + (task.undo ? "Отмена" : "Повтор")
-                + (interrupted ? " прервана" : " завершён") + ": " + task.applied.size()
-                + " блоков, " + task.skipped + " пропущено; Ctrl+Z: " + task.log.size()
+                + (interrupted ? " прервана" : " завершён") + ": " + task.replay.changed()
+                + " блоков, " + task.replay.skipped() + " пропущено; Ctrl+Z: " + task.log.size()
                 + ", Ctrl+Y: " + task.log.redoSize() + ".");
     }
 }

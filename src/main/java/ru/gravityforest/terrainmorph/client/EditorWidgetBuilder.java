@@ -241,7 +241,7 @@ final class EditorWidgetBuilder {
         host.helpTips.add(new HelpTip(host.toolX()+host.toolW()-24,7,19,19,"Настройки TerraIDE: клавиши, справка и новая вкладка «Коррекция цвета»."));
         int clearX=host.toolX()+host.toolW()-27, clearY=host.historyTop()+8;
         ButtonWidget clearOps=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->{
-            TerrainMorphClient.finishBeforeHistory();TerrainMorphScreen.SETTINGS.send("terrainfx clear-history");
+            TerrainMorphClient.requestHistory(ru.gravityforest.terrainmorph.core.HistoryAction.CLEAR);
         }).dimensions(clearX,clearY,20,18).build());
         host.compactLabels.add(new CompactLabel(clearOps,"×",false));
         host.helpTips.add(new HelpTip(clearX,clearY,20,18,"Очистить всю историю редактирования (Ctrl+Z/Y после этого будут недоступны). Мир не меняется."));

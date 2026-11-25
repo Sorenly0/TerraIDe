@@ -107,7 +107,7 @@ final class EditorScreenRenderer {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",host.listX()+3,14,Math.max(8,host.listW()-10));
         context.fill(host.listX()+3,30,host.listX()+host.listW()-8,31,TerrainMorphScreen.BOOK_GOLD);
         host.drawReadableText(context,host.font(),
-                host.font().trimToWidth("TerraIDE 0.7.76",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
+                host.font().trimToWidth("TerraIDE 0.7.77",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
         int titleWidth=Math.max(28,host.toolW()-12);
         host.drawFittedReadableText(context,TerrainMorphScreen.toolName(),host.toolX()+4,26,titleWidth,TerrainMorphScreen.ACCENT,1.0f);
         host.drawScaledReadableText(context,"ОБЩИЕ",host.toolX()+4,host.parameterTop()-16,TerrainMorphScreen.MUTED,0.82f);
@@ -174,7 +174,7 @@ final class EditorScreenRenderer {
         int reportY=host.historyTop();
         context.fill(host.toolX()+1,reportY,host.toolX()+host.toolW(),host.height-5,TerrainMorphScreen.PANEL_ALT);
         context.fill(host.toolX()+3,reportY+1,host.toolX()+host.toolW()-3,reportY+2,TerrainMorphScreen.BORDER);
-        String status=TerrainMorphScreen.OPERATIONS.currentIndex()<0?"НАЧАЛО":
+        String status=TerrainMorphClient.historyBusy()?"ОБРАБОТКА":TerrainMorphScreen.OPERATIONS.currentIndex()<0?"НАЧАЛО":
                 "№ "+(TerrainMorphScreen.OPERATIONS.currentIndex()+1)+" / "+TerrainMorphScreen.OPERATIONS.size();
         host.drawScaledReadableText(context,"ИСТОРИЯ",host.toolX()+5,reportY+6,TerrainMorphScreen.ACCENT,0.84f);
         host.drawScaledReadableText(context,status,host.toolX()+5,reportY+17,TerrainMorphScreen.MUTED,0.80f);

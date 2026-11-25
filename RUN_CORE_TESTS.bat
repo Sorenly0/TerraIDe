@@ -398,4 +398,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PixelRuns
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" PreparedHsvAndRunsTest
 if errorlevel 1 exit /b 1
+rem History replay and ordered request queue
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\HistoryAction.java" "%SRC%\core\HistoryRequestQueue.java" "%SRC%\core\HistoryReplay.java" "tests\HistoryReplayAndQueueTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" HistoryReplayAndQueueTest
+if errorlevel 1 exit /b 1
 exit /b 0

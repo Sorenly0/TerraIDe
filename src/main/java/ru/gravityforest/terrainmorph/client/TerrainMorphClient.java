@@ -47,6 +47,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
     public static boolean strokeQueueLimitReached() { return activeClient != null && activeClient.queuedLimitReached; }
     private static TerrainMorphClient activeClient;
     private static boolean applyingPaint;
+    private static final ClientHistoryController HISTORY=new ClientHistoryController();
     private static int applyingPercent;
     private static int applyingBlocks;
     private static String paintNotice;
@@ -65,7 +66,12 @@ public final class TerrainMorphClient implements ClientModInitializer {
             paintNoticeUntil=System.nanoTime()+10_000_000_000L;
         }
     }
-    public static boolean paintBusy() { return applyingPaint; }
+    public static boolean paintBusy() { return applyingPaint||HISTORY.busy(); }
+    public static boolean historyBusy(){return HISTORY.busy();}
+    public static void requestHistory(ru.gravityforest.terrainmorph.core.HistoryAction action){
+        finishBeforeHistory();
+        HISTORY.request(MinecraftClient.getInstance(),action);
+    }
     public static boolean paintProgressVisible() { return applyingPaint; }
     public static int paintPercent() { return applyingPercent; }
     public static int paintChangedBlocks() { return applyingBlocks; }
@@ -76,7 +82,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
     }
 
     public static void startPaint(double x,double y) {
-        if (applyingPaint) return;
+        if (paintBusy()) return;
         paintNotice=null;paintNoticeUntil=0L;
         cursorX=x;cursorY=y;painting=true;pendingClick=true;
         if (activeClient != null && !TerrainMorphScreen.biomeMode())
@@ -121,6 +127,8 @@ public final class TerrainMorphClient implements ClientModInitializer {
         TerrainMorphScreen.loadPreferences();
         ClientPlayNetworking.registerGlobalReceiver(PaintProgressPayload.ID,
                 (payload,context)->context.client().execute(()->receiveProgress(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(ru.gravityforest.terrainmorph.HistoryStatusPayload.ID,
+                (payload,context)->context.client().execute(()->HISTORY.status(payload.busy())));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         WorldRenderEvents.AFTER_ENTITIES.register(BrushOverlayRenderer::render);
         
@@ -138,7 +146,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
             EditorFreeCamera.deactivate(client);
             if(client.world==null)TerrainMorphScreen.resetSessionHistory();
             lastWorld = client.world; synced = false;
-            applyingPaint=false;applyingPercent=0;applyingBlocks=0;
+            applyingPaint=false;applyingPercent=0;applyingBlocks=0;HISTORY.reset();
             paintNotice=null;paintNoticeUntil=0L;
             drawing = false; previous=null;painting=false;pendingClick=false;
             queuedStamps.clear();queuedLimitReached=false;
@@ -151,6 +159,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
         // Finish uploading a long stroke even when the editor was closed after
         // mouse release. Only one transfer can be active for this client.
         flushOutgoingPaint();
+        HISTORY.flush(client,applyingPaint||outgoingStampIndex<outgoingStamps.size());
         if (!synced && client.player.networkHandler != null) {
             TerrainMorphScreen.sync(client);synced=true;
         }

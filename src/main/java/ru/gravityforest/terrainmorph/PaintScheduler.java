@@ -151,7 +151,7 @@ final class PaintScheduler implements AutoCloseable {
                 new PendingPaintStroke<>(player.getEntityWorld().getRegistryKey()));
         if (!player.getCommandSource().hasPermissionLevel(2))
             transfer.invalidate(PendingPaintStroke.Failure.PERMISSION);
-        else if (editorBusy(id))
+        else if (editorBusy(id)||historyPending(id))
             transfer.invalidate(PendingPaintStroke.Failure.BUSY);
         var world=player.getEntityWorld();
         var eye=player.getEyePos();

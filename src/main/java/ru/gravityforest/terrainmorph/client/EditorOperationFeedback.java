@@ -28,11 +28,16 @@ public final class EditorOperationFeedback {
         Matcher result = FEEDBACK.matcher(clean);
         if (!result.find()) return false;
         String toolId = result.group(1), detail = result.group(2);
-        if (toolId.equals("profile")) return true;
+        if (toolId.equals("profile")||toolId.equals("history")) return true;
         if (toolId.equals("biome")) { biomeFeedback = detail; return true; }
         if (toolId.equals("clear_history")) { OPERATIONS.clear(); return true; }
-        if (toolId.equals("undo")) { OPERATIONS.undo(); return true; }
-        if (toolId.equals("redo")) { OPERATIONS.redo(); return true; }
+        if (toolId.equals("undo")||toolId.equals("redo")) {
+            Matcher changed=NUMBER.matcher(detail);
+            if(changed.find()&&Integer.parseInt(changed.group(1))>0){
+                if(toolId.equals("undo"))OPERATIONS.undo();else OPERATIONS.redo();
+            }
+            return true;
+        }
         Matcher count = NUMBER.matcher(detail);
         int number = count.find() ? Integer.parseInt(count.group(1)) : 0;
         if (number <= 0) return true;

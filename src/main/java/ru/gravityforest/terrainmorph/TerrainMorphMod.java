@@ -104,6 +104,8 @@ public final class TerrainMorphMod implements ModInitializer {
     private static boolean catalogReady;
     private static final Map<UUID, Long> BIOME_FEEDBACK_TIMES = new HashMap<>();
     private static final PaintScheduler PAINT_SCHEDULER = new PaintScheduler(CATALOG);
+    private static final HistoryCommandController HISTORY_COMMANDS=new HistoryCommandController(PAINT_SCHEDULER::editorBusy);
+    static boolean historyPending(UUID id){return HISTORY_COMMANDS.pending(id);}
 
     static Map<String,MaterialCandidate> materialLookup(List<MaterialCandidate> candidates) {
         Map<String,MaterialCandidate> result=new HashMap<>(Math.max(16,candidates.size()*2));
@@ -113,7 +115,7 @@ public final class TerrainMorphMod implements ModInitializer {
 
     static int paintProfile(ServerCommandSource source) { return PAINT_SCHEDULER.paintProfile(source); }
     static long remainingTickNanos(long now) { return PAINT_SCHEDULER.remainingTickNanos(now); }
-    private static boolean editorBusy(UUID id) { return PAINT_SCHEDULER.editorBusy(id); }
+    private static boolean editorBusy(UUID id) { return PAINT_SCHEDULER.editorBusy(id)||historyPending(id); }
 
     @Override
     public void onInitialize() {
@@ -121,6 +123,7 @@ public final class TerrainMorphMod implements ModInitializer {
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             PAINT_SCHEDULER.close();
             TerrainEditHistory.closeAll();
+            HISTORY_COMMANDS.clear();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) ->
                 dispatcher.register(TerrainCommandTree.commands()));
@@ -132,6 +135,8 @@ public final class TerrainMorphMod implements ModInitializer {
         ServerTickEvents.START_SERVER_TICK.register(server -> PAINT_SCHEDULER.startTick());
         ServerTickEvents.END_SERVER_TICK.register(PAINT_SCHEDULER::tickPaintJobs);
         ServerTickEvents.END_SERVER_TICK.register(TerrainEditHistory::serverTick);
+        ServerTickEvents.END_SERVER_TICK.register(HISTORY_COMMANDS::tick);
+        PayloadTypeRegistry.playS2C().register(HistoryStatusPayload.ID,HistoryStatusPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(PaintStrokePayload.ID,PaintStrokePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(PaintProgressPayload.ID,PaintProgressPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PaintStrokePayload.ID,
@@ -139,6 +144,7 @@ public final class TerrainMorphMod implements ModInitializer {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             EditorCameraSessions.onDisconnect(handler.getPlayer());
             UUID id=handler.getPlayer().getUuid();
+            HISTORY_COMMANDS.disconnect(id);
             TerrainEditHistory.clearPlayer(id);
             TerrainEditingSessions.clearPlayer(id);
             BIOME_FEEDBACK_TIMES.remove(id);
@@ -407,7 +413,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.76§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.77§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
@@ -761,8 +767,7 @@ public final class TerrainMorphMod implements ModInitializer {
     static int history(ServerCommandSource source) { return TerrainEditHistory.history(source); }
 
     static int clearHistory(ServerCommandSource source) {
-        if(check(source) && editorBusy(source.getPlayer().getUuid()))return 0;
-        return TerrainEditHistory.clearHistory(source);
+        return HISTORY_COMMANDS.request(source,ru.gravityforest.terrainmorph.core.HistoryAction.CLEAR);
     }
 
 
@@ -797,13 +802,11 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int undo(ServerCommandSource source) {
-        if(check(source) && editorBusy(source.getPlayer().getUuid()))return 0;
-        return TerrainEditHistory.undo(source);
+        return HISTORY_COMMANDS.request(source,ru.gravityforest.terrainmorph.core.HistoryAction.UNDO);
     }
 
     static int redo(ServerCommandSource source) {
-        if(check(source) && editorBusy(source.getPlayer().getUuid()))return 0;
-        return TerrainEditHistory.redo(source);
+        return HISTORY_COMMANDS.request(source,ru.gravityforest.terrainmorph.core.HistoryAction.REDO);
     }
 
     static void info(ServerCommandSource source, String message) {
