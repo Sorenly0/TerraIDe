@@ -1,0 +1,139 @@
+"""Compile the real upload/finish/intake methods with lightweight Minecraft stubs.
+No Minecraft world is mutated here; tests cover transfer and scheduling wiring.
+"""
+from pathlib import Path
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / 'src/main/java/ru/gravityforest/terrainmorph'
+server = (SRC / 'TerrainMorphMod.java').read_text(encoding='utf-8')
+client = (SRC / 'client/TerrainMorphClient.java').read_text(encoding='utf-8')
+
+# Extract the actual methods, not a separately reimplemented copy of the protocol.
+intake = server[server.index('    private static void receivePaintChunk('):server.index('    /** Available shared tick budget')]
+scheduler = server[server.index('    private static int paintStarvedTicks;'):server.index('    private static void processPaintJobs(MinecraftServer server,long deadline)')]
+upload = client[client.index('    private void streamCompletedChunks()'):client.index('    static void send(MinecraftClient client, String command)')]
+
+harness = r'''
+import java.util.*;
+import ru.gravityforest.terrainmorph.core.*;
+public final class LongStrokeUploadMockTest {
+    static void check(boolean ok,String reason){if(!ok)throw new AssertionError(reason);}
+    static final int MAX_REACH=768;
+    static final Object CATALOG=new Object();
+    static final Map<UUID,PendingPaintStroke<PaintStrokePayload.Stamp,String>> INCOMING_STROKES=new HashMap<>();
+    static final Map<UUID,PaintJob> ACTIVE_PAINT_JOBS=new HashMap<>();
+    static long paintTickStartedNs;
+    static int normalSlices,rescueSlices;
+    static class MinecraftServer {}
+    static final MinecraftServer SERVER=new MinecraftServer();
+    record BlockPos(int x,int y,int z){int getX(){return x;}int getY(){return y;}int getZ(){return z;}}
+    record PaintStrokePayload(List<Stamp> stamps,boolean finalChunk){record Stamp(BlockPos pos,int face){}}
+    static class World {
+        String key="overworld";String getRegistryKey(){return key;}
+        int getBottomY(){return -64;}int getTopYInclusive(){return 319;}
+    }
+    static class Eye {double x,y=65.5,z=.5;}
+    static class ServerCommandSource {boolean permitted=true;boolean hasPermissionLevel(int n){return permitted;}}
+    static class ServerPlayerEntity {
+        final UUID id=UUID.randomUUID();final World world=new World();final Eye eye=new Eye();
+        final ServerCommandSource source=new ServerCommandSource();final List<String> messages=new ArrayList<>();
+        boolean busy;int progress;
+        UUID getUuid(){return id;}World getEntityWorld(){return world;}Eye getEyePos(){return eye;}
+        ServerCommandSource getCommandSource(){return source;}
+        void sendMessage(Text text,boolean overlay){messages.add(text.value);}
+    }
+    record Text(String value){static Text literal(String value){return new Text(value);}}
+    static class TerrainBrushSettings {String studioTool="single_brush";TerrainBrushSettings snapshot(){return this;}}
+    static class MaterialCandidate {}
+    static class TerrainEditingSessions {static void clearGradient(UUID id){}}
+    static class PaintJob {
+        final List<PaintStrokePayload.Stamp> stamps;final Object sampledSinglePositions=new Object();
+        PaintJob(ServerPlayerEntity p,List<PaintStrokePayload.Stamp> stamps,TerrainBrushSettings s,List<MaterialCandidate> m,long ns){this.stamps=List.copyOf(stamps);}
+    }
+    static boolean editorBusy(UUID id){return PLAYER.busy || ACTIVE_PAINT_JOBS.containsKey(id);}
+    static TerrainBrushSettings settings(ServerCommandSource s){return new TerrainBrushSettings();}
+    static boolean ensureCatalog(ServerCommandSource s){return true;}
+    static List<MaterialCandidate> candidates(Object c,World w,TerrainBrushSettings s,int face){return List.of(new MaterialCandidate());}
+    static void sendPaintProgress(ServerPlayerEntity p,int percent,boolean busy,int changed){p.progress=percent;}
+    static void processPaintJobs(MinecraftServer server,long deadline){normalSlices++;}
+    static void processPaintJobs(MinecraftServer server,long deadline,boolean rescue){if(rescue)rescueSlices++;else normalSlices++;}
+    static final ServerPlayerEntity PLAYER=new ServerPlayerEntity();
+    static final MinecraftClient CLIENT=new MinecraftClient();
+    static class MinecraftClient {}
+    static class EditorFreeCamera {
+        static void syncForStrokeUpload(){}
+        static void syncBeforeBrush(){}
+    }
+    static class StrokeGhostPreview {static void clear(){}}
+    static class ClientPlayNetworking {
+        static int finals,packets;
+        static void send(PaintStrokePayload payload){
+            packets++;if(payload.finalChunk())finals++;
+            receivePaintChunk(SERVER,PLAYER,payload);
+        }
+    }
+    static class ClientHarness {
+        record QueuedStamp(BlockPos pos,int face){}
+        boolean drawing=true,biomeStroke,applyingPaint,queuedLimitReached;
+        int applyingPercent,applyingBlocks,streamedStampIndex,outgoingStampIndex;
+        BlockPos previous;Integer previousFace;
+        final List<QueuedStamp> queuedStamps=new ArrayList<>();
+        List<QueuedStamp> outgoingStamps=List.of();
+        void resetSampling(){}
+'''+upload+r'''
+    }
+'''+intake+scheduler+r'''
+    public static void main(String[] args){
+        ClientHarness client=new ClientHarness();
+        for(int tick=0;tick<200;tick++){
+            PLAYER.eye.x=tick*20+20.5;
+            for(int x=tick*20;x<tick*20+20;x++)client.queuedStamps.add(new ClientHarness.QueuedStamp(new BlockPos(x,64,0),1));
+            client.streamCompletedChunks();
+            check(!ACTIVE_PAINT_JOBS.containsKey(PLAYER.id),"applied before release");
+            check(client.streamedStampIndex==(tick+1)*20,"partial upload lost points");
+        }
+        client.finish(CLIENT);
+        PaintJob job=ACTIVE_PAINT_JOBS.get(PLAYER.id);
+        check(job!=null && job.stamps.size()==4000,"long stroke not committed");
+        check(ClientPlayNetworking.packets==201 && ClientPlayNetworking.finals==1,"exact final packet");
+        for(int i=0;i<4000;i++)check(job.stamps.get(i).pos().x()==i,"order changed");
+        check(INCOMING_STROKES.isEmpty(),"upload not released");
+        // A fully overloaded tick still gives one rescue slice after eight ticks.
+        paintStarvedTicks=0;rescueSlices=0;
+        for(int i=0;i<8;i++) {paintTickStartedNs=System.nanoTime()-100_000_000L;tickPaintJobs(SERVER);}
+        check(rescueSlices==1,"starvation rescue not called");
+        ACTIVE_PAINT_JOBS.clear();
+        // Valid points remain even when an out-of-range point is present.
+        PLAYER.eye.x=.5;
+        var a=new PaintStrokePayload.Stamp(new BlockPos(0,64,0),1);
+        var b=new PaintStrokePayload.Stamp(new BlockPos(5000,64,0),1);
+        var c=new PaintStrokePayload.Stamp(new BlockPos(2,64,0),1);
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a,b),false));
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(c),true));
+        check(ACTIVE_PAINT_JOBS.get(PLAYER.id).stamps.equals(List.of(a,c)),"invalid point erased good points");
+        check(!PLAYER.messages.isEmpty(),"missing rejection feedback");
+        ACTIVE_PAINT_JOBS.clear();
+        // An invalidated prefix must not commit as a later independent tail.
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a),false));
+        PLAYER.world.key="nether";
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(c),true));
+        check(ACTIVE_PAINT_JOBS.isEmpty() && INCOMING_STROKES.isEmpty(),"cross-world commit");
+        PLAYER.world.key="overworld";
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a),false));
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(),false));
+        check(INCOMING_STROKES.isEmpty(),"explicit cancel did not clear");
+        PLAYER.source.permitted=false;
+        receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a),true));
+        check(ACTIVE_PAINT_JOBS.isEmpty(),"permission bypass");
+        System.out.println("LongStrokeUploadMockTest passed: actual client upload + server intake, 4000 ordered points, rescue, cancellation and permission checks");
+    }
+}
+'''
+with tempfile.TemporaryDirectory() as directory:
+    d=Path(directory)
+    f=d/'LongStrokeUploadMockTest.java';f.write_text(harness,encoding='utf-8')
+    sources=[str(SRC/'core'/n) for n in ('PendingPaintStroke.java','PaintStrokeTransfer.java','StrokeUploadPlan.java','PaintTickBudget.java')]
+    subprocess.run(['javac','-encoding','UTF-8','-d',str(d),*sources,str(f)],check=True)
+    subprocess.run(['java','-ea','-cp',str(d),'LongStrokeUploadMockTest'],check=True)

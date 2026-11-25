@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "terrainmorph",
+  "version": "${version}",
+  "name": "TerraIDE",
+  "description": "TerraIDE terrain editor: block-palette and Nature brushes for terrain-aware rock, soil, biome profiles, moss, riversides and talus; OKLab gradients and texture-aware palettes.",
+  "authors": [
+    "Gravity Forest"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.gravityforest.terrainmorph.TerrainMorphMod"
+    ],
+    "client": [
+      "ru.gravityforest.terrainmorph.client.TerrainMorphClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "minecraft": "1.21.10",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "terrainmorph.mixins.json"
+  ]
+}

@@ -1,0 +1,7 @@
+TerraIDE v0.7.65 — автоматическая сборка GitHub Actions
+
+Создайте приватный репозиторий TerraIDE. Загрузите содержимое этого ZIP в корень репозитория, включая скрытый каталог .github. Не загружайте только сам ZIP.
+В репозитории откройте Actions → Build TerraIDE → Run workflow. Сборка также запускается на push и pull request.
+Успешный запуск содержит Artifacts → TerraIDE-Fabric-1.21.10-<run_id>. Скачайте архив и извлеките игровой terraide-0.7.65.jar. Minecraft 1.21.10, Fabric Loader и Fabric API должны быть установлены отдельно.
+При ошибке откройте журнал шага Compile and remap Fabric mod. Не устанавливайте JAR из неуспешной сборки.
+Конфигурация использует Java 21, Gradle 8.14.6 и существующий Fabric Loom 1.12.6. Исходники мода не изменены. Полная сборка и запуск в Minecraft здесь не выполнены; workflow ещё не запускался на GitHub.
