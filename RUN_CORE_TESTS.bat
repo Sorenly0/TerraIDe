@@ -353,4 +353,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\ParallelFilter
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" ParallelFilterParityTest
 if errorlevel 1 exit /b 1
+rem TerraIDE 0.7.69 quiet editor feedback
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PaintNoticePolicy.java" "%SRC%\client\ToolCatalog.java" "%SRC%\client\ToolHelp.java" "tests\QuietEditorFeedbackTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" ru.gravityforest.terrainmorph.client.QuietEditorFeedbackTest
+if errorlevel 1 exit /b 1
 exit /b 0

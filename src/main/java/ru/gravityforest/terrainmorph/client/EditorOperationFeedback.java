@@ -28,6 +28,7 @@ public final class EditorOperationFeedback {
         Matcher result = FEEDBACK.matcher(clean);
         if (!result.find()) return false;
         String toolId = result.group(1), detail = result.group(2);
+        if (toolId.equals("profile")) return true;
         if (toolId.equals("biome")) { biomeFeedback = detail; return true; }
         if (toolId.equals("clear_history")) { OPERATIONS.clear(); return true; }
         if (toolId.equals("undo")) { OPERATIONS.undo(); return true; }

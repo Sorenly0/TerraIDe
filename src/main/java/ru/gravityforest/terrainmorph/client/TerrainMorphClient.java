@@ -59,10 +59,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
         String plain=raw.replaceAll("§[0-9a-fk-orA-FK-OR]", "").trim();
         if (!plain.startsWith("TerraIDE: ")) return;
         String detail=plain.substring("TerraIDE: ".length());
-        if (detail.startsWith("мазок") || detail.startsWith("пропущено")
-                || detail.startsWith("не удалось подготовить мазок")
-                || detail.startsWith("достигнут лимит изменений мазка")
-                || detail.startsWith("ошибка применения мазка")) {
+        if (ru.gravityforest.terrainmorph.core.PaintNoticePolicy.showWarning(detail)) {
             // Keep a rejection visible in the editor, not just hidden in chat.
             paintNotice=detail;
             paintNoticeUntil=System.nanoTime()+10_000_000_000L;
@@ -115,6 +112,8 @@ public final class TerrainMorphClient implements ClientModInitializer {
             
             
             String raw=message.getString();
+            // Ignore the obsolete no-op message from older servers, too.
+            if(ru.gravityforest.terrainmorph.core.PaintNoticePolicy.silentNoOp(raw))return false;
             capturePaintNotice(raw);
             return !TerrainMorphScreen.captureOperationFeedback(raw);
         });

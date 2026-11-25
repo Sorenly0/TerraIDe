@@ -563,11 +563,11 @@ public final class TerrainMorphMod implements ModInitializer {
     private static void finishPaintJob(ServerPlayerEntity player,PaintJob job) {
         job.chunkWindow.close();
         ServerCommandSource source=player.getCommandSource();
-        int effective=completeStroke(source,job.stroke,job.settings.studioTool);
+        completeStroke(source,job.stroke,job.settings.studioTool);
         if(job.stroke.capped)
             player.sendMessage(Text.literal("§eTerraIDE: достигнут лимит изменений мазка (1 000 000 блоков). Записанная часть сохранена в Undo."),false);
-        if(effective==0)
-            player.sendMessage(Text.literal("§eTerraIDE: мазок завершён, но блоки не изменены. Проверь маски, материал и загрузку чанков."),false);
+        // A no-op stroke is normal (masks, identical materials, overlapping
+        // targets). Finish silently; the history still records net changes.
         long elapsed=Math.max(0,System.nanoTime()-job.queuedAtNanos);
         PAINT_PROFILES.put(job.owner,new ru.gravityforest.terrainmorph.core.PaintStrokeProfile(
                 elapsed,job.workingNanos,job.processingPasses,job.stamps.size(),
@@ -584,7 +584,6 @@ public final class TerrainMorphMod implements ModInitializer {
                 job.stroke.vanillaWrites.samples(),
                 job.stroke.vanillaWrites.estimatedNanos(),
                 job.layerWorkspace.skippedCoveredLayers));
-        if(job.chunkWindow.waitingPasses()>0) info(source,"§8[TerraIDE:profile] §7Ожидание загрузки чанков: "+job.chunkWindow.waitingPasses()+" проходов.");
         sendPaintProgress(player,100,false,job.stroke.changes.size());
     }
 
@@ -887,7 +886,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.68§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.69§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
