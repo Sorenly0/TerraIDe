@@ -388,4 +388,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\PreparedColorS
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" PreparedColorStepsTest
 if errorlevel 1 exit /b 1
+rem Editor preference persistence
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\client\PreferenceFile.java" "tests\PreferenceFileTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" ru.gravityforest.terrainmorph.client.PreferenceFileTest
+if errorlevel 1 exit /b 1
 exit /b 0

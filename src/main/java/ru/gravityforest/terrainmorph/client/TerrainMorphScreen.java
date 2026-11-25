@@ -63,29 +63,18 @@ import org.lwjgl.glfw.GLFW;
 
 
 public final class TerrainMorphScreen extends Screen {
-    private static String category = "Кисти", tool = "single_brush", harmony = "analog", temperature = "cool";
-    private static String paintBlock = "minecraft:stone";
-    private static String saturationMode = "more";
-    private static int saturationSteps = 1;
-    private static boolean temperatureKeepLight = true;
-    private static boolean squareKernel = false;
-    private static boolean affectOtherBlocks = true;
-    private static boolean fastChunkWrites = false;
+    private static final EditorSettings SETTINGS = new EditorSettings();
+    public static void loadPreferences(){SETTINGS.loadPreferences();}
+    public static void savePreferences(){SETTINGS.savePreferences();}
+    public static void sync(MinecraftClient client){SETTINGS.sync(client);}
+
+
     
-    private static final Set<String> fallingFoundationTools = new HashSet<>();
-    private static final Set<String> internalInfluenceTools = new HashSet<>();
-    private static void syncInternalInfluence() {
-        if (!biomeMode()) send("terrainfx internal-influence " +
-                (ToolSliderCatalog.usesNeighbourSamples(tool) && internalInfluenceTools.contains(tool) ? 1 : 0));
-    }
-    private static final Set<String> sourceBlocks = new HashSet<>();
-    private static final Set<String> targetBlocks = new HashSet<>();
-    
-    private String maskDialog = null, maskDialogCategory = null;
-    private String maskBatchNotice = "";
+
+
+    private final BlockPickerState picker=new BlockPickerState();
     private boolean hsvEyedropperActive;
     private TextFieldWidget maskSearch;
-    private final MaskBlockCatalog.Session blockPickerCatalog=new MaskBlockCatalog.Session();
     private final EditorDerivedState derivedState=new EditorDerivedState();
     private final ru.gravityforest.terrainmorph.core.GradientPreviewRaster gradientRaster=new ru.gravityforest.terrainmorph.core.GradientPreviewRaster();
     private Set<String> selectedMaskCache=Set.of();
@@ -134,38 +123,38 @@ public final class TerrainMorphScreen extends Screen {
 
     private PerceptualPalette.Audit auditPalette() {
         long revision = TexturePaletteAnalyzer.revision();
-        if (cachedAudit == null || cachedAuditRevision != revision || !cachedAuditStops.equals(gradientStops)) {
+        if (cachedAudit == null || cachedAuditRevision != revision || !cachedAuditStops.equals(SETTINGS.gradientStops)) {
             cachedAudit = PerceptualPalette.audit(paletteSamples());
-            cachedAuditStops = List.copyOf(gradientStops);
+            cachedAuditStops = List.copyOf(SETTINGS.gradientStops);
             cachedAuditRevision = revision;
         }
         return cachedAudit;
     }
 
     private int[] patchColors(int columns, int rows) {
-        List<Integer> shares = derivedState.normalized(gradientStops,gradientWeights);
+        List<Integer> shares = derivedState.normalized(SETTINGS.gradientStops,SETTINGS.gradientWeights);
         long revision = TexturePaletteAnalyzer.revision();
         if (cachedPatchCols != columns || cachedPatchColors.length != columns * rows
-                || cachedPatchSize != previewPatchSize || cachedPatchSeed != natureSeed
-                || cachedPatchRevision != revision || !cachedPatchTerrain.equals(previewTerrain)
-                || !cachedPatchStops.equals(gradientStops) || !cachedPatchShares.equals(shares)) {
+                || cachedPatchSize != SETTINGS.previewPatchSize || cachedPatchSeed != SETTINGS.natureSeed
+                || cachedPatchRevision != revision || !cachedPatchTerrain.equals(SETTINGS.previewTerrain)
+                || !cachedPatchStops.equals(SETTINGS.gradientStops) || !cachedPatchShares.equals(shares)) {
             int[] colors = new int[columns * rows];
-            int[] palette = new int[gradientStops.size()];
-            for (int i = 0; i < palette.length; i++) palette[i] = 0xFF000000 | actualColor(gradientStops.get(i));
+            int[] palette = new int[SETTINGS.gradientStops.size()];
+            for (int i = 0; i < palette.length; i++) palette[i] = 0xFF000000 | actualColor(SETTINGS.gradientStops.get(i));
             ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
                     ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                            shares, previewPatchSize, natureSeed, previewTerrain);
+                            shares, SETTINGS.previewPatchSize, SETTINGS.natureSeed, SETTINGS.previewTerrain);
             for (int row = 0; row < rows; row++) for (int col = 0; col < columns; col++) {
                 int index = distribution.pick(col, row);
                 colors[row * columns + col] = index >= 0 && index < palette.length ? palette[index] : EditorPalette.PANEL;
             }
             cachedPatchColors = colors;
             cachedPatchCols = columns;
-            cachedPatchSize = previewPatchSize;
-            cachedPatchSeed = natureSeed;
+            cachedPatchSize = SETTINGS.previewPatchSize;
+            cachedPatchSeed = SETTINGS.natureSeed;
             cachedPatchRevision = revision;
-            cachedPatchTerrain = previewTerrain;
-            cachedPatchStops = List.copyOf(gradientStops);
+            cachedPatchTerrain = SETTINGS.previewTerrain;
+            cachedPatchStops = List.copyOf(SETTINGS.gradientStops);
             cachedPatchShares = List.copyOf(shares);
         }
         return cachedPatchColors;
@@ -176,27 +165,16 @@ public final class TerrainMorphScreen extends Screen {
     public static void resetSessionHistory() { OPERATIONS.clear(); }
     private static void rememberPaintBlock(String id) { EditorOperationFeedback.rememberPaintBlock(id); }
     public static boolean captureOperationFeedback(String raw) { return EditorOperationFeedback.capture(raw); }
-    private int maskDialogScroll = 0;
-    private int maskScrollGrab=-1;
-    private static int radius = 6, brushHeight = 6, reach = 64, kernel = 1, strength = 100, slope = 2, cameraStep=5, cameraFlySpeed=48;
-    private static String brushShape = "circle";
-    private static int natureAngle = 48, natureMoisture = 55, naturePatch = 12, natureDetail = 25;
-    private static int natureMinY = -64, natureMaxY = 320, natureSeed = 0;
-    private static boolean heightMaskEnabled = false;
-    private static int natureFeather = 8, natureStrataThickness = 7, natureStrataTilt = 1;
-    private static String natureEnvironment = NatureEnvironment.AUTO;
-    private static String natureGeology="auto";
-    private static String natureGrassMode="natural";
+
+
     private boolean natureEnvironmentOpen = false;
-    private static int standardSettingsPage = 0;
-    private static int natureSettingsPage = 1; 
-    private static final NatureProfileStore natureProfiles = new NatureProfileStore();
-    private static String importMode = "replace";
-    private static String previewTerrain = "ground";
-    private static int previewPatchSize = 12;
+
+ 
+
+
     
-    private static String worldPreviewMode = "off"; 
-    private static boolean compareBefore = false;
+ 
+
     private boolean manualOpen = false;
     private int manualPage = 0;
     private int manualCategoryIndex = 0;
@@ -205,7 +183,7 @@ public final class TerrainMorphScreen extends Screen {
     private String rebindMessage = "Нажми на строку, чтобы изменить сочетание Alt + буква.";
 
     private final List<TabGlyph> tabGlyphs = new ArrayList<>();
-    private static String source = "all", mode = "safe", biome = "minecraft:plains";
+
     private static final String[] BIOME_IDS = {
             "minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:flower_forest",
             "minecraft:birch_forest", "minecraft:dark_forest", "minecraft:taiga", "minecraft:snowy_taiga",
@@ -214,36 +192,8 @@ public final class TerrainMorphScreen extends Screen {
             "minecraft:stony_peaks", "minecraft:snowy_slopes", "minecraft:river", "minecraft:beach",
             "minecraft:frozen_river", "minecraft:ocean"
     };
-    private static String paintMask = PaintMask.SAME;
-    private static String sourceMask = SourceBlockMask.EXCLUDE, targetMask = PaintMask.SAME;
-    private record ToolMaterials(String mask, Set<String> blocks) { }
-    private static final Map<String, ToolMaterials> toolMaterials = new java.util.HashMap<>();
-    private static void rememberToolMaterials() {
-        if (!tool.equals("biome_brush"))
-            toolMaterials.put(tool, new ToolMaterials(targetMask, Set.copyOf(targetBlocks)));
-    }
-    private static void activateToolMaterials() {
-        // The explicit brush uses paintBlock, the gradient brush uses gradientStops.
-        // Every other tool chooses replacements automatically. Do not silently
-        // inherit obsolete custom target masks saved by older editor releases.
-        targetMask = ToolMaterialPolicy.defaultAutomaticMask(tool);
-        targetBlocks.clear();
-    }
-    private static void syncToolMaterials() {
-        send("terrainfx target-mask " + targetMask);
-        send("terrainfx target-block clear");
-        for (String id : targetBlocks) send("terrainfx target-block add " + id);
-    }
-    private static void saveToolMaterials() {
-        rememberToolMaterials();
-        savePreferences();
-    }
-    private static String rightPanel = "help", helpSearch = "all";
-    private static int helpHue=155, helpSat=50, helpLight=50, helpColorWeight=65, helpVariation=35;
-    private static int wheelStage=0, endHue=215, endSat=65, endLight=40;
-    // RGB is authoritative for channel sliders; rounded HSV is only the picker representation.
-    private static int helpRgb=HsvColor.rgb(helpHue,helpSat,helpLight);
-    private static int endRgb=HsvColor.rgb(endHue,endSat,endLight);
+
+
     private int helpDrag=-1, selectedPreset=0;
     private int helpScroll=0;
     private static final int HELP_RECOMMENDATIONS=8;
@@ -265,25 +215,14 @@ public final class TerrainMorphScreen extends Screen {
     private String sampledHsvBlockId="";
     private int sampledHsvRgb=-1, sampledHsvStage=-1;
 
-    private static boolean showGlazed;
-    private static int gradientLimit = ru.gravityforest.terrainmorph.core.GradientLimit.DEFAULT;
-    private static boolean gradientContinue = true;
-    private static String gradientCurve = "linear";
-    private static int gradientSoftness = 70;
-    private static String rampSpace = "oklab";
-    private static int rampSteps = 6, textureBias = 20;
+
     private String paletteNotice = "";
     private int[] idealPreviewCache = new int[0];
     private int previewStartRgb = -1, previewEndRgb = -1;
     private String previewSpace = "";
     private final GradientPaletteHistory paletteHistory = new GradientPaletteHistory(32);
-    private static String gradientCategory = "stone";
-    private static final List<String> gradientStops = new ArrayList<>(List.of(
-            "minecraft:calcite", "minecraft:tuff", "minecraft:stone", "minecraft:deepslate", "minecraft:blackstone"));
-    private static String rightFilter = "";
-    private static boolean showOtherCategories = false;
-    private static boolean paletteSettingsOpen = false;
-    private static final List<Integer> gradientWeights = new ArrayList<>(List.of(20, 20, 20, 20, 20));
+
+
     private TextFieldWidget rightSearch;
     private List<String> blockResults = List.of();
     private int rightPage, stopScroll, activeStop=-1;
@@ -293,26 +232,19 @@ public final class TerrainMorphScreen extends Screen {
     private boolean softnessDrag;
     private boolean stopScrollbarDrag;
     private int stopTrackY, stopTrackH;
-    private int visibleStopRows() {return Math.clamp((height-330)/31,2,Math.min(8,Math.max(2,gradientStops.size())));}
+    private int visibleStopRows() {return Math.clamp((height-330)/31,2,Math.min(8,Math.max(2,SETTINGS.gradientStops.size())));}
     private static final int STOP_ROW = 31;
     private int resultRows, gradientTop;
     private static final int ITEM_ROW = 20;
-    private static boolean invertCamera = true;
-    private static TextureColorMath.Statistic statistic = TextureColorMath.Statistic.MEDIAN;
-    private static final Set<String> selected = new HashSet<>();
-    private static String searchText = "";
+
+
     private int palettePage, listScroll;
     private TextFieldWidget search;
     private List<String> paletteEntries = List.of();
     private int sliderDrag = -1;
     private double lastWorldX = -1, lastWorldY = -1;
-    private boolean cameraDrag;
-    private double originalCursorX, originalCursorY;
-    private boolean cursorCaptured;
+    private final EditorCameraController cameraController=new EditorCameraController();
     private long lastReachSync;
-    private long lastFreeCameraFrame;
-    private double lastCameraMouseX;
-    private double lastCameraMouseY;
     private static final String[] CATEGORY_LABELS = {"◐", "✿", "▦", "≈", "♣", "♧", "▧"};
     private static final int ACCENT = EditorPalette.ACCENT;
     private static final int BOOK_GOLD = EditorPalette.BORDER;
@@ -339,440 +271,83 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.74")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.75")); }
     public static String toolName() {
-        for (Tool t : tools()) if (t.id.equals(tool)) return t.title;
-        return tool;
+        for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
+        return SETTINGS.tool;
     }
-    public static int radius() { return radius; }
-    public static String brushShape() { return brushShape; }
-    public static int brushHeight() { return brushHeight; }
-    public static int reach() { return reach; }
-    public static boolean biomeMode() { return tool.equals("biome_brush"); }
-    public static String biome() { return biome; }
-    public static String mask() { return sourceMask; }
-    public static int previewMinimumY() { return heightMaskEnabled ? natureMinY : Integer.MIN_VALUE; }
-    public static int previewMaximumY() { return heightMaskEnabled ? natureMaxY : Integer.MAX_VALUE; }
+    public static int radius() { return SETTINGS.radius; }
+    public static String brushShape() { return SETTINGS.brushShape; }
+    public static int brushHeight() { return SETTINGS.brushHeight; }
+    public static int reach() { return SETTINGS.reach; }
+    public static boolean biomeMode() { return SETTINGS.tool.equals("biome_brush"); }
+    public static String biome() { return SETTINGS.biome; }
+    public static String mask() { return SETTINGS.sourceMask; }
+    public static int previewMinimumY() { return SETTINGS.heightMaskEnabled ? SETTINGS.natureMinY : Integer.MIN_VALUE; }
+    public static int previewMaximumY() { return SETTINGS.heightMaskEnabled ? SETTINGS.natureMaxY : Integer.MAX_VALUE; }
     public static boolean previewHeightAllowed(int y) {
         return ru.gravityforest.terrainmorph.core.HeightRangeMask.allows(
-                heightMaskEnabled, natureMinY, natureMaxY, y);
+                SETTINGS.heightMaskEnabled, SETTINGS.natureMinY, SETTINGS.natureMaxY, y);
     }
     public static boolean acceptsPreviewBlock(String id) { return true; }
-    public static boolean isGradientBrush() { return tool.equals("gradient_brush") && !biomeMode(); }
+    public static boolean isGradientBrush() { return SETTINGS.tool.equals("gradient_brush") && !biomeMode(); }
     public static boolean gradientHasTarget(String sourceId) {
-        for (int i=0;i<gradientStops.size() && i<gradientWeights.size();i++) {
-            if (gradientWeights.get(i)>0 && previewTargetAllowed(sourceId,gradientStops.get(i))) return true;
+        for (int i=0;i<SETTINGS.gradientStops.size() && i<SETTINGS.gradientWeights.size();i++) {
+            if (SETTINGS.gradientWeights.get(i)>0 && previewTargetAllowed(sourceId,SETTINGS.gradientStops.get(i))) return true;
         }
         return false;
     }
     
     public static String previewKey() {
-        return tool + ":" + biome + ":" + radius + ":" + brushShape + ":" + brushHeight + ":" + slope + ":" + strength + ":" + sourceMask + ":" + targetMask
-                + ":" + sourceBlocks.hashCode() + ":" + targetBlocks.hashCode() + ":" + natureAngle + ":" + natureMoisture + ":" + naturePatch + ":" + natureDetail
-                + ":" + heightMaskEnabled + ":" + natureMinY + ":" + natureMaxY + ":" + natureSeed + ":" + natureFeather
-                + ":" + natureEnvironment + ":" + natureGeology
-                + ":" + natureStrataThickness + ":" + natureStrataTilt + ":" + natureGrassMode + ":" + gradientStops
-                + ":" + gradientWeights + ":" + worldPreviewMode + ":" + compareBefore;
+        return SETTINGS.tool + ":" + SETTINGS.biome + ":" + SETTINGS.radius + ":" + SETTINGS.brushShape + ":" + SETTINGS.brushHeight + ":" + SETTINGS.slope + ":" + SETTINGS.strength + ":" + SETTINGS.sourceMask + ":" + SETTINGS.targetMask
+                + ":" + SETTINGS.sourceBlocks.hashCode() + ":" + SETTINGS.targetBlocks.hashCode() + ":" + SETTINGS.natureAngle + ":" + SETTINGS.natureMoisture + ":" + SETTINGS.naturePatch + ":" + SETTINGS.natureDetail
+                + ":" + SETTINGS.heightMaskEnabled + ":" + SETTINGS.natureMinY + ":" + SETTINGS.natureMaxY + ":" + SETTINGS.natureSeed + ":" + SETTINGS.natureFeather
+                + ":" + SETTINGS.natureEnvironment + ":" + SETTINGS.natureGeology
+                + ":" + SETTINGS.natureStrataThickness + ":" + SETTINGS.natureStrataTilt + ":" + SETTINGS.natureGrassMode + ":" + SETTINGS.gradientStops
+                + ":" + SETTINGS.gradientWeights + ":" + SETTINGS.worldPreviewMode + ":" + SETTINGS.compareBefore;
     }
-    public static boolean previewEnabled() { return !worldPreviewMode.equals("off") && !compareBefore; }
-    public static boolean previewCoverage() { return worldPreviewMode.equals("coverage"); }
-    public static String previewTool() { return tool; }
-    public static String previewPaintBlockId() { return paintBlock; }
-    public static int previewRelief() { return slope; }
-    public static int previewPatch() { return naturePatch; }
-    public static int previewSeed() { return natureSeed; }
-    public static java.util.List<String> previewGradientStops() { return java.util.List.copyOf(gradientStops); }
-    public static java.util.List<Integer> previewGradientWeights() { return java.util.List.copyOf(gradientWeights); }
+    public static boolean previewEnabled() { return !SETTINGS.worldPreviewMode.equals("off") && !SETTINGS.compareBefore; }
+    public static boolean previewCoverage() { return SETTINGS.worldPreviewMode.equals("coverage"); }
+    public static String previewTool() { return SETTINGS.tool; }
+    public static String previewPaintBlockId() { return SETTINGS.paintBlock; }
+    public static int previewRelief() { return SETTINGS.slope; }
+    public static int previewPatch() { return SETTINGS.naturePatch; }
+    public static int previewSeed() { return SETTINGS.natureSeed; }
+    public static java.util.List<String> previewGradientStops() { return java.util.List.copyOf(SETTINGS.gradientStops); }
+    public static java.util.List<Integer> previewGradientWeights() { return java.util.List.copyOf(SETTINGS.gradientWeights); }
     public static boolean previewSourceAllowed(String id) {
-        return SourceBlockMask.allows(sourceMask,sourceBlocks,id);
+        return SourceBlockMask.allows(SETTINGS.sourceMask,SETTINGS.sourceBlocks,id);
     }
     public static boolean previewTargetAllowed(String oldId, String newId) {
-        return ToolMaterialPolicy.allows(tool,targetMask,targetBlocks,oldId,newId);
+        return ToolMaterialPolicy.allows(SETTINGS.tool,SETTINGS.targetMask,SETTINGS.targetBlocks,oldId,newId);
     }
-    public static String previewEnvironment() { return natureEnvironment; }
-    public static String previewGeology() { return natureGeology; }
+    public static String previewEnvironment() { return SETTINGS.natureEnvironment; }
+    public static String previewGeology() { return SETTINGS.natureGeology; }
     public static NatureBrush.Options previewNatureOptions() {
-        return new NatureBrush.Options(natureAngle,natureMoisture,naturePatch,natureDetail,strength,
-                previewMinimumY(),previewMaximumY(),natureSeed,natureFeather,
-                natureStrataThickness,natureStrataTilt,natureGrassMode);
+        return new NatureBrush.Options(SETTINGS.natureAngle,SETTINGS.natureMoisture,SETTINGS.naturePatch,SETTINGS.natureDetail,SETTINGS.strength,
+                previewMinimumY(),previewMaximumY(),SETTINGS.natureSeed,SETTINGS.natureFeather,
+                SETTINGS.natureStrataThickness,SETTINGS.natureStrataTilt,SETTINGS.natureGrassMode);
     }
-    public static int slope() { return slope; }
+    public static int slope() { return SETTINGS.slope; }
 
 
+    private static Tool[] tools() { return ToolCatalog.forCategory(SETTINGS.category); }
 
-    private static Tool[] tools() { return ToolCatalog.forCategory(category); }
-
-    private static Path prefPath() { return FabricLoader.getInstance().getConfigDir().resolve("terrainmorph/editor.properties"); }
-    public static void loadPreferences() {
-        if (!Files.exists(prefPath())) return;
-        Properties p = new Properties();
-        try (java.io.Reader reader = Files.newBufferedReader(prefPath())) {
-            p.load(reader);
-            radius = Math.clamp(Integer.parseInt(p.getProperty("radius", "6")), 1, 16);
-            brushShape=p.getProperty("brushShape","circle");
-            if(!BrushFootprint.valid(brushShape))brushShape="circle";
-            brushHeight=Math.clamp(Integer.parseInt(p.getProperty("brushHeight","6")),1,16);
-            reach = Math.clamp(Integer.parseInt(p.getProperty("reach", "64")), 8, 768);
-            kernel = Math.clamp(Integer.parseInt(p.getProperty("kernel", "1")), 1, 3);
-            strength = Math.clamp(Integer.parseInt(p.getProperty("strength", "100")), 0, 100);
-            slope = Math.clamp(Integer.parseInt(p.getProperty("slope", "2")), 0, 8);
-            cameraStep=Math.clamp(Integer.parseInt(p.getProperty("cameraStep","5")),1,20);
-            // Migrate the 0.6.23 default (20 blocks/s) to the new useful editor default.
-            int savedFlightSpeed = Integer.parseInt(p.getProperty("cameraFlySpeed", "48"));
-            cameraFlySpeed = Math.clamp(savedFlightSpeed == 20 ? 48 : savedFlightSpeed, 5, 120);
-            natureAngle=Math.clamp(Integer.parseInt(p.getProperty("natureAngle","48")),0,90);
-            natureMoisture=Math.clamp(Integer.parseInt(p.getProperty("natureMoisture","55")),0,100);
-            naturePatch=Math.clamp(Integer.parseInt(p.getProperty("naturePatch","12")),3,32);
-            natureDetail=Math.clamp(Integer.parseInt(p.getProperty("natureDetail","25")),0,100);
-            natureMinY=Math.clamp(Integer.parseInt(p.getProperty("natureMinY","-64")),-64,320);
-            natureMaxY=Math.clamp(Integer.parseInt(p.getProperty("natureMaxY","320")),natureMinY,320);
-            heightMaskEnabled=Boolean.parseBoolean(p.getProperty("heightMaskEnabled","false"));
-            natureSeed=Math.clamp(Integer.parseInt(p.getProperty("natureSeed","0")),0,9999);
-            natureFeather=Math.clamp(Integer.parseInt(p.getProperty("natureFeather","8")),0,30);
-            natureStrataThickness=Math.clamp(Integer.parseInt(p.getProperty("natureStrataThickness","7")),2,24);
-            natureStrataTilt=Math.clamp(Integer.parseInt(p.getProperty("natureStrataTilt","1")),-8,8);
-            String loadedEnvironment=p.getProperty("natureEnvironment",NatureEnvironment.AUTO);
-            natureEnvironment=NatureEnvironment.valid(loadedEnvironment)
-                    ? loadedEnvironment : NatureEnvironment.AUTO;
-            natureGeology=p.getProperty("natureGeology","auto");
-            if(!GeologyProfile.validMode(natureGeology))natureGeology="auto";
-            natureGrassMode=p.getProperty("natureGrassMode","natural").equals("mostly")?"mostly":"natural";
-            natureProfiles.clear();
-            for (Tool natureTool : NATURE) {
-                String value = p.getProperty("natureProfile." + natureTool.id, "");
-                int[] values = NatureSettingsProfile.parse(value);
-                if (values != null) natureProfiles.save(natureTool.id, values);
-            }
-            for (int i=0;i<SHORTCUT_ACTIONS.length;i++) {
-                int parsed=Integer.parseInt(p.getProperty("shortcut."+SHORTCUT_ACTIONS[i],Integer.toString(SHORTCUT_DEFAULTS[i])));
-                if(parsed>='A' && parsed<='Z')shortcutKeys.put(SHORTCUT_ACTIONS[i],parsed);
-            }
-            standardSettingsPage=Math.clamp(Integer.parseInt(p.getProperty("standardSettingsPage","0")),0,1);
-            previewTerrain=p.getProperty("previewTerrain","ground");
-            String loadedWorldPreview=p.getProperty("worldPreviewMode","off");
-            worldPreviewMode=loadedWorldPreview.equals("colors")||loadedWorldPreview.equals("coverage")
-                    ?loadedWorldPreview:"off";
-            compareBefore=Boolean.parseBoolean(p.getProperty("worldCompareBefore","false"));
-            previewPatchSize=Math.clamp(Integer.parseInt(p.getProperty("previewPatchSize","12")),4,32);
-            importMode = GradientImport.validMode(p.getProperty("gradientImportMode", "replace"))
-                    ? p.getProperty("gradientImportMode", "replace") : "append";
-            sourceMask=p.getProperty("sourceMask",PaintMask.ALL);
-            targetMask=p.getProperty("targetMask",p.getProperty("paintMask",PaintMask.SAME));
-            if(!PaintMask.valid(sourceMask))sourceMask=PaintMask.ALL;
-            if(!PaintMask.valid(targetMask))targetMask=PaintMask.SAME;
-            // Old ALL meant an unrestricted source. Exclusion with an empty list is its equivalent.
-            if (PaintMask.ALL.equals(sourceMask) || PaintMask.SAME.equals(sourceMask)) sourceMask=SourceBlockMask.EXCLUDE;
-            rightPanel=p.getProperty("rightPanel","help");
-            if(!rightPanel.equals("help") && !rightPanel.equals("masks"))rightPanel="help";
-            paintBlock=p.getProperty("paintBlock","minecraft:stone");
-            helpSearch=p.getProperty("helpSearch","all");
-            helpHue=Math.clamp(Integer.parseInt(p.getProperty("helpHue","155")),0,359);
-            helpSat=Math.clamp(Integer.parseInt(p.getProperty("helpSat","50")),0,100);
-            helpLight=Math.clamp(Integer.parseInt(p.getProperty("helpLight","50")),0,100);
-            helpColorWeight=Math.clamp(Integer.parseInt(p.getProperty("helpColorWeight","65")),0,100);
-            helpVariation=Math.clamp(Integer.parseInt(p.getProperty("helpVariation","35")),0,100);
-            wheelStage=Math.clamp(Integer.parseInt(p.getProperty("wheelStage","0")),0,1);
-            endHue=Math.clamp(Integer.parseInt(p.getProperty("endHue","215")),0,359);
-            endSat=Math.clamp(Integer.parseInt(p.getProperty("endSat","65")),0,100);
-            endLight=Math.clamp(Integer.parseInt(p.getProperty("endLight","40")),0,100);
-            helpRgb=readSavedRgb(p.getProperty("helpRgb"),HsvColor.rgb(helpHue,helpSat,helpLight));
-            endRgb=readSavedRgb(p.getProperty("endRgb"),HsvColor.rgb(endHue,endSat,endLight));
-            // Exact RGB is the source of truth when restoring saved colors.
-            int[] firstHsv=HsvColor.hsv(helpRgb),lastHsv=HsvColor.hsv(endRgb);
-            helpHue=firstHsv[0];helpSat=firstHsv[1];helpLight=firstHsv[2];
-            endHue=lastHsv[0];endSat=lastHsv[1];endLight=lastHsv[2];
-            category = p.getProperty("category", "Тон");
-            String oldCategory=category;
-            String loadedMask=p.getProperty("paintMask",PaintMask.SAME);
-            paintMask=PaintMask.valid(loadedMask)?loadedMask:PaintMask.SAME;
-            tool = p.getProperty("tool", "tonal_dark");
-            if ("Биомы".equals(oldCategory)) {category="Природа";tool="biome_brush";}
-            if ("Маски".equals(oldCategory)) category="Тон";
-            if (tool.equals("biome_brush"))category="Природа";
-            if (tool.equals("single_brush") || tool.equals("gradient_brush"))category="Кисти";
-            if (NatureBrush.isNatureTool(tool)) applyStoredNatureProfile(tool);
-            harmony = p.getProperty("harmony", harmony);
-            temperature = p.getProperty("temperature", temperature);
-            saturationMode = p.getProperty("saturationMode", "more");
-            if(!saturationMode.equals("more")&&!saturationMode.equals("less"))saturationMode="more";
-            saturationSteps=Math.clamp(Integer.parseInt(p.getProperty("saturationSteps","1")),1,4);
-            temperatureKeepLight=Boolean.parseBoolean(p.getProperty("temperatureKeepLight","true"));
-            squareKernel=Boolean.parseBoolean(p.getProperty("squareKernel","false"));
-            affectOtherBlocks=Boolean.parseBoolean(p.getProperty("affectOtherBlocks","true"));
-            fastChunkWrites=Boolean.parseBoolean(p.getProperty("fastChunkWrites","false"));
-            internalInfluenceTools.clear();
-            for (String key:p.getProperty("internalInfluenceTools","").split(";"))
-                if (!key.isBlank()) internalInfluenceTools.add(key);
-            fallingFoundationTools.clear();
-            for(String key:p.getProperty("fallingFoundationTools","").split(";"))
-                if(!key.isBlank())fallingFoundationTools.add(key);
-            targetBlocks.clear();
-            for(String id:p.getProperty("targetBlocks","").split(";"))
-                if(!id.isBlank() && targetBlocks.size()<128)targetBlocks.add(id);
-            sourceBlocks.clear();
-            for(String id:p.getProperty("sourceBlocks","").split(";")) {
-                if(!id.isBlank() && sourceBlocks.size()<128)sourceBlocks.add(id);
-            }
-            if (SourceBlockMask.EXCLUDE.equals(sourceMask)
-                    && !"exclude".equals(p.getProperty("sourceMask", PaintMask.ALL))) sourceBlocks.clear();
-            toolMaterials.clear();
-            for (Tool[] group : ToolCatalog.ALL_TOOL_GROUPS) for (Tool candidate : group) {
-                String prefix = "toolMaterials." + candidate.id + ".";
-                String savedMode = p.getProperty(prefix + "mode");
-                if (savedMode == null) continue;
-                if (!PaintMask.valid(savedMode) || PaintMask.EXCLUDE.equals(savedMode)) savedMode=PaintMask.SAME;
-                Set<String> materialBlocks = new HashSet<>();
-                for (String id : p.getProperty(prefix + "blocks", "").split(";"))
-                    if (!id.isBlank() && materialBlocks.size() < 128) materialBlocks.add(id);
-                toolMaterials.put(candidate.id, new ToolMaterials(savedMode, Set.copyOf(materialBlocks)));
-            }
-            // Migrate the selected legacy output mask, preserving the original selected tool.
-            if (!toolMaterials.containsKey(tool) && !tool.equals("biome_brush"))
-                toolMaterials.put(tool, new ToolMaterials(targetMask, Set.copyOf(targetBlocks)));
-            if(tool.equals("sat_more") || tool.equals("sat_less")) {
-                saturationMode=tool.equals("sat_more")?"more":"less";
-                tool="saturation";
-            }
-            activateToolMaterials();
-            source = p.getProperty("source", source);
-            mode = p.getProperty("mode", mode);
-            biome = p.getProperty("biome", biome);
-            showGlazed = Boolean.parseBoolean(p.getProperty("showGlazed", "false"));
-            invertCamera = Boolean.parseBoolean(p.getProperty("invertCamera", "true"));
-            statistic = "MEAN".equals(p.getProperty("statistic", "MEDIAN"))
-                    ? TextureColorMath.Statistic.MEAN : TextureColorMath.Statistic.MEDIAN;
-            gradientLimit = ru.gravityforest.terrainmorph.core.GradientLimit.restore(
-                    Integer.parseInt(p.getProperty("gradientLimit", "24")));
-            gradientContinue = Boolean.parseBoolean(p.getProperty("gradientContinue", "true"));
-            gradientSoftness = Math.clamp(Integer.parseInt(p.getProperty("gradientSoftness", "70")), 0, 100);
-            rampSpace = "oklch".equals(p.getProperty("rampSpace", "oklab")) ? "oklch" : "oklab";
-            rampSteps = Math.clamp(Integer.parseInt(p.getProperty("rampSteps", "6")), 3, 12);
-            textureBias = Math.clamp(Integer.parseInt(p.getProperty("textureBias", "20")), 0, 60);
-            String loadedCurve = p.getProperty("gradientCurve", "linear");
-            gradientCurve = ru.gravityforest.terrainmorph.core.GradientBezier.valid(loadedCurve)
-                    ? loadedCurve : "linear";
-            String storedCategory = p.getProperty("gradientCategory", "stone");
-            gradientCategory = GradientCategories.valid(storedCategory) ? storedCategory : "stone";
-            gradientStops.clear();
-            for (String id : p.getProperty("gradientStops", "minecraft:calcite;minecraft:tuff;minecraft:stone;minecraft:deepslate;minecraft:blackstone").split(";")) {
-                Identifier parsed = Identifier.tryParse(id);
-                
-                
-                if (parsed != null && Registries.BLOCK.containsId(parsed)
-                        && !parsed.getPath().equals("air") && !parsed.getPath().equals("cave_air")
-                        && !parsed.getPath().equals("void_air")
-                        && gradientStops.size() < ru.gravityforest.terrainmorph.core.GradientLimit.MAX && !gradientStops.contains(id)) gradientStops.add(id);
-            }
-            rightFilter = p.getProperty("rightFilter", "");
-            showOtherCategories = Boolean.parseBoolean(p.getProperty("showOtherCategories", "false"));
-            paletteSettingsOpen = Boolean.parseBoolean(p.getProperty("paletteSettingsOpen", "false"));
-            List<Integer> storedWeights = new ArrayList<>();
-            for (String value : p.getProperty("gradientWeights", "").split(";")) {
-                try { if(!value.isBlank()) storedWeights.add(Math.clamp(Integer.parseInt(value),0,100)); }
-                catch (NumberFormatException ignored) { storedWeights.clear(); break; }
-            }
-            if (storedWeights.size()!=gradientStops.size()) {
-                storedWeights.clear();for(int i=0;i<gradientStops.size();i++) storedWeights.add(1);
-            }
-            gradientWeights.clear();gradientWeights.addAll(GradientWeights.normalize(gradientStops,storedWeights));
-            selected.clear();
-            for (String id : p.getProperty("selected", "").split(";")) if (!id.isBlank()) selected.add(id);
-        } catch (IOException | NumberFormatException exception) {
-            System.err.println("TerrainMorph: cannot load settings: " + exception.getMessage());
-        }
-    }
-    private static int readSavedRgb(String saved,int fallback) {
-        if(saved==null)return fallback;
-        try {
-            int rgb=Integer.parseInt(saved);
-            return rgb>=0 && rgb<=0xFFFFFF?rgb:fallback;
-        } catch(NumberFormatException ignored) {
-            return fallback;
-        }
-    }
-
-    public static void savePreferences() {
-        Properties p = new Properties();
-        p.setProperty("radius", "" + radius);
-        p.setProperty("brushShape",brushShape);
-        p.setProperty("brushHeight",Integer.toString(brushHeight));
-        p.setProperty("reach", "" + reach);
-        p.setProperty("kernel", "" + kernel);
-        p.setProperty("strength", "" + strength);
-        p.setProperty("slope", "" + slope);
-        
-        p.setProperty("cameraStep",""+cameraStep);
-        p.setProperty("cameraFlySpeed",""+cameraFlySpeed);
-        p.setProperty("natureAngle",Integer.toString(natureAngle));
-        p.setProperty("natureMoisture",Integer.toString(natureMoisture));
-        p.setProperty("naturePatch",Integer.toString(naturePatch));
-        p.setProperty("natureDetail",Integer.toString(natureDetail));
-        p.setProperty("natureMinY",Integer.toString(natureMinY));
-        p.setProperty("natureMaxY",Integer.toString(natureMaxY));
-        p.setProperty("heightMaskEnabled", Boolean.toString(heightMaskEnabled));
-        p.setProperty("natureSeed",Integer.toString(natureSeed));
-        p.setProperty("natureFeather",Integer.toString(natureFeather));
-        p.setProperty("natureStrataThickness",Integer.toString(natureStrataThickness));
-        p.setProperty("natureStrataTilt",Integer.toString(natureStrataTilt));
-        p.setProperty("natureEnvironment",natureEnvironment);
-        p.setProperty("natureGeology",natureGeology);
-        p.setProperty("natureGrassMode",natureGrassMode);
-        rememberCurrentNatureProfile();
-        for (Map.Entry<String, int[]> entry : natureProfiles.entries())
-            p.setProperty("natureProfile." + entry.getKey(), NatureSettingsProfile.format(entry.getValue()));
-        for (String action:SHORTCUT_ACTIONS)
-            p.setProperty("shortcut."+action,Integer.toString(shortcutKeys.get(action)));
-        p.setProperty("standardSettingsPage",Integer.toString(standardSettingsPage));
-        p.setProperty("previewTerrain",previewTerrain);
-        p.setProperty("worldPreviewMode",worldPreviewMode);
-        p.setProperty("worldCompareBefore",Boolean.toString(compareBefore));
-        p.setProperty("previewPatchSize",Integer.toString(previewPatchSize));
-        p.setProperty("gradientImportMode",importMode);
-        p.setProperty("sourceMask",sourceMask);
-        p.setProperty("targetMask",targetMask);
-        p.setProperty("rightPanel",rightPanel);
-        p.setProperty("paintBlock",paintBlock);
-        p.setProperty("fallingFoundationTools",String.join(";",fallingFoundationTools));
-        p.setProperty("internalInfluenceTools",String.join(";",internalInfluenceTools));
-        p.setProperty("affectOtherBlocks",Boolean.toString(affectOtherBlocks));
-        p.setProperty("fastChunkWrites",Boolean.toString(fastChunkWrites));
-        p.setProperty("helpSearch",helpSearch);
-        p.setProperty("helpRgb",Integer.toString(helpRgb));
-        p.setProperty("endRgb",Integer.toString(endRgb));
-        p.setProperty("helpHue",""+helpHue);
-        p.setProperty("helpSat",""+helpSat);
-        p.setProperty("helpLight",""+helpLight);
-        p.setProperty("helpColorWeight",""+helpColorWeight);
-        p.setProperty("helpVariation",""+helpVariation);
-        p.setProperty("wheelStage",""+wheelStage);
-        p.setProperty("endHue",""+endHue);
-        p.setProperty("endSat",""+endSat);
-        p.setProperty("endLight",""+endLight);
-        p.setProperty("category", category);
-        p.setProperty("paintMask",paintMask);
-        p.setProperty("tool", tool);
-        p.setProperty("harmony", harmony);
-        p.setProperty("temperature", temperature);
-        p.setProperty("saturationMode",saturationMode);
-        p.setProperty("saturationSteps",Integer.toString(saturationSteps));
-        p.setProperty("temperatureKeepLight",Boolean.toString(temperatureKeepLight));
-        p.setProperty("squareKernel",Boolean.toString(squareKernel));
-        p.setProperty("sourceBlocks",String.join(";",new java.util.TreeSet<>(sourceBlocks)));
-        p.setProperty("targetBlocks",String.join(";",new java.util.TreeSet<>(targetBlocks)));
-        rememberToolMaterials();
-        for (Map.Entry<String, ToolMaterials> entry : toolMaterials.entrySet()) {
-            String prefix = "toolMaterials." + entry.getKey() + ".";
-            p.setProperty(prefix + "mode", entry.getValue().mask());
-            p.setProperty(prefix + "blocks", String.join(";", new java.util.TreeSet<>(entry.getValue().blocks())));
-        }
-        p.setProperty("source", source);
-        p.setProperty("mode", mode);
-        p.setProperty("biome", biome);
-        p.setProperty("showGlazed", "" + showGlazed);
-        p.setProperty("invertCamera", "" + invertCamera);
-        p.setProperty("statistic", statistic.name());
-        p.setProperty("selected", String.join(";", selected));
-        p.setProperty("gradientLimit", Integer.toString(gradientLimit));
-        p.setProperty("gradientContinue", Boolean.toString(gradientContinue));
-        p.setProperty("gradientCurve", gradientCurve);
-        p.setProperty("gradientSoftness", Integer.toString(gradientSoftness));
-        p.setProperty("rampSpace", rampSpace);
-        p.setProperty("rampSteps", Integer.toString(rampSteps));
-        p.setProperty("textureBias", Integer.toString(textureBias));
-        p.setProperty("gradientCategory", gradientCategory);
-        p.setProperty("gradientStops", String.join(";", gradientStops));
-        p.setProperty("gradientWeights", gradientWeights.stream().map(String::valueOf).collect(java.util.stream.Collectors.joining(";")));
-        p.setProperty("showOtherCategories", Boolean.toString(showOtherCategories));
-        p.setProperty("paletteSettingsOpen", Boolean.toString(paletteSettingsOpen));
-        p.setProperty("rightFilter", rightFilter);
-        try {
-            Files.createDirectories(prefPath().getParent());
-            try (java.io.Writer writer = Files.newBufferedWriter(prefPath())) { p.store(writer, "TerraIDE editor preferences"); }
-        } catch (IOException exception) { System.err.println("TerrainMorph: cannot save settings: " + exception.getMessage()); }
-    }
-    public static void sync(MinecraftClient client) {
-        activateToolMaterials();
-        send("terrainfx paint-block " + paintBlock);
-        send("terrainfx radius " + radius);
-        send("terrainfx brush-shape " + brushShape);
-        send("terrainfx brush-height " + brushHeight);
-        send("terrainfx reach " + reach);
-        send("terrainfx kernel " + kernel);
-        send("terrainfx strength " + strength);
-        send("terrainfx affect-other-blocks " + (affectOtherBlocks ? 1 : 0));
-        send("terrainfx fast-chunk-writes " + (fastChunkWrites ? 1 : 0));
-        send("terrainfx slope " + slope);
-        send("terrainfx source " + source);
-        send("terrainfx palette mode " + mode);
-        send("terrainfx mask " + paintMask);
-        send("terrainfx source-mask " + sourceMask);
-        send("terrainfx target-mask " + targetMask);
-        if (!biomeMode()) {
-            send("terrainfx studio " + tool);
-            send("terrainfx falling-foundation " + (fallingFoundationTools.contains(tool)?"on":"off"));
-            syncInternalInfluence();
-        }
-        send("terrainfx harmony " + harmony);
-        send("terrainfx temperature " + temperature);
-        send("terrainfx saturation-mode " + saturationMode);
-        send("terrainfx saturation-steps " + saturationSteps);
-        send("terrainfx temperature-light " + (temperatureKeepLight?"keep":"free"));
-        send("terrainfx kernel-shape " + (squareKernel?"square":"circle"));
-        send("terrainfx nature cliff-angle " + natureAngle);
-        send("terrainfx nature moisture " + natureMoisture);
-        send("terrainfx nature patch-size " + naturePatch);
-        send("terrainfx nature detail " + natureDetail);
-        send("terrainfx nature min-y " + natureMinY);
-        send("terrainfx nature max-y " + natureMaxY);
-        send("terrainfx height-mask " + (heightMaskEnabled ? 1 : 0));
-        send("terrainfx nature seed " + natureSeed);
-        send("terrainfx nature feather " + natureFeather);
-        send("terrainfx nature strata-thickness " + natureStrataThickness);
-        send("terrainfx nature strata-tilt " + natureStrataTilt);
-        send("terrainfx nature environment " + natureEnvironment);
-        send("terrainfx nature geology " + natureGeology);
-        send("terrainfx nature grass-mode " + natureGrassMode);
-        send("terrainfx source-block clear");
-        for (String id : sourceBlocks) send("terrainfx source-block add " + id);
-        send("terrainfx target-block clear");
-        for (String id : targetBlocks) send("terrainfx target-block add " + id);
-        syncGradient();
-        if (mode.equals("custom")) {
-            send("terrainfx palette clear");
-            for (String id : selected) send("terrainfx palette add " + id);
-        }
-    }
-    private static void send(String command) { TerrainMorphClient.send(MinecraftClient.getInstance(), command); }
-    private static void syncGradient() {
-        send("terrainfx gradient limit " + gradientLimit);
-        send("terrainfx gradient clear");
-        for (String id : gradientStops) send("terrainfx gradient add " + id);
-        send("terrainfx gradient mode " + (gradientContinue ? "continue" : "overwrite"));
-        send("terrainfx gradient curve " + gradientCurve);
-        send("terrainfx gradient softness " + gradientSoftness);
-        send("terrainfx gradient category " + gradientCategory);
-        sendGradientWeights();
-    }
-    private static void sendGradientWeights() {
-        if (gradientStops.isEmpty() || gradientWeights.size()!=gradientStops.size()) return;
-        send("terrainfx gradient weights " + gradientWeights.stream().map(String::valueOf)
-                .collect(java.util.stream.Collectors.joining(",")));
-    }
     private void rememberPalette() {
-        paletteHistory.remember(gradientStops, gradientWeights, gradientCategory);
+        paletteHistory.remember(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
     }
     private void undoPalette() {
-        String restored = paletteHistory.undo(gradientStops, gradientWeights, gradientCategory);
+        String restored = paletteHistory.undo(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
         if (restored == null) {paletteNotice="Палитру пока нечего отменять";refresh();return;}
-        gradientCategory=restored;
+        SETTINGS.gradientCategory=restored;
         activeStop=-1;stopScroll=0;
         updateGradient();
         paletteNotice="Отмена палитры (мир не изменён)";
     }
     private void redoPalette() {
-        String restored = paletteHistory.redo(gradientStops, gradientWeights, gradientCategory);
+        String restored = paletteHistory.redo(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
         if (restored == null) {paletteNotice="Нет отменённых действий";refresh();return;}
-        gradientCategory=restored;
+        SETTINGS.gradientCategory=restored;
         activeStop=-1;stopScroll=0;
         updateGradient();
         paletteNotice="Палитра восстановлена";
@@ -790,125 +365,125 @@ public final class TerrainMorphScreen extends Screen {
     }
     private List<PerceptualPalette.Sample> paletteSamples() {
         List<PerceptualPalette.Sample> found = new ArrayList<>();
-        for (String id:gradientStops) found.add(sample(id));
+        for (String id:SETTINGS.gradientStops) found.add(sample(id));
         return found;
     }
     private void smartSortPalette() {
-        if(gradientStops.size()<4) {paletteNotice="Для сортировки нужно 4+ блока";refresh();return;}
-        List<String> sorted=PerceptualPalette.smoothOrder(gradientStops,paletteSamples(),textureBias);
-        if(sorted.equals(gradientStops)){paletteNotice="Порядок уже оптимален";refresh();return;}
+        if(SETTINGS.gradientStops.size()<4) {paletteNotice="Для сортировки нужно 4+ блока";refresh();return;}
+        List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
+        if(sorted.equals(SETTINGS.gradientStops)){paletteNotice="Порядок уже оптимален";refresh();return;}
         rememberPalette();
-        List<String> before=new ArrayList<>(gradientStops);
-        List<Integer> previous=new ArrayList<>(gradientWeights);
-        gradientStops.clear();gradientStops.addAll(sorted);
-        gradientWeights.clear();for(String id:sorted)gradientWeights.add(previous.get(before.indexOf(id)));
+        List<String> before=new ArrayList<>(SETTINGS.gradientStops);
+        List<Integer> previous=new ArrayList<>(SETTINGS.gradientWeights);
+        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
+        SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(previous.get(before.indexOf(id)));
         paletteNotice="Переупорядочено по воспринимаемому цвету";
         updateGradient();
     }
     private void equalPaletteWeights() {
-        if(gradientStops.isEmpty())return;
+        if(SETTINGS.gradientStops.isEmpty())return;
         rememberPalette();
-        gradientWeights.clear();
-        for(String ignored:gradientStops)gradientWeights.add(1);
+        SETTINGS.gradientWeights.clear();
+        for(String ignored:SETTINGS.gradientStops)SETTINGS.gradientWeights.add(1);
         normalizeWeights();paletteNotice="Доли выровнены до 100%";updateGradient();
     }
     private void autoPaletteRamp() {
-        if(gradientStops.size()<2){paletteNotice="Нужны хотя бы 2 крайних блока";refresh();return;}
-        String first=gradientStops.get(0), last=gradientStops.get(gradientStops.size()-1);
+        if(SETTINGS.gradientStops.size()<2){paletteNotice="Нужны хотя бы 2 крайних блока";refresh();return;}
+        String first=SETTINGS.gradientStops.get(0), last=SETTINGS.gradientStops.get(SETTINGS.gradientStops.size()-1);
         List<PerceptualPalette.Sample> choices=new ArrayList<>();
         for(Block candidate:Registries.BLOCK) {
-            if(!MaskBlockCatalog.catalogEligible(candidate,showGlazed))continue;
+            if(!MaskBlockCatalog.catalogEligible(candidate,SETTINGS.showGlazed))continue;
             String id=Registries.BLOCK.getId(candidate).toString();
             if(!previewTargetAllowed(first,id))continue;
-            if(!showOtherCategories && !GradientCategories.matches(gradientCategory,id))continue;
+            if(!SETTINGS.showOtherCategories && !GradientCategories.matches(SETTINGS.gradientCategory,id))continue;
             choices.add(sample(id));
         }
-        List<String> suggested=PerceptualPalette.ramp(sample(first),sample(last),choices,rampSteps,rampSpace,textureBias);
+        List<String> suggested=PerceptualPalette.ramp(sample(first),sample(last),choices,SETTINGS.rampSteps,SETTINGS.rampSpace,SETTINGS.textureBias);
         if(suggested.size()<3){paletteNotice="Недостаточно подходящих промежуточных блоков";refresh();return;}
         
-        rememberPalette();gradientStops.clear();gradientStops.addAll(suggested);
-        gradientWeights.clear();for(String ignored:suggested)gradientWeights.add(1);
+        rememberPalette();SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(suggested);
+        SETTINGS.gradientWeights.clear();for(String ignored:suggested)SETTINGS.gradientWeights.add(1);
         normalizeWeights();activeStop=-1;stopScroll=0;
-        paletteNotice="Автопереход: "+suggested.size()+" целых блоков ("+rampSpace.toUpperCase(Locale.ROOT)+")";
+        paletteNotice="Автопереход: "+suggested.size()+" целых блоков ("+SETTINGS.rampSpace.toUpperCase(Locale.ROOT)+")";
         updateGradient();
     }
     private void sampleWorldBlock() {
         if(client==null || client.world==null || lastWorldX<0 || lastWorldY<0){
             paletteNotice="Сначала наведи мышь на блок в мире";refresh();return;
         }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,reach);
+        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,SETTINGS.reach);
         if(hit==null){paletteNotice="Под курсором нет блока";refresh();return;}
         Block block=client.world.getBlockState(hit.getBlockPos()).getBlock();
-        if(!MaskBlockCatalog.catalogEligible(block,showGlazed)){paletteNotice="Нужен полноценный кубический блок";refresh();return;}
+        if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed)){paletteNotice="Нужен полноценный кубический блок";refresh();return;}
         String id=Registries.BLOCK.getId(block).toString();
-        if(gradientStops.contains(id)){paletteNotice="Этот блок уже есть в палитре";refresh();return;}
+        if(SETTINGS.gradientStops.contains(id)){paletteNotice="Этот блок уже есть в палитре";refresh();return;}
         
         activeStop=-1;addGradientStop(id);
         paletteNotice="Взят блок под курсором: "+blockLabel(id);refresh();
     }
-    private int[] idealPreview(int startRgb, int endRgb, int width) {
-        if(idealPreviewCache.length != width || previewStartRgb != startRgb || previewEndRgb != endRgb
-                || !previewSpace.equals(rampSpace)) {
+    private int[] idealPreview(int startRgb, int finalRgb, int width) {
+        if(idealPreviewCache.length != width || previewStartRgb != startRgb || previewEndRgb != finalRgb
+                || !previewSpace.equals(SETTINGS.rampSpace)) {
             idealPreviewCache=new int[Math.max(0,width)];
-            previewStartRgb=startRgb;previewEndRgb=endRgb;previewSpace=rampSpace;
+            previewStartRgb=startRgb;previewEndRgb=finalRgb;previewSpace=SETTINGS.rampSpace;
             for(int i=0;i<idealPreviewCache.length;i++)
-                idealPreviewCache[i]=PerceptualPalette.interpolateRgb(startRgb,endRgb,
-                        i/(double)Math.max(1,idealPreviewCache.length-1),rampSpace);
+                idealPreviewCache[i]=PerceptualPalette.interpolateRgb(startRgb,finalRgb,
+                        i/(double)Math.max(1,idealPreviewCache.length-1),SETTINGS.rampSpace);
         }
         return idealPreviewCache;
     }
-    private void updateGradient() { syncGradient(); refresh(); }
+    private void updateGradient() { SETTINGS.syncGradient(); refresh(); }
     private void normalizeWeights() {
-        if (gradientWeights.size()!=gradientStops.size()) {
-            gradientWeights.clear();for (int i=0;i<gradientStops.size();i++) gradientWeights.add(1);
+        if (SETTINGS.gradientWeights.size()!=SETTINGS.gradientStops.size()) {
+            SETTINGS.gradientWeights.clear();for (int i=0;i<SETTINGS.gradientStops.size();i++) SETTINGS.gradientWeights.add(1);
         }
-        List<Integer> normalized=GradientWeights.normalize(gradientStops,gradientWeights);
-        gradientWeights.clear();gradientWeights.addAll(normalized);
+        List<Integer> normalized=GradientWeights.normalize(SETTINGS.gradientStops,SETTINGS.gradientWeights);
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(normalized);
     }
     private void addGradientStop(String id) {
         Identifier parsed = Identifier.tryParse(id);
         if (parsed == null || !Registries.BLOCK.containsId(parsed)
-                || !MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(parsed),showGlazed)) return;
-        if (gradientStops.contains(id)) {
+                || !MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(parsed),SETTINGS.showGlazed)) return;
+        if (SETTINGS.gradientStops.contains(id)) {
             
-            gradientCategory=GradientCategories.infer(id);
-            rememberToolMaterials(); category="Кисти"; tool="gradient_brush";activateToolMaterials();syncToolMaterials();
-            send("terrainfx studio gradient_brush");syncInternalInfluence();updateGradient();return;
+            SETTINGS.gradientCategory=GradientCategories.infer(id);
+            SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти"; SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
+            SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();updateGradient();return;
         }
         int addedIndex;
         boolean newlyAdded;
         rememberPalette();
-        if (importMode.equals("replace") && activeStop>=0 && activeStop<gradientStops.size()) {
+        if (SETTINGS.importMode.equals("replace") && activeStop>=0 && activeStop<SETTINGS.gradientStops.size()) {
             addedIndex=activeStop;
-            gradientStops.set(activeStop,id);
+            SETTINGS.gradientStops.set(activeStop,id);
             activeStop=-1;
             newlyAdded=false;
         } else {
-            if (gradientStops.size()>=gradientLimit) {
-                paletteNotice="Лимит градиента: " + gradientLimit + ". Настройки TerraIDE → Палитра.";
+            if (SETTINGS.gradientStops.size()>=SETTINGS.gradientLimit) {
+                paletteNotice="Лимит градиента: " + SETTINGS.gradientLimit + ". Настройки TerraIDE → Палитра.";
                 refresh();
                 return;
             }
-            gradientStops.add(id);gradientWeights.add(1);
-            addedIndex=gradientStops.size()-1;
+            SETTINGS.gradientStops.add(id);SETTINGS.gradientWeights.add(1);
+            addedIndex=SETTINGS.gradientStops.size()-1;
             newlyAdded=true;
         }
-        gradientCategory=GradientCategories.infer(id);
+        SETTINGS.gradientCategory=GradientCategories.infer(id);
         normalizeWeights();
         if(newlyAdded) {
-            List<Integer> balanced=GradientWeights.set(gradientStops,gradientWeights,addedIndex,
-                    Math.max(1,100/gradientStops.size()));
-            gradientWeights.clear();gradientWeights.addAll(balanced);
+            List<Integer> balanced=GradientWeights.set(SETTINGS.gradientStops,SETTINGS.gradientWeights,addedIndex,
+                    Math.max(1,100/SETTINGS.gradientStops.size()));
+            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(balanced);
         }
-        rememberToolMaterials(); category="Кисти";tool="gradient_brush";activateToolMaterials();syncToolMaterials();
-        send("terrainfx studio gradient_brush");syncInternalInfluence();updateGradient();
+        SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
+        SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();updateGradient();
     }
     private void removeSelectedGradientStops() {
         if(multiSelectedStops.isEmpty())return;
         rememberPalette();
-        for(int i=gradientStops.size()-1;i>=0;i--) {
-            if(multiSelectedStops.contains(gradientStops.get(i))) {
-                gradientStops.remove(i);gradientWeights.remove(i);
+        for(int i=SETTINGS.gradientStops.size()-1;i>=0;i--) {
+            if(multiSelectedStops.contains(SETTINGS.gradientStops.get(i))) {
+                SETTINGS.gradientStops.remove(i);SETTINGS.gradientWeights.remove(i);
             }
         }
         multiSelectedStops.clear();
@@ -916,54 +491,54 @@ public final class TerrainMorphScreen extends Screen {
         paletteNotice="Выбранные ступени удалены";updateGradient();
     }
     private void removeGradientStop(int index) {
-        if(index<0||index>=gradientStops.size())return;
+        if(index<0||index>=SETTINGS.gradientStops.size())return;
         rememberPalette();
-        gradientStops.remove(index);gradientWeights.remove(index);
+        SETTINGS.gradientStops.remove(index);SETTINGS.gradientWeights.remove(index);
         activeStop=-1;stopScroll=0;normalizeWeights();
-        if(gradientStops.isEmpty()) {showOtherCategories=true;rightFilter="";rightPage=0;}
+        if(SETTINGS.gradientStops.isEmpty()) {SETTINGS.showOtherCategories=true;SETTINGS.rightFilter="";rightPage=0;}
         updateGradient();
     }
     private void moveGradientStop(int i,int delta) {
         int to=i+delta;
-        if(i<0||to<0||i>=gradientStops.size()||to>=gradientStops.size())return;
+        if(i<0||to<0||i>=SETTINGS.gradientStops.size()||to>=SETTINGS.gradientStops.size())return;
         rememberPalette();
-        List<String> moved=GradientPalette.move(gradientStops,i,to);
-        List<Integer> movedWeights=GradientPalette.move(gradientWeights,i,to);
-        gradientStops.clear();gradientStops.addAll(moved);
-        gradientWeights.clear();gradientWeights.addAll(movedWeights);
+        List<String> moved=GradientPalette.move(SETTINGS.gradientStops,i,to);
+        List<Integer> movedWeights=GradientPalette.move(SETTINGS.gradientWeights,i,to);
+        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(moved);
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(movedWeights);
         updateGradient();
     }
     private void changeWeight(int index,double x) {
-        if(index<0||index>=gradientStops.size())return;
+        if(index<0||index>=SETTINGS.gradientStops.size())return;
         int percent=(int)Math.round(100*Math.clamp((x-(gradientPopupX()+25))/(double)Math.max(1,gradientPopupWidth()-97),0,1));
-        List<Integer> weighted=GradientWeights.set(gradientStops,gradientWeights,index,percent);
-        gradientWeights.clear();gradientWeights.addAll(weighted);
+        List<Integer> weighted=GradientWeights.set(SETTINGS.gradientStops,SETTINGS.gradientWeights,index,percent);
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(weighted);
     }
     private void reverseGradient() {
-        if(gradientStops.size()<2)return;rememberPalette();
-        Collections.reverse(gradientStops);Collections.reverse(gradientWeights);updateGradient();
+        if(SETTINGS.gradientStops.size()<2)return;rememberPalette();
+        Collections.reverse(SETTINGS.gradientStops);Collections.reverse(SETTINGS.gradientWeights);updateGradient();
     }
     private void clearGradient() {
-        if(gradientStops.isEmpty())return;rememberPalette();
-        gradientStops.clear();gradientWeights.clear();stopScroll=0;activeStop=-1;
+        if(SETTINGS.gradientStops.isEmpty())return;rememberPalette();
+        SETTINGS.gradientStops.clear();SETTINGS.gradientWeights.clear();stopScroll=0;activeStop=-1;
         gradientListScroll=0;
         multiSelectedStops.clear();
-        showOtherCategories=true;rightFilter="";rightPage=0;
+        SETTINGS.showOtherCategories=true;SETTINGS.rightFilter="";rightPage=0;
         updateGradient();
     }
     private void changeGradientCategoryAutomatically(String blockId) {
         String next=GradientCategories.infer(blockId);
-        if(!next.equals(gradientCategory)) {
-            gradientCategory=next;
-            send("terrainfx gradient category "+gradientCategory);
+        if(!next.equals(SETTINGS.gradientCategory)) {
+            SETTINGS.gradientCategory=next;
+            SETTINGS.send("terrainfx gradient category "+SETTINGS.gradientCategory);
         }
     }
     private void sortGradient() {
-        if(gradientStops.size()<2)return;rememberPalette();
+        if(SETTINGS.gradientStops.size()<2)return;rememberPalette();
         MinecraftClient client = MinecraftClient.getInstance();
-        List<String> oldStops=new ArrayList<>(gradientStops);
-        List<Integer> oldWeights=new ArrayList<>(gradientWeights);
-        gradientStops.sort(Comparator.comparingDouble(id -> {
+        List<String> oldStops=new ArrayList<>(SETTINGS.gradientStops);
+        List<Integer> oldWeights=new ArrayList<>(SETTINGS.gradientWeights);
+        SETTINGS.gradientStops.sort(Comparator.comparingDouble(id -> {
             Integer c = TexturePaletteAnalyzer.color(id);
             if (c == null) {
                 Identifier parsed = Identifier.tryParse(id);
@@ -973,8 +548,8 @@ public final class TerrainMorphScreen extends Screen {
             }
             return -ColorScience.toLab(c == null ? 0x808080 : c).l();
         }));
-        gradientWeights.clear();
-        for(String id:gradientStops) gradientWeights.add(oldWeights.get(oldStops.indexOf(id)));
+        SETTINGS.gradientWeights.clear();
+        for(String id:SETTINGS.gradientStops) SETTINGS.gradientWeights.add(oldWeights.get(oldStops.indexOf(id)));
         updateGradient();
     }
     private ButtonWidget btn(String title, String help, int x, int y, int w, int h, Runnable onClick) {
@@ -1001,15 +576,15 @@ public final class TerrainMorphScreen extends Screen {
     }
 
     private boolean gradientEnabled(String id) {
-        int index=gradientStops.indexOf(id);
-        return index>=0 && index<gradientWeights.size() && gradientWeights.get(index)>0
+        int index=SETTINGS.gradientStops.indexOf(id);
+        return index>=0 && index<SETTINGS.gradientWeights.size() && SETTINGS.gradientWeights.get(index)>0
                 && previewTargetAllowed(id,id);
     }
     private List<Integer> visibleStops() {
-        return derivedState.visible(gradientStops,gradientCategory,showOtherCategories);
+        return derivedState.visible(SETTINGS.gradientStops,SETTINGS.gradientCategory,SETTINGS.showOtherCategories);
     }
     private int activeStopCount() {
-        int count=0;for(String id:gradientStops) if(gradientEnabled(id)) count++;
+        int count=0;for(String id:SETTINGS.gradientStops) if(gradientEnabled(id)) count++;
         return count;
     }
     private int maxStopScroll() {return Math.max(0,visibleStops().size()-visibleStopRows());}
@@ -1026,47 +601,17 @@ public final class TerrainMorphScreen extends Screen {
     
     private void refreshLayout() { clearAndInit(); }
     private void selectTool(Tool t) {
-        if (NatureBrush.isNatureTool(tool)) rememberCurrentNatureProfile();
-        tool = t.id;
-        if (NatureBrush.isNatureTool(tool)) {
-            applyStoredNatureProfile(tool);
+        if (NatureBrush.isNatureTool(SETTINGS.tool)) SETTINGS.rememberCurrentNatureProfile();
+        SETTINGS.tool = t.id;
+        if (NatureBrush.isNatureTool(SETTINGS.tool)) {
+            SETTINGS.applyStoredNatureProfile(SETTINGS.tool);
             applyNatureDefaults();
-            syncNatureProfile();
+            SETTINGS.syncNatureProfile();
         }
-        send("terrainfx studio " + tool);
-        send("terrainfx falling-foundation " + (fallingFoundationTools.contains(tool)?"on":"off"));
-        syncInternalInfluence();
+        SETTINGS.send("terrainfx studio " + SETTINGS.tool);
+        SETTINGS.send("terrainfx falling-foundation " + (SETTINGS.fallingFoundationTools.contains(SETTINGS.tool)?"on":"off"));
+        SETTINGS.syncInternalInfluence();
         refresh();
-    }
-    private static int[] currentNatureProfile() {
-        return new int[] {natureAngle,natureMoisture,naturePatch,natureDetail,natureMinY,natureMaxY,
-                natureSeed,natureFeather,natureStrataThickness,natureStrataTilt};
-    }
-    private static void rememberCurrentNatureProfile() {
-        if (NatureBrush.isNatureTool(tool)) natureProfiles.save(tool,currentNatureProfile());
-    }
-    private static void applyStoredNatureProfile(String id) {
-        int[] safe = natureProfiles.load(id);
-        if (safe == null) return;
-        natureAngle=safe[0];natureMoisture=safe[1];naturePatch=safe[2];natureDetail=safe[3];
-        natureSeed=safe[6];natureFeather=safe[7];
-        natureStrataThickness=safe[8];natureStrataTilt=safe[9];
-    }
-    private void syncNatureProfile() {
-        send("terrainfx nature cliff-angle " + natureAngle);
-        send("terrainfx nature moisture " + natureMoisture);
-        send("terrainfx nature patch-size " + naturePatch);
-        send("terrainfx nature detail " + natureDetail);
-        send("terrainfx nature min-y " + natureMinY);
-        send("terrainfx nature max-y " + natureMaxY);
-        send("terrainfx height-mask " + (heightMaskEnabled ? 1 : 0));
-        send("terrainfx nature seed " + natureSeed);
-        send("terrainfx nature feather " + natureFeather);
-        send("terrainfx nature strata-thickness " + natureStrataThickness);
-        send("terrainfx nature strata-tilt " + natureStrataTilt);
-        send("terrainfx nature environment " + natureEnvironment);
-        send("terrainfx nature geology " + natureGeology);
-        send("terrainfx nature grass-mode " + natureGrassMode);
     }
     private void applyNatureDefaults() {
         
@@ -1076,15 +621,15 @@ public final class TerrainMorphScreen extends Screen {
 
 
     private void applyNatureQuickPreset(int selectedIndex) {
-        if (!NatureBrush.isNatureTool(tool)) return;
-        int[] profile = NatureSettingsProfile.applyQuickPreset(selectedIndex, currentNatureProfile());
-        natureAngle=profile[0];natureMoisture=profile[1];naturePatch=profile[2];natureDetail=profile[3];
-        natureSeed=profile[6];natureFeather=profile[7];
-        natureStrataThickness=profile[8];natureStrataTilt=profile[9];
-        rememberCurrentNatureProfile();
+        if (!NatureBrush.isNatureTool(SETTINGS.tool)) return;
+        int[] profile = NatureSettingsProfile.applyQuickPreset(selectedIndex, SETTINGS.currentNatureProfile());
+        SETTINGS.natureAngle=profile[0];SETTINGS.natureMoisture=profile[1];SETTINGS.naturePatch=profile[2];SETTINGS.natureDetail=profile[3];
+        SETTINGS.natureSeed=profile[6];SETTINGS.natureFeather=profile[7];
+        SETTINGS.natureStrataThickness=profile[8];SETTINGS.natureStrataTilt=profile[9];
+        SETTINGS.rememberCurrentNatureProfile();
         
         
-        syncNatureProfile();
+        SETTINGS.syncNatureProfile();
     }
 
     private int pw() { return EditorLayout.rightWidth(width); }
@@ -1122,7 +667,7 @@ public final class TerrainMorphScreen extends Screen {
     private boolean gradientAdvancedOpen;
     private boolean gradientHistoryExpanded;
     private static final int GRADIENT_INLINE_ROW = GradientPanelLayout.ROW_HEIGHT;
-    private boolean gradientTool() { return tool.equals("gradient_brush") && !biomeMode(); }
+    private boolean gradientTool() { return SETTINGS.tool.equals("gradient_brush") && !biomeMode(); }
     // A dedicated viewport avoids pushing the palette below the history on compact screens.
     private int gradientPanelY() { return actionsY()+35; }
     private int gradientRowsY() { return gradientPanelY()+49; }
@@ -1132,7 +677,7 @@ public final class TerrainMorphScreen extends Screen {
     private int gradientVisibleRows() {
         return GradientPanelLayout.visibleRows(gradientRowsY(),gradientRowsBottom(),GRADIENT_INLINE_ROW);
     }
-    private int gradientEntryCount() { return gradientAdvancedOpen?10:gradientStops.size(); }
+    private int gradientEntryCount() { return gradientAdvancedOpen?10:SETTINGS.gradientStops.size(); }
     private int maxGradientListScroll() {
         return GradientPanelLayout.maxScroll(gradientEntryCount(),gradientVisibleRows());
     }
@@ -1159,7 +704,7 @@ public final class TerrainMorphScreen extends Screen {
     private final Set<ButtonWidget> gradientModalButtons = new java.util.LinkedHashSet<>();
     private boolean buildingGradientModalButtons;
     private boolean anyModalOpen() {
-        return maskDialog != null || manualOpen || natureEnvironmentOpen
+        return picker.mode != null || manualOpen || natureEnvironmentOpen
                 || optionMenuKind != null || gradientEditorOpen;
     }
     private void lockBackgroundWidgets() {
@@ -1170,7 +715,7 @@ public final class TerrainMorphScreen extends Screen {
         toolScrollbarDrag=false;
         settingsScrollbarDrag=false;
         recentScrollbarDrag=false;
-        ScreenModalGuard.lock(children(), maskDialog != null,
+        ScreenModalGuard.lock(children(), picker.mode != null,
                 optionMenuKind != null || manualOpen || natureEnvironmentOpen,
                 gradientEditorOpen, maskSearch, presetName, gradientModalButtons);
     }
@@ -1211,27 +756,27 @@ public final class TerrainMorphScreen extends Screen {
         helpTips.add(new HelpTip(x,y,TOOL_ICON_SIZE,TOOL_ICON_SIZE,ToolHelp.expandedHelp(title,description)));
     }
     private void selectFromList(String label,Tool item) {
-        rememberToolMaterials();
-        if(NatureBrush.isNatureTool(tool))rememberCurrentNatureProfile();
-        category=label;
+        SETTINGS.rememberToolMaterials();
+        if(NatureBrush.isNatureTool(SETTINGS.tool))SETTINGS.rememberCurrentNatureProfile();
+        SETTINGS.category=label;
         settingsScroll=0;
         if(NatureBrush.isNatureTool(item.id)){
-            tool=item.id;applyStoredNatureProfile(tool);applyNatureDefaults();syncNatureProfile();
-        } else tool=item.id;
-        activateToolMaterials();
+            SETTINGS.tool=item.id;SETTINGS.applyStoredNatureProfile(SETTINGS.tool);applyNatureDefaults();SETTINGS.syncNatureProfile();
+        } else SETTINGS.tool=item.id;
+        SETTINGS.activateToolMaterials();
         if(!biomeMode()){
-            syncToolMaterials();
-            send("terrainfx studio "+tool);
-            send("terrainfx falling-foundation "+(fallingFoundationTools.contains(tool)?"on":"off"));
-            syncInternalInfluence();
+            SETTINGS.syncToolMaterials();
+            SETTINGS.send("terrainfx studio "+SETTINGS.tool);
+            SETTINGS.send("terrainfx falling-foundation "+(SETTINGS.fallingFoundationTools.contains(SETTINGS.tool)?"on":"off"));
+            SETTINGS.syncInternalInfluence();
         }
         refresh();
     }
     private int commonSliderCount() {
-        return EditorToolLayout.commonSliderCount(tool,category,brushShape);
+        return EditorToolLayout.commonSliderCount(SETTINGS.tool,SETTINGS.category,SETTINGS.brushShape);
     }
 
-    private String brushShapeLabel(){return switch(brushShape){
+    private String brushShapeLabel(){return switch(SETTINGS.brushShape){
         case "oval"->"Овал";case "square"->"Квадрат";
         case "rectangle"->"Прямоугольник";case "diamond"->"Ромб";
         default->"Круг";
@@ -1298,52 +843,52 @@ public final class TerrainMorphScreen extends Screen {
         switch(optionMenuKind){
             case "harmony" -> {
                 String[] values={"analog","complement","triad","split_complement","tetrad","monochrome"};
-                harmony=values[Math.clamp(index,0,values.length-1)];
-                send("terrainfx harmony "+harmony);
+                SETTINGS.harmony=values[Math.clamp(index,0,values.length-1)];
+                SETTINGS.send("terrainfx harmony "+SETTINGS.harmony);
             }
             case "saturation_mode" -> {
-                saturationMode=index==0?"more":"less";
-                send("terrainfx saturation-mode "+saturationMode);
+                SETTINGS.saturationMode=index==0?"more":"less";
+                SETTINGS.send("terrainfx saturation-mode "+SETTINGS.saturationMode);
             }
             case "temperature_mode" -> {
-                temperature=index==0?"warm":"cool";
-                send("terrainfx temperature "+temperature);
+                SETTINGS.temperature=index==0?"warm":"cool";
+                SETTINGS.send("terrainfx temperature "+SETTINGS.temperature);
             }
             case "temperature_light" -> {
-                temperatureKeepLight=index==0;
-                send("terrainfx temperature-light "+(temperatureKeepLight?"keep":"free"));
+                SETTINGS.temperatureKeepLight=index==0;
+                SETTINGS.send("terrainfx temperature-light "+(SETTINGS.temperatureKeepLight?"keep":"free"));
             }
             case "kernel_shape" -> {
-                squareKernel=index==1;
-                send("terrainfx kernel-shape "+(squareKernel?"square":"circle"));
+                SETTINGS.squareKernel=index==1;
+                SETTINGS.send("terrainfx kernel-shape "+(SETTINGS.squareKernel?"square":"circle"));
             }
             case "brush_shape" -> {
                 String[] shapes={"circle","oval","square","rectangle","diamond"};
-                brushShape=shapes[Math.clamp(index,0,shapes.length-1)];
-                send("terrainfx brush-shape "+brushShape);
+                SETTINGS.brushShape=shapes[Math.clamp(index,0,shapes.length-1)];
+                SETTINGS.send("terrainfx brush-shape "+SETTINGS.brushShape);
             }
             case "source_mask_mode" -> {
-                sourceMask=MaskModeOptions.modeForIndex(index);
-                send("terrainfx source-mask " + sourceMask);
+                SETTINGS.sourceMask=MaskModeOptions.modeForIndex(index);
+                SETTINGS.send("terrainfx source-mask " + SETTINGS.sourceMask);
                 savePreferences();
             }
             case "gradient_mode" -> {
-                gradientContinue=index==0;
-                send("terrainfx gradient mode "+(gradientContinue?"continue":"overwrite"));
+                SETTINGS.gradientContinue=index==0;
+                SETTINGS.send("terrainfx gradient mode "+(SETTINGS.gradientContinue?"continue":"overwrite"));
             }
             case "gradient_curve" -> {
                 String[] values={"linear","soft","ease_in","ease_out","ease_in_out"};
-                gradientCurve=values[Math.clamp(index,0,values.length-1)];
-                send("terrainfx gradient curve "+gradientCurve);
+                SETTINGS.gradientCurve=values[Math.clamp(index,0,values.length-1)];
+                SETTINGS.send("terrainfx gradient curve "+SETTINGS.gradientCurve);
             }
             case "nature_preset" -> applyNatureQuickPreset(index);
             case "nature_geology" -> {
-                natureGeology=GeologyProfile.MODES[Math.clamp(index,0,GeologyProfile.MODES.length-1)];
-                send("terrainfx nature geology " + natureGeology);
+                SETTINGS.natureGeology=GeologyProfile.MODES[Math.clamp(index,0,GeologyProfile.MODES.length-1)];
+                SETTINGS.send("terrainfx nature geology " + SETTINGS.natureGeology);
             }
             case "biome_select" -> {
                 int selectedIndex=Math.clamp(index,0,BIOME_IDS.length-1);
-                biome=BIOME_IDS[selectedIndex];
+                SETTINGS.biome=BIOME_IDS[selectedIndex];
             }
         }
         optionMenuKind=null;refresh();
@@ -1359,20 +904,20 @@ public final class TerrainMorphScreen extends Screen {
     }
 
     private void changeCategory(String label) {
-        category = label;
+        SETTINGS.category = label;
         listScroll = 0;
         if (!label.equals("Биомы") && !label.equals("Маски")) {
             Tool[] list = tools();
             boolean found = false;
-            for (Tool item : list) if (item.id.equals(tool)) { found = true; break; }
+            for (Tool item : list) if (item.id.equals(SETTINGS.tool)) { found = true; break; }
             if (!found && list.length > 0) {
-                rememberToolMaterials();
-                if (NatureBrush.isNatureTool(tool)) rememberCurrentNatureProfile();
-                tool = list[0].id;
-                activateToolMaterials();
-                syncToolMaterials();
-                if (category.equals("Природа")) { applyStoredNatureProfile(tool); applyNatureDefaults(); syncNatureProfile(); }
-                send("terrainfx studio " + tool);syncInternalInfluence();
+                SETTINGS.rememberToolMaterials();
+                if (NatureBrush.isNatureTool(SETTINGS.tool)) SETTINGS.rememberCurrentNatureProfile();
+                SETTINGS.tool = list[0].id;
+                SETTINGS.activateToolMaterials();
+                SETTINGS.syncToolMaterials();
+                if (SETTINGS.category.equals("Природа")) { SETTINGS.applyStoredNatureProfile(SETTINGS.tool); applyNatureDefaults(); SETTINGS.syncNatureProfile(); }
+                SETTINGS.send("terrainfx studio " + SETTINGS.tool);SETTINGS.syncInternalInfluence();
             }
         }
         refresh();
@@ -1383,17 +928,17 @@ public final class TerrainMorphScreen extends Screen {
         if (client == null || client.world == null) return;
         List<String> valid = new ArrayList<>();
         List<Integer> shares = new ArrayList<>();
-        for (int i=0;i<gradientStops.size();i++) {
-            String id=gradientStops.get(i);
+        for (int i=0;i<SETTINGS.gradientStops.size();i++) {
+            String id=SETTINGS.gradientStops.get(i);
             Identifier key=Identifier.tryParse(id);
-            if(key!=null && Registries.BLOCK.containsId(key) && MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(key),showGlazed)) {
+            if(key!=null && Registries.BLOCK.containsId(key) && MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(key),SETTINGS.showGlazed)) {
                 valid.add(id);
-                shares.add(i<gradientWeights.size()?gradientWeights.get(i):1);
+                shares.add(i<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(i):1);
             }
         }
-        if(valid.size()!=gradientStops.size()) {
-            gradientStops.clear();gradientStops.addAll(valid);
-            gradientWeights.clear();gradientWeights.addAll(GradientWeights.normalize(valid,shares));
+        if(valid.size()!=SETTINGS.gradientStops.size()) {
+            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(valid);
+            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(GradientWeights.normalize(valid,shares));
             activeStop=-1;stopScroll=0;
         }
     }
@@ -1407,7 +952,7 @@ public final class TerrainMorphScreen extends Screen {
             gpuModeInitialized = true;
         }
         EditorFreeCamera.activate(client);
-        lastFreeCameraFrame = 0;
+        cameraController.resetFrame();
         validateSavedGradient();
         settingsScroll=Math.clamp(settingsScroll,0,maxSettingsScroll());
 
@@ -1431,8 +976,8 @@ public final class TerrainMorphScreen extends Screen {
                     "Форма мазка и подсветки: круг, овал, квадрат, прямоугольник, ромб. Второй радиус есть у овала и прямоугольника."));
         }
         if (biomeMode()) biomeWidgets();
-        boolean natureSelection=category.equals("Природа") && !biomeMode();
-        boolean environmentRelevant=NatureToolOptions.environmentRelevant(tool);
+        boolean natureSelection=SETTINGS.category.equals("Природа") && !biomeMode();
+        boolean environmentRelevant=NatureToolOptions.environmentRelevant(SETTINGS.tool);
         // Only the single-block brush needs a material picker. The gradient
         // has its own palette; tonal, color, morphology, smoothing and nature
         // tools calculate replacement blocks from their own algorithms.
@@ -1441,21 +986,21 @@ public final class TerrainMorphScreen extends Screen {
             ButtonWidget environmentButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
                 natureEnvironmentOpen=true;refreshLayout();
             }).dimensions(x,y,w,19).build());
-            compactLabels.add(new CompactLabel(environmentButton,"Материалы: "+NatureEnvironment.label(natureEnvironment)+" ▾",false));
+            compactLabels.add(new CompactLabel(environmentButton,"Материалы: "+NatureEnvironment.label(SETTINGS.natureEnvironment)+" ▾",false));
             helpTips.add(new HelpTip(x,y,w,19,
                     "Какие блоки использовать. Авто — подбирать по биому мира; вручную — выбрать лес, тайгу, пустыню и другие наборы. Не меняет биом мира и рисунок покрытия."));
-        } else if (natureSelection && NatureToolOptions.geologyRelevant(tool)) {
+        } else if (natureSelection && NatureToolOptions.geologyRelevant(SETTINGS.tool)) {
             int x=toolX()+4, y=EditorToolLayout.NATURE_MATERIAL_ROW_Y, w=toolW()-10;
             ButtonWidget geologyButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->
                     openOptionMenu("nature_geology",x,y,w)).dimensions(x,y,w,19).build());
-            compactLabels.add(new CompactLabel(geologyButton,"Порода: "+GeologyProfile.label(natureGeology)+" ▾",false));
+            compactLabels.add(new CompactLabel(geologyButton,"Порода: "+GeologyProfile.label(SETTINGS.natureGeology)+" ▾",false));
             helpTips.add(new HelpTip(x,y,w,19,
                     "Какие породы использовать: выбирает подходящие виды камня для скал и других природных инструментов. Не меняет рисунок покрытия."));
-        } else if (ToolMaterialPolicy.hasExplicitBlockPicker(tool)) {
+        } else if (ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)) {
             int x=toolX()+4, y=41, w=toolW()-10;
             ButtonWidget currentBlock=addDrawableChild(ButtonWidget.builder(Text.empty(),b->openMaskDialog("paint"))
                     .dimensions(x,y,w,18).build());
-            compactLabels.add(new CompactLabel(currentBlock,"    "+blockLabel(paintBlock),false));
+            compactLabels.add(new CompactLabel(currentBlock,"    "+blockLabel(SETTINGS.paintBlock),false));
             helpTips.add(new HelpTip(x,y,w,18,"Выбрать блок для обычной кисти."));
             // The recent blocks picker is meaningful only for the ordinary brush.
             int recentX=recentRowX();
@@ -1468,8 +1013,8 @@ public final class TerrainMorphScreen extends Screen {
                 String recentId=recentItems.get(at);
                 int recentButtonX=recentX+i*(cellWidth+recentGap());
                 ButtonWidget recentButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-                    paintBlock=recentId;rememberPaintBlock(recentId);
-                    send("terrainfx paint-block "+recentId);savePreferences();refresh();
+                    SETTINGS.paintBlock=recentId;rememberPaintBlock(recentId);
+                    SETTINGS.send("terrainfx paint-block "+recentId);savePreferences();refresh();
                 }).dimensions(recentButtonX,recentRowY(),cellWidth,16).build());
                 recentBlockWidgets.add(new RecentBlockWidget(recentButton,recentId));
                 helpTips.add(new HelpTip(recentButtonX,recentRowY(),cellWidth,16,
@@ -1480,7 +1025,7 @@ public final class TerrainMorphScreen extends Screen {
         }
         if (natureSelection) {
             int x = toolX()+4, y = EditorToolLayout.NATURE_LOOK_ROW_Y, w = toolW()-10;
-            String look = NatureSettingsProfile.currentLookLabel(currentNatureProfile());
+            String look = NatureSettingsProfile.currentLookLabel(SETTINGS.currentNatureProfile());
             ButtonWidget lookButton = addDrawableChild(ButtonWidget.builder(Text.empty(),b->
                     openOptionMenu("nature_preset",x,y,w)).dimensions(x,y,w,18).build());
             compactLabels.add(new CompactLabel(lookButton,"Рисунок: "+look+" ▾",false));
@@ -1496,66 +1041,66 @@ public final class TerrainMorphScreen extends Screen {
         
         
         
-        if (category.equals("Цвет") && tool.equals("harmony")) {
+        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("harmony")) {
             btn("Гармония: " + harmonyName(),
                     "Список цветовых схем в виде столбика: аналоговая, комплементарная, триада и другие.",
                     bx, actions + 21, w, 18, () -> openOptionMenu("harmony",bx,actions + 21,w));
         }
-        if (category.equals("Цвет") && tool.equals("saturation")) {
-            btn("Направление: " + (saturationMode.equals("more") ? "+ насыщеннее" : "− менее насыщенно"),
+        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("saturation")) {
+            btn("Направление: " + (SETTINGS.saturationMode.equals("more") ? "+ насыщеннее" : "− менее насыщенно"),
                     "Открыть список направления насыщенности в виде столбика.",
                     bx,actions+21,w,18,()->openOptionMenu("saturation_mode",bx,actions+21,w));
         }
-        if (category.equals("Цвет") && tool.equals("temperature")) {
-            btn("Температура: " + (temperature.equals("warm") ? "теплее" : "холоднее"),
+        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("temperature")) {
+            btn("Температура: " + (SETTINGS.temperature.equals("warm") ? "теплее" : "холоднее"),
                     "Открыть список направления температуры.",
                     bx, actions + 21, w, 18, () -> openOptionMenu("temperature_mode",bx,actions + 21,w));
-            btn("Светлота: "+(temperatureKeepLight?"сохранить":"разрешить сдвиг"),
+            btn("Светлота: "+(SETTINGS.temperatureKeepLight?"сохранить":"разрешить сдвиг"),
                     "Открыть список режима светлоты.",
                     bx,actions+42,w,18,()->openOptionMenu("temperature_light",bx,actions+42,w));
         }
-        if (category.equals("Природа") && !biomeMode()) {
-            if(tool.equals("nature_grass")) {
-                btn("Покров: " + (natureGrassMode.equals("mostly")?"густой":"обычный"),
+        if (SETTINGS.category.equals("Природа") && !biomeMode()) {
+            if(SETTINGS.tool.equals("nature_grass")) {
+                btn("Покров: " + (SETTINGS.natureGrassMode.equals("mostly")?"густой":"обычный"),
                         "Переключить естественный и преимущественно травяной покров. На отвесных скалах траву не создаёт.",
                         bx,actions+6,w,18,()->{
-                            natureGrassMode=natureGrassMode.equals("mostly")?"natural":"mostly";
-                            send("terrainfx nature grass-mode "+natureGrassMode);refresh();});
+                            SETTINGS.natureGrassMode=SETTINGS.natureGrassMode.equals("mostly")?"natural":"mostly";
+                            SETTINGS.send("terrainfx nature grass-mode "+SETTINGS.natureGrassMode);refresh();});
             }
         }
-        if(isNeighborTool() && !tool.equals("blend_scatter")) {
-            btn("Ядро: "+(squareKernel?"квадрат":"круг"),
+        if(isNeighborTool() && !SETTINGS.tool.equals("blend_scatter")) {
+            btn("Ядро: "+(SETTINGS.squareKernel?"квадрат":"круг"),
                     "Открыть список формы ядра: круг или квадрат.",
                     bx,actions+21,w,18,()->openOptionMenu("kernel_shape",bx,actions+21,w));
         }
         if(!biomeMode()) {
-            boolean internalRelevant=ToolSliderCatalog.usesNeighbourSamples(tool);
-            int foundationOffset=category.equals("Природа")?(tool.equals("nature_grass")?30:6):
-                    tool.equals("temperature")?66:
-                    tool.equals("gradient_brush")?1:
-                    isNeighborTool() || tool.equals("saturation") || tool.equals("harmony")?46:16;
+            boolean internalRelevant=ToolSliderCatalog.usesNeighbourSamples(SETTINGS.tool);
+            int foundationOffset=SETTINGS.category.equals("Природа")?(SETTINGS.tool.equals("nature_grass")?30:6):
+                    SETTINGS.tool.equals("temperature")?66:
+                    SETTINGS.tool.equals("gradient_brush")?1:
+                    isNeighborTool() || SETTINGS.tool.equals("saturation") || SETTINGS.tool.equals("harmony")?46:16;
             int internalY=actions+foundationOffset;
             if(internalRelevant && internalY>=toolSectionTop() && internalY+17<=toolSectionBottom()) {
-                boolean enabled=internalInfluenceTools.contains(tool);
+                boolean enabled=SETTINGS.internalInfluenceTools.contains(SETTINGS.tool);
                 btn((enabled?"☑ ":"☐ ")+"Внутр. блоки влияют",
                     "Выключено: фильтр получает цвета только открытых поверхностных блоков. " +
                     "Включено: погребённые под поверхностью блоки могут участвовать в вычислении цвета/морфологии, " +
                     "но сами не перекрашиваются. Для кистей без фильтра соседей эффект может быть незаметен. " +
                     "Настройка отдельная для каждого инструмента.",
                     bx,internalY,w,16,()->{
-                        if(!internalInfluenceTools.add(tool))internalInfluenceTools.remove(tool);
-                        syncInternalInfluence();
+                        if(!SETTINGS.internalInfluenceTools.add(SETTINGS.tool))SETTINGS.internalInfluenceTools.remove(SETTINGS.tool);
+                        SETTINGS.syncInternalInfluence();
                         savePreferences();refresh();
                     });
             }
             int foundationY=internalY+(internalRelevant?17:0);
             if(foundationY>=toolSectionTop() && foundationY+17<=toolSectionBottom()) {
-                boolean enabled=fallingFoundationTools.contains(tool);
+                boolean enabled=SETTINGS.fallingFoundationTools.contains(SETTINGS.tool);
                 btn((enabled?"☑ ":"☐ ")+"Опора для сыпучих",
                     "Выключено: песок, гравий и другие падающие блоки без опоры не ставятся. Включено: при необходимости в воздухе под всем столбом песка или гравия создаётся одна прочная опора. Это меняет форму рельефа; оба блока попадают в одну отмену Ctrl+Z. Настройка отдельная для каждой кисти.",
                     bx,foundationY,w,16,()->{
-                        if(!fallingFoundationTools.add(tool))fallingFoundationTools.remove(tool);
-                        send("terrainfx falling-foundation "+(fallingFoundationTools.contains(tool)?"on":"off"));
+                        if(!SETTINGS.fallingFoundationTools.add(SETTINGS.tool))SETTINGS.fallingFoundationTools.remove(SETTINGS.tool);
+                        SETTINGS.send("terrainfx falling-foundation "+(SETTINGS.fallingFoundationTools.contains(SETTINGS.tool)?"on":"off"));
                         savePreferences();refresh();
                     });
             }
@@ -1573,7 +1118,7 @@ public final class TerrainMorphScreen extends Screen {
         helpTips.add(new HelpTip(toolX()+toolW()-24,7,19,19,"Настройки TerraIDE: клавиши, справка и новая вкладка «Коррекция цвета»."));
         int clearX=toolX()+toolW()-27, clearY=historyTop()+8;
         ButtonWidget clearOps=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-            TerrainMorphClient.finishBeforeHistory();send("terrainfx clear-history");
+            TerrainMorphClient.finishBeforeHistory();SETTINGS.send("terrainfx clear-history");
         }).dimensions(clearX,clearY,20,18).build());
         compactLabels.add(new CompactLabel(clearOps,"×",false));
         helpTips.add(new HelpTip(clearX,clearY,20,18,"Очистить всю историю редактирования (Ctrl+Z/Y после этого будут недоступны). Мир не меняется."));
@@ -1595,14 +1140,13 @@ public final class TerrainMorphScreen extends Screen {
     }
 
 
-
     private String maskShort(String value){
         return switch(value){case "custom"->"свои";case "same"->"сем.";case "all"->"все";default->value;};
     }
     
     private void rightWidgets() {
         int x=rx(),w=pw();
-        if(!rightPanel.equals("help")&&!rightPanel.equals("masks"))rightPanel="help";
+        if(!SETTINGS.rightPanel.equals("help")&&!SETTINGS.rightPanel.equals("masks"))SETTINGS.rightPanel="help";
         String[] modes={"help", "masks"};
         String[] iconNames={"harmony", "mask_source"};
         String[] labels={"HSV · подбор", "Маска по блокам"};
@@ -1610,15 +1154,15 @@ public final class TerrainMorphScreen extends Screen {
         int tabsStart=x+(w-modes.length*tabSize-(modes.length-1)*tabSpacing)/2;
         for(int i=0;i<modes.length;i++){
             String target=modes[i];int posX=tabsStart+i*(tabSize+tabSpacing);
-            ButtonWidget widget=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{rightPanel=target;refresh();})
+            ButtonWidget widget=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{SETTINGS.rightPanel=target;refresh();})
                     .dimensions(posX,8,tabSize,tabSize).build());
             helpTips.add(new HelpTip(posX,8,tabSize,tabSize,labels[i]));
             tabGlyphs.add(new TabGlyph(widget,Identifier.of("terrainmorph","textures/gui/tools/"+iconNames[i]+".png"),target));
         }
-        if(rightPanel.equals("masks")){maskRightWidgets();return;}
-        if(rightPanel.equals("help")){helpWidgets();return;}
+        if(SETTINGS.rightPanel.equals("masks")){maskRightWidgets();return;}
+        if(SETTINGS.rightPanel.equals("help")){helpWidgets();return;}
 
-        if(rightPanel.equals("settings")){settingsWidgets();return;}
+        if(SETTINGS.rightPanel.equals("settings")){settingsWidgets();return;}
         
     }
     /** Compact, independently scrollable gradient palette below both checkboxes. */
@@ -1652,20 +1196,20 @@ public final class TerrainMorphScreen extends Screen {
             if(y<gradientRowsY() || y+GRADIENT_INLINE_ROW>gradientRowsBottom())break;
             if(gradientAdvancedOpen){
                 switch(index){
-                    case 0 -> btn("Мазок: "+(gradientContinue?"вдоль пути":"от центра"),
+                    case 0 -> btn("Мазок: "+(SETTINGS.gradientContinue?"вдоль пути":"от центра"),
                             "Вдоль пути: весь градиент распределён по длине мазка. От центра: внутри каждого отпечатка.",
                             x,y,w,17,()->{
-                                gradientContinue=!gradientContinue;
-                                send("terrainfx gradient mode "+(gradientContinue?"continue":"overwrite"));
+                                SETTINGS.gradientContinue=!SETTINGS.gradientContinue;
+                                SETTINGS.send("terrainfx gradient mode "+(SETTINGS.gradientContinue?"continue":"overwrite"));
                                 savePreferences();refreshLayout();
                             });
                     case 1 -> btn("Кривая: "+bezierLabel()+" ▾",
                             "Профиль продвижения по ступеням",x,y,w,17,
                             ()->openOptionMenu("gradient_curve",x,y,w));
-                    case 2 -> btn("Плавность: "+gradientSoftness+"%",
+                    case 2 -> btn("Плавность: "+SETTINGS.gradientSoftness+"%",
                             "Ширина перехода между соседними материалами",x,y,w,17,()->{
-                                gradientSoftness=(gradientSoftness+25)%125;
-                                send("terrainfx gradient softness "+gradientSoftness);
+                                SETTINGS.gradientSoftness=(SETTINGS.gradientSoftness+25)%125;
+                                SETTINGS.send("terrainfx gradient softness "+SETTINGS.gradientSoftness);
                                 savePreferences();refreshLayout();
                             });
                     case 3 -> btn("Равные доли","Сделать доли одинаковыми",x,y,w,17,this::equalPaletteWeights);
@@ -1678,7 +1222,7 @@ public final class TerrainMorphScreen extends Screen {
                                 cycleImportMode();savePreferences();refreshLayout();
                             });
                     case 9 -> btn("Новый переход","Начать новую область градиента без очистки блоков",x,y,w,17,
-                            ()->send("terrainfx gradient new"));
+                            ()->SETTINGS.send("terrainfx gradient new"));
                     default -> { }
                 }
                 continue;
@@ -1686,15 +1230,15 @@ public final class TerrainMorphScreen extends Screen {
             int controlWidth=GradientPanelLayout.CONTROL_WIDTH;
             int controlsX=GradientPanelLayout.controlsX(x,w);
             int rowButtonY=y+GradientPanelLayout.CONTROL_OFFSET_Y;
-            btn("↑","Переместить "+blockLabel(gradientStops.get(index))+" выше",
+            btn("↑","Переместить "+blockLabel(SETTINGS.gradientStops.get(index))+" выше",
                     controlsX,rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,()->moveGradientStop(index,-1));
-            btn("↓","Переместить "+blockLabel(gradientStops.get(index))+" ниже",
+            btn("↓","Переместить "+blockLabel(SETTINGS.gradientStops.get(index))+" ниже",
                     controlsX+controlWidth+1,rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,()->moveGradientStop(index,1));
-            btn("×","Удалить только "+blockLabel(gradientStops.get(index)),
+            btn("×","Удалить только "+blockLabel(SETTINGS.gradientStops.get(index)),
                     controlsX+2*(controlWidth+1),rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,
                     ()->{removeGradientStop(index);clampGradientListScroll();});
             helpTips.add(new HelpTip(x+1,y,Math.max(12,controlsX-x-2),GRADIENT_INLINE_ROW,
-                    blockLabel(gradientStops.get(index))+" — "+gradientWeights.get(index)+"%. " +
+                    blockLabel(SETTINGS.gradientStops.get(index))+" — "+SETTINGS.gradientWeights.get(index)+"%. " +
                     "Нажми полосу доли или перетащи её для изменения процента."));
         }
     }
@@ -1702,7 +1246,7 @@ public final class TerrainMorphScreen extends Screen {
         if(!overGradientList(mx,my) || gradientAdvancedOpen)return false;
         int row=(int)(my-gradientRowsY())/GRADIENT_INLINE_ROW;
         int index=gradientListScroll+row;
-        if(index<0 || index>=gradientStops.size())return false;
+        if(index<0 || index>=SETTINGS.gradientStops.size())return false;
         int y=gradientListRowY(index);
         if(!GradientPanelLayout.hitsWeightTrack(y,my))return false;
         int barX=GradientPanelLayout.barX(toolX());
@@ -1713,12 +1257,12 @@ public final class TerrainMorphScreen extends Screen {
         return true;
     }
     private void changeWeightInline(int index,double mouseX) {
-        if(index<0||index>=gradientStops.size())return;
+        if(index<0||index>=SETTINGS.gradientStops.size())return;
         int x=GradientPanelLayout.barX(toolX());
         int w=GradientPanelLayout.barWidth(toolW());
         int percent=(int)Math.round(100*Math.clamp((mouseX-x)/(double)w,0,1));
-        List<Integer> adjusted=GradientWeights.set(gradientStops,gradientWeights,index,percent);
-        gradientWeights.clear();gradientWeights.addAll(adjusted);
+        List<Integer> adjusted=GradientWeights.set(SETTINGS.gradientStops,SETTINGS.gradientWeights,index,percent);
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(adjusted);
     }
 
     private void gradientPopupWidgets(){
@@ -1732,14 +1276,14 @@ public final class TerrainMorphScreen extends Screen {
         presetName=new TextFieldWidget(textRenderer,x+6,57,w-57,17,Text.literal("Имя пресета"));
         presetName.setMaxLength(64);addDrawableChild(presetName);
         btn("Сохр.","Сохранить полный пресет с текущими настройками.",x+w-49,57,43,17,()->{
-            try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,prefPath());presetMessage="Сохранено: "+name;refresh();}
+            try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,SETTINGS.prefPath());presetMessage="Сохранено: "+name;refresh();}
             catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
         });
         String preset=presetNames.isEmpty()?"Нет пресета":presetNames.get(Math.floorMod(selectedPreset,presetNames.size()));
         btn("◀", "Предыдущий пресет", x+6,78,22,17,()->{selectedPreset=Math.max(0,selectedPreset-1);refresh();});
         btn(preset,"Загрузить пресет: "+preset,x+31,78,w-85,17,()->{
             if(presetNames.isEmpty())return;
-            try {PresetLibrary.load(preset,prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружено: "+preset;refresh();}
+            try {PresetLibrary.load(preset,SETTINGS.prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружено: "+preset;refresh();}
             catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
         });
         btn("▶","Следующий пресет",x+w-51,78,21,17,()->{selectedPreset=Math.min(presetNames.size()-1,selectedPreset+1);refresh();});
@@ -1757,7 +1301,7 @@ public final class TerrainMorphScreen extends Screen {
             int visible=stopScroll+j;
             if(visible>=indices.size())break;
             int index=indices.get(visible);
-            String id=gradientStops.get(index);
+            String id=SETTINGS.gradientStops.get(index);
             int sy=stopListY()+j*STOP_ROW;
             helpTips.add(new HelpTip(x+6,sy,19,18,"Перетащи иконку вверх/вниз. Ctrl+клик — выбрать несколько, Delete — удалить."));
             boolean inactive=!gradientEnabled(id);
@@ -1772,12 +1316,12 @@ public final class TerrainMorphScreen extends Screen {
         int half=(w-15)/2;
         btn("По светлоте", "Сортировка по светлоте OKLab",x+6,y,half,17,this::sortGradient);
         btn("Обратить", "Поменять порядок ступеней",x+9+half,y,w-15-half,17,this::reverseGradient);
-        btn(gradientContinue?"✓ Продолжение":"□ Продолжение",
+        btn(SETTINGS.gradientContinue?"✓ Продолжение":"□ Продолжение",
                 "Открыть список режима мазка: продолжение или перекрытие.",
                 x+6,y+21,w-12,17,()->openOptionMenu("gradient_mode",x+6,y+21,w-12));
         btn("Кривая: "+bezierLabel(),"Открыть список профилей перехода между цветовыми ступенями.",x+6,y+42,w-12,17,()->
                 openOptionMenu("gradient_curve",x+6,y+42,w-12));
-        btn("Новая обл.","Создать новый рисунок градиента, не удаляя блоки",x+6,y+63,half,17,()->send("terrainfx gradient new"));
+        btn("Новая обл.","Создать новый рисунок градиента, не удаляя блоки",x+6,y+63,half,17,()->SETTINGS.send("terrainfx gradient new"));
         btn("Очистить", "Очистить палитру",x+9+half,y+63,w-15-half,17,this::clearGradient);
         
         helpTips.add(new HelpTip(x+7,gradientPreviewY(),w-14,19,
@@ -1788,12 +1332,12 @@ public final class TerrainMorphScreen extends Screen {
     private int gradientPreviewY() {return stopListY()+visibleStopRows()*STOP_ROW+113;}
     private int gradientSoftnessY() {return stopListY()+visibleStopRows()*STOP_ROW+88;}
     private void updateGradientSoftness(double mouseX) {
-        gradientSoftness = (int)Math.round(100 * Math.clamp((mouseX - gradientPopupX() - 10) / (gradientPopupWidth() - 20.0), 0.0, 1.0));
+        SETTINGS.gradientSoftness = (int)Math.round(100 * Math.clamp((mouseX - gradientPopupX() - 10) / (gradientPopupWidth() - 20.0), 0.0, 1.0));
     }
 
     private static final String[] IMPORT_MODES={"append","replace","merge","sort"};
     private String importModeTitle() {
-        return switch(importMode) {
+        return switch(SETTINGS.importMode) {
             case "replace" -> "Заменить";
             case "merge" -> "Смешать";
             case "sort" -> "Добавить+порядок";
@@ -1801,40 +1345,40 @@ public final class TerrainMorphScreen extends Screen {
         };
     }
     private void cycleImportMode() {
-        int index=java.util.Arrays.asList(IMPORT_MODES).indexOf(importMode);
-        importMode=IMPORT_MODES[(index+1)%IMPORT_MODES.length];
+        int index=java.util.Arrays.asList(IMPORT_MODES).indexOf(SETTINGS.importMode);
+        SETTINGS.importMode=IMPORT_MODES[(index+1)%IMPORT_MODES.length];
         paletteNotice="Импорт: "+importModeTitle();
     }
     private void toggleWorldComparison() {
-        if(worldPreviewMode.equals("off")) {
-            worldPreviewMode="colors";
-            compareBefore=false; 
-        } else compareBefore=!compareBefore;
+        if(SETTINGS.worldPreviewMode.equals("off")) {
+            SETTINGS.worldPreviewMode="colors";
+            SETTINGS.compareBefore=false; 
+        } else SETTINGS.compareBefore=!SETTINGS.compareBefore;
         savePreferences();refresh();
     }
 
     private void cycleWorldPreview() {
-        worldPreviewMode=switch(worldPreviewMode) {
+        SETTINGS.worldPreviewMode=switch(SETTINGS.worldPreviewMode) {
             case "off" -> "colors";
             case "colors" -> "coverage";
             default -> "off";
         };
-        compareBefore=false;
+        SETTINGS.compareBefore=false;
         savePreferences();refresh();
     }
 
     private void previewWidgets() {
         int x=rx(),w=pw();
-        btn("Поверхность: "+switch(previewTerrain) {
+        btn("Поверхность: "+switch(SETTINGS.previewTerrain) {
                 case "cliff" -> "скала";
                 case "shore" -> "берег";
                 default -> "лесная земля";
             },"Моделирование распределения цветов на 2D-макете. Не изменяет мир и не показывает реальные грани текстуры.",
-                x+7,53,w-14,21,()->{previewTerrain=switch(previewTerrain){
+                x+7,53,w-14,21,()->{SETTINGS.previewTerrain=switch(SETTINGS.previewTerrain){
                     case "ground"->"cliff";case "cliff"->"shore";default->"ground";};refresh();});
-        btn("Размер пятен: "+previewPatchSize+" б.",
+        btn("Размер пятен: "+SETTINGS.previewPatchSize+" б.",
                 "Размер больших цветовых пятен; предпросмотр использует реальные цвета материалов, но не меняет параметры кисти.",
-                x+7,80,w-14,21,()->{previewPatchSize=previewPatchSize>=32?4:previewPatchSize+4;refresh();});
+                x+7,80,w-14,21,()->{SETTINGS.previewPatchSize=SETTINGS.previewPatchSize>=32?4:SETTINGS.previewPatchSize+4;refresh();});
         btn("Взять палитру участка (Alt+B)",
                 "Считывает блоки и их доли из квадрата 7×7 около последней точки прицеливания. Только существующие полноценные кубы; мир не меняется.",
                 x+7,275,w-14,23,this::sampleNearbyPalette);
@@ -1846,14 +1390,14 @@ public final class TerrainMorphScreen extends Screen {
         btn("Управление цветом", "Открыть настройки коррекции цветов через шестерёнку редактора.",
                 x+7,342,w-14,21,()->{manualOpen=true;manualPage=6;refreshLayout();});
         if(height>475) {
-            btn("На рельефе: " + switch(worldPreviewMode) {
+            btn("На рельефе: " + switch(SETTINGS.worldPreviewMode) {
                     case "colors" -> "цвета";
                     case "coverage" -> "маска";
                     default -> "выкл";
                 },"3D-подсветка видимых граней: приближённые ожидаемые цвета или покрытие."
                         + " Не изменяет блоки и ограничена 256 гранями на кисть. Alt+O.",
                     x+7,370,w-14,22,this::cycleWorldPreview);
-            btn("Сравнение: " + (compareBefore?"ДО (оригинал)":"ПОСЛЕ (предпросмотр)"),
+            btn("Сравнение: " + (SETTINGS.compareBefore?"ДО (оригинал)":"ПОСЛЕ (предпросмотр)"),
                     "Показать оригинальную поверхность без цветовой подсветки или вернуть цветовую подсветку."
                         + " Alt+J. Мир не меняется.",
                     x+7,398,w-14,22,this::toggleWorldComparison);
@@ -1862,33 +1406,33 @@ public final class TerrainMorphScreen extends Screen {
     
     private void drawPalettePatchPreview(DrawContext context) {
         int x=rx()+8,y=123,w=pw()-16;
-        drawFittedReadableText(context,tool.equals("gradient_brush")
+        drawFittedReadableText(context,SETTINGS.tool.equals("gradient_brush")
                 ? "ГРАДИЕНТ ВДОЛЬ МАЗКА" : "ПРЕДПРОСМОТР ПАЛИТРЫ",
                 x,y-11,w,ACCENT,0.90f);
         context.fill(x-1,y-1,x+w+1,y+143,BORDER);
         context.fill(x,y,x+w,y+142,PANEL_ALT);
-        if(gradientStops.isEmpty()) {
+        if(SETTINGS.gradientStops.isEmpty()) {
             drawScaledReadableText(context,textRenderer.trimToWidth("Нет блоков. Открой градиент.",Math.max(30,w-10)),x+5,y+12,WHITE,0.86f);
             return;
         }
-        boolean gradientSweep=gradientTool() && gradientStops.size()==gradientWeights.size();
+        boolean gradientSweep=gradientTool() && SETTINGS.gradientStops.size()==SETTINGS.gradientWeights.size();
         if(gradientSweep) {
             drawFittedReadableText(context,"ПЕРЕХОД ВДОЛЬ МАЗКА",x+5,y+6,w-10,ACCENT,0.83f);
             drawGradientMaterialRibbon(context,x+5,y+23,w-10,26);
             drawFittedReadableText(context,"НАЧАЛО",x+5,y+54,w/3,MUTED,0.77f);
             drawFittedReadableText(context,"КОНЕЦ",x+w-47,y+54,42,MUTED,0.77f);
             drawFittedReadableText(context,"МАТЕРИАЛЫ В ПОРЯДКЕ",x+5,y+68,w-10,MUTED,0.79f);
-            int shown=Math.min(8,gradientStops.size());
+            int shown=Math.min(8,SETTINGS.gradientStops.size());
             for(int i=0;i<shown;i++) {
                 int cellW=(w-12)/4;
                 int xx=x+6+(i%4)*cellW,yy=y+83+(i/4)*28;
-                int color=0xFF000000|actualColor(gradientStops.get(i));
+                int color=0xFF000000|actualColor(SETTINGS.gradientStops.get(i));
                 context.fill(xx,yy,xx+cellW-3,yy+14,color);
-                drawFittedReadableText(context,(i+1)+" · "+gradientWeights.get(i)+"%",
+                drawFittedReadableText(context,(i+1)+" · "+SETTINGS.gradientWeights.get(i)+"%",
                         xx,yy+15,cellW-4,WHITE,0.65f);
             }
-            if(gradientStops.size()>8)drawFittedReadableText(context,
-                    "+ ещё "+(gradientStops.size()-8)+" в списке слева",
+            if(SETTINGS.gradientStops.size()>8)drawFittedReadableText(context,
+                    "+ ещё "+(SETTINGS.gradientStops.size()-8)+" в списке слева",
                     x+5,y+140,w-10,MUTED,0.75f);
         } else {
             int cols=Math.max(8,w/10),rows=13;
@@ -1903,8 +1447,8 @@ public final class TerrainMorphScreen extends Screen {
         
         
         if(height>485) {
-            drawReadableText(context,textRenderer,"3D: "+(worldPreviewMode.equals("off")?"выкл":
-                    compareBefore?"оригинал":worldPreviewMode.equals("coverage")?"маска":"цвет")
+            drawReadableText(context,textRenderer,"3D: "+(SETTINGS.worldPreviewMode.equals("off")?"выкл":
+                    SETTINGS.compareBefore?"оригинал":SETTINGS.worldPreviewMode.equals("coverage")?"маска":"цвет")
                     +" • "+BrushOverlayRenderer.predictedSurfaceCount()+" граней",x,y+326,ACCENT);
             drawReadableText(context,textRenderer,"Оценка • Природа / градиент",x,y+340,MUTED);
             if(!paletteNotice.isBlank()) {
@@ -1914,7 +1458,7 @@ public final class TerrainMorphScreen extends Screen {
                 drawReadableText(context,textRenderer,notice,x,y+354,ACCENT);
             }
         }
-        if(height>y+448 && !gradientStops.isEmpty()) {
+        if(height>y+448 && !SETTINGS.gradientStops.isEmpty()) {
             int graphTop=y+382;
             drawFittedReadableText(context,"РАСПРЕДЕЛЕНИЕ ВДОЛЬ МАЗКА",x,graphTop,w,ACCENT,0.83f);
             drawGradientMaterialRibbon(context,x,graphTop+17,w,20);
@@ -1928,7 +1472,7 @@ public final class TerrainMorphScreen extends Screen {
         if(client==null || client.world==null || lastWorldX<0 || lastWorldY<0) {
             paletteNotice="Наведи курсор на участок мира";refresh();return;
         }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,reach);
+        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,SETTINGS.reach);
         if(hit==null) {paletteNotice="Нет поверхности под курсором";refresh();return;}
         net.minecraft.util.math.Direction.Axis axis=hit.getSide().getAxis();
         java.util.Map<String,Integer> counted=new java.util.HashMap<>();
@@ -1940,7 +1484,7 @@ public final class TerrainMorphScreen extends Screen {
             };
             if(!client.world.isChunkLoaded(pos))continue;
             Block block=client.world.getBlockState(pos).getBlock();
-            if(!MaskBlockCatalog.catalogEligible(block,showGlazed))continue;
+            if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed))continue;
             String id=Registries.BLOCK.getId(block).toString();
             counted.merge(id,1,Integer::sum);
         }
@@ -1950,59 +1494,59 @@ public final class TerrainMorphScreen extends Screen {
                 .limit(12).map(java.util.Map.Entry::getKey).toList();
         if(imported.isEmpty()) {paletteNotice="В радиусе нет подходящих кубических блоков";refresh();return;}
         rememberPalette();
-        GradientImport.Result result=GradientImport.importStops(gradientStops,gradientWeights,
-                imported,importMode,gradientLimit);
-        gradientStops.clear();gradientStops.addAll(result.stops());
-        gradientWeights.clear();gradientWeights.addAll(result.weights());
+        GradientImport.Result result=GradientImport.importStops(SETTINGS.gradientStops,SETTINGS.gradientWeights,
+                imported,SETTINGS.importMode,SETTINGS.gradientLimit);
+        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(result.stops());
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(result.weights());
         
         
         List<Integer> observedWeights=ru.gravityforest.terrainmorph.core.PaletteComposition.blend(
-                gradientStops,gradientWeights,counted,importMode);
-        gradientWeights.clear();gradientWeights.addAll(observedWeights);
-        if("sort".equals(importMode) && gradientStops.size()>=4) {
-            List<String> sorted=PerceptualPalette.smoothOrder(gradientStops,paletteSamples(),textureBias);
-            List<String> previous=new ArrayList<>(gradientStops);
-            List<Integer> shares=new ArrayList<>(gradientWeights);
-            gradientStops.clear();gradientStops.addAll(sorted);
-            gradientWeights.clear();for(String id:sorted)gradientWeights.add(shares.get(previous.indexOf(id)));
+                SETTINGS.gradientStops,SETTINGS.gradientWeights,counted,SETTINGS.importMode);
+        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(observedWeights);
+        if("sort".equals(SETTINGS.importMode) && SETTINGS.gradientStops.size()>=4) {
+            List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
+            List<String> previous=new ArrayList<>(SETTINGS.gradientStops);
+            List<Integer> shares=new ArrayList<>(SETTINGS.gradientWeights);
+            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
+            SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(shares.get(previous.indexOf(id)));
         }
-        if(!gradientStops.isEmpty())gradientCategory=GradientCategories.infer(gradientStops.get(0));
-        normalizeWeights();syncGradient();
+        if(!SETTINGS.gradientStops.isEmpty())SETTINGS.gradientCategory=GradientCategories.infer(SETTINGS.gradientStops.get(0));
+        normalizeWeights();SETTINGS.syncGradient();
         paletteNotice="Участок: "+result.added()+" новых, "+imported.size()+" материалов; доли учтены";
-        rightPanel="help";refresh();
+        SETTINGS.rightPanel="help";refresh();
     }
     private void settingsWidgets() {
         int x=rx(),w=pw();
-        btn("Палитра: "+mode,"Выбор безопасных/натуральных/пользовательских блоков."
-                ,x+6,52,w-12,18,()->{mode=switch(mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};send("terrainfx palette mode "+mode);refresh();});
-        btn("Цвет текстур: "+(statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
+        btn("Палитра: "+SETTINGS.mode,"Выбор безопасных/натуральных/пользовательских блоков."
+                ,x+6,52,w-12,18,()->{SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);refresh();});
+        btn("Цвет текстур: "+(SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
                 "Вычисление цвета PNG; после смены метода требуется пересчёт.",x+6,74,w-12,18,()->{
-            statistic=statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;refresh();});
-        btn("Пересчитать текстуры","Запустить фоновый анализ ресурсов текущей сборки.",x+6,97,w-12,18,()->{helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),statistic);});
-        btn("Переход: "+(showGlazed?"с керамикой":"без керамики"),
-                "Глазурованная керамика скрыта по умолчанию.",x+6,120,w-12,18,()->{showGlazed=!showGlazed;refresh();});
+            SETTINGS.statistic=SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;refresh();});
+        btn("Пересчитать текстуры","Запустить фоновый анализ ресурсов текущей сборки.",x+6,97,w-12,18,()->{helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),SETTINGS.statistic);});
+        btn("Переход: "+(SETTINGS.showGlazed?"с керамикой":"без керамики"),
+                "Глазурованная керамика скрыта по умолчанию.",x+6,120,w-12,18,()->{SETTINGS.showGlazed=!SETTINGS.showGlazed;refresh();});
         int flightControlHalf = (w - 15) / 2;
-        btn("WASD: " + cameraFlySpeed,
+        btn("WASD: " + SETTINGS.cameraFlySpeed,
                 "Базовая скорость полёта (блоков/с). Ctrl — ×3, Space/Shift — ×1,5. Нажмите для изменения (5–120).",
                 x+6,145,flightControlHalf,18,()->{
-                    cameraFlySpeed = cameraFlySpeed >= 120 ? 12 : Math.min(120, cameraFlySpeed + 12);
+                    SETTINGS.cameraFlySpeed = SETTINGS.cameraFlySpeed >= 120 ? 12 : Math.min(120, SETTINGS.cameraFlySpeed + 12);
                     savePreferences();refresh();
                 });
-        btn("Колесо: " + cameraStep,
+        btn("Колесо: " + SETTINGS.cameraStep,
                 "Шаг перемещения к точке курсора при прокрутке в мире. Независимо от WASD.",
                 x+9+flightControlHalf,145,w-15-flightControlHalf,18,()->{
-                    cameraStep=cameraStep==20?1:Math.min(20,cameraStep+1);refresh();
+                    SETTINGS.cameraStep=SETTINGS.cameraStep==20?1:Math.min(20,SETTINGS.cameraStep+1);refresh();
                 });
 
-        btn("Модель: "+rampSpace.toUpperCase(Locale.ROOT),
+        btn("Модель: "+SETTINGS.rampSpace.toUpperCase(Locale.ROOT),
                 "OKLab: равномерная светлота и визуальная дистанция. OKLCH: кратчайший путь по тону с сохранением цветности. Промежуточный цвет округляется до существующего кубического блока.",
-                x+6,170,w-12,19,()->{rampSpace=rampSpace.equals("oklab")?"oklch":"oklab";refresh();});
-        btn("Ступеней: "+rampSteps,
+                x+6,170,w-12,19,()->{SETTINGS.rampSpace=SETTINGS.rampSpace.equals("oklab")?"oklch":"oklab";refresh();});
+        btn("Ступеней: "+SETTINGS.rampSteps,
                 "Число блоков в автоматически созданном переходе, включая два выбранных крайних блока.",
-                x+6,193,w-12,19,()->{rampSteps=switch(rampSteps){case 4->6;case 6->8;case 8->12;default->4;};refresh();});
-        btn("Фактура: "+textureBias+"%",
+                x+6,193,w-12,19,()->{SETTINGS.rampSteps=switch(SETTINGS.rampSteps){case 4->6;case 6->8;case 8->12;default->4;};refresh();});
+        btn("Фактура: "+SETTINGS.textureBias+"%",
                 "Вес сходства неоднородности текстуры при автоподборе и умной сортировке. 0% — только OKLab. 60% — цвет и фактура; цвет остаётся приоритетом.",
-                x+6,216,w-12,19,()->{textureBias=textureBias>=60?0:textureBias+15;refresh();});
+                x+6,216,w-12,19,()->{SETTINGS.textureBias=SETTINGS.textureBias>=60?0:SETTINGS.textureBias+15;refresh();});
         btn("Автопереход: края",
                 "Сохраняет первый и последний блок; заменяет промежуточные на подходящие полноценные блоки из материалов текущего инструмента. Отмена — Ctrl+Alt+Z.",
                 x+6,239,w-12,19,this::autoPaletteRamp);
@@ -2020,7 +1564,7 @@ public final class TerrainMorphScreen extends Screen {
         btn("Взять блок (B)",
                 "Наведи курсор на поверхность мира, затем нажми B. Подбирается настоящий полный блок без изменений мира.",
                 x+6,331,w-12,19,this::sampleWorldBlock);
-        if(!gradientStops.isEmpty()) {
+        if(!SETTINGS.gradientStops.isEmpty()) {
             PerceptualPalette.Audit report=auditPalette();
             helpTips.add(new HelpTip(x+6,356,w-12,24,"Качество перехода: "+report.verdict()
                     +". Максимальное расстояние соседей ΔOK="+String.format(Locale.ROOT,"%.3f",report.largestJump())
@@ -2032,7 +1576,7 @@ public final class TerrainMorphScreen extends Screen {
         if(client==null || client.world==null) {
             paletteNotice="Нет загруженного мира";return false;
         }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,x,y,reach);
+        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,x,y,SETTINGS.reach);
         if(hit==null || !client.world.isChunkLoaded(hit.getBlockPos())) {
             paletteNotice="Выбери видимую грань блока";return false;
         }
@@ -2042,10 +1586,10 @@ public final class TerrainMorphScreen extends Screen {
         if(rgb==null)rgb=state.getMapColor(client.world,hit.getBlockPos()).color&0xFFFFFF;
         if(rgb==null) {paletteNotice="Не удалось определить цвет блока";return false;}
         setPickedRgb(rgb);
-        boolean eligible=MaskBlockCatalog.catalogEligible(state.getBlock(),showGlazed);
+        boolean eligible=MaskBlockCatalog.catalogEligible(state.getBlock(),SETTINGS.showGlazed);
         sampledHsvBlockId=eligible ? id : "";
         sampledHsvRgb=chosenHelpRgb();
-        sampledHsvStage=wheelStage;
+        sampledHsvStage=SETTINGS.wheelStage;
         helpMatchesCacheKey="";
         helpScroll=0;
         paletteNotice=eligible
@@ -2054,24 +1598,24 @@ public final class TerrainMorphScreen extends Screen {
         hsvEyedropperActive=false;
         return true;
     }
-    private int chosenHelpRgb() {return wheelStage==0?helpRgb:endRgb;}
-    private int firstHelpRgb() {return helpRgb;}
-    private int secondHelpRgb() {return endRgb;}
+    private int chosenHelpRgb() {return SETTINGS.wheelStage==0?SETTINGS.helpRgb:SETTINGS.endRgb;}
+    private int firstHelpRgb() {return SETTINGS.helpRgb;}
+    private int secondHelpRgb() {return SETTINGS.endRgb;}
     private boolean helpCandidate(String id) {
-        if(helpSearch.equals("all"))return true;
-        if(helpSearch.equals("natural"))return
+        if(SETTINGS.helpSearch.equals("all"))return true;
+        if(SETTINGS.helpSearch.equals("natural"))return
                 GradientCategories.matches("stone",id) || GradientCategories.matches("soil",id)
                 || GradientCategories.matches("sand",id) || GradientCategories.matches("mud",id)
                 || GradientCategories.matches("moss",id) || GradientCategories.matches("leaves",id)
                 || GradientCategories.matches("wood",id);
         // "Only current mask" refers to the source blocks users can edit.
-        return SourceBlockMask.allows(sourceMask,sourceBlocks,id);
+        return SourceBlockMask.allows(SETTINGS.sourceMask,SETTINGS.sourceBlocks,id);
     }
     private java.util.List<GradientHelp.Sample> eligibleGradientSamples(MinecraftClient current) {
         java.util.List<GradientHelp.Sample> candidates=new java.util.ArrayList<>();
         // Stable candidate colors are independent of the RGB cursor.
         for(Block block:Registries.BLOCK) {
-            if(!MaskBlockCatalog.catalogEligible(block,showGlazed))continue;
+            if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed))continue;
             String id=Registries.BLOCK.getId(block).toString();
             if(!helpCandidate(id))continue;
             Integer colour=TexturePaletteAnalyzer.color(id);
@@ -2086,17 +1630,17 @@ public final class TerrainMorphScreen extends Screen {
     private java.util.List<GradientHelp.Match> matchesFor(int rgb, int limit) {
         MinecraftClient current=MinecraftClient.getInstance();
         GradientCandidateCache.Key candidateKey = new GradientCandidateCache.Key(
-                helpSearch, sourceMask, sourceBlocks, showGlazed, TexturePaletteAnalyzer.revision());
+                SETTINGS.helpSearch, SETTINGS.sourceMask, SETTINGS.sourceBlocks, SETTINGS.showGlazed, TexturePaletteAnalyzer.revision());
         java.util.List<GradientHelp.Sample> candidates=gradientCandidateCache.resolve(
                 candidateKey,current.world,()->eligibleGradientSamples(current));
         GradientHelp.Sample sampled=null;
-        if(!sampledHsvBlockId.isBlank() && wheelStage==sampledHsvStage && rgb==sampledHsvRgb) {
+        if(!sampledHsvBlockId.isBlank() && SETTINGS.wheelStage==sampledHsvStage && rgb==sampledHsvRgb) {
             // The picked material is kept even if the current automatic category
             // (such as "natural") would normally filter it out.
             sampled=new GradientHelp.Sample(sampledHsvBlockId,sampledHsvRgb,
                     TexturePaletteAnalyzer.variation(sampledHsvBlockId));
         }
-        return GradientHelp.rankWithPinned(rgb,helpVariation/100.0,helpColorWeight,
+        return GradientHelp.rankWithPinned(rgb,SETTINGS.helpVariation/100.0,SETTINGS.helpColorWeight,
                 candidates,sampled,limit);
     }
     private int helpListTop() { return HsvPanelLayout.matchesY(rgbY()); }
@@ -2118,29 +1662,29 @@ public final class TerrainMorphScreen extends Screen {
     private void helpWidgets() {
         int x=rx(),w=pw();
         
-        String cacheKey=chosenHelpRgb()+":"+helpVariation+":"+helpColorWeight+":"+helpSearch+
-                ":"+sourceMask+":"+sourceBlocks.hashCode()+":"+showGlazed+
-                ":"+sampledHsvBlockId+":"+sampledHsvRgb+":"+sampledHsvStage+":"+wheelStage+
+        String cacheKey=chosenHelpRgb()+":"+SETTINGS.helpVariation+":"+SETTINGS.helpColorWeight+":"+SETTINGS.helpSearch+
+                ":"+SETTINGS.sourceMask+":"+SETTINGS.sourceBlocks.hashCode()+":"+SETTINGS.showGlazed+
+                ":"+sampledHsvBlockId+":"+sampledHsvRgb+":"+sampledHsvStage+":"+SETTINGS.wheelStage+
                 ":"+TexturePaletteAnalyzer.revision();
         if(!cacheKey.equals(helpMatchesCacheKey)){
             helpMatches=matchesFor(chosenHelpRgb(),HELP_RECOMMENDATIONS);
             helpMatchesCacheKey=cacheKey;
         }
-        btn("Поиск: "+switch(helpSearch){
+        btn("Поиск: "+switch(SETTINGS.helpSearch){
                     case "natural" -> "природные";
                     case "mask" -> "материалы кисти";
                     default -> "все безопасные";
                 },
                 "Все безопасные включают стекло, кораллы и необычные блоки. Природные: скалы, почва, песок, мох, дерево и листва. Нажми для смены фильтра.",
                 x+6,53,w-12,21,()->{
-                    helpSearch=switch(helpSearch){case "all"->"natural";case "natural"->"mask";default->"all";};
+                    SETTINGS.helpSearch=switch(SETTINGS.helpSearch){case "all"->"natural";case "natural"->"mask";default->"all";};
                     helpScroll=0;refresh();
                 });
         // Always keep matches visible on this same page. There is no separate
         // recommendations screen: changing HSV simply refreshes this list.
-        btn("Цвет: "+(wheelStage==0?"начальный":"конечный"),
+        btn("Цвет: "+(SETTINGS.wheelStage==0?"начальный":"конечный"),
                 "Переключить цветовую точку. По двум точкам можно построить переход градиента.",
-                x+6,79,w-12,20,()->{wheelStage=1-wheelStage;helpScroll=0;refresh();});
+                x+6,79,w-12,20,()->{SETTINGS.wheelStage=1-SETTINGS.wheelStage;helpScroll=0;refresh();});
         btn(hsvEyedropperActive?"● Пипетка: выбери блок":"Пипетка HSV",
                 "Выбери грань блока в мире. Если это полноценный блок, он станет первой рекомендацией; ещё семь будут подобраны по цвету и фактуре. Повторное нажатие или Esc отменяет выбор.",
                 x+6,103,w-12,19,()->{
@@ -2181,9 +1725,9 @@ public final class TerrainMorphScreen extends Screen {
             if(index>=helpMatches.size())break;
             GradientHelp.Match match=helpMatches.get(index);
             String id=match.id();
-            boolean added=gradientStops.contains(id);
+            boolean added=SETTINGS.gradientStops.contains(id);
             int bx=helpCellX(slot),by=helpCellY(slot);
-            boolean sampled=id.equals(sampledHsvBlockId) && wheelStage==sampledHsvStage
+            boolean sampled=id.equals(sampledHsvBlockId) && SETTINGS.wheelStage==sampledHsvStage
                     && chosenHelpRgb()==sampledHsvRgb;
             btn("",(sampled?"ВЗЯТО ПИПЕТКОЙ · ":"ПОХОЖИЙ БЛОК · ")+blockLabel(id)
                     +(sampled?"":" · оценка похожести: "+Math.round((1-match.score())*100)+"%")
@@ -2195,53 +1739,53 @@ public final class TerrainMorphScreen extends Screen {
     private void changeHelp(int which,int value) {
         value=Math.clamp(value,0,100);
         switch(which){
-            case 0 -> helpColorWeight=value;
-            case 1 -> {if(wheelStage==0)helpSat=value;else endSat=value;syncPickedRgbFromHsv();}
-            case 2 -> {if(wheelStage==0)helpLight=value;else endLight=value;syncPickedRgbFromHsv();}
-            case 3 -> helpVariation=value;
+            case 0 -> SETTINGS.helpColorWeight=value;
+            case 1 -> {if(SETTINGS.wheelStage==0)SETTINGS.helpSat=value;else SETTINGS.endSat=value;syncPickedRgbFromHsv();}
+            case 2 -> {if(SETTINGS.wheelStage==0)SETTINGS.helpLight=value;else SETTINGS.endLight=value;syncPickedRgbFromHsv();}
+            case 3 -> SETTINGS.helpVariation=value;
         }
     }
     private void importRecommendations() {
         // What users see in the right-hand recommendation cards / pixel preview
         // is exactly what "+ Все" imports, for both initial and final HSV colors.
         java.util.List<String> additions=new java.util.ArrayList<>();
-        boolean replacePalette="replace".equals(importMode);
+        boolean replacePalette="replace".equals(SETTINGS.importMode);
         for(GradientHelp.Match match:helpMatches)
-            if((replacePalette || !gradientStops.contains(match.id()))
+            if((replacePalette || !SETTINGS.gradientStops.contains(match.id()))
                     && !additions.contains(match.id())) additions.add(match.id());
         if(!additions.isEmpty())rememberPalette();
         if(!additions.isEmpty()) {
-            GradientImport.Result result=GradientImport.importStops(gradientStops,gradientWeights,
-                    additions,importMode,gradientLimit);
-            gradientStops.clear();gradientStops.addAll(result.stops());
-            gradientWeights.clear();gradientWeights.addAll(result.weights());
+            GradientImport.Result result=GradientImport.importStops(SETTINGS.gradientStops,SETTINGS.gradientWeights,
+                    additions,SETTINGS.importMode,SETTINGS.gradientLimit);
+            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(result.stops());
+            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(result.weights());
             activeStop=-1;
             // Similarity ranking is not necessarily a smooth gradient order.
-            if(("sort".equals(importMode) || "replace".equals(importMode))
-                    && gradientStops.size()>=4) {
-                List<String> sorted=PerceptualPalette.smoothOrder(gradientStops,paletteSamples(),textureBias);
-                List<String> previous=new ArrayList<>(gradientStops);
-                List<Integer> weights=new ArrayList<>(gradientWeights);
-                gradientStops.clear();gradientStops.addAll(sorted);
-                gradientWeights.clear();for(String id:sorted)gradientWeights.add(weights.get(previous.indexOf(id)));
+            if(("sort".equals(SETTINGS.importMode) || "replace".equals(SETTINGS.importMode))
+                    && SETTINGS.gradientStops.size()>=4) {
+                List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
+                List<String> previous=new ArrayList<>(SETTINGS.gradientStops);
+                List<Integer> weights=new ArrayList<>(SETTINGS.gradientWeights);
+                SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
+                SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(weights.get(previous.indexOf(id)));
             }
         }
         if(!additions.isEmpty()) {
             
             
             
-            gradientCategory=GradientCategories.infer(additions.get(0));
+            SETTINGS.gradientCategory=GradientCategories.infer(additions.get(0));
             normalizeWeights();
-            rememberToolMaterials(); category="Кисти";tool="gradient_brush";activateToolMaterials();syncToolMaterials();
-            send("terrainfx studio gradient_brush");syncInternalInfluence();syncGradient();
+            SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
+            SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();SETTINGS.syncGradient();
         }
-        rememberToolMaterials();category="Кисти";tool="gradient_brush";
-        activateToolMaterials();syncToolMaterials();gradientEditorOpen=false;helpScroll=0;
+        SETTINGS.rememberToolMaterials();SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";
+        SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();gradientEditorOpen=false;helpScroll=0;
         settingsScroll=0;
         gradientListScroll=0;
         gradientAdvancedOpen=false;
         paletteNotice=additions.isEmpty()?"Новых подходящих блоков не найдено"
-                :"Палитра: "+gradientStops.size()+" блоков. Список слева.";
+                :"Палитра: "+SETTINGS.gradientStops.size()+" блоков. Список слева.";
         refresh();
     }
     private void presetWidgets() {
@@ -2251,7 +1795,7 @@ public final class TerrainMorphScreen extends Screen {
         presetName.setMaxLength(64);addDrawableChild(presetName);
         btn("Сохранить текущие настройки","Полный JSON-пресет создаётся в config/terrainmorph/presets текущего профиля Modrinth.",
                 x+6,67,w-12,22,()->{
-                    try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,prefPath());presetMessage="Сохранено: "+name;refresh();}
+                    try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,SETTINGS.prefPath());presetMessage="Сохранено: "+name;refresh();}
                     catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
                 });
         for(int i=0;i<presetNames.size()&&i<7;i++) {
@@ -2259,7 +1803,7 @@ public final class TerrainMorphScreen extends Screen {
             int y=101+i*33;
             String label=name.length()>23?name.substring(0,22)+"…":name;
             btn(label,"Загрузить полный пресет, восстановить маски, градиент и параметры кисти.",x+6,y,w-42,28,()->{
-                try {PresetLibrary.load(name,prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружен: "+name;refresh();}
+                try {PresetLibrary.load(name,SETTINGS.prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружен: "+name;refresh();}
                 catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
             });
             btn("×","Удалить JSON-файл пресета: "+name,x+w-31,y,25,28,()->{
@@ -2270,7 +1814,7 @@ public final class TerrainMorphScreen extends Screen {
     }
 
     private static String bezierLabel() {
-        return switch (gradientCurve) {
+        return switch (SETTINGS.gradientCurve) {
             case "soft" -> "плавный";
             case "ease_in" -> "ускорение";
             case "ease_out" -> "замедление";
@@ -2283,7 +1827,7 @@ public final class TerrainMorphScreen extends Screen {
         int x=rx(),w=pw();
         btn("Выбрать блоки маски", "Выбери блоки, на которых можно работать, либо которые нужно исключить. Это НЕ материалы замены.",
                 x+7,73,w-14,24,()->openMaskDialog("source"));
-        String currentMode=MaskModeOptions.buttonLabel(sourceMask);
+        String currentMode=MaskModeOptions.buttonLabel(SETTINGS.sourceMask);
         btn(currentMode,
                 "Выбрать действие для отмеченных блоков: трогать только их или все блоки, кроме них. Пустой список не ограничивает рисование в обоих режимах.",
                 x+7,MaskPageLayout.MODE_BUTTON_Y,w-14,MaskPageLayout.MODE_BUTTON_HEIGHT,
@@ -2296,11 +1840,11 @@ public final class TerrainMorphScreen extends Screen {
         btn("",
                 "Ограничение высоты Y для всех кистей. Выключено по умолчанию.",
                 x+7,MaskPageLayout.HEIGHT_BUTTON_Y,w-14,MaskPageLayout.HEIGHT_BUTTON_HEIGHT,()->{
-                    heightMaskEnabled=!heightMaskEnabled;
-                    send("terrainfx height-mask "+(heightMaskEnabled ? 1 : 0));
+                    SETTINGS.heightMaskEnabled=!SETTINGS.heightMaskEnabled;
+                    SETTINGS.send("terrainfx height-mask "+(SETTINGS.heightMaskEnabled ? 1 : 0));
                     savePreferences();refresh();
                 });
-        if(heightMaskEnabled) {
+        if(SETTINGS.heightMaskEnabled) {
             helpTips.add(new HelpTip(x+7,MaskPageLayout.LOWER_LABEL_Y,w-14,35,
                     "Нижняя граница Y, включительно. Перетащи ползунок, чтобы изменить высоту."));
             helpTips.add(new HelpTip(x+7,MaskPageLayout.UPPER_LABEL_Y,w-14,35,
@@ -2312,28 +1856,28 @@ public final class TerrainMorphScreen extends Screen {
         int x=rx()+9, width=Math.max(20,pw()-18);
         double progress=Math.clamp((mouseX-x)/(double)width,0.0,1.0);
         int value=-64+(int)Math.round(progress*384.0);
-        if(which==0) natureMinY=Math.min(value,natureMaxY);
-        else natureMaxY=Math.max(value,natureMinY);
+        if(which==0) SETTINGS.natureMinY=Math.min(value,SETTINGS.natureMaxY);
+        else SETTINGS.natureMaxY=Math.max(value,SETTINGS.natureMinY);
     }
     private void completeHeightMaskSlider() {
         if(heightMaskDrag<0)return;
-        send("terrainfx nature min-y " + natureMinY);
-        send("terrainfx nature max-y " + natureMaxY);
+        SETTINGS.send("terrainfx nature min-y " + SETTINGS.natureMinY);
+        SETTINGS.send("terrainfx nature max-y " + SETTINGS.natureMaxY);
         savePreferences();
         heightMaskDrag=-1;
     }
 
     private List<String> maskSelectedEntries() {
         long revision=TexturePaletteAnalyzer.revision();
-        if(selectedMaskRevision!=revision || !selectedMaskCache.equals(sourceBlocks)){
-            selectedMaskSorted=sourceBlocks.stream()
+        if(selectedMaskRevision!=revision || !selectedMaskCache.equals(SETTINGS.sourceBlocks)){
+            selectedMaskSorted=SETTINGS.sourceBlocks.stream()
                     .sorted(java.util.Comparator.comparing((String id)->blockLabel(id),String.CASE_INSENSITIVE_ORDER)
                             .thenComparing(java.util.Comparator.naturalOrder())).toList();
-            selectedMaskCache=Set.copyOf(sourceBlocks);selectedMaskRevision=revision;
+            selectedMaskCache=Set.copyOf(SETTINGS.sourceBlocks);selectedMaskRevision=revision;
         }
         return selectedMaskSorted;
     }
-    private int maskSelectedListTop() { return MaskPageLayout.selectedListTop(heightMaskEnabled); }
+    private int maskSelectedListTop() { return MaskPageLayout.selectedListTop(SETTINGS.heightMaskEnabled); }
     private int maskSelectedListBottom() { return Math.max(maskSelectedListTop()+44, height-18); }
     private int maskSelectedListRows() { return MaskPageLayout.selectedListVisibleRows(maskSelectedListTop(), maskSelectedListBottom()); }
     private int maskSelectedMaxScroll() { return Math.max(0, maskSelectedEntries().size()-maskSelectedListRows()); }
@@ -2341,88 +1885,83 @@ public final class TerrainMorphScreen extends Screen {
     private boolean insideMaskSelectedList(double mouseX,double mouseY) {
         int x=rx()+8, w=Math.max(24,pw()-16);
         int top=maskSelectedListTop(), bottom=maskSelectedListBottom();
-        return rightPanel.equals("masks") && mouseX>=x && mouseX<=x+w && mouseY>=top && mouseY<=bottom;
+        return SETTINGS.rightPanel.equals("masks") && mouseX>=x && mouseX<=x+w && mouseY>=top && mouseY<=bottom;
     }
 
-    private static void setSourceMode(String mode) {
-        sourceMask=mode;
-        send("terrainfx source-mask " + mode);
+    private static void setSourceMode(String nextMode) {
+        SETTINGS.sourceMask=nextMode;
+        SETTINGS.send("terrainfx source-mask " + nextMode);
         savePreferences();
         MinecraftClient client=MinecraftClient.getInstance();
-        if(client.currentScreen instanceof TerrainMorphScreen screen && screen.maskDialog==null)screen.refresh();
+        if(client.currentScreen instanceof TerrainMorphScreen screen && screen.picker.mode==null)screen.refresh();
     }
     private static void clearSourceBlocks() {
-        sourceBlocks.clear();send("terrainfx source-block clear");savePreferences();
+        SETTINGS.sourceBlocks.clear();SETTINGS.send("terrainfx source-block clear");savePreferences();
         MinecraftClient client=MinecraftClient.getInstance();
-        if(client.currentScreen instanceof TerrainMorphScreen screen && screen.maskDialog==null) {
+        if(client.currentScreen instanceof TerrainMorphScreen screen && screen.picker.mode==null) {
             screen.maskSelectedScroll=0;
             screen.refresh();
         }
     }
     private void openMaskDialog(String chosenMode) {
-        TerrainMorphClient.stopPaint();releaseCameraCursor();
-        maskDialog=chosenMode;maskDialogCategory="all";maskBatchNotice="";maskDialogScroll=0;maskScrollGrab=-1;
+        TerrainMorphClient.stopPaint();cameraController.release(client);
+        picker.open(chosenMode);
         hsvEyedropperActive=false;
-        blockPickerCatalog.clear();
+        picker.catalog.clear();
         maskSearch=new TextFieldWidget(textRenderer,maskModalX()+12,maskModalY()+41,maskModalW()-24,22,Text.literal("Поиск блока"));
         maskSearch.setMaxLength(65);
-        maskSearch.setChangedListener(value->{maskDialogScroll=0;maskScrollGrab=-1;});
+        maskSearch.setChangedListener(value->picker.resetScroll());
         addDrawableChild(maskSearch);
         setFocused(maskSearch);
         lockBackgroundWidgets();
     }
     private void closeMaskDialog() {
-        maskDialog=null;maskDialogCategory=null;maskSearch=null;maskDialogScroll=0;maskScrollGrab=-1;blockPickerCatalog.clear();refresh();
+        picker.close();maskSearch=null;refresh();
     }
-    private int maskModalW() {return Math.max(210,Math.min(520,width-24));}
-    private int maskModalH() {return Math.max(190,Math.min(430,height-24));}
-    private int maskModalX() {return (width-maskModalW())/2;}
-    private int maskModalY() {return (height-maskModalH())/2;}
-    private int maskColumns() {return maskModalW()<410?3:4;}
-    private boolean maskGroupMode() {return "target".equals(maskDialog);}
-    private int maskListTop() {return maskGroupMode()?156:"source".equals(maskDialog)?131:106;}
-    private int maskRows() {return Math.max(1,(maskModalH()-maskListTop()-35)/49);}
-    private List<String> maskBlockEntries() {
-        String query=maskSearch==null?"":maskSearch.getText().trim().toLowerCase(Locale.ROOT);
-        String group=maskGroupMode()?maskDialogCategory:"all";
-        return blockPickerCatalog.search(group,query,showGlazed);
-    }
-    
+    private BlockPickerState.Layout pickerLayout(){return picker.layout(width,height);}
+    private int maskModalW(){return pickerLayout().width();}
+    private int maskModalH(){return pickerLayout().height();}
+    private int maskModalX(){return pickerLayout().x();}
+    private int maskModalY(){return pickerLayout().y();}
+    private int maskColumns(){return pickerLayout().columns();}
+    private boolean maskGroupMode(){return picker.groupMode();}
+    private int maskListTop(){return pickerLayout().listTop();}
+    private int maskRows(){return pickerLayout().rows();}
+    private List<String> maskBlockEntries(){return picker.entries(maskSearch==null?"":maskSearch.getText(),SETTINGS.showGlazed);}
     private void applyMaskGroup(boolean add) {
-        if(!maskGroupMode() || "all".equals(maskDialogCategory)) {
-            maskBatchNotice="Выбери конкретную категорию";return;
+        if(!maskGroupMode() || "all".equals(picker.category)) {
+            picker.notice="Выбери конкретную категорию";return;
         }
-        boolean sourceSide="source".equals(maskDialog);
-        Set<String> chosen=sourceSide?sourceBlocks:targetBlocks;
-        List<String> ids=blockPickerCatalog.group(maskDialogCategory,showGlazed);
+        boolean sourceSide="source".equals(picker.mode);
+        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
+        List<String> ids=picker.catalog.group(picker.category,SETTINGS.showGlazed);
         int changed=0;
         for(String id:ids) {
             if(add) {
                 if(!chosen.contains(id) && chosen.size()<128){chosen.add(id);changed++;}
             } else if(chosen.remove(id))changed++;
         }
-        if(add){if(sourceSide)sourceMask=PaintMask.CUSTOM;else targetMask=PaintMask.CUSTOM;}
-        if(changed>0)send("terrainfx "+(sourceSide?"source":"target")+"-group "+(add?"add ":"remove ")+maskDialogCategory);
-        if(add)send("terrainfx "+(sourceSide?"source":"target")+"-mask custom");
+        if(add){if(sourceSide)SETTINGS.sourceMask=PaintMask.CUSTOM;else SETTINGS.targetMask=PaintMask.CUSTOM;}
+        if(changed>0)SETTINGS.send("terrainfx "+(sourceSide?"source":"target")+"-group "+(add?"add ":"remove ")+picker.category);
+        if(add)SETTINGS.send("terrainfx "+(sourceSide?"source":"target")+"-mask custom");
         // An empty custom destination set blocks every tool, often invisibly.
-        if (!sourceSide && PaintMask.CUSTOM.equals(targetMask) && chosen.isEmpty()) {
-            targetMask=PaintMask.ALL;
-            send("terrainfx target-mask all");
+        if (!sourceSide && PaintMask.CUSTOM.equals(SETTINGS.targetMask) && chosen.isEmpty()) {
+            SETTINGS.targetMask=PaintMask.ALL;
+            SETTINGS.send("terrainfx target-mask all");
         }
-        maskBatchNotice=(add?"Добавлено: ":"Убрано: ")+changed+(chosen.size()>=128?" · предел 128":"");
-        if (sourceSide) savePreferences(); else saveToolMaterials();
+        picker.notice=(add?"Добавлено: ":"Убрано: ")+changed+(chosen.size()>=128?" · предел 128":"");
+        if (sourceSide) savePreferences(); else SETTINGS.saveToolMaterials();
     }
     private int maskMaxScroll() { return maskScrollMetrics().maxScroll(); }
     private ru.gravityforest.terrainmorph.core.GridScrollbar maskScrollMetrics() {
-        return ru.gravityforest.terrainmorph.core.GridScrollbar.of(
-                maskBlockEntries().size(),maskColumns(),maskRows(),maskRows()*49-3,maskDialogScroll);
+        return pickerLayout().metrics(maskBlockEntries().size(),picker.scroll);
     }
-    private int maskCellWidth() {return (maskModalW()-38)/maskColumns();}
-    private int maskTrackX() {return maskModalX()+maskModalW()-21;}
-    private int maskTrackY() {return maskModalY()+maskListTop();}
+    private int maskCellWidth() {return pickerLayout().cellWidth();}
+    private int maskTrackX() {return pickerLayout().trackX();}
+    private int maskTrackY() {return pickerLayout().trackY();}
     private void dragMaskScroll(double mouseY) {
         var bar=maskScrollMetrics();
-        maskDialogScroll=bar.scrollAt(mouseY-maskTrackY()-maskScrollGrab);
+        picker.scroll=bar.scrollAt(mouseY-maskTrackY()-picker.grab);
     }
     private boolean modalHit(double x,double y,int a,int b,int w,int h) {
         return x>=a && x<a+w && y>=b && y<b+h;
@@ -2439,12 +1978,12 @@ public final class TerrainMorphScreen extends Screen {
             maskSearch.setFocused(true);
             return maskSearch.mouseClicked(click,false);
         }
-        if("paint".equals(maskDialog) && modalHit(mx,my,x+w-161,y+h-32,149,23)) {
+        if("paint".equals(picker.mode) && modalHit(mx,my,x+w-161,y+h-32,149,23)) {
             RECENT_BLOCKS.clear();recentPage=0;savePreferences();return true;
         }
-        boolean selectingPaint="paint".equals(maskDialog)||"gradient".equals(maskDialog);
-        boolean sourceSide="source".equals(maskDialog);
-        Set<String> chosen=sourceSide?sourceBlocks:targetBlocks;
+        boolean selectingPaint="paint".equals(picker.mode)||"gradient".equals(picker.mode);
+        boolean sourceSide="source".equals(picker.mode);
+        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
         String prefix=sourceSide?"source":"target";
         if(sourceSide) {
             int half=(w-28)/2;
@@ -2456,10 +1995,10 @@ public final class TerrainMorphScreen extends Screen {
             if(modalHit(mx,my,x+12,y+101,27,22)
                     || modalHit(mx,my,x+w-39,y+101,27,22)) {
                 int step=mx<x+w/2?-1:1;
-                int index=Math.floorMod(MaskBlockCategories.index(maskDialogCategory)+step,
+                int index=Math.floorMod(MaskBlockCategories.index(picker.category)+step,
                         MaskBlockCategories.IDS.length);
-                maskDialogCategory=MaskBlockCategories.IDS[index];
-                maskDialogScroll=0;maskScrollGrab=-1;maskBatchNotice="";
+                picker.category=MaskBlockCategories.IDS[index];
+                picker.scroll=0;picker.grab=-1;picker.notice="";
                 return true;
             }
             int groupW=(w-28)/2;
@@ -2470,23 +2009,23 @@ public final class TerrainMorphScreen extends Screen {
         if(modalHit(mx,my,maskTrackX()-2,maskTrackY(),12,bar.trackHeight())) {
             if(bar.maxScroll()>0) {
                 int local=(int)(my-maskTrackY());
-                maskScrollGrab=local>=bar.thumbTop() && local<bar.thumbTop()+bar.thumbHeight()
+                picker.grab=local>=bar.thumbTop() && local<bar.thumbTop()+bar.thumbHeight()
                         ? local-bar.thumbTop():bar.thumbHeight()/2;
                 dragMaskScroll(my);
             }
             return true;
         }
-        maskDialogScroll=Math.clamp(maskDialogScroll,0,bar.maxScroll());
+        picker.scroll=Math.clamp(picker.scroll,0,bar.maxScroll());
         if(selectingPaint){
             int cols=maskColumns(),cellW=maskCellWidth();
             List<String> entries=maskBlockEntries();
-            int first=maskDialogScroll*cols;
+            int first=picker.scroll*cols;
             for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
                 int local=index-first,cx=x+12+(local%cols)*cellW,cy=y+maskListTop()+(local/cols)*49;
                 if(modalHit(mx,my,cx,cy,cellW-4,46)) {
-                    if("gradient".equals(maskDialog)) addGradientStop(entries.get(index));
-                    else {paintBlock=entries.get(index);rememberPaintBlock(paintBlock);
-                        send("terrainfx paint-block "+paintBlock);savePreferences();}
+                    if("gradient".equals(picker.mode)) addGradientStop(entries.get(index));
+                    else {SETTINGS.paintBlock=entries.get(index);rememberPaintBlock(SETTINGS.paintBlock);
+                        SETTINGS.send("terrainfx paint-block "+SETTINGS.paintBlock);savePreferences();}
                     closeMaskDialog();return true;
                 }
             }
@@ -2495,39 +2034,39 @@ public final class TerrainMorphScreen extends Screen {
         int optionWidth=(w-34)/3;
         if(!sourceSide && modalHit(mx,my,x+12,y+71,optionWidth,22)) {
             
-            targetMask=PaintMask.SAME;
-            send("terrainfx target-mask same");
-            saveToolMaterials();return true;
+            SETTINGS.targetMask=PaintMask.SAME;
+            SETTINGS.send("terrainfx target-mask same");
+            SETTINGS.saveToolMaterials();return true;
         }
         if(!sourceSide && modalHit(mx,my,x+16+optionWidth,y+71,optionWidth,22)) {
-            targetMask=PaintMask.ALL;
-            send("terrainfx target-mask all");
-            saveToolMaterials();return true;
+            SETTINGS.targetMask=PaintMask.ALL;
+            SETTINGS.send("terrainfx target-mask all");
+            SETTINGS.saveToolMaterials();return true;
         }
         if(!sourceSide && modalHit(mx,my,x+20+optionWidth*2,y+71,optionWidth,22)) {
-            chosen.clear();send("terrainfx "+prefix+"-block clear");
+            chosen.clear();SETTINGS.send("terrainfx "+prefix+"-block clear");
             if(!sourceSide) {
                 // Clearing the list means unrestricted output, not a permanently
                 // unpaintable empty custom material list.
                 targetMask=PaintMask.ALL;
-                send("terrainfx target-mask all");
-                saveToolMaterials();
+                SETTINGS.send("terrainfx target-mask all");
+                SETTINGS.saveToolMaterials();
             } else savePreferences();
             return true;
         }
         int cols=maskColumns(), cellW=maskCellWidth();
         List<String> entries=maskBlockEntries();
-        int first=maskDialogScroll*cols;
+        int first=picker.scroll*cols;
         for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
             int local=index-first,cx=x+12+(local%cols)*cellW,cy=y+maskListTop()+(local/cols)*49;
             if(!modalHit(mx,my,cx,cy,cellW-4,46))continue;
             String id=entries.get(index);
-            if(chosen.contains(id)){chosen.remove(id);send("terrainfx "+prefix+"-block remove "+id);}
-            else if(chosen.size()<128){chosen.add(id);send("terrainfx "+prefix+"-block add "+id);}
+            if(chosen.contains(id)){chosen.remove(id);SETTINGS.send("terrainfx "+prefix+"-block remove "+id);}
+            else if(chosen.size()<128){chosen.add(id);SETTINGS.send("terrainfx "+prefix+"-block add "+id);}
             if (!sourceSide) {
-                targetMask=chosen.isEmpty()?PaintMask.ALL:PaintMask.CUSTOM;
-                send("terrainfx target-mask " + targetMask);
-                saveToolMaterials();
+                SETTINGS.targetMask=chosen.isEmpty()?PaintMask.ALL:PaintMask.CUSTOM;
+                SETTINGS.send("terrainfx target-mask " + SETTINGS.targetMask);
+                SETTINGS.saveToolMaterials();
             } else savePreferences();
             return true;
         }
@@ -2538,19 +2077,19 @@ public final class TerrainMorphScreen extends Screen {
         context.fill(0,0,width,height,0xC600090B);
         context.fill(x,y,x+w,y+h,PANEL);
         context.fill(x,y,x+w,y+3,ACCENT);
-        boolean sourceSide="source".equals(maskDialog);
-        Set<String> chosen=sourceSide?sourceBlocks:targetBlocks;
-        drawReadableText(context,textRenderer,"paint".equals(maskDialog)?"ВЫБОР БЛОКА ДЛЯ КИСТИ":"gradient".equals(maskDialog)?"ДОБАВИТЬ БЛОК В ГРАДИЕНТ":sourceSide?"МАСКА ПО БЛОКУ":"МАТЕРИАЛЫ: "+toolName(),x+12,y+13,WHITE);
+        boolean sourceSide="source".equals(picker.mode);
+        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
+        drawReadableText(context,textRenderer,"paint".equals(picker.mode)?"ВЫБОР БЛОКА ДЛЯ КИСТИ":"gradient".equals(picker.mode)?"ДОБАВИТЬ БЛОК В ГРАДИЕНТ":sourceSide?"МАСКА ПО БЛОКУ":"МАТЕРИАЛЫ: "+toolName(),x+12,y+13,WHITE);
         drawReadableText(context,textRenderer,"×",x+w-27,y+12,ACCENT);
         int optionWidth=(w-34)/3;
         String[] captions={sourceSide?"Все ист.":"Семейство","Все","Очистить"};
-        if("paint".equals(maskDialog)||"gradient".equals(maskDialog))drawReadableText(context,textRenderer,"Только полные блоки · поиск и прокрутка",x+12,y+78,MUTED);
+        if("paint".equals(picker.mode)||"gradient".equals(picker.mode))drawReadableText(context,textRenderer,"Только полные блоки · поиск и прокрутка",x+12,y+78,MUTED);
         else if(sourceSide) {
             int half=(w-28)/2;
             context.fill(x+12,y+71,x+12+half,y+93,PANEL_ALT);
             context.fill(x+16+half,y+71,x+16+half*2,y+93,PANEL_ALT);
-            drawScaledReadableText(context,(sourceMask.equals(SourceBlockMask.ONLY)?"● ":"")+"Только на них",x+16,y+77,ACCENT,0.80f);
-            drawScaledReadableText(context,(sourceMask.equals(SourceBlockMask.EXCLUDE)?"● ":"")+"Не трогать",x+20+half,y+77,ACCENT,0.80f);
+            drawScaledReadableText(context,(SETTINGS.sourceMask.equals(SourceBlockMask.ONLY)?"● ":"")+"Только на них",x+16,y+77,ACCENT,0.80f);
+            drawScaledReadableText(context,(SETTINGS.sourceMask.equals(SourceBlockMask.EXCLUDE)?"● ":"")+"Не трогать",x+20+half,y+77,ACCENT,0.80f);
             context.fill(x+12,y+101,x+w-12,y+123,PANEL_ALT);
             drawReadableText(context,textRenderer,"Очистить список блоков",x+18,y+107,WHITE);
         } else for(int i=0;i<3;i++) {
@@ -2565,7 +2104,7 @@ public final class TerrainMorphScreen extends Screen {
             context.fill(x+12,y+101,x+w-12,y+123,PANEL_ALT);
             drawReadableText(context,textRenderer,"‹",x+18,y+107,ACCENT);
             drawReadableText(context,textRenderer,"›",x+w-30,y+107,ACCENT);
-            String groupLabel=MaskBlockCategories.label(maskDialogCategory);
+            String groupLabel=MaskBlockCategories.label(picker.category);
             drawReadableText(context,textRenderer,groupLabel,
                     x+Math.max(40,(w-textRenderer.getWidth(groupLabel))/2),y+107,WHITE);
             context.fill(x+12,y+128,x+12+groupW,y+150,PANEL_ALT);
@@ -2575,15 +2114,15 @@ public final class TerrainMorphScreen extends Screen {
         }
         int cols=maskColumns(),cellW=maskCellWidth();
         List<String> entries=maskBlockEntries();
-        maskDialogScroll=Math.clamp(maskDialogScroll,0,maskMaxScroll());
-        int first=maskDialogScroll*cols;
+        picker.scroll=Math.clamp(picker.scroll,0,maskMaxScroll());
+        int first=picker.scroll*cols;
         for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++){
             int k=index-first,bx=x+12+(k%cols)*cellW,by=y+maskListTop()+(k/cols)*49;
             String id=entries.get(index);
-            context.fill(bx,by,bx+cellW-4,by+46,("paint".equals(maskDialog)?paintBlock.equals(id):"gradient".equals(maskDialog)?gradientStops.contains(id):chosen.contains(id))?EditorPalette.ACTIVE:PANEL_ALT);
+            context.fill(bx,by,bx+cellW-4,by+46,("paint".equals(picker.mode)?SETTINGS.paintBlock.equals(id):"gradient".equals(picker.mode)?SETTINGS.gradientStops.contains(id):chosen.contains(id))?EditorPalette.ACTIVE:PANEL_ALT);
             Identifier parsed=Identifier.tryParse(id);
             if(parsed!=null&&Registries.BLOCK.containsId(parsed))context.drawItem(itemIcon(parsed.toString()),bx+5,by+5);
-            if("paint".equals(maskDialog)?paintBlock.equals(id):"gradient".equals(maskDialog)?gradientStops.contains(id):chosen.contains(id))drawReadableText(context,textRenderer,"✓",bx+cellW-17,by+5,ACCENT);
+            if("paint".equals(picker.mode)?SETTINGS.paintBlock.equals(id):"gradient".equals(picker.mode)?SETTINGS.gradientStops.contains(id):chosen.contains(id))drawReadableText(context,textRenderer,"✓",bx+cellW-17,by+5,ACCENT);
             String label=blockLabel(id);
             int maxText=cellW-10;
             if(textRenderer.getWidth(label)>maxText)label=textRenderer.trimToWidth(label,Math.max(2,maxText-textRenderer.getWidth("…")))+"…";
@@ -2596,16 +2135,16 @@ public final class TerrainMorphScreen extends Screen {
         context.fill(tx,thumbY,tx+8,thumbY+bar.thumbHeight(),bar.maxScroll()>0?ACCENT:MUTED);
         String range=entries.isEmpty()?"0 / 0":
                 (first+1)+"–"+Math.min(entries.size(),first+maskRows()*cols)+" / "+entries.size();
-        if("paint".equals(maskDialog)) {
+        if("paint".equals(picker.mode)) {
             drawScaledReadableText(context,range,x+12,y+h-23,MUTED,0.88f);
             context.fill(x+w-161,y+h-32,x+w-12,y+h-9,PANEL_ALT);
             context.fill(x+w-161,y+h-32,x+w-12,y+h-31,BOOK_GOLD);
             drawScaledReadableText(context,"Очистить недавние",x+w-153,y+h-25,WHITE,0.88f);
         }
-        if(!"paint".equals(maskDialog)) {
-            String footer="gradient".equals(maskDialog)?"В градиенте: "+gradientStops.size()+" блока(ов)":
-                    "Выбрано: "+chosen.size()+"/128 · "+(maskDialogScroll+1)+"/"+(maskMaxScroll()+1);
-            if(maskGroupMode() && !maskBatchNotice.isBlank())footer=maskBatchNotice+" · "+chosen.size()+"/128";
+        if(!"paint".equals(picker.mode)) {
+            String footer="gradient".equals(picker.mode)?"В градиенте: "+SETTINGS.gradientStops.size()+" блока(ов)":
+                    "Выбрано: "+chosen.size()+"/128 · "+(picker.scroll+1)+"/"+(maskMaxScroll()+1);
+            if(maskGroupMode() && !picker.notice.isBlank())footer=picker.notice+" · "+chosen.size()+"/128";
             drawReadableText(context,textRenderer,footer,x+12,y+h-20,MUTED);
             int rangeW=textRenderer.getWidth(range);
             if(rangeW+textRenderer.getWidth(footer)+34<w)
@@ -2613,7 +2152,7 @@ public final class TerrainMorphScreen extends Screen {
         }
     }
 
-    private String harmonyName() { return switch (harmony) {
+    private String harmonyName() { return switch (SETTINGS.harmony) {
         case "complement" -> "контрастная"; case "triad" -> "триадная";
         case "split_complement" -> "разделённая"; case "tetrad" -> "тетра́да";
         case "monochrome" -> "монохромная"; default -> "аналоговая";
@@ -2624,7 +2163,7 @@ public final class TerrainMorphScreen extends Screen {
         int w=toolW()-10;
         ButtonWidget biomeButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->
                 openOptionMenu("biome_select",x,y,w)).dimensions(x,y,w,24).build());
-        compactLabels.add(new CompactLabel(biomeButton,"Биом: "+biomeLabel(biome)+" ▾",false));
+        compactLabels.add(new CompactLabel(biomeButton,"Биом: "+biomeLabel(SETTINGS.biome)+" ▾",false));
         helpTips.add(new HelpTip(x,y,w,24,
                 "Выбор биома для кисти. Список открывается в одной табличке и включает больше биомов, чем быстрые кнопки прежней версии."));
     }
@@ -2643,58 +2182,58 @@ public final class TerrainMorphScreen extends Screen {
     }
     private static final int SLIDER_ROW = EditorSliderLayout.ROW_HEIGHT;
 
-    private boolean isNeighborTool() { return ToolSliderCatalog.isNeighborTool(tool); }
-    private boolean isDiscreteTool() { return ToolSliderCatalog.isDiscreteTool(tool); }
+    private boolean isNeighborTool() { return ToolSliderCatalog.isNeighborTool(SETTINGS.tool); }
+    private boolean isDiscreteTool() { return ToolSliderCatalog.isDiscreteTool(SETTINGS.tool); }
     
-    private int[] activeSliders() { return derivedState.sliders(tool,category,brushShape); }
+    private int[] activeSliders() { return derivedState.sliders(SETTINGS.tool,SETTINGS.category,SETTINGS.brushShape); }
     private boolean natureHeaderRow() {
-        return category.equals("Природа") && !biomeMode();
+        return SETTINGS.category.equals("Природа") && !biomeMode();
     }
     private int brushShapeButtonY() {
-        return EditorToolLayout.shapeY(tool, biomeMode(), natureHeaderRow());
+        return EditorToolLayout.shapeY(SETTINGS.tool, biomeMode(), natureHeaderRow());
     }
     private int parameterTop() {
-        return EditorToolLayout.parametersY(tool, biomeMode(), natureHeaderRow());
+        return EditorToolLayout.parametersY(SETTINGS.tool, biomeMode(), natureHeaderRow());
     }
     private int actionsY() {return sliderY(activeSliders().length)+4;}
     private int sliderLeft() { return toolX() + 4; }
     private int sliderWidth() { return toolW() - 16; }
     
-    private String detailedSliderHelp(int index) { return ToolSliderCatalog.detailedSliderHelp(index,tool,brushShape,toolName()); }
-    private String sliderHint(int index) { return ToolSliderCatalog.sliderHint(index,tool); }
-    private String sliderName(int type) { return ToolSliderCatalog.sliderName(type,brushShape); }
+    private String detailedSliderHelp(int index) { return ToolSliderCatalog.detailedSliderHelp(index,SETTINGS.tool,SETTINGS.brushShape,toolName()); }
+    private String sliderHint(int index) { return ToolSliderCatalog.sliderHint(index,SETTINGS.tool); }
+    private String sliderName(int type) { return ToolSliderCatalog.sliderName(type,SETTINGS.brushShape); }
     private String sliderValue(int type) { return switch(type) {
-        case 0 -> reach + " б."; case 1 -> radius + " б.";
-        case 2 -> strength + "%";case 3 -> (2 * kernel + 1) + "×" + (2 * kernel + 1);
-        case 5 -> slope+" б.";
-        case 7 -> natureAngle+"°";case 8 -> natureMoisture+"%";
-        case 9 -> naturePatch+" б.";case 10 -> natureDetail+"%";
-        case 11 -> natureMinY+"";case 12 -> natureMaxY+"";case 13 -> natureSeed+"";
-        case 14 -> natureFeather+"°";case 15 -> natureStrataThickness+" б.";
-        case 16 -> natureStrataTilt+"";case 17 -> brushHeight+" б.";
-        default -> saturationSteps+" шт.";
+        case 0 -> SETTINGS.reach + " б."; case 1 -> SETTINGS.radius + " б.";
+        case 2 -> SETTINGS.strength + "%";case 3 -> (2 * SETTINGS.kernel + 1) + "×" + (2 * SETTINGS.kernel + 1);
+        case 5 -> SETTINGS.slope+" б.";
+        case 7 -> SETTINGS.natureAngle+"°";case 8 -> SETTINGS.natureMoisture+"%";
+        case 9 -> SETTINGS.naturePatch+" б.";case 10 -> SETTINGS.natureDetail+"%";
+        case 11 -> SETTINGS.natureMinY+"";case 12 -> SETTINGS.natureMaxY+"";case 13 -> SETTINGS.natureSeed+"";
+        case 14 -> SETTINGS.natureFeather+"°";case 15 -> SETTINGS.natureStrataThickness+" б.";
+        case 16 -> SETTINGS.natureStrataTilt+"";case 17 -> SETTINGS.brushHeight+" б.";
+        default -> SETTINGS.saturationSteps+" шт.";
     }; }
     private double sliderProgress(int type) { return switch (type) {
-        case 0 -> (reach - 8) / 248.0; case 1 -> (radius - 1) / 15.0;
-        case 2 -> strength / 100.0;case 3 -> (kernel - 1) / 2.0;
-        case 5 -> slope/8.0;
-        case 7 -> natureAngle/90.0;case 8 -> natureMoisture/100.0;
-        case 9 -> (naturePatch-3)/29.0;case 10 -> natureDetail/100.0;
-        case 11 -> (natureMinY+64)/384.0;case 12 -> (natureMaxY+64)/384.0;
-        case 13 -> natureSeed/9999.0;case 14 -> natureFeather/30.0;
-        case 15 -> (natureStrataThickness-2)/22.0;case 16 -> (natureStrataTilt+8)/16.0;
-        case 17 -> (brushHeight-1)/15.0;
-        default -> (saturationSteps-1)/3.0;
+        case 0 -> (SETTINGS.reach - 8) / 248.0; case 1 -> (SETTINGS.radius - 1) / 15.0;
+        case 2 -> SETTINGS.strength / 100.0;case 3 -> (SETTINGS.kernel - 1) / 2.0;
+        case 5 -> SETTINGS.slope/8.0;
+        case 7 -> SETTINGS.natureAngle/90.0;case 8 -> SETTINGS.natureMoisture/100.0;
+        case 9 -> (SETTINGS.naturePatch-3)/29.0;case 10 -> SETTINGS.natureDetail/100.0;
+        case 11 -> (SETTINGS.natureMinY+64)/384.0;case 12 -> (SETTINGS.natureMaxY+64)/384.0;
+        case 13 -> SETTINGS.natureSeed/9999.0;case 14 -> SETTINGS.natureFeather/30.0;
+        case 15 -> (SETTINGS.natureStrataThickness-2)/22.0;case 16 -> (SETTINGS.natureStrataTilt+8)/16.0;
+        case 17 -> (SETTINGS.brushHeight-1)/15.0;
+        default -> (SETTINGS.saturationSteps-1)/3.0;
     }; }
     private void updateSlider(int type, double x) {
         double progress = Math.clamp((x - sliderLeft()) / sliderWidth(), 0.0, 1.0);
         int old = switch(type) {
-            case 0 -> reach;case 1 -> radius;case 2 -> strength;case 3 -> kernel;
-            case 5 -> slope;case 7 -> natureAngle;case 8 -> natureMoisture;
-            case 9 -> naturePatch;case 10 -> natureDetail;case 11 -> natureMinY;
-            case 12 -> natureMaxY;case 13 -> natureSeed;case 14 -> natureFeather;
-            case 15 -> natureStrataThickness;case 16 -> natureStrataTilt;
-            case 17 -> brushHeight;default -> saturationSteps;
+            case 0 -> SETTINGS.reach;case 1 -> SETTINGS.radius;case 2 -> SETTINGS.strength;case 3 -> SETTINGS.kernel;
+            case 5 -> SETTINGS.slope;case 7 -> SETTINGS.natureAngle;case 8 -> SETTINGS.natureMoisture;
+            case 9 -> SETTINGS.naturePatch;case 10 -> SETTINGS.natureDetail;case 11 -> SETTINGS.natureMinY;
+            case 12 -> SETTINGS.natureMaxY;case 13 -> SETTINGS.natureSeed;case 14 -> SETTINGS.natureFeather;
+            case 15 -> SETTINGS.natureStrataThickness;case 16 -> SETTINGS.natureStrataTilt;
+            case 17 -> SETTINGS.brushHeight;default -> SETTINGS.saturationSteps;
         };
         int newer = switch(type) {
             case 0 -> 8 + (int)Math.round(progress * 248.0);
@@ -2716,38 +2255,38 @@ public final class TerrainMorphScreen extends Screen {
         };
         if (newer == old) return;
         switch(type) {
-            case 0 -> reach=newer;case 1 -> radius=newer;case 2 -> strength=newer;
-            case 3 -> kernel=newer;case 5 -> slope=newer;
-            case 6 -> saturationSteps=newer;case 7 -> natureAngle=newer;
-            case 8 -> natureMoisture=newer;case 9 -> naturePatch=newer;case 10 -> natureDetail=newer;
-            case 11 -> natureMinY=Math.min(newer,natureMaxY);
-            case 12 -> natureMaxY=Math.max(newer,natureMinY);
-            case 13 -> natureSeed=newer;case 14 -> natureFeather=newer;
-            case 15 -> natureStrataThickness=newer;case 16 -> natureStrataTilt=newer;
-            case 17 -> brushHeight=newer;
+            case 0 -> SETTINGS.reach=newer;case 1 -> SETTINGS.radius=newer;case 2 -> SETTINGS.strength=newer;
+            case 3 -> SETTINGS.kernel=newer;case 5 -> SETTINGS.slope=newer;
+            case 6 -> SETTINGS.saturationSteps=newer;case 7 -> SETTINGS.natureAngle=newer;
+            case 8 -> SETTINGS.natureMoisture=newer;case 9 -> SETTINGS.naturePatch=newer;case 10 -> SETTINGS.natureDetail=newer;
+            case 11 -> SETTINGS.natureMinY=Math.min(newer,SETTINGS.natureMaxY);
+            case 12 -> SETTINGS.natureMaxY=Math.max(newer,SETTINGS.natureMinY);
+            case 13 -> SETTINGS.natureSeed=newer;case 14 -> SETTINGS.natureFeather=newer;
+            case 15 -> SETTINGS.natureStrataThickness=newer;case 16 -> SETTINGS.natureStrataTilt=newer;
+            case 17 -> SETTINGS.brushHeight=newer;
         }
         long now = System.nanoTime();
         if (now - lastReachSync > 120_000_000L) {sendSlider(type);lastReachSync=now;}
     }
     private void sendSlider(int type) {
         switch(type) {
-            case 0 -> send("terrainfx reach " + reach);
-            case 1 -> send("terrainfx radius " + radius);
-            case 2 -> send("terrainfx strength " + strength);
-            case 3 -> send("terrainfx kernel " + kernel);
-            case 5 -> send("terrainfx slope " + slope);
-            case 6 -> send("terrainfx saturation-steps " + saturationSteps);
-            case 7 -> send("terrainfx nature cliff-angle " + natureAngle);
-            case 8 -> send("terrainfx nature moisture " + natureMoisture);
-            case 9 -> send("terrainfx nature patch-size " + naturePatch);
-            case 10 -> send("terrainfx nature detail " + natureDetail);
-            case 11 -> send("terrainfx nature min-y " + natureMinY);
-            case 12 -> send("terrainfx nature max-y " + natureMaxY);
-            case 13 -> send("terrainfx nature seed " + natureSeed);
-            case 14 -> send("terrainfx nature feather " + natureFeather);
-            case 15 -> send("terrainfx nature strata-thickness " + natureStrataThickness);
-            case 16 -> send("terrainfx nature strata-tilt " + natureStrataTilt);
-            case 17 -> send("terrainfx brush-height " + brushHeight);
+            case 0 -> SETTINGS.send("terrainfx reach " + SETTINGS.reach);
+            case 1 -> SETTINGS.send("terrainfx radius " + SETTINGS.radius);
+            case 2 -> SETTINGS.send("terrainfx strength " + SETTINGS.strength);
+            case 3 -> SETTINGS.send("terrainfx kernel " + SETTINGS.kernel);
+            case 5 -> SETTINGS.send("terrainfx slope " + SETTINGS.slope);
+            case 6 -> SETTINGS.send("terrainfx saturation-steps " + SETTINGS.saturationSteps);
+            case 7 -> SETTINGS.send("terrainfx nature cliff-angle " + SETTINGS.natureAngle);
+            case 8 -> SETTINGS.send("terrainfx nature moisture " + SETTINGS.natureMoisture);
+            case 9 -> SETTINGS.send("terrainfx nature patch-size " + SETTINGS.naturePatch);
+            case 10 -> SETTINGS.send("terrainfx nature detail " + SETTINGS.natureDetail);
+            case 11 -> SETTINGS.send("terrainfx nature min-y " + SETTINGS.natureMinY);
+            case 12 -> SETTINGS.send("terrainfx nature max-y " + SETTINGS.natureMaxY);
+            case 13 -> SETTINGS.send("terrainfx nature seed " + SETTINGS.natureSeed);
+            case 14 -> SETTINGS.send("terrainfx nature feather " + SETTINGS.natureFeather);
+            case 15 -> SETTINGS.send("terrainfx nature strata-thickness " + SETTINGS.natureStrataThickness);
+            case 16 -> SETTINGS.send("terrainfx nature strata-tilt " + SETTINGS.natureStrataTilt);
+            case 17 -> SETTINGS.send("terrainfx brush-height " + SETTINGS.brushHeight);
         }
     }
     private int sliderAt(double x, double y) {
@@ -2774,61 +2313,6 @@ public final class TerrainMorphScreen extends Screen {
         return client.mouse.getY() / client.getWindow().getScaleFactor();
     }
 
-    private void captureCameraCursor(Click click) {
-        if (client == null) return;
-        long handle = client.getWindow().getHandle();
-        double scale = client.getWindow().getScaleFactor();
-        originalCursorX = click.x() * scale;
-        originalCursorY = click.y() * scale;
-        cameraDrag = true;
-        cursorCaptured = true;
-        GLFW.glfwSetInputMode(handle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_DISABLED);
-        double[] mousePosX = new double[1];
-        double[] mousePosY = new double[1];
-        GLFW.glfwGetCursorPos(handle, mousePosX, mousePosY);
-        lastCameraMouseX = mousePosX[0];
-        lastCameraMouseY = mousePosY[0];
-        if (GLFW.glfwRawMouseMotionSupported()) {
-            boolean raw = client.options.getRawMouseInput().getValue();
-            GLFW.glfwSetInputMode(handle, GLFW.GLFW_RAW_MOUSE_MOTION, raw ? GLFW.GLFW_TRUE : GLFW.GLFW_FALSE);
-        }
-    }
-    private void updateCameraLook() {
-        if (!cursorCaptured || !cameraDrag || client == null) return;
-        long handle = client.getWindow().getHandle();
-        if (GLFW.glfwGetWindowAttrib(handle, GLFW.GLFW_FOCUSED) != GLFW.GLFW_TRUE
-                || GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS) {
-            releaseCameraCursor();
-            return;
-        }
-        double[] mouseX = new double[1];
-        double[] mouseY = new double[1];
-        GLFW.glfwGetCursorPos(handle, mouseX, mouseY);
-        double dx = Math.clamp(mouseX[0] - lastCameraMouseX, -100.0, 100.0);
-        double dy = Math.clamp(mouseY[0] - lastCameraMouseY, -100.0, 100.0);
-        lastCameraMouseX = mouseX[0];
-        lastCameraMouseY = mouseY[0];
-        if (dx == 0.0 && dy == 0.0) return;
-        double scale = client.getWindow().getScaleFactor();
-        double sensitivity = client.options.getMouseSensitivity().getValue();
-        double horizontal = EditorLookMath.cursorDelta(dx / scale, scale, sensitivity);
-        double vertical = EditorLookMath.cursorDelta(dy / scale, scale, sensitivity);
-        if (invertCamera) { horizontal = -horizontal; vertical = -vertical; }
-        if (client.options.getInvertMouseY().getValue()) vertical = -vertical;
-        EditorFreeCamera.look(horizontal, vertical);
-    }
-
-    private void releaseCameraCursor() {
-        cameraDrag = false;
-        if (!cursorCaptured || client == null) return;
-        cursorCaptured = false;
-        long handle = client.getWindow().getHandle();
-        if (GLFW.glfwRawMouseMotionSupported())
-            GLFW.glfwSetInputMode(handle, GLFW.GLFW_RAW_MOUSE_MOTION, GLFW.GLFW_FALSE);
-        GLFW.glfwSetInputMode(handle, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL);
-        GLFW.glfwSetCursorPos(handle, originalCursorX, originalCursorY);
-    }
-
     private int hsvX() {return rx()+10;}
     private int hsvY() {return HsvPanelLayout.PICKER_Y;}
     private int hsvSize() {return HsvPanelLayout.pickerSize(pw(),height);}
@@ -2837,12 +2321,12 @@ public final class TerrainMorphScreen extends Screen {
     private void setPickedRgb(int rgb) {
         int exactRgb=rgb&0xFFFFFF;
         int[] hsv=HsvColor.hsv(exactRgb);
-        if(wheelStage==0){helpRgb=exactRgb;helpHue=hsv[0];helpSat=hsv[1];helpLight=hsv[2];}
-        else {endRgb=exactRgb;endHue=hsv[0];endSat=hsv[1];endLight=hsv[2];}
+        if(SETTINGS.wheelStage==0){SETTINGS.helpRgb=exactRgb;SETTINGS.helpHue=hsv[0];SETTINGS.helpSat=hsv[1];SETTINGS.helpLight=hsv[2];}
+        else {SETTINGS.endRgb=exactRgb;SETTINGS.endHue=hsv[0];SETTINGS.endSat=hsv[1];SETTINGS.endLight=hsv[2];}
     }
     private void syncPickedRgbFromHsv() {
-        if(wheelStage==0)helpRgb=HsvColor.rgb(helpHue,helpSat,helpLight);
-        else endRgb=HsvColor.rgb(endHue,endSat,endLight);
+        if(SETTINGS.wheelStage==0)SETTINGS.helpRgb=HsvColor.rgb(SETTINGS.helpHue,SETTINGS.helpSat,SETTINGS.helpLight);
+        else SETTINGS.endRgb=HsvColor.rgb(SETTINGS.endHue,SETTINGS.endSat,SETTINGS.endLight);
     }
     private void setRgbChannel(int channel,double cursorX) {
         int value=Math.clamp((int)Math.round(255*(cursorX-hsvX())/Math.max(1,pw()-22)),0,255);
@@ -2853,15 +2337,15 @@ public final class TerrainMorphScreen extends Screen {
         if(control>=0 && control<3){setRgbChannel(control,mx);return;}
         if(control==3){
             int h=Math.clamp((int)Math.round(359*(mx-hsvX())/Math.max(1,hsvSize()-1)),0,359);
-            if(wheelStage==0)helpHue=h;else endHue=h;
+            if(SETTINGS.wheelStage==0)SETTINGS.helpHue=h;else SETTINGS.endHue=h;
         } else if(control==4){
             int s=Math.clamp((int)Math.round(100*(mx-hsvX())/Math.max(1,hsvSize()-1)),0,100);
             int v=Math.clamp((int)Math.round(100*(1-(my-hsvY())/(double)Math.max(1,hsvSize()-1))),0,100);
-            if(wheelStage==0){helpSat=s;helpLight=v;}
-            else {endSat=s;endLight=v;}
+            if(SETTINGS.wheelStage==0){SETTINGS.helpSat=s;SETTINGS.helpLight=v;}
+            else {SETTINGS.endSat=s;SETTINGS.endLight=v;}
         } else if(control==5 || control==6){
             int value=Math.clamp((int)Math.round(100*(mx-hsvX())/Math.max(1,pw()-22)),0,100);
-            if(control==5)helpColorWeight=value;else helpVariation=value;
+            if(control==5)SETTINGS.helpColorWeight=value;else SETTINGS.helpVariation=value;
         }
         // HSV is an intentional multi-channel edit; only RGB sliders preserve the other channels.
         if(control==3 || control==4)syncPickedRgbFromHsv();
@@ -2869,9 +2353,9 @@ public final class TerrainMorphScreen extends Screen {
     
     private void drawHelpWheel(DrawContext context) {
         int x=hsvX(),y=hsvY(),size=hsvSize();
-        int hue=wheelStage==0?helpHue:endHue;
-        int sat=wheelStage==0?helpSat:endSat;
-        int val=wheelStage==0?helpLight:endLight;
+        int hue=SETTINGS.wheelStage==0?SETTINGS.helpHue:SETTINGS.endHue;
+        int sat=SETTINGS.wheelStage==0?SETTINGS.helpSat:SETTINGS.endSat;
+        int val=SETTINGS.wheelStage==0?SETTINGS.helpLight:SETTINGS.endLight;
         // HSV value is linear in RGB at a fixed hue/saturation. A vertical
         // gradient is visually continuous and avoids ~1,000 GUI rectangles
         // per frame (reduced to roughly size/5 vertical strips).
@@ -2919,7 +2403,7 @@ public final class TerrainMorphScreen extends Screen {
             context.fill(x,track,x+w,track+4,BORDER);
             context.fill(x,track,x+(int)Math.round(w*parts[i]/255d),track+4,ACCENT);
         }
-        int[] values={helpColorWeight,helpVariation};
+        int[] values={SETTINGS.helpColorWeight,SETTINGS.helpVariation};
         String[] controls={"Приоритет цвета", "Пестрота текстуры"};
         for(int i=0;i<2;i++){
             int yy=HsvPanelLayout.textureY(rgbY(),i);
@@ -2947,8 +2431,8 @@ public final class TerrainMorphScreen extends Screen {
         long revision = TexturePaletteAnalyzer.revision();
         if (cachedRecommendedMatches != helpMatches
                 || cachedRecommendedColumns != columns || cachedRecommendedRows != rows
-                || cachedRecommendedPatchSize != previewPatchSize || cachedRecommendedSeed != natureSeed
-                || cachedRecommendedRevision != revision || !cachedRecommendedTerrain.equals(previewTerrain)) {
+                || cachedRecommendedPatchSize != SETTINGS.previewPatchSize || cachedRecommendedSeed != SETTINGS.natureSeed
+                || cachedRecommendedRevision != revision || !cachedRecommendedTerrain.equals(SETTINGS.previewTerrain)) {
             int count = helpMatches.size();
             List<Integer> shares = new ArrayList<>(count);
             int[] palette = new int[count];
@@ -2958,7 +2442,7 @@ public final class TerrainMorphScreen extends Screen {
             }
             ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
                     ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                            shares, Math.max(4, previewPatchSize), natureSeed + 31, previewTerrain);
+                            shares, Math.max(4, SETTINGS.previewPatchSize), SETTINGS.natureSeed + 31, SETTINGS.previewTerrain);
             int[] colors = new int[columns * rows];
             for (int row = 0; row < rows; row++) for (int col = 0; col < columns; col++) {
                 int index = distribution.pick(col, row);
@@ -2969,10 +2453,10 @@ public final class TerrainMorphScreen extends Screen {
             cachedRecommendedMatches = helpMatches;
             cachedRecommendedColumns = columns;
             cachedRecommendedRows = rows;
-            cachedRecommendedPatchSize = previewPatchSize;
-            cachedRecommendedSeed = natureSeed;
+            cachedRecommendedPatchSize = SETTINGS.previewPatchSize;
+            cachedRecommendedSeed = SETTINGS.natureSeed;
             cachedRecommendedRevision = revision;
-            cachedRecommendedTerrain = previewTerrain;
+            cachedRecommendedTerrain = SETTINGS.previewTerrain;
         }
         return cachedRecommendedColors;
     }
@@ -3014,8 +2498,8 @@ public final class TerrainMorphScreen extends Screen {
     private void drawGradientTransitionPreview(DrawContext context,int x,int y,int width,int barHeight) {
         if(width<=0 || barHeight<=0)return;
         context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
-        if(gradientStops.isEmpty() || gradientWeights.size()!=gradientStops.size())return;
-        var raster=gradientRaster.transition(gradientStops,gradientWeights,gradientSoftness,
+        if(SETTINGS.gradientStops.isEmpty() || SETTINGS.gradientWeights.size()!=SETTINGS.gradientStops.size())return;
+        var raster=gradientRaster.transition(SETTINGS.gradientStops,SETTINGS.gradientWeights,SETTINGS.gradientSoftness,
                 TexturePaletteAnalyzer.revision(),width,barHeight,this::actualColor);
         for(var run:raster.runs()){
             int left=x+run.from()*width/raster.columns(),right=x+run.to()*width/raster.columns();
@@ -3077,7 +2561,7 @@ public final class TerrainMorphScreen extends Screen {
 
     private void drawEnvironmentDialog(DrawContext context) {
         NatureEnvironmentDialog.draw(context, textRenderer, width, height,
-                natureEnvironment, natureGeology, WHITE, ACCENT, MUTED);
+                SETTINGS.natureEnvironment, SETTINGS.natureGeology, WHITE, ACCENT, MUTED);
     }
     private boolean clickEnvironmentDialog(Click click) {
         NatureEnvironmentDialog.Selection selection = NatureEnvironmentDialog.select(
@@ -3087,16 +2571,16 @@ public final class TerrainMorphScreen extends Screen {
             case GEOLOGY -> {
                 int index=0;
                 for(int j=0;j<GeologyProfile.MODES.length;j++)
-                    if(GeologyProfile.MODES[j].equals(natureGeology)){index=j;break;}
-                natureGeology=GeologyProfile.MODES[(index+1)%GeologyProfile.MODES.length];
-                send("terrainfx nature geology " + natureGeology);
-                send("terrainfx nature grass-mode " + natureGrassMode);
+                    if(GeologyProfile.MODES[j].equals(SETTINGS.natureGeology)){index=j;break;}
+                SETTINGS.natureGeology=GeologyProfile.MODES[(index+1)%GeologyProfile.MODES.length];
+                SETTINGS.send("terrainfx nature geology " + SETTINGS.natureGeology);
+                SETTINGS.send("terrainfx nature grass-mode " + SETTINGS.natureGrassMode);
             }
             case ENVIRONMENT -> {
-                natureEnvironment=selection.environment();
-                send("terrainfx nature environment " + natureEnvironment);
-                send("terrainfx nature geology " + natureGeology);
-                send("terrainfx nature grass-mode " + natureGrassMode);
+                SETTINGS.natureEnvironment=selection.environment();
+                SETTINGS.send("terrainfx nature environment " + SETTINGS.natureEnvironment);
+                SETTINGS.send("terrainfx nature geology " + SETTINGS.natureGeology);
+                SETTINGS.send("terrainfx nature grass-mode " + SETTINGS.natureGrassMode);
                 natureEnvironmentOpen=false;
                 refresh();
             }
@@ -3120,20 +2604,20 @@ public final class TerrainMorphScreen extends Screen {
                 applyCorrectionSetting(column*8+row);
             } else if(manualPage==2 && click.y()>=my+88 && click.y()<my+124
                     && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                gradientLimit = ru.gravityforest.terrainmorph.core.GradientLimit.next(gradientLimit);
-                send("terrainfx gradient limit " + gradientLimit);
+                SETTINGS.gradientLimit = ru.gravityforest.terrainmorph.core.GradientLimit.next(SETTINGS.gradientLimit);
+                SETTINGS.send("terrainfx gradient limit " + SETTINGS.gradientLimit);
                 savePreferences();
                 refreshLayout();
             } else if(manualPage==4 && click.y()>=my+82 && click.y()<my+112
                     && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                affectOtherBlocks=!affectOtherBlocks;
-                send("terrainfx affect-other-blocks " + (affectOtherBlocks ? 1 : 0));
+                SETTINGS.affectOtherBlocks=!SETTINGS.affectOtherBlocks;
+                SETTINGS.send("terrainfx affect-other-blocks " + (SETTINGS.affectOtherBlocks ? 1 : 0));
                 savePreferences();
                 refreshLayout();
             } else if(manualPage==4 && click.y()>=my+194 && click.y()<my+225
                     && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                fastChunkWrites=!fastChunkWrites;
-                send("terrainfx fast-chunk-writes " + (fastChunkWrites ? 1 : 0));
+                SETTINGS.fastChunkWrites=!SETTINGS.fastChunkWrites;
+                SETTINGS.send("terrainfx fast-chunk-writes " + (SETTINGS.fastChunkWrites ? 1 : 0));
                 savePreferences();
                 refreshLayout();
             } else if(manualPage==0 && click.y()>=my+72 && click.y()<my+72+6*27
@@ -3161,9 +2645,9 @@ public final class TerrainMorphScreen extends Screen {
             }
             return true;
         }
-        if(maskDialog!=null)return clickMaskDialog(click);
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && "masks".equals(rightPanel)
-                && heightMaskEnabled && !manualOpen && optionMenuKind==null) {
+        if(picker.mode!=null)return clickMaskDialog(click);
+        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && "masks".equals(SETTINGS.rightPanel)
+                && SETTINGS.heightMaskEnabled && !manualOpen && optionMenuKind==null) {
             if(click.x()>=rx()+7 && click.x()<=rx()+pw()-7) {
                 if(click.y()>=MaskPageLayout.LOWER_SLIDER_HIT_TOP
                         && click.y()<=MaskPageLayout.LOWER_SLIDER_HIT_BOTTOM)heightMaskDrag=0;
@@ -3195,7 +2679,7 @@ public final class TerrainMorphScreen extends Screen {
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && !anyModalOpen()
                 && gradientInlineBarHit(click.x(),click.y()))return true;
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if(ToolMaterialPolicy.hasExplicitBlockPicker(tool)
+            if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)
                     && click.x()>=recentTrackX() && click.x()<=recentTrackX()+recentTrackW()
                     && click.y()>=recentTrackY()-1 && click.y()<=recentTrackY()+6
                     && maxRecentOffset()>0) {
@@ -3223,7 +2707,7 @@ public final class TerrainMorphScreen extends Screen {
             }
             return true;
         }
-        if(rightPanel.equals("help") && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if(SETTINGS.rightPanel.equals("help") && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             int control=-1;
             double xx=click.x(),yy=click.y();
             if(xx>=hsvX()&&xx<=hsvX()+hsvSize()&&yy>=hsvY()&&yy<=hsvY()+hsvSize())control=4;
@@ -3238,7 +2722,7 @@ public final class TerrainMorphScreen extends Screen {
         }
         if(isWorld(click.x(),click.y())) {lastWorldX=click.x();lastWorldY=click.y();}
         if (click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if (gradientEditorOpen && !paletteSettingsOpen) {
+            if (gradientEditorOpen && !SETTINGS.paletteSettingsOpen) {
                 List<Integer> visible=visibleStops();
                 for(int row=0;row<visibleStopRows();row++) {
                     if(stopScroll+row>=visible.size())break;
@@ -3249,7 +2733,7 @@ public final class TerrainMorphScreen extends Screen {
                     }
                     if(controlDown() && click.x()>=gradientPopupX()+26 && click.x()<gradientPopupX()+gradientPopupWidth()-32
                             && click.y()>=sy && click.y()<sy+23) {
-                        String id=gradientStops.get(index);
+                        String id=SETTINGS.gradientStops.get(index);
                         if(!multiSelectedStops.add(id))multiSelectedStops.remove(id);
                         return true;
                     }
@@ -3262,7 +2746,7 @@ public final class TerrainMorphScreen extends Screen {
                 return true;
             }
             List<Integer> visible=visibleStops();
-            for(int row=0;row<(paletteSettingsOpen?0:visibleStopRows());row++) {
+            for(int row=0;row<(SETTINGS.paletteSettingsOpen?0:visibleStopRows());row++) {
                 int at=stopScroll+row;
                 if(at>=visible.size())break;
                 int by=stopListY()+row*STOP_ROW+19;
@@ -3271,7 +2755,7 @@ public final class TerrainMorphScreen extends Screen {
                     changeWeight(weightDrag,click.x());return true;
                 }
             }
-            if (gradientEditorOpen && !paletteSettingsOpen && click.x() >= gradientPopupX()+gradientPopupWidth()-12 && click.x() <= gradientPopupX()+gradientPopupWidth()-2
+            if (gradientEditorOpen && !SETTINGS.paletteSettingsOpen && click.x() >= gradientPopupX()+gradientPopupWidth()-12 && click.x() <= gradientPopupX()+gradientPopupWidth()-2
                     && click.y() >= stopTrackY && click.y() <= stopTrackY+stopTrackH) {
                 stopScrollbarDrag=true;
                 updateStopScroll(click.y());
@@ -3291,7 +2775,7 @@ public final class TerrainMorphScreen extends Screen {
             }
             int i=sliderAt(click.x(),click.y());
             if(i>=0) {sliderDrag=i;updateSlider(i,click.x());return true;}
-            if(isWorld(click.x(),click.y())) {captureCameraCursor(click);return true;}
+            if(isWorld(click.x(),click.y())) {cameraController.capture(client,click);return true;}
         }
         if (gradientEditorOpen) return true;
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT && isWorld(click.x(),click.y())) {
@@ -3308,8 +2792,8 @@ public final class TerrainMorphScreen extends Screen {
 
     @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount) {
         if(natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
-        if(maskDialog!=null) {
-            maskDialogScroll=Math.clamp(maskDialogScroll-(int)Math.signum(verticalAmount),0,maskMaxScroll());
+        if(picker.mode!=null) {
+            picker.scroll=Math.clamp(picker.scroll-(int)Math.signum(verticalAmount),0,maskMaxScroll());
             return true;
         }
         
@@ -3344,7 +2828,7 @@ public final class TerrainMorphScreen extends Screen {
                 maskSelectedScroll=Math.clamp(maskSelectedScroll-amount,0,maskSelectedMaxScroll());
                 refresh();return true;
             }
-            if(rightPanel.equals("help") && mouseX>=rx() && mouseX<rx()+pw()
+            if(SETTINGS.rightPanel.equals("help") && mouseX>=rx() && mouseX<rx()+pw()
                     && mouseY>=helpListTop()-20 && mouseY<=height-10) {
                 helpScroll=Math.clamp(helpScroll-(int)Math.signum(verticalAmount),0,maxHelpScroll());
                 refreshLayout();return true;
@@ -3357,7 +2841,7 @@ public final class TerrainMorphScreen extends Screen {
         }
         if(client==null || client.player==null)return true;
         if(verticalAmount==0)return true;
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,mouseX,mouseY,reach);
+        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,mouseX,mouseY,SETTINGS.reach);
         net.minecraft.util.math.Vec3d direction;
         net.minecraft.util.math.Vec3d cameraEye=EditorFreeCamera.eyePosition();
         if(cameraEye==null)return true;
@@ -3368,7 +2852,7 @@ public final class TerrainMorphScreen extends Screen {
         
         
         double worldDistance=hit==null?0.0:direction.length();
-        double stepSpeed=cameraStep*0.45+Math.min(3.0,worldDistance*0.045);
+        double stepSpeed=SETTINGS.cameraStep*0.45+Math.min(3.0,worldDistance*0.045);
         double speed=Math.min(6.0,Math.abs(verticalAmount)*stepSpeed);
         net.minecraft.util.math.Vec3d velocity=direction.normalize().multiply(Math.signum(verticalAmount)*speed);
         EditorFreeCamera.move(velocity);
@@ -3377,12 +2861,12 @@ public final class TerrainMorphScreen extends Screen {
 
     @Override public void mouseMoved(double x,double y) {
         if(anyModalOpen()) return;
-        if(!cameraDrag && isWorld(x,y)) {lastWorldX=x;lastWorldY=y;}
+        if(!cameraController.dragging() && isWorld(x,y)) {lastWorldX=x;lastWorldY=y;}
         super.mouseMoved(x,y);
     }
     @Override public boolean mouseDragged(Click click,double dx,double dy) {
-        if(maskDialog!=null) {
-            if(maskScrollGrab>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT)dragMaskScroll(click.y());
+        if(picker.mode!=null) {
+            if(picker.grab>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT)dragMaskScroll(click.y());
             return true;
         }
         if(natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
@@ -3418,7 +2902,7 @@ public final class TerrainMorphScreen extends Screen {
         if(sliderDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             updateSlider(sliderDrag,click.x());return true;
         }
-        if(cameraDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) return true;
+        if(cameraController.dragging() && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) return true;
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
             TerrainMorphClient.movePaintCursor(click.x(),click.y());
             return true;
@@ -3426,7 +2910,7 @@ public final class TerrainMorphScreen extends Screen {
         return super.mouseDragged(click,dx,dy);
     }
     @Override public boolean mouseReleased(Click click) {
-        if(maskDialog!=null && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {maskScrollGrab=-1;return true;}
+        if(picker.mode!=null && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {picker.grab=-1;return true;}
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             if(heightMaskDrag>=0) {completeHeightMaskSlider();return true;}
             if(toolScrollbarDrag || settingsScrollbarDrag || recentScrollbarDrag){
@@ -3444,13 +2928,13 @@ public final class TerrainMorphScreen extends Screen {
             if(helpDrag>=0){helpDrag=-1;refresh();return true;}
             if(softnessDrag) {
                 softnessDrag=false;
-                send("terrainfx gradient softness "+gradientSoftness);
+                SETTINGS.send("terrainfx gradient softness "+SETTINGS.gradientSoftness);
                 savePreferences();
             }
-            if(weightDrag>=0) {sendGradientWeights();savePreferences();weightDrag=-1;weightDragInline=false;}
+            if(weightDrag>=0) {SETTINGS.sendGradientWeights();savePreferences();weightDrag=-1;weightDragInline=false;}
             stopScrollbarDrag=false;
             if(sliderDrag>=0) {sendSlider(sliderDrag);savePreferences();}
-            sliderDrag=-1;releaseCameraCursor();
+            sliderDrag=-1;cameraController.release(client);
         }
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) TerrainMorphClient.stopPaint();
         if (anyModalOpen()) return true;
@@ -3466,9 +2950,9 @@ public final class TerrainMorphScreen extends Screen {
         if (client == null) return;
         long handle = client.getWindow().getHandle();
         
-        if (cursorCaptured && (GLFW.glfwGetWindowAttrib(handle, GLFW.GLFW_FOCUSED) != GLFW.GLFW_TRUE
+        if (cameraController.captured() && (GLFW.glfwGetWindowAttrib(handle, GLFW.GLFW_FOCUSED) != GLFW.GLFW_TRUE
                 || GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS)) {
-            releaseCameraCursor();
+            cameraController.release(client);
         }
         if (GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS)
             TerrainMorphClient.stopPaint();
@@ -3482,7 +2966,7 @@ public final class TerrainMorphScreen extends Screen {
         client.options.jumpKey.setPressed(false);client.options.sneakKey.setPressed(false);
     }
     @Override public boolean shouldPause() { return false; }
-    @Override public void removed() { gradientCandidateCache.clear(); blockPickerCatalog.clear(); gradientRaster.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); releaseCameraCursor(); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
+    @Override public void removed() { gradientCandidateCache.clear(); picker.catalog.clear(); gradientRaster.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); cameraController.release(client); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
     private boolean altDown() {
         if(client==null)return false;
         long handle=client.getWindow().getHandle();
@@ -3521,7 +3005,7 @@ public final class TerrainMorphScreen extends Screen {
             if(input.key()==GLFW.GLFW_KEY_ESCAPE){optionMenuKind=null;refreshLayout();}
             return true;
         }
-        if(maskDialog!=null) {
+        if(picker.mode!=null) {
             if(maskSearch!=null && maskSearch.isFocused() && input.key()!=GLFW.GLFW_KEY_ESCAPE)
                 return maskSearch.keyPressed(input);
             if(input.key()==GLFW.GLFW_KEY_ESCAPE)closeMaskDialog();
@@ -3567,21 +3051,21 @@ public final class TerrainMorphScreen extends Screen {
             if(matchesShortcut("help",key)) {manualOpen=true;manualPage=0;return true;}
             if(matchesShortcut("nature",key)) {changeCategory("Природа");return true;}
             if(matchesShortcut("presets",key)) {
-                rememberToolMaterials();category="Кисти";tool="gradient_brush";
-                activateToolMaterials();syncToolMaterials();send("terrainfx studio gradient_brush");
+                SETTINGS.rememberToolMaterials();SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";
+                SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();SETTINGS.send("terrainfx studio gradient_brush");
                 gradientEditorOpen=false;settingsScroll=0;refresh();return true;
             }
             if(matchesShortcut("color",key)) {manualOpen=true;manualPage=6;refreshLayout();return true;}
             if(matchesShortcut("import",key)) {cycleImportMode();refresh();return true;}
-            if(matchesShortcut("preview",key)) {rightPanel="help";refresh();return true;}
+            if(matchesShortcut("preview",key)) {SETTINGS.rightPanel="help";refresh();return true;}
             if(matchesShortcut("worldview",key)) {cycleWorldPreview();return true;}
             if(matchesShortcut("compare",key)) {toggleWorldComparison();return true;}
             if(matchesShortcut("sample",key)) {sampleNearbyPalette();return true;}
             if(matchesShortcut("balance",key)) {equalPaletteWeights();return true;}
             if(matchesShortcut("audit",key)) {manualOpen=true;manualPage=6;refreshLayout();return true;}
             if(matchesShortcut("pattern",key)) {
-                if(category.equals("Природа")) {natureSeed=(natureSeed+1)%10000;
-                    send("terrainfx nature seed "+natureSeed);rememberCurrentNatureProfile();refresh();}
+                if(SETTINGS.category.equals("Природа")) {SETTINGS.natureSeed=(SETTINGS.natureSeed+1)%10000;
+                    SETTINGS.send("terrainfx nature seed "+SETTINGS.natureSeed);SETTINGS.rememberCurrentNatureProfile();refresh();}
                 return true;
             }
         }
@@ -3604,13 +3088,13 @@ public final class TerrainMorphScreen extends Screen {
             
             if(TerrainMorphClient.paintBusy())return true;
             TerrainMorphClient.finishBeforeHistory();
-            send(input.key() == GLFW.GLFW_KEY_Z ? "terrainfx undo" : "terrainfx redo");
+            SETTINGS.send(input.key() == GLFW.GLFW_KEY_Z ? "terrainfx undo" : "terrainfx redo");
             return true;
         }
         
         if (input.key() == GLFW.GLFW_KEY_I && !controlDown()
                 && !textInputActive()) {
-            invertCamera = !invertCamera;
+            SETTINGS.invertCamera = !SETTINGS.invertCamera;
             savePreferences();
             return true;
         }
@@ -3648,11 +3132,11 @@ public final class TerrainMorphScreen extends Screen {
 
     private void drawGradientMaterialRibbon(DrawContext context,int x,int y,int width,int barHeight) {
         if(width<=0 || barHeight<=0)return;
-        if(gradientStops.isEmpty() || gradientStops.size()!=gradientWeights.size()) {
+        if(SETTINGS.gradientStops.isEmpty() || SETTINGS.gradientStops.size()!=SETTINGS.gradientWeights.size()) {
             context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
             return;
         }
-        var raster=gradientRaster.ribbon(gradientStops,gradientWeights,gradientSoftness,
+        var raster=gradientRaster.ribbon(SETTINGS.gradientStops,SETTINGS.gradientWeights,SETTINGS.gradientSoftness,
                 TexturePaletteAnalyzer.revision(),width,this::actualColor);
         for(var run:raster.runs())context.fill(x+run.from()*2,y,x+Math.min(width,run.to()*2),y+barHeight,run.color());
         for(int q=0;q<=4;q++) {
@@ -3666,14 +3150,14 @@ public final class TerrainMorphScreen extends Screen {
         clampGradientListScroll();
         int x=gradientInnerX(),w=gradientInnerWidth(),head=gradientPanelY();
         context.fill(x,head-3,x+w,head-2,BORDER);
-        drawFittedReadableText(context,"ГРАДИЕНТ · "+gradientStops.size(),
+        drawFittedReadableText(context,"ГРАДИЕНТ · "+SETTINGS.gradientStops.size(),
                 x,head,w-22,ACCENT,0.82f);
         // A single left-to-right transition across the complete ordered gradient.
         drawGradientTransitionPreview(context,x,head+36,w,10);
         int top=gradientRowsY(),bottom=gradientRowsBottom();
         if(bottom<=top)return;
         context.fill(x,top-1,x+w,top,BOOK_GOLD);
-        if(!gradientAdvancedOpen && gradientStops.isEmpty()) {
+        if(!gradientAdvancedOpen && SETTINGS.gradientStops.isEmpty()) {
             drawWrappedPanelText(context,"Палитра пуста. Нажми «+ Блок».",
                     x+2,top+7,w-6,Math.min(bottom,top+51),MUTED);
         }
@@ -3685,10 +3169,10 @@ public final class TerrainMorphScreen extends Screen {
             if(y+GRADIENT_INLINE_ROW>bottom)break;
             context.fill(x,y,x+w-4,y+GRADIENT_INLINE_ROW-2,(row&1)==0?PANEL_ALT:PANEL);
             if(gradientAdvancedOpen)continue;
-            String id=gradientStops.get(index);
+            String id=SETTINGS.gradientStops.get(index);
             Identifier blockId=Identifier.tryParse(id);
             if(blockId!=null && Registries.BLOCK.containsId(blockId))context.drawItem(itemIcon(id),x+1,y+2);
-            int percent=index<gradientWeights.size()?gradientWeights.get(index):0;
+            int percent=index<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(index):0;
             int controlsX=GradientPanelLayout.controlsX(x,w);
             // Native 1:1 text: never shrink a wide block name into blurry 0.6x glyphs.
             drawFittedReadableText(context,blockLabel(id),x+20,y+5,
@@ -3715,21 +3199,21 @@ public final class TerrainMorphScreen extends Screen {
         int px=gradientPopupX(),panelW=gradientPopupWidth();
         if (gradientEditorOpen) {
         px=gradientPopupX();panelW=gradientPopupWidth();
-        drawReadableText(context,textRenderer,"ГРАДИЕНТ · "+activeStopCount()+"/"+gradientStops.size(),
+        drawReadableText(context,textRenderer,"ГРАДИЕНТ · "+activeStopCount()+"/"+SETTINGS.gradientStops.size(),
                 px+7,103,ACCENT);
         List<Integer> visible=visibleStops();
         for(int i=0;i<visibleStopRows();i++) {
             int at=stopScroll+i;
             if(at>=visible.size())break;
             int index=visible.get(at);
-            String id=gradientStops.get(index);
+            String id=SETTINGS.gradientStops.get(index);
             Identifier parsed=Identifier.tryParse(id);
             int sy=stopListY()+i*STOP_ROW;
             if(multiSelectedStops.contains(id))context.fill(px+3,sy,px+6,sy+23,ACCENT);
             if(stopReorderFrom==index || stopReorderTo==index)context.fill(px+5,sy+18,px+panelW-15,sy+20,ACCENT);
             if(parsed!=null && Registries.BLOCK.containsId(parsed))
                 context.drawItem(itemIcon(parsed.toString()),px+7,sy+2);
-            int percent=index<gradientWeights.size()?gradientWeights.get(index):0;
+            int percent=index<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(index):0;
             drawReadableText(context, textRenderer,Text.literal(percent+"%"),px+panelW-29,sy+4,
                     gradientEnabled(id)?ACCENT:EditorPalette.WARNING);
             int barLeft=px+25,barRight=px+panelW-72,barY=sy+23;
@@ -3744,20 +3228,20 @@ public final class TerrainMorphScreen extends Screen {
         context.fill(px+panelW-10,thumbTop,px+panelW-5,thumbTop+thumb,EditorPalette.ACCENT);
         int softnessY = gradientSoftnessY();
         drawReadableText(context, textRenderer, "Плавность", px+10, softnessY, WHITE);
-        String value = gradientSoftness+"%";
+        String value = SETTINGS.gradientSoftness+"%";
         drawReadableText(context, textRenderer, value, px+panelW-10-textRenderer.getWidth(value), softnessY, ACCENT);
         int softBarLeft=px+10,softBarRight=px+panelW-10,softBarY=softnessY+13;
         context.fill(softBarLeft,softBarY,softBarRight,softBarY+4,EditorPalette.RAISED);
-        int softKnob=softBarLeft+(int)Math.round(gradientSoftness/100.0*(softBarRight-softBarLeft));
+        int softKnob=softBarLeft+(int)Math.round(SETTINGS.gradientSoftness/100.0*(softBarRight-softBarLeft));
         context.fill(softBarLeft,softBarY,softKnob,softBarY+4,EditorPalette.ACCENT);
         context.fill(softKnob-2,softBarY-2,softKnob+2,softBarY+6,ACCENT);
         int stripeY=gradientPreviewY();
-        if(stripeY+17<height-7 && !gradientStops.isEmpty()) {
+        if(stripeY+17<height-7 && !SETTINGS.gradientStops.isEmpty()) {
             List<String> active = new ArrayList<>();
             List<Integer> weights = new ArrayList<>();
-            for(int i=0;i<gradientStops.size() && i<gradientWeights.size();i++) {
-                if(gradientEnabled(gradientStops.get(i))) {
-                    active.add(gradientStops.get(i));weights.add(gradientWeights.get(i));
+            for(int i=0;i<SETTINGS.gradientStops.size() && i<SETTINGS.gradientWeights.size();i++) {
+                if(gradientEnabled(SETTINGS.gradientStops.get(i))) {
+                    active.add(SETTINGS.gradientStops.get(i));weights.add(SETTINGS.gradientWeights.get(i));
                 }
             }
             if(!active.isEmpty()) {
@@ -3789,7 +3273,7 @@ public final class TerrainMorphScreen extends Screen {
                             stripeY+19+gridRows*9,BOOK_GOLD);
                     ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
                             ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                                    normalized, Math.max(4,previewPatchSize),natureSeed,previewTerrain);
+                                    normalized, Math.max(4,SETTINGS.previewPatchSize),SETTINGS.natureSeed,SETTINGS.previewTerrain);
                     int[] materialColors = new int[active.size()];
                     for (int i = 0; i < active.size(); i++) materialColors[i] =
                             0xFF000000 | actualColor(active.get(i));
@@ -3807,7 +3291,7 @@ public final class TerrainMorphScreen extends Screen {
             }
         }
         }
-        if (optionMenuKind==null && maskDialog==null) {
+        if (optionMenuKind==null && picker.mode==null) {
             for (ButtonWidget button : gradientModalButtons)
                 if (button.visible) button.render(context,mouseX,mouseY,delta);
             if (presetName!=null && presetName.visible) presetName.render(context,mouseX,mouseY,delta);
@@ -3831,15 +3315,7 @@ public final class TerrainMorphScreen extends Screen {
         return false;
     }
 
-    public void updateCameraForWorldFrame() {
-        long frameTime = System.nanoTime();
-        if (client != null) {
-            updateCameraLook();
-            double elapsed = lastFreeCameraFrame == 0 ? 0.0 : Math.clamp((frameTime - lastFreeCameraFrame) * 1.0e-9, 0.0, 0.05);
-            EditorFreeCamera.updateFrame(client, !anyModalOpen() && !textInputActive(), cameraFlySpeed, elapsed, shiftTooltipActive());
-        }
-        lastFreeCameraFrame = frameTime;
-    }
+    public void updateCameraForWorldFrame(){cameraController.updateFrame(client,!anyModalOpen()&&!textInputActive(),SETTINGS.cameraFlySpeed,shiftTooltipActive(),SETTINGS.invertCamera);}
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         EditorRenderMetrics.beginGui();
@@ -3867,17 +3343,17 @@ public final class TerrainMorphScreen extends Screen {
         }
         int lx = toolX();
         
-        boolean hasColorOption = category.equals("Цвет") && (tool.equals("harmony") || tool.equals("temperature") || tool.equals("saturation"));
-        int extra = category.equals("Природа") ? 52 : tool.equals("temperature") ? 62
-                : hasColorOption || isNeighborTool() && !tool.equals("blend_scatter") ? 44 : 25;
-        int bottom = Math.min(height - 4, category.equals("Маски") ? 207 : actionsY() + extra);
+        boolean hasColorOption = SETTINGS.category.equals("Цвет") && (SETTINGS.tool.equals("harmony") || SETTINGS.tool.equals("temperature") || SETTINGS.tool.equals("saturation"));
+        int extra = SETTINGS.category.equals("Природа") ? 52 : SETTINGS.tool.equals("temperature") ? 62
+                : hasColorOption || isNeighborTool() && !SETTINGS.tool.equals("blend_scatter") ? 44 : 25;
+        int bottom = Math.min(height - 4, SETTINGS.category.equals("Маски") ? 207 : actionsY() + extra);
         drawBookFrame(context,listX()-3,5,listW()+4,height-10,false);
         drawBookFrame(context,toolX()-5,5,toolW()+7,height-10,true);
         // Keep the entire section title on one line, even with a wider Cyrillic font.
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",listX()+3,14,Math.max(8,listW()-10));
         context.fill(listX()+3,30,listX()+listW()-8,31,BOOK_GOLD);
         drawReadableText(context,textRenderer,
-                textRenderer.trimToWidth("TerraIDE 0.7.74",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
+                textRenderer.trimToWidth("TerraIDE 0.7.75",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
         int titleWidth=Math.max(28,toolW()-12);
         drawFittedReadableText(context,toolName(),toolX()+4,26,titleWidth,ACCENT,1.0f);
         drawScaledReadableText(context,"ОБЩИЕ",toolX()+4,parameterTop()-16,MUTED,0.82f);
@@ -3976,28 +3452,28 @@ public final class TerrainMorphScreen extends Screen {
         int buttonsBottom=gradientEditorOpen?gradientPreviewY()+19:height-8;
         int panelBottom=height-4;
         drawBookFrame(context,px-3,5,panelW+5,panelBottom-5,true);
-        if (rightPanel.equals("masks")) {
-            String maskSummary="МАСКА: "+(sourceMask.equals(SourceBlockMask.ONLY)?"только":"исключить")+" ("+sourceBlocks.size()+")";
+        if (SETTINGS.rightPanel.equals("masks")) {
+            String maskSummary="МАСКА: "+(SETTINGS.sourceMask.equals(SourceBlockMask.ONLY)?"только":"исключить")+" ("+SETTINGS.sourceBlocks.size()+")";
             drawFittedReadableText(context,maskSummary,px+7,34,panelW-15,ACCENT,1.0f);
         }
         
         px=rx();panelW=pw();
-        if(rightPanel.equals("masks")) {
+        if(SETTINGS.rightPanel.equals("masks")) {
             int textX=px+9;
             int textWidth=Math.max(20,panelW-20);
             drawFittedReadableText(context,"МАСКА ПО БЛОКУ",textX,52,textWidth,ACCENT,0.92f);
-            if(heightMaskEnabled) {
+            if(SETTINGS.heightMaskEnabled) {
                 int sx=px+9,sw=Math.max(20,panelW-18);
-                drawFittedReadableText(context,"Нижняя Y: " + natureMinY,
+                drawFittedReadableText(context,"Нижняя Y: " + SETTINGS.natureMinY,
                         textX,MaskPageLayout.LOWER_LABEL_Y,textWidth,WHITE,0.86f);
                 context.fill(sx,MaskPageLayout.LOWER_SLIDER_Y,sx+sw,MaskPageLayout.LOWER_SLIDER_Y+5,EditorPalette.RAISED);
-                int minX=sx+(int)Math.round(sw*(natureMinY+64)/384.0);
+                int minX=sx+(int)Math.round(sw*(SETTINGS.natureMinY+64)/384.0);
                 context.fill(sx,MaskPageLayout.LOWER_SLIDER_Y,minX,MaskPageLayout.LOWER_SLIDER_Y+5,EditorPalette.ACCENT);
                 context.fill(minX-2,MaskPageLayout.LOWER_SLIDER_Y-4,minX+2,MaskPageLayout.LOWER_SLIDER_Y+10,ACCENT);
-                drawFittedReadableText(context,"Верхняя Y: " + natureMaxY,
+                drawFittedReadableText(context,"Верхняя Y: " + SETTINGS.natureMaxY,
                         textX,MaskPageLayout.UPPER_LABEL_Y,textWidth,WHITE,0.86f);
                 context.fill(sx,MaskPageLayout.UPPER_SLIDER_Y,sx+sw,MaskPageLayout.UPPER_SLIDER_Y+5,EditorPalette.RAISED);
-                int maxX=sx+(int)Math.round(sw*(natureMaxY+64)/384.0);
+                int maxX=sx+(int)Math.round(sw*(SETTINGS.natureMaxY+64)/384.0);
                 context.fill(sx,MaskPageLayout.UPPER_SLIDER_Y,maxX,MaskPageLayout.UPPER_SLIDER_Y+5,EditorPalette.ACCENT);
                 context.fill(maxX-2,MaskPageLayout.UPPER_SLIDER_Y-4,maxX+2,MaskPageLayout.UPPER_SLIDER_Y+10,ACCENT);
             }
@@ -4054,9 +3530,9 @@ public final class TerrainMorphScreen extends Screen {
                 context.fill(maskTrackX,maskThumbY,maskTrackX+3,maskThumbY+maskThumbH,ACCENT);
             }
         }
-        if (rightPanel.equals("help"))drawHelpWheel(context);
-        if (rightPanel.equals("settings")) {
-            if(!gradientStops.isEmpty()) {
+        if (SETTINGS.rightPanel.equals("help"))drawHelpWheel(context);
+        if (SETTINGS.rightPanel.equals("settings")) {
+            if(!SETTINGS.gradientStops.isEmpty()) {
                 PerceptualPalette.Audit quality=auditPalette();
                 drawReadableText(context, textRenderer, "ΔOK max "+String.format(Locale.ROOT,"%.3f",quality.largestJump()),px+8,356,ACCENT);
                 drawFittedReadableText(context,quality.verdict(),px+8,370,panelW-16,MUTED,1.0f);
@@ -4069,7 +3545,7 @@ public final class TerrainMorphScreen extends Screen {
             int noteY=gradientPreviewY()+18;
             if(noteY+11<height-5) drawReadableText(context, textRenderer,brief,px+7,noteY,ACCENT);
         }
-        if (rightPanel.equals("presets")) {
+        if (SETTINGS.rightPanel.equals("presets")) {
             drawWrappedPanelText(context,presetMessage,px+6,335,panelW-13,
                     Math.min(height-8,399),ACCENT);
         }
@@ -4077,13 +3553,13 @@ public final class TerrainMorphScreen extends Screen {
         lockBackgroundWidgets();
         super.render(context,mouseX,mouseY,delta);
         drawCompactLabels(context);
-        if("masks".equals(rightPanel)) {
+        if("masks".equals(SETTINGS.rightPanel)) {
             // The button is clickable as before, but its checkbox has a reserved area.
             int buttonX=rx()+7;
             int checkX=buttonX+11,checkY=MaskPageLayout.HEIGHT_BUTTON_Y+7;
             context.fill(checkX,checkY,checkX+10,checkY+10,BOOK_GOLD);
             context.fill(checkX+1,checkY+1,checkX+9,checkY+9,PANEL);
-            if(heightMaskEnabled) {
+            if(SETTINGS.heightMaskEnabled) {
                 context.fill(checkX+2,checkY+4,checkX+5,checkY+7,EditorPalette.ACCENT);
                 context.fill(checkX+5,checkY+2,checkX+8,checkY+7,EditorPalette.ACCENT);
             }
@@ -4098,19 +3574,19 @@ public final class TerrainMorphScreen extends Screen {
         for(RecentBlockWidget entry:recentBlockWidgets){
             ButtonWidget cell=entry.widget();
             int cx=cell.getX(),cy=cell.getY(),cw=cell.getWidth(),ch=cell.getHeight();
-            context.fill(cx,cy,cx+cw,cy+ch,paintBlock.equals(entry.id())?EditorPalette.ACTIVE:EditorPalette.PANEL);
-            int edge=paintBlock.equals(entry.id())?EditorPalette.ACCENT:BOOK_GOLD;
+            context.fill(cx,cy,cx+cw,cy+ch,SETTINGS.paintBlock.equals(entry.id())?EditorPalette.ACTIVE:EditorPalette.PANEL);
+            int edge=SETTINGS.paintBlock.equals(entry.id())?EditorPalette.ACCENT:BOOK_GOLD;
             context.fill(cx,cy,cx+cw,cy+1,edge);
             context.fill(cx,cy,cx+1,cy+ch,edge);
             context.fill(cx+cw-1,cy,cx+cw,cy+ch,edge);
             context.fill(cx,cy+ch-1,cx+cw,cy+ch,edge);
         }
         
-        Identifier paintKey=Identifier.tryParse(paintBlock);
-        if(ToolMaterialPolicy.hasExplicitBlockPicker(tool) && paintKey!=null && Registries.BLOCK.containsId(paintKey)) {
+        Identifier paintKey=Identifier.tryParse(SETTINGS.paintBlock);
+        if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool) && paintKey!=null && Registries.BLOCK.containsId(paintKey)) {
             context.drawItem(itemIcon(paintKey.toString()),toolX()+7,42);
         }
-        List<String> recentItems=ToolMaterialPolicy.hasExplicitBlockPicker(tool)
+        List<String> recentItems=ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)
                 ? new ArrayList<>(RECENT_BLOCKS) : List.of();
         int recentCellWidth=recentCellWidth();
         int from=Math.min(recentPage,recentItems.size());
@@ -4126,7 +3602,7 @@ public final class TerrainMorphScreen extends Screen {
                 context.getMatrices().popMatrix();
             }
         }
-        if(ToolMaterialPolicy.hasExplicitBlockPicker(tool) && maxRecentOffset()>0){
+        if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool) && maxRecentOffset()>0){
             int trackX=recentTrackX(), trackY=recentTrackY(), trackW=recentTrackW();
             context.fill(trackX,trackY,trackX+trackW,trackY+3,EditorPalette.RAISED);
             int thumb=Math.max(12,(int)Math.round(trackW*(recentVisibleCount()/(double)Math.max(recentVisibleCount(),recentItems.size()))));
@@ -4139,7 +3615,7 @@ public final class TerrainMorphScreen extends Screen {
         drawTabGlyphs(context);
         drawCategoryIcons(context);
 
-        if(rightPanel.equals("help")) {
+        if(SETTINGS.rightPanel.equals("help")) {
             int columns=helpColumns();
             int cellWidth=HsvPanelLayout.cellWidth(pw(),columns);
             for(int slot=0;slot<helpVisibleRows();slot++) {
@@ -4147,12 +3623,12 @@ public final class TerrainMorphScreen extends Screen {
                 if(index>=helpMatches.size())break;
                 String id=helpMatches.get(index).id();
                 int bx=helpCellX(slot),by=helpCellY(slot);
-                boolean added=gradientStops.contains(id);
+                boolean added=SETTINGS.gradientStops.contains(id);
                 if(added)context.fill(bx+1,by+1,bx+3,by+HELP_ROW-3,ACCENT);
                 Identifier parsed=Identifier.tryParse(id);
                 if(parsed!=null && Registries.BLOCK.containsId(parsed))
                     context.drawItem(itemIcon(id),bx+3,by+2);
-                boolean sampled=id.equals(sampledHsvBlockId) && wheelStage==sampledHsvStage
+                boolean sampled=id.equals(sampledHsvBlockId) && SETTINGS.wheelStage==sampledHsvStage
                         && chosenHelpRgb()==sampledHsvRgb;
                 drawFittedReadableText(context,(sampled?"★ ":added?"✓ ":"")+blockLabel(id),
                         bx+21,by+6,Math.max(8,cellWidth-24),(added||sampled)?ACCENT:WHITE,0.83f);
@@ -4169,7 +3645,7 @@ public final class TerrainMorphScreen extends Screen {
             for(int i=0;i<labels.length;i++){
                 int yy=optionMenuY+17+i*rowH;
                 boolean currentMaskChoice="source_mask_mode".equals(optionMenuKind)
-                        && sourceMask.equals(MaskModeOptions.modeForIndex(i));
+                        && SETTINGS.sourceMask.equals(MaskModeOptions.modeForIndex(i));
                 context.fill(optionMenuX,yy,optionMenuX+optionMenuW,yy+rowH-1,
                         currentMaskChoice?EditorPalette.ACTIVE:i%2==0?PANEL_ALT:PANEL);
                 if("source_mask_mode".equals(optionMenuKind)) {
@@ -4182,7 +3658,7 @@ public final class TerrainMorphScreen extends Screen {
             }
         }
         if(mouseX>=toolX()+2 && mouseX<toolX()+toolW()-12 && mouseY>=historyTop()+29
-                && mouseY<historyTop()+30+historyRows()*14 && maskDialog==null && !manualOpen){
+                && mouseY<historyTop()+30+historyRows()*14 && picker.mode==null && !manualOpen){
             int row=(mouseY-(historyTop()+30))/14;
             int idx=OPERATIONS.size()-1-operationScroll-row;
             if(row>=0 && row<historyRows() && idx>=0 && idx<OPERATIONS.size()){
@@ -4200,7 +3676,7 @@ public final class TerrainMorphScreen extends Screen {
                 drawReadableText(context,textRenderer,label,tx+7,ty+7,WHITE);
             }
         }
-        if(maskDialog!=null){
+        if(picker.mode!=null){
             context.fill(0,0,width,height,0x99000000);
             drawMaskDialog(context);
             if(maskSearch!=null)maskSearch.render(context,mouseX,mouseY,delta);
@@ -4245,15 +3721,15 @@ public final class TerrainMorphScreen extends Screen {
     }
     private String[] correctionSettingLabels() {
         return new String[]{
-                "Палитра: "+mode,
-                "Цвет текстур: "+(statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
+                "Палитра: "+SETTINGS.mode,
+                "Цвет текстур: "+(SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
                 "Пересчитать текстуры",
-                "Керамика: "+(showGlazed?"включена":"выключена"),
-                "WASD: "+cameraFlySpeed+" блоков/с",
-                "Колесо: "+cameraStep,
-                "Модель: "+rampSpace.toUpperCase(Locale.ROOT),
-                "Ступеней: "+rampSteps,
-                "Фактура: "+textureBias+"%",
+                "Керамика: "+(SETTINGS.showGlazed?"включена":"выключена"),
+                "WASD: "+SETTINGS.cameraFlySpeed+" блоков/с",
+                "Колесо: "+SETTINGS.cameraStep,
+                "Модель: "+SETTINGS.rampSpace.toUpperCase(Locale.ROOT),
+                "Ступеней: "+SETTINGS.rampSteps,
+                "Фактура: "+SETTINGS.textureBias+"%",
                 "Автопереход: края",
                 "Умный порядок ΔOK",
                 "Равные доли: 100%",
@@ -4264,15 +3740,15 @@ public final class TerrainMorphScreen extends Screen {
     }
     private void applyCorrectionSetting(int index) {
         switch(index) {
-            case 0 -> {mode=switch(mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};send("terrainfx palette mode "+mode);}
-            case 1 -> statistic=statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;
-            case 2 -> {helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),statistic);}
-            case 3 -> showGlazed=!showGlazed;
-            case 4 -> {cameraFlySpeed=cameraFlySpeed>=120?12:Math.min(120,cameraFlySpeed+12);savePreferences();}
-            case 5 -> cameraStep=cameraStep==20?1:Math.min(20,cameraStep+1);
-            case 6 -> rampSpace=rampSpace.equals("oklab")?"oklch":"oklab";
-            case 7 -> rampSteps=switch(rampSteps){case 4->6;case 6->8;case 8->12;default->4;};
-            case 8 -> textureBias=textureBias>=60?0:textureBias+15;
+            case 0 -> {SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);}
+            case 1 -> SETTINGS.statistic=SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;
+            case 2 -> {helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),SETTINGS.statistic);}
+            case 3 -> SETTINGS.showGlazed=!SETTINGS.showGlazed;
+            case 4 -> {SETTINGS.cameraFlySpeed=SETTINGS.cameraFlySpeed>=120?12:Math.min(120,SETTINGS.cameraFlySpeed+12);savePreferences();}
+            case 5 -> SETTINGS.cameraStep=SETTINGS.cameraStep==20?1:Math.min(20,SETTINGS.cameraStep+1);
+            case 6 -> SETTINGS.rampSpace=SETTINGS.rampSpace.equals("oklab")?"oklch":"oklab";
+            case 7 -> SETTINGS.rampSteps=switch(SETTINGS.rampSteps){case 4->6;case 6->8;case 8->12;default->4;};
+            case 8 -> SETTINGS.textureBias=SETTINGS.textureBias>=60?0:SETTINGS.textureBias+15;
             case 9 -> autoPaletteRamp();
             case 10 -> smartSortPalette();
             case 11 -> equalPaletteWeights();
@@ -4290,7 +3766,7 @@ public final class TerrainMorphScreen extends Screen {
         int mx=(width-mw)/2,my=(height-mh)/2;
         context.fill(mx-2,my-2,mx+mw+2,my+mh+2,EditorPalette.BORDER);
         context.fill(mx,my,mx+mw,my+mh,EditorPalette.PANEL);
-        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.74 • Руководство и клавиши"),mx+12,my+13,WHITE);
+        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.75 • Руководство и клавиши"),mx+12,my+13,WHITE);
         drawReadableText(context, textRenderer,Text.literal("×"),mx+mw-22,my+13,WHITE);
         String[] tabs={"Клавиши","Природа","Палитра","Интерфейс","Защита","Инструменты","Коррекция"};
         int tabW=(mw-20)/tabs.length;
@@ -4335,13 +3811,13 @@ public final class TerrainMorphScreen extends Screen {
             int x=mx+17,y=my+88,w=mw-34;
             drawReadableText(context,textRenderer,"Градиент — максимальное число блоков",x,my+73,WHITE);
             context.fill(x,y,x+w,y+36,EditorPalette.RAISED);
-            drawFittedReadableText(context,"Лимит блоков: " + gradientLimit + "   ▾",x+12,y+12,w-24,ACCENT,1.0f);
+            drawFittedReadableText(context,"Лимит блоков: " + SETTINGS.gradientLimit + "   ▾",x+12,y+12,w-24,ACCENT,1.0f);
             context.drawWrappedText(textRenderer,EditorFont.body(
                     "Нажми на лимит для переключения: 24 → 32 → 48 → 64 → 96. " +
                     "Настройка сохраняется и применяется к импорту и добавлению блоков."),
                     x,my+137,w,MUTED,false);
             context.drawWrappedText(textRenderer,EditorFont.body(
-                    "В градиенте сейчас: " + gradientStops.size() + " блоков. " +
+                    "В градиенте сейчас: " + SETTINGS.gradientStops.size() + " блоков. " +
                     "Если уменьшить лимит, существующие материалы останутся, но новые не добавятся " +
                     "до освобождения места. Чем больше блоков, тем сложнее редактировать доли " +
                     "и тем больше команд потребуется для синхронизации."),
@@ -4355,9 +3831,9 @@ public final class TerrainMorphScreen extends Screen {
             context.fill(x + 10, y + 21, x + 23, y + 22, BOOK_GOLD);
             context.fill(x + 10, y + 10, x + 11, y + 21, BOOK_GOLD);
             context.fill(x + 22, y + 10, x + 23, y + 21, BOOK_GOLD);
-            if (affectOtherBlocks) drawReadableText(context,textRenderer,"✓",x+12,y+11,ACCENT);
+            if (SETTINGS.affectOtherBlocks) drawReadableText(context,textRenderer,"✓",x+12,y+11,ACCENT);
             drawFittedReadableText(context,"Влиять на другие блоки",x+32,y+11,w-42,WHITE,1.0f);
-            String explanation = affectOtherBlocks
+            String explanation = SETTINGS.affectOtherBlocks
                     ? "Включено: после замены Minecraft обновляет соседние блоки. Трава, цветы, факелы и другие зависимые блоки могут сломаться, если их новая опора не подходит."
                     : "Выключено: редактор сохраняет соседние блоки без проверки опоры. Трава, цветы, факелы и другие зависимые блоки не должны исчезать из-за самого мазка.";
             context.drawWrappedText(textRenderer,EditorFont.body(explanation),mx+20,my+120,mw-40,WHITE,false);
@@ -4368,7 +3844,7 @@ public final class TerrainMorphScreen extends Screen {
             context.fill(x+10,fastY+21,x+23,fastY+22,BOOK_GOLD);
             context.fill(x+10,fastY+10,x+11,fastY+21,BOOK_GOLD);
             context.fill(x+22,fastY+10,x+23,fastY+21,BOOK_GOLD);
-            if(fastChunkWrites)drawReadableText(context,textRenderer,"✓",x+12,fastY+11,ACCENT);
+            if(SETTINGS.fastChunkWrites)drawReadableText(context,textRenderer,"✓",x+12,fastY+11,ACCENT);
             drawFittedReadableText(context,"Быстрая запись в чанки (эксперимент)",x+32,fastY+11,w-42,WHITE,0.92f);
             context.drawWrappedText(textRenderer,EditorFont.body(
                     "По умолчанию выключена. Работает только у обычной кисти, без обновления соседей, " +
@@ -4496,12 +3972,12 @@ public final class TerrainMorphScreen extends Screen {
                 width, height, rx(), pw(), CHROME_THEME);
     }
     private void drawTabGlyphs(DrawContext context) {
-        EditorChromeRenderer.drawTabGlyphs(context, tabGlyphs, rightPanel,
+        EditorChromeRenderer.drawTabGlyphs(context, tabGlyphs, SETTINGS.rightPanel,
                 CHROME_THEME);
     }
     private void drawToolGlyphs(DrawContext context) {
-        EditorChromeRenderer.drawToolGlyphs(context, toolGlyphs, tool,
-                sourceMask, targetMask, CHROME_THEME);
+        EditorChromeRenderer.drawToolGlyphs(context, toolGlyphs, SETTINGS.tool,
+                SETTINGS.sourceMask, SETTINGS.targetMask, CHROME_THEME);
     }
     private void drawVerticalTools(DrawContext context) {
         EditorChromeRenderer.drawVerticalTools(context, textRenderer, ALL_TOOL_GROUPS,
@@ -4511,7 +3987,7 @@ public final class TerrainMorphScreen extends Screen {
     private void drawCategoryIcons(DrawContext context) { }
     private int toolIndex() {
         Tool[] items=tools();
-        for(int i=0;i<items.length;i++) if(items[i].id.equals(tool)) return i;
+        for(int i=0;i<items.length;i++) if(items[i].id.equals(SETTINGS.tool)) return i;
         return -1;
     }
 }
