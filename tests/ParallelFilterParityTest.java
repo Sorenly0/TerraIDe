@@ -8,14 +8,14 @@ public final class ParallelFilterParityTest {
         System.setProperty("terraide.compute.workers","3");
         check(FilterComputePool.workers()==3,"explicit worker count");
         var arrived=new CountDownLatch(2);
-        var workerNames=ConcurrentHashMap.<String>newKeySet();
+        var workerThreads=ConcurrentHashMap.<Thread>newKeySet();
         FilterComputePool.rows(33,2000,true,(from,to)->{
-            workerNames.add(Thread.currentThread().getName());
+            workerThreads.add(Thread.currentThread());
             arrived.countDown();
             try {check(arrived.await(5,TimeUnit.SECONDS),"workers did not run concurrently");}
             catch(InterruptedException e){throw new RuntimeException(e);}
         });
-        check(workerNames.size()>=2,"must use multiple worker threads");
+        check(workerThreads.size()>=2,"must use multiple worker threads");
         Random random=new Random(767);
         long checks=0;
         for(int round=0;round<160;round++) {
@@ -49,6 +49,6 @@ public final class ParallelFilterParityTest {
             }
             check(Arrays.deepEquals(original,rgb),"input mutated");
         }
-        System.out.println("ParallelFilterParityTest OK: "+checks+" cell comparisons; "+workerNames);
+        System.out.println("ParallelFilterParityTest OK: "+checks+" cell comparisons; "+workerThreads.stream().map(Thread::getName).sorted().toList());
     }
 }

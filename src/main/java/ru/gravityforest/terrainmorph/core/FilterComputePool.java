@@ -3,6 +3,7 @@ package ru.gravityforest.terrainmorph.core;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
 import java.util.concurrent.RecursiveAction;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Pure CPU computation only. Tasks read a frozen primitive grid and write
@@ -20,10 +21,11 @@ public final class FilterComputePool {
     private static final int WORKERS = Math.clamp(
             Integer.getInteger("terraide.compute.workers", Math.max(1, Math.min(4, CPU-2))), 1, 8);
     private static final long MIN_WORK = 24000L;
+    private static final AtomicInteger THREAD_IDS=new AtomicInteger();
     private static final ForkJoinPool POOL = WORKERS == 1 ? null : new ForkJoinPool(WORKERS,
             p -> {
                 ForkJoinWorkerThread worker=ForkJoinPool.defaultForkJoinWorkerThreadFactory.newThread(p);
-                worker.setName("TerraIDE-filter-"+worker.getPoolIndex());
+                worker.setName("TerraIDE-filter-"+THREAD_IDS.incrementAndGet());
                 worker.setDaemon(true);
                 return worker;
             }, null, false);
