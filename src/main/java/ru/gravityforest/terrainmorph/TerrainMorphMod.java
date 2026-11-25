@@ -1848,8 +1848,8 @@ public final class TerrainMorphMod implements ModInitializer {
                         
                         List<String> materials = scratch.naturePalettes.compatible(choice.role(),environment,
                                 sourceId,observation.nearbyRockId(),s.natureGeology);
-                        for (int offset = 0; offset < materials.size(); offset++) {
-                            String candidateId = materials.get((choice.paletteIndex() + offset) % materials.size());
+                        for (int materialOffset = 0; materialOffset < materials.size(); materialOffset++) {
+                            String candidateId = materials.get((choice.paletteIndex() + materialOffset) % materials.size());
                             
                             
                             if (!GeologyProfile.allowedNatureCandidate(candidateId,sourceId,
