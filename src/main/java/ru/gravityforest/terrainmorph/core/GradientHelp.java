@@ -19,20 +19,8 @@ public final class GradientHelp {
      */
     public static List<Match> rankWithPinned(int chosenRgb, double referenceVariation, int colorWeight,
                                              List<Sample> samples, Sample pinned, int maximum) {
-        if (pinned == null) return rank(chosenRgb, referenceVariation, colorWeight, samples, maximum);
-        if (maximum <= 0) return List.of();
-        int cw = Math.clamp(colorWeight, 0, 100);
-        double colorDistance = ColorScience.distance(chosenRgb, pinned.rgb());
-        double textureDistance = Math.abs(referenceVariation - Math.clamp(pinned.textureVariation(), 0, 1));
-        double score = (cw / 100.0) * Math.min(1, colorDistance / 0.45)
-                + (1 - cw / 100.0) * textureDistance;
-        List<Match> results = new ArrayList<>();
-        results.add(new Match(pinned.id(), pinned.rgb(), colorDistance, textureDistance, score));
-        for (Match match : rank(chosenRgb, referenceVariation, colorWeight, samples, maximum)) {
-            if (results.size() >= maximum) break;
-            if (!match.id().equals(pinned.id())) results.add(match);
-        }
-        return List.copyOf(results);
+        if(maximum<=0)return List.of();
+        return new Prepared(samples).rankWithPinned(chosenRgb,referenceVariation,colorWeight,pinned,maximum);
     }
 
     public static int hsl(int hue, int saturation, int lightness) {
@@ -56,25 +44,57 @@ public final class GradientHelp {
     
     public static List<Match> rank(int chosenRgb,double referenceVariation,int colorWeight,
                                    List<Sample> samples,int maximum) {
-        if(maximum<=0 || samples.isEmpty())return List.of();
-        int cw=Math.clamp(colorWeight,0,100);
-        int count=Math.min(maximum,samples.size());
-        // Highest-scoring match at the head; replacing it costs O(log count).
-        // With the eight-card HSV panel, this avoids sorting every eligible block.
-        PriorityQueue<Match> best=new PriorityQueue<>(count,BEST_FIRST.reversed());
-        for(Sample entry:samples) {
-            double cd=ColorScience.distance(chosenRgb,entry.rgb());
-            double td=Math.abs(referenceVariation-Math.clamp(entry.textureVariation(),0,1));
-            double score=(cw/100.0)*Math.min(1,cd/0.45)+(1-cw/100.0)*td;
-            Match candidate=new Match(entry.id(),entry.rgb(),cd,td,score);
-            if(best.size()<count)best.add(candidate);
-            else if(BEST_FIRST.compare(candidate,best.peek())<0) {
-                best.remove();
-                best.add(candidate);
+        if(maximum<=0||samples.isEmpty())return List.of();
+        return new Prepared(samples).rank(chosenRgb,referenceVariation,colorWeight,maximum);
+    }
+
+    /** Immutable palette features; reuse across cursor changes. The top-K heap
+     * allocates Match records only when a candidate actually enters the heap. */
+    public static final class Prepared {
+        private final List<Sample> samples;
+        private final ColorScience.Lab[] labs;
+        private final double[] variation;
+        public Prepared(List<Sample> samples){
+            this.samples=List.copyOf(samples);
+            labs=new ColorScience.Lab[samples.size()];variation=new double[samples.size()];
+            for(int i=0;i<labs.length;i++){
+                Sample sample=this.samples.get(i);
+                labs[i]=ColorScience.toLab(sample.rgb());
+                variation[i]=Math.clamp(sample.textureVariation(),0,1);
             }
         }
-        List<Match> results=new ArrayList<>(best);
-        results.sort(BEST_FIRST);
-        return List.copyOf(results);
+        public List<Match> rank(int rgb,double referenceVariation,int colorWeight,int maximum){
+            if(maximum<=0||samples.isEmpty())return List.of();
+            int count=Math.min(maximum,samples.size()),cw=Math.clamp(colorWeight,0,100);
+            double weight=cw/100.0;
+            var aim=ColorScience.toLab(rgb);
+            PriorityQueue<Match> best=new PriorityQueue<>(count,BEST_FIRST.reversed());
+            for(int i=0;i<labs.length;i++){
+                double cd=ColorScience.distance(aim,labs[i]),td=Math.abs(referenceVariation-variation[i]);
+                double score=weight*Math.min(1,cd/0.45)+(1-weight)*td;
+                Sample sample=samples.get(i);
+                Match worst=best.peek();
+                if(best.size()==count){
+                    int cmp=Double.compare(score,worst.score());
+                    if(cmp>0||(cmp==0&&sample.id().compareTo(worst.id())>=0))continue;
+                    best.remove();
+                }
+                best.add(new Match(sample.id(),sample.rgb(),cd,td,score));
+            }
+            var results=new ArrayList<>(best);results.sort(BEST_FIRST);return List.copyOf(results);
+        }
+        public List<Match> rankWithPinned(int rgb,double referenceVariation,int colorWeight,Sample pinned,int maximum){
+            if(pinned==null)return rank(rgb,referenceVariation,colorWeight,maximum);
+            if(maximum<=0)return List.of();
+            double weight=Math.clamp(colorWeight,0,100)/100.0;
+            double cd=ColorScience.distance(rgb,pinned.rgb()),td=Math.abs(referenceVariation-Math.clamp(pinned.textureVariation(),0,1));
+            var result=new ArrayList<Match>();
+            result.add(new Match(pinned.id(),pinned.rgb(),cd,td,weight*Math.min(1,cd/0.45)+(1-weight)*td));
+            for(Match match:rank(rgb,referenceVariation,colorWeight,maximum)){
+                if(result.size()>=maximum)break;
+                if(!match.id().equals(pinned.id()))result.add(match);
+            }
+            return List.copyOf(result);
+        }
     }
 }

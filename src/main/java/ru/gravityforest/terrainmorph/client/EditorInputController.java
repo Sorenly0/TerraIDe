@@ -280,43 +280,45 @@ final class EditorInputController {
         
         if(host.gradientEditorOpen){
             if(host.insideGradientPopup(mouseX,mouseY)){
-                host.stopScroll=Math.clamp(host.stopScroll-(int)Math.signum(verticalAmount),0,host.maxStopScroll());
-                host.refreshLayout();
+                int next=Math.clamp(host.stopScroll-(int)Math.signum(verticalAmount),0,host.maxStopScroll());
+                if(next!=host.stopScroll){host.stopScroll=next;host.refreshLayout();}
             }
             return true;
         }
         if(!host.isWorld(mouseX,mouseY)) {
             int amount=(int)Math.signum(verticalAmount);
             if(mouseX>=host.listX() && mouseX<host.toolX()-4){
-                host.toolListScroll=Math.clamp(host.toolListScroll-amount*52,0,host.maxToolScroll());host.refreshLayout();return true;
+                int next=Math.clamp(host.toolListScroll-amount*52,0,host.maxToolScroll());
+                if(next!=host.toolListScroll){host.toolListScroll=next;host.refreshLayout();}return true;
             }
             if(mouseX>=host.toolX()-4 && mouseX<host.toolX()+host.toolW()+2){
                 if(host.overGradientList(mouseX,mouseY) && verticalAmount!=0){
-                    host.gradientListScroll=Math.clamp(host.gradientListScroll-amount,0,host.maxGradientListScroll());
-                    host.refreshLayout();return true;
+                    int next=Math.clamp(host.gradientListScroll-amount,0,host.maxGradientListScroll());
+                if(next!=host.gradientListScroll){host.gradientListScroll=next;host.refreshLayout();}return true;
                 }
                 if(mouseY>=host.historyTop()){
                     host.operationScroll=Math.clamp(host.operationScroll-amount,0,Math.max(0,TerrainMorphScreen.OPERATIONS.size()-host.historyRows()));
                     return true;
                 }
                 if(mouseY>=host.toolSectionTop() && mouseY<host.toolSectionBottom()){
-                    host.settingsScroll=Math.clamp(host.settingsScroll-amount*30,0,host.maxSettingsScroll());host.refreshLayout();
+                    int next=Math.clamp(host.settingsScroll-amount*30,0,host.maxSettingsScroll());
+                if(next!=host.settingsScroll){host.settingsScroll=next;host.refreshLayout();}
                 }
                 
                 return true;
             }
             if(host.insideMaskSelectedList(mouseX,mouseY)) {
                 host.maskSelectedScroll=Math.clamp(host.maskSelectedScroll-amount,0,host.maskSelectedMaxScroll());
-                host.refresh();return true;
+                return true;
             }
             if(TerrainMorphScreen.SETTINGS.rightPanel.equals("help") && mouseX>=host.rx() && mouseX<host.rx()+host.pw()
                     && mouseY>=host.helpListTop()-20 && mouseY<=host.height-10) {
-                host.helpScroll=Math.clamp(host.helpScroll-(int)Math.signum(verticalAmount),0,host.maxHelpScroll());
-                host.refreshLayout();return true;
+                int next=Math.clamp(host.helpScroll-(int)Math.signum(verticalAmount),0,host.maxHelpScroll());
+                if(next!=host.helpScroll){host.helpScroll=next;host.refreshLayout();}return true;
             }
             if(host.gradientEditorOpen && host.insideGradientPopup(mouseX,mouseY)){
-                host.stopScroll=Math.clamp(host.stopScroll-(int)Math.signum(verticalAmount),0,host.maxStopScroll());
-                host.refreshLayout();return true;
+                int next=Math.clamp(host.stopScroll-(int)Math.signum(verticalAmount),0,host.maxStopScroll());
+                if(next!=host.stopScroll){host.stopScroll=next;host.refreshLayout();}return true;
             }
             return host.baseMouseScrolled(mouseX,mouseY,horizontalAmount,verticalAmount);
         }

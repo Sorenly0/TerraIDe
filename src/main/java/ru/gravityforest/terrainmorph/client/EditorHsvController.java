@@ -68,6 +68,26 @@ import ru.gravityforest.terrainmorph.client.TerrainMorphScreen.ToolListWidget;
 /** Handles color picker input and material recommendations. */
 final class EditorHsvController {
     private final TerrainMorphScreen host;
+    private record MatchKey(GradientCandidateCache.Key filter,int rgb,int variation,int weight,
+                            String pinnedId,int pinnedRgb,int pinnedStage,int stage,int limit) {}
+    private MatchKey lastKey;
+    private Object lastWorld;
+    private List<GradientHelp.Sample> preparedSource;
+    private GradientHelp.Prepared prepared;
+    void invalidate(){lastKey=null;lastWorld=null;preparedSource=null;prepared=null;}
+    private GradientCandidateCache.Key candidateKey(){
+        var s=TerrainMorphScreen.SETTINGS;
+        return new GradientCandidateCache.Key(s.helpSearch,s.sourceMask,s.sourceBlocks,s.showGlazed,TexturePaletteAnalyzer.revision());
+    }
+    void refreshMatches(){
+        var s=TerrainMorphScreen.SETTINGS;
+        var key=new MatchKey(candidateKey(),chosenHelpRgb(),s.helpVariation,s.helpColorWeight,
+                host.sampledHsvBlockId,host.sampledHsvRgb,host.sampledHsvStage,s.wheelStage,TerrainMorphScreen.HELP_RECOMMENDATIONS);
+        Object world=MinecraftClient.getInstance().world;
+        if(key.equals(lastKey)&&world==lastWorld)return;
+        host.helpMatches=matchesFor(key.rgb(),key.limit());
+        lastKey=key;lastWorld=world;
+    }
     EditorHsvController(TerrainMorphScreen host){this.host=host;}
     boolean sampleHsvAt(double x,double y) {
         if(host.mc()==null || host.mc().world==null) {
@@ -131,8 +151,7 @@ final class EditorHsvController {
 
     java.util.List<GradientHelp.Match> matchesFor(int rgb, int limit) {
         MinecraftClient current=MinecraftClient.getInstance();
-        GradientCandidateCache.Key candidateKey = new GradientCandidateCache.Key(
-                TerrainMorphScreen.SETTINGS.helpSearch, TerrainMorphScreen.SETTINGS.sourceMask, TerrainMorphScreen.SETTINGS.sourceBlocks, TerrainMorphScreen.SETTINGS.showGlazed, TexturePaletteAnalyzer.revision());
+        GradientCandidateCache.Key candidateKey = candidateKey();
         java.util.List<GradientHelp.Sample> candidates=host.gradientCandidateCache.resolve(
                 candidateKey,current.world,()->eligibleGradientSamples(current));
         GradientHelp.Sample sampled=null;
@@ -142,8 +161,9 @@ final class EditorHsvController {
             sampled=new GradientHelp.Sample(host.sampledHsvBlockId,host.sampledHsvRgb,
                     TexturePaletteAnalyzer.variation(host.sampledHsvBlockId));
         }
-        return GradientHelp.rankWithPinned(rgb,TerrainMorphScreen.SETTINGS.helpVariation/100.0,TerrainMorphScreen.SETTINGS.helpColorWeight,
-                candidates,sampled,limit);
+        if(preparedSource!=candidates){prepared=new GradientHelp.Prepared(candidates);preparedSource=candidates;}
+        return prepared.rankWithPinned(rgb,TerrainMorphScreen.SETTINGS.helpVariation/100.0,
+                TerrainMorphScreen.SETTINGS.helpColorWeight,sampled,limit);
     }
 
     void changeHelp(int which,int value) {

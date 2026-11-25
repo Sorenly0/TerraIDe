@@ -280,21 +280,16 @@ final class EditorGradientController {
 
     void sortGradient() {
         if(TerrainMorphScreen.SETTINGS.gradientStops.size()<2)return;rememberPalette();
-        MinecraftClient client = MinecraftClient.getInstance();
-        List<String> oldStops=new ArrayList<>(TerrainMorphScreen.SETTINGS.gradientStops);
-        List<Integer> oldWeights=new ArrayList<>(TerrainMorphScreen.SETTINGS.gradientWeights);
-        TerrainMorphScreen.SETTINGS.gradientStops.sort(Comparator.comparingDouble(id -> {
-            Integer c = TexturePaletteAnalyzer.color(id);
-            if (c == null) {
-                Identifier parsed = Identifier.tryParse(id);
-                if (parsed != null && Registries.BLOCK.containsId(parsed) && client.world != null)
-                    c = Registries.BLOCK.get(parsed).getDefaultState().getMapColor(client.world,
-                            BlockPos.ORIGIN).color & 0xFFFFFF;
-            }
-            return -ColorScience.toLab(c == null ? 0x808080 : c).l();
-        }));
-        TerrainMorphScreen.SETTINGS.gradientWeights.clear();
-        for(String id:TerrainMorphScreen.SETTINGS.gradientStops) TerrainMorphScreen.SETTINGS.gradientWeights.add(oldWeights.get(oldStops.indexOf(id)));
+        var settings=TerrainMorphScreen.SETTINGS;
+        record Stop(String id,int weight,double order){}
+        var ordered=new ArrayList<Stop>(settings.gradientStops.size());
+        for(int i=0;i<settings.gradientStops.size();i++){
+            String id=settings.gradientStops.get(i);
+            ordered.add(new Stop(id,settings.gradientWeights.get(i),-ColorScience.toLab(actualColor(id)).l()));
+        }
+        ordered.sort(Comparator.comparingDouble(Stop::order));
+        settings.gradientStops.clear();settings.gradientWeights.clear();
+        for(Stop stop:ordered){settings.gradientStops.add(stop.id());settings.gradientWeights.add(stop.weight());}
         updateGradient();
     }
 

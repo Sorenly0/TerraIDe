@@ -164,7 +164,8 @@ public final class TerrainMorphScreen extends Screen {
     record HelpTip(int x,int y,int w,int h,String description) { }
     final GradientCandidateCache gradientCandidateCache = new GradientCandidateCache();
     java.util.List<GradientHelp.Match> helpMatches=java.util.List.of();
-    String helpMatchesCacheKey="";
+    void invalidateHelpMatches(){hsvController.invalidate();}
+    void refreshHelpMatches(){hsvController.refreshMatches();}
     // Exact eligible source captured by the HSV eyedropper. It stays pinned only
     // while the same color endpoint is active and its sampled RGB is unchanged.
     String sampledHsvBlockId="";
@@ -220,7 +221,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.75")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.76")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
         return SETTINGS.tool;
@@ -514,7 +515,8 @@ public final class TerrainMorphScreen extends Screen {
         int track=settingsScrollbarHeight(),visible=Math.max(1,toolSectionBottom()-toolSectionTop());
         int thumb=Math.max(12,Math.min(track,(int)Math.round(track*visible/(double)(visible+max))));
         double factor=Math.clamp((mouseY-settingsScrollbarTop()-thumb/2.0)/Math.max(1.0,track-thumb),0.0,1.0);
-        settingsScroll=(int)Math.round(max*factor);refreshLayout();
+        int next=(int)Math.round(max*factor);
+        if(next!=settingsScroll){settingsScroll=next;refreshLayout();}
     }
     void updateToolListScroll(double mouseY) {
         int max=maxToolScroll();
@@ -522,7 +524,8 @@ public final class TerrainMorphScreen extends Screen {
         int track=listScrollbarHeight(),visible=Math.max(1,height-44);
         int thumb=Math.max(12,Math.min(track,(int)Math.round(track*visible/(double)(visible+max))));
         double factor=Math.clamp((mouseY-listScrollbarTop()-thumb/2.0)/Math.max(1.0,track-thumb),0.0,1.0);
-        toolListScroll=(int)Math.round(max*factor);refreshLayout();
+        int next=(int)Math.round(max*factor);
+        if(next!=toolListScroll){toolListScroll=next;refreshLayout();}
     }
     int recentVisibleCount() {return 4;}
     int recentRowX() {return toolX()+4;}
@@ -539,7 +542,8 @@ public final class TerrainMorphScreen extends Screen {
         int max=maxRecentOffset();
         if(max==0){recentPage=0;return;}
         double factor=Math.clamp((mouseX-recentTrackX())/Math.max(1.0,recentTrackW()),0.0,1.0);
-        recentPage=(int)Math.round(max*factor);refreshLayout();
+        int next=(int)Math.round(max*factor);
+        if(next!=recentPage){recentPage=next;refreshLayout();}
     }
     void openOptionMenu(String kind,int x,int y,int w){
         String[] choices=OptionMenuChoices.optionMenuLabels(kind);
@@ -1120,7 +1124,7 @@ public final class TerrainMorphScreen extends Screen {
         switch(index) {
             case 0 -> {SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);}
             case 1 -> SETTINGS.statistic=SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;
-            case 2 -> {helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),SETTINGS.statistic);}
+            case 2 -> {invalidateHelpMatches();TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),SETTINGS.statistic);}
             case 3 -> SETTINGS.showGlazed=!SETTINGS.showGlazed;
             case 4 -> {SETTINGS.cameraFlySpeed=SETTINGS.cameraFlySpeed>=120?12:Math.min(120,SETTINGS.cameraFlySpeed+12);savePreferences();}
             case 5 -> SETTINGS.cameraStep=SETTINGS.cameraStep==20?1:Math.min(20,SETTINGS.cameraStep+1);

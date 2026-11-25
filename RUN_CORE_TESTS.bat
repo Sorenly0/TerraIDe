@@ -393,4 +393,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\client\Prefere
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" ru.gravityforest.terrainmorph.client.PreferenceFileTest
 if errorlevel 1 exit /b 1
+rem Prepared HSV ranking and pixel runs
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PixelRuns.java" "tests\PreparedHsvAndRunsTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" PreparedHsvAndRunsTest
+if errorlevel 1 exit /b 1
 exit /b 0

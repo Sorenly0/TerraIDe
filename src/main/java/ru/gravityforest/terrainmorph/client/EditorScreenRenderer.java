@@ -68,6 +68,7 @@ import ru.gravityforest.terrainmorph.client.TerrainMorphScreen.ToolListWidget;
 /** Draws editor panels and overlays in the original ordered layers. */
 final class EditorScreenRenderer {
     private final TerrainMorphScreen host;
+    private final PixelRuns hsvRuns=new PixelRuns(),patchRuns=new PixelRuns();
     EditorScreenRenderer(TerrainMorphScreen host){this.host=host;}
     void render(DrawContext context, int mouseX, int mouseY, float delta) {
         EditorRenderMetrics.beginGui();
@@ -105,7 +106,7 @@ final class EditorScreenRenderer {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",host.listX()+3,14,Math.max(8,host.listW()-10));
         context.fill(host.listX()+3,30,host.listX()+host.listW()-8,31,TerrainMorphScreen.BOOK_GOLD);
         host.drawReadableText(context,host.font(),
-                host.font().trimToWidth("TerraIDE 0.7.75",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
+                host.font().trimToWidth("TerraIDE 0.7.76",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
         int titleWidth=Math.max(28,host.toolW()-12);
         host.drawFittedReadableText(context,TerrainMorphScreen.toolName(),host.toolX()+4,26,titleWidth,TerrainMorphScreen.ACCENT,1.0f);
         host.drawScaledReadableText(context,"ОБЩИЕ",host.toolX()+4,host.parameterTop()-16,TerrainMorphScreen.MUTED,0.82f);
@@ -510,10 +511,10 @@ final class EditorScreenRenderer {
             int cols=Math.max(8,w/10),rows=13;
             int cellW=Math.max(1,w/cols),cellH=10;
             int[] colors=host.patchColors(cols,rows);
-            for(int row=0;row<rows;row++)for(int col=0;col<cols;col++) {
-                int left=x+col*cellW,top=y+4+row*cellH;
-                int right=col==cols-1?x+w:x+(col+1)*cellW;
-                context.fill(left,top,right,top+cellH,colors[row*cols+col]);
+            for(var run:patchRuns.resolve(colors,cols,rows)){
+                int left=x+run.from()*cellW,top=y+4+run.row()*cellH;
+                int right=run.to()==cols?x+w:x+run.to()*cellW;
+                context.fill(left,top,right,top+cellH,run.color());
             }
         }
         
@@ -585,23 +586,23 @@ final class EditorScreenRenderer {
         int selection=x+(int)Math.round(size*hue/360d);
         context.fill(selection-1,host.hueY()-2,selection+2,host.hueY()+11,TerrainMorphScreen.WHITE);
         // Compact RGB and texture sliders; the palette preview now sits next to HSV.
-        int[] parts={(host.chosenHelpRgb()>>16)&255,(host.chosenHelpRgb()>>8)&255,host.chosenHelpRgb()&255};
-        String[] labels={"R", "G", "B"};
+        int rgb=host.chosenHelpRgb();
         for(int i=0;i<3;i++){
+            int part=(rgb>>((2-i)*8))&255;
             int yy=HsvPanelLayout.rgbY(host.rgbY(),i);
-            host.drawReadableText(context,host.font(),labels[i]+": "+parts[i],x,yy,TerrainMorphScreen.WHITE);
+            host.drawReadableText(context,host.font(),"RGB".charAt(i)+": "+part,x,yy,TerrainMorphScreen.WHITE);
             int track=yy+13,w=host.pw()-22;
             context.fill(x,track,x+w,track+4,TerrainMorphScreen.BORDER);
-            context.fill(x,track,x+(int)Math.round(w*parts[i]/255d),track+4,TerrainMorphScreen.ACCENT);
+            context.fill(x,track,x+(int)Math.round(w*part),track+4,TerrainMorphScreen.ACCENT);
         }
-        int[] values={TerrainMorphScreen.SETTINGS.helpColorWeight,TerrainMorphScreen.SETTINGS.helpVariation};
-        String[] controls={"Приоритет цвета", "Пестрота текстуры"};
         for(int i=0;i<2;i++){
+            int value=i==0?TerrainMorphScreen.SETTINGS.helpColorWeight:TerrainMorphScreen.SETTINGS.helpVariation;
+            String control=i==0?"Приоритет цвета":"Пестрота текстуры";
             int yy=HsvPanelLayout.textureY(host.rgbY(),i);
-            host.drawFittedReadableText(context,controls[i]+" · "+values[i]+"%",
+            host.drawFittedReadableText(context,control+" · "+value+"%",
                     x,yy,Math.max(28,host.pw()-22),TerrainMorphScreen.WHITE,1.0f);
             context.fill(x,yy+13,x+host.pw()-22,yy+17,TerrainMorphScreen.BORDER);
-            context.fill(x,yy+13,x+(int)Math.round((host.pw()-22)*values[i]/100d),yy+17,TerrainMorphScreen.ACCENT);
+            context.fill(x,yy+13,x+(int)Math.round((host.pw()-22)*value),yy+17,TerrainMorphScreen.ACCENT);
         }
         drawHsvPalettePreview(context);
         host.drawFittedReadableText(context,"БЛОКИ · "+host.helpMatches.size(),
@@ -638,12 +639,10 @@ final class EditorScreenRenderer {
         int columns = Math.max(6, w / pixel);
         int rows = Math.max(6, previewHeight / pixel);
         int[] colors = host.recommendedPreviewColors(columns, rows);
-        for(int row=0; row<rows; row++) for(int col=0; col<columns; col++) {
-            int left = x + col * w / columns;
-            int right = x + (col + 1) * w / columns;
-            int top = previewY + row * previewHeight / rows;
-            int bottom = previewY + (row + 1) * previewHeight / rows;
-            context.fill(left, top, right, bottom, colors[row * columns + col]);
+        for(var run:hsvRuns.resolve(colors,columns,rows)){
+            int left=x+run.from()*w/columns,right=x+run.to()*w/columns;
+            int top=previewY+run.row()*previewHeight/rows,bottom=previewY+(run.row()+1)*previewHeight/rows;
+            context.fill(left,top,right,bottom,run.color());
         }
         drawRecommendedMaterialRibbon(context,x,HsvPanelLayout.paletteRibbonY(y,size),w,7);
         host.drawFittedReadableText(context,"РЕКОМЕНДОВАНО · "+host.helpMatches.size(),

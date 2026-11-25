@@ -556,14 +556,7 @@ final class EditorWidgetBuilder {
     void helpWidgets() {
         int x=host.rx(),w=host.pw();
         
-        String cacheKey=host.chosenHelpRgb()+":"+TerrainMorphScreen.SETTINGS.helpVariation+":"+TerrainMorphScreen.SETTINGS.helpColorWeight+":"+TerrainMorphScreen.SETTINGS.helpSearch+
-                ":"+TerrainMorphScreen.SETTINGS.sourceMask+":"+TerrainMorphScreen.SETTINGS.sourceBlocks.hashCode()+":"+TerrainMorphScreen.SETTINGS.showGlazed+
-                ":"+host.sampledHsvBlockId+":"+host.sampledHsvRgb+":"+host.sampledHsvStage+":"+TerrainMorphScreen.SETTINGS.wheelStage+
-                ":"+TexturePaletteAnalyzer.revision();
-        if(!cacheKey.equals(host.helpMatchesCacheKey)){
-            host.helpMatches=host.matchesFor(host.chosenHelpRgb(),TerrainMorphScreen.HELP_RECOMMENDATIONS);
-            host.helpMatchesCacheKey=cacheKey;
-        }
+        host.refreshHelpMatches();
         host.btn("Поиск: "+switch(TerrainMorphScreen.SETTINGS.helpSearch){
                     case "natural" -> "природные";
                     case "mask" -> "материалы кисти";
