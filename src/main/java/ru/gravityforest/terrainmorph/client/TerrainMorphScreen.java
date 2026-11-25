@@ -61,42 +61,54 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import org.lwjgl.glfw.GLFW;
 
-
 public final class TerrainMorphScreen extends Screen {
-    private static final EditorSettings SETTINGS = new EditorSettings();
+    static final EditorSettings SETTINGS = new EditorSettings();
+    private final EditorInputController inputController=new EditorInputController(this);
+    private final EditorWidgetBuilder widgetBuilder=new EditorWidgetBuilder(this);
+    private final EditorGradientController gradientController=new EditorGradientController(this);
+    private final EditorPickerController pickerController=new EditorPickerController(this);
+    private final EditorHsvController hsvController=new EditorHsvController(this);
+    private final EditorScreenRenderer screenRenderer=new EditorScreenRenderer(this);
+    MinecraftClient mc(){return client;}
+    net.minecraft.client.font.TextRenderer font(){return textRenderer;}
+    <T extends net.minecraft.client.gui.Element & net.minecraft.client.gui.Drawable & net.minecraft.client.gui.Selectable> T addEditorWidget(T widget){return addDrawableChild(widget);}
+    boolean baseMouseClicked(Click click,boolean doubled){return super.mouseClicked(click,doubled);}
+    boolean baseMouseScrolled(double x,double y,double horizontal,double vertical){return super.mouseScrolled(x,y,horizontal,vertical);}
+    void baseMouseMoved(double x,double y){super.mouseMoved(x,y);}
+    boolean baseMouseDragged(Click click,double dx,double dy){return super.mouseDragged(click,dx,dy);}
+    boolean baseMouseReleased(Click click){return super.mouseReleased(click);}
+    boolean baseKeyPressed(KeyInput input){return super.keyPressed(input);}
+    void baseRender(DrawContext context,int x,int y,float delta){super.render(context,x,y,delta);}
+
     public static void loadPreferences(){SETTINGS.loadPreferences();}
     public static void savePreferences(){SETTINGS.savePreferences();}
     public static void sync(MinecraftClient client){SETTINGS.sync(client);}
 
-
+    final BlockPickerState picker=new BlockPickerState();
+    boolean hsvEyedropperActive;
+    TextFieldWidget maskSearch;
+    final EditorDerivedState derivedState=new EditorDerivedState();
+    final ru.gravityforest.terrainmorph.core.GradientPreviewRaster gradientRaster=new ru.gravityforest.terrainmorph.core.GradientPreviewRaster();
+    Set<String> selectedMaskCache=Set.of();
+    List<String> selectedMaskSorted=List.of();
+    long selectedMaskRevision=-1;
+    int maskSelectedScroll;
     
-
-
-    private final BlockPickerState picker=new BlockPickerState();
-    private boolean hsvEyedropperActive;
-    private TextFieldWidget maskSearch;
-    private final EditorDerivedState derivedState=new EditorDerivedState();
-    private final ru.gravityforest.terrainmorph.core.GradientPreviewRaster gradientRaster=new ru.gravityforest.terrainmorph.core.GradientPreviewRaster();
-    private Set<String> selectedMaskCache=Set.of();
-    private List<String> selectedMaskSorted=List.of();
-    private long selectedMaskRevision=-1;
-    private int maskSelectedScroll;
-    
-    private static final OperationTimeline OPERATIONS = EditorOperationFeedback.operations();
-    private static final java.util.ArrayDeque<String> RECENT_BLOCKS = EditorOperationFeedback.recentBlocks();
+    static final OperationTimeline OPERATIONS = EditorOperationFeedback.operations();
+    static final java.util.ArrayDeque<String> RECENT_BLOCKS = EditorOperationFeedback.recentBlocks();
     public static void biomeRequested() { EditorOperationFeedback.biomeRequested(); }
     // UI-only caches: no OpenGL textures, automatically bounded to the current screen.
-    private int hsvCachedHue = -1;
-    private int hsvCachedSize = -1;
-    private int[] hsvColumnColors = new int[0];
-    private int[] hueBarColors = new int[0];
-    private final java.util.Map<String, ItemStack> itemIconCache = new java.util.LinkedHashMap<>(128, .75f, true) {
+    int hsvCachedHue = -1;
+    int hsvCachedSize = -1;
+    int[] hsvColumnColors = new int[0];
+    int[] hueBarColors = new int[0];
+    final java.util.Map<String, ItemStack> itemIconCache = new java.util.LinkedHashMap<>(128, .75f, true) {
         @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, ItemStack> eldest) {
             return size() > 128;
         }
     };
 
-    private ItemStack itemIcon(String id) {
+    ItemStack itemIcon(String id) {
         ItemStack cached = itemIconCache.get(id);
         if (cached != null) return cached;
         Identifier identifier = Identifier.tryParse(id);
@@ -106,36 +118,29 @@ public final class TerrainMorphScreen extends Screen {
         return created;
     }
 
-    private final EditorPreviewCache previewCache=new EditorPreviewCache();
-    private PerceptualPalette.Audit auditPalette(){return previewCache.auditPalette(SETTINGS,this::paletteSamples);}
-    private int[] patchColors(int columns,int rows){return previewCache.patchColors(SETTINGS,derivedState.normalized(SETTINGS.gradientStops,SETTINGS.gradientWeights),columns,rows,this::actualColor);}
-    private int[] recommendedPreviewColors(int columns,int rows){return previewCache.recommendedPreviewColors(SETTINGS,helpMatches,columns,rows,this::actualColor);}
-    private int[] idealPreview(int start,int end,int width){return previewCache.idealPreview(SETTINGS,start,end,width);}
-    private int operationScroll = 0;
-    private static final int OPERATION_ROWS = 5;
+    final EditorPreviewCache previewCache=new EditorPreviewCache();
+    PerceptualPalette.Audit auditPalette(){return previewCache.auditPalette(SETTINGS,this::paletteSamples);}
+    int[] patchColors(int columns,int rows){return previewCache.patchColors(SETTINGS,derivedState.normalized(SETTINGS.gradientStops,SETTINGS.gradientWeights),columns,rows,this::actualColor);}
+    int[] recommendedPreviewColors(int columns,int rows){return previewCache.recommendedPreviewColors(SETTINGS,helpMatches,columns,rows,this::actualColor);}
+    int[] idealPreview(int start,int end,int width){return previewCache.idealPreview(SETTINGS,start,end,width);}
+    int operationScroll = 0;
+    static final int OPERATION_ROWS = 5;
     public static void resetSessionHistory() { OPERATIONS.clear(); }
-    private static void rememberPaintBlock(String id) { EditorOperationFeedback.rememberPaintBlock(id); }
+    static void rememberPaintBlock(String id) { EditorOperationFeedback.rememberPaintBlock(id); }
     public static boolean captureOperationFeedback(String raw) { return EditorOperationFeedback.capture(raw); }
 
+    boolean natureEnvironmentOpen = false;
 
-    private boolean natureEnvironmentOpen = false;
+    boolean manualOpen = false;
+    int manualPage = 0;
+    int manualCategoryIndex = 0;
+    int manualToolIndex = -1;
+    String rebindAction = null;
+    String rebindMessage = "Нажми на строку, чтобы изменить сочетание Alt + буква.";
 
- 
+    final List<TabGlyph> tabGlyphs = new ArrayList<>();
 
-
-    
- 
-
-    private boolean manualOpen = false;
-    private int manualPage = 0;
-    private int manualCategoryIndex = 0;
-    private int manualToolIndex = -1;
-    private String rebindAction = null;
-    private String rebindMessage = "Нажми на строку, чтобы изменить сочетание Alt + буква.";
-
-    private final List<TabGlyph> tabGlyphs = new ArrayList<>();
-
-    private static final String[] BIOME_IDS = {
+    static final String[] BIOME_IDS = {
             "minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:flower_forest",
             "minecraft:birch_forest", "minecraft:dark_forest", "minecraft:taiga", "minecraft:snowy_taiga",
             "minecraft:swamp", "minecraft:savanna", "minecraft:desert", "minecraft:jungle",
@@ -144,72 +149,68 @@ public final class TerrainMorphScreen extends Screen {
             "minecraft:frozen_river", "minecraft:ocean"
     };
 
-
-    private int helpDrag=-1, selectedPreset=0;
-    private int helpScroll=0;
-    private static final int HELP_RECOMMENDATIONS=8;
-    private static final int HELP_ROW=HsvPanelLayout.MATCH_ROW;
-    private TextFieldWidget presetName;
-    private String presetMessage="";
-    private java.util.List<String> presetNames=java.util.List.of();
-    private final java.util.List<HelpTip> helpTips=new java.util.ArrayList<>();
-    private record RecentBlockWidget(ButtonWidget widget,String id) { }
-    private final List<RecentBlockWidget> recentBlockWidgets=new ArrayList<>();
-    private final List<CompactLabel> compactLabels = new ArrayList<>();
-    private final List<ToolGlyph> toolGlyphs = new ArrayList<>();
-    private record HelpTip(int x,int y,int w,int h,String description) { }
-    private final GradientCandidateCache gradientCandidateCache = new GradientCandidateCache();
-    private java.util.List<GradientHelp.Match> helpMatches=java.util.List.of();
-    private String helpMatchesCacheKey="";
+    int helpDrag=-1, selectedPreset=0;
+    int helpScroll=0;
+    static final int HELP_RECOMMENDATIONS=8;
+    static final int HELP_ROW=HsvPanelLayout.MATCH_ROW;
+    TextFieldWidget presetName;
+    String presetMessage="";
+    java.util.List<String> presetNames=java.util.List.of();
+    final java.util.List<HelpTip> helpTips=new java.util.ArrayList<>();
+    record RecentBlockWidget(ButtonWidget widget,String id) { }
+    final List<RecentBlockWidget> recentBlockWidgets=new ArrayList<>();
+    final List<CompactLabel> compactLabels = new ArrayList<>();
+    final List<ToolGlyph> toolGlyphs = new ArrayList<>();
+    record HelpTip(int x,int y,int w,int h,String description) { }
+    final GradientCandidateCache gradientCandidateCache = new GradientCandidateCache();
+    java.util.List<GradientHelp.Match> helpMatches=java.util.List.of();
+    String helpMatchesCacheKey="";
     // Exact eligible source captured by the HSV eyedropper. It stays pinned only
     // while the same color endpoint is active and its sampled RGB is unchanged.
-    private String sampledHsvBlockId="";
-    private int sampledHsvRgb=-1, sampledHsvStage=-1;
+    String sampledHsvBlockId="";
+    int sampledHsvRgb=-1, sampledHsvStage=-1;
 
+    String paletteNotice = "";
+    final GradientPaletteHistory paletteHistory = new GradientPaletteHistory(32);
 
-    private String paletteNotice = "";
-    private final GradientPaletteHistory paletteHistory = new GradientPaletteHistory(32);
+    TextFieldWidget rightSearch;
+    List<String> blockResults = List.of();
+    int rightPage, stopScroll, activeStop=-1;
+    final Set<String> multiSelectedStops = new HashSet<>();
+    int stopReorderFrom = -1, stopReorderTo = -1;
+    int weightDrag = -1;
+    boolean softnessDrag;
+    boolean stopScrollbarDrag;
+    int stopTrackY, stopTrackH;
+    int visibleStopRows() {return Math.clamp((height-330)/31,2,Math.min(8,Math.max(2,SETTINGS.gradientStops.size())));}
+    static final int STOP_ROW = 31;
+    int resultRows, gradientTop;
+    static final int ITEM_ROW = 20;
 
-
-    private TextFieldWidget rightSearch;
-    private List<String> blockResults = List.of();
-    private int rightPage, stopScroll, activeStop=-1;
-    private final Set<String> multiSelectedStops = new HashSet<>();
-    private int stopReorderFrom = -1, stopReorderTo = -1;
-    private int weightDrag = -1;
-    private boolean softnessDrag;
-    private boolean stopScrollbarDrag;
-    private int stopTrackY, stopTrackH;
-    private int visibleStopRows() {return Math.clamp((height-330)/31,2,Math.min(8,Math.max(2,SETTINGS.gradientStops.size())));}
-    private static final int STOP_ROW = 31;
-    private int resultRows, gradientTop;
-    private static final int ITEM_ROW = 20;
-
-
-    private int palettePage, listScroll;
-    private TextFieldWidget search;
-    private List<String> paletteEntries = List.of();
-    private int sliderDrag = -1;
-    private double lastWorldX = -1, lastWorldY = -1;
-    private final EditorCameraController cameraController=new EditorCameraController();
-    private long lastReachSync;
-    private static final String[] CATEGORY_LABELS = {"◐", "✿", "▦", "≈", "♣", "♧", "▧"};
-    private static final int ACCENT = EditorPalette.ACCENT;
-    private static final int BOOK_GOLD = EditorPalette.BORDER;
-    private static final int BOOK_PARCHMENT = EditorPalette.RAISED;
-    private static final int BOOK_SHADOW = EditorPalette.SHADOW;
-    private static final Map<String, Identifier> TOOL_ICONS = createToolIcons();
-    private static final Identifier MASK_SOURCE_ICON = Identifier.of("terrainmorph", "textures/gui/tools/mask_source.png");
-    private static final Identifier MASK_TARGET_ICON = Identifier.of("terrainmorph", "textures/gui/tools/mask_target.png");
-    private static final int PANEL = EditorPalette.PANEL;
-    private static final int PANEL_ALT = EditorPalette.PANEL_ALT;
-    private static final int WHITE = EditorPalette.TEXT, MUTED = EditorPalette.MUTED;
-    private static final int BORDER = EditorPalette.BORDER;
-    private static final EditorChromeRenderer.Theme CHROME_THEME =
+    int palettePage, listScroll;
+    TextFieldWidget search;
+    List<String> paletteEntries = List.of();
+    int sliderDrag = -1;
+    double lastWorldX = -1, lastWorldY = -1;
+    final EditorCameraController cameraController=new EditorCameraController();
+    long lastReachSync;
+    static final String[] CATEGORY_LABELS = {"◐", "✿", "▦", "≈", "♣", "♧", "▧"};
+    static final int ACCENT = EditorPalette.ACCENT;
+    static final int BOOK_GOLD = EditorPalette.BORDER;
+    static final int BOOK_PARCHMENT = EditorPalette.RAISED;
+    static final int BOOK_SHADOW = EditorPalette.SHADOW;
+    static final Map<String, Identifier> TOOL_ICONS = createToolIcons();
+    static final Identifier MASK_SOURCE_ICON = Identifier.of("terrainmorph", "textures/gui/tools/mask_source.png");
+    static final Identifier MASK_TARGET_ICON = Identifier.of("terrainmorph", "textures/gui/tools/mask_target.png");
+    static final int PANEL = EditorPalette.PANEL;
+    static final int PANEL_ALT = EditorPalette.PANEL_ALT;
+    static final int WHITE = EditorPalette.TEXT, MUTED = EditorPalette.MUTED;
+    static final int BORDER = EditorPalette.BORDER;
+    static final EditorChromeRenderer.Theme CHROME_THEME =
             new EditorChromeRenderer.Theme(PANEL_ALT, BOOK_GOLD, BOOK_PARCHMENT,
                     BOOK_SHADOW, WHITE, ACCENT, BORDER);
 
-    private static Map<String, Identifier> createToolIcons() {
+    static Map<String, Identifier> createToolIcons() {
         java.util.HashMap<String, Identifier> icons = new java.util.HashMap<>();
         for (Tool[] list : new Tool[][] {BRUSHES, TONAL, COLOUR, MORPHOLOGY, SMOOTHING, NATURE}) {
             for (Tool item : list) {
@@ -278,221 +279,33 @@ public final class TerrainMorphScreen extends Screen {
     }
     public static int slope() { return SETTINGS.slope; }
 
+    static Tool[] tools() { return ToolCatalog.forCategory(SETTINGS.category); }
 
-    private static Tool[] tools() { return ToolCatalog.forCategory(SETTINGS.category); }
-
-    private void rememberPalette() {
-        paletteHistory.remember(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
-    }
-    private void undoPalette() {
-        String restored = paletteHistory.undo(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
-        if (restored == null) {paletteNotice="Палитру пока нечего отменять";refresh();return;}
-        SETTINGS.gradientCategory=restored;
-        activeStop=-1;stopScroll=0;
-        updateGradient();
-        paletteNotice="Отмена палитры (мир не изменён)";
-    }
-    private void redoPalette() {
-        String restored = paletteHistory.redo(SETTINGS.gradientStops, SETTINGS.gradientWeights, SETTINGS.gradientCategory);
-        if (restored == null) {paletteNotice="Нет отменённых действий";refresh();return;}
-        SETTINGS.gradientCategory=restored;
-        activeStop=-1;stopScroll=0;
-        updateGradient();
-        paletteNotice="Палитра восстановлена";
-    }
-    private int actualColor(String id) {
-        Integer rgb=TexturePaletteAnalyzer.color(id);
-        if(rgb!=null)return rgb;
-        Identifier name=Identifier.tryParse(id);
-        if(name!=null && Registries.BLOCK.containsId(name) && client!=null && client.world!=null)
-            return Registries.BLOCK.get(name).getDefaultState().getMapColor(client.world,BlockPos.ORIGIN).color&0xFFFFFF;
-        return 0x808080;
-    }
-    private PerceptualPalette.Sample sample(String id) {
-        return new PerceptualPalette.Sample(id,actualColor(id),TexturePaletteAnalyzer.variation(id));
-    }
-    private List<PerceptualPalette.Sample> paletteSamples() {
-        List<PerceptualPalette.Sample> found = new ArrayList<>();
-        for (String id:SETTINGS.gradientStops) found.add(sample(id));
-        return found;
-    }
-    private void smartSortPalette() {
-        if(SETTINGS.gradientStops.size()<4) {paletteNotice="Для сортировки нужно 4+ блока";refresh();return;}
-        List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
-        if(sorted.equals(SETTINGS.gradientStops)){paletteNotice="Порядок уже оптимален";refresh();return;}
-        rememberPalette();
-        List<String> before=new ArrayList<>(SETTINGS.gradientStops);
-        List<Integer> previous=new ArrayList<>(SETTINGS.gradientWeights);
-        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
-        SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(previous.get(before.indexOf(id)));
-        paletteNotice="Переупорядочено по воспринимаемому цвету";
-        updateGradient();
-    }
-    private void equalPaletteWeights() {
-        if(SETTINGS.gradientStops.isEmpty())return;
-        rememberPalette();
-        SETTINGS.gradientWeights.clear();
-        for(String ignored:SETTINGS.gradientStops)SETTINGS.gradientWeights.add(1);
-        normalizeWeights();paletteNotice="Доли выровнены до 100%";updateGradient();
-    }
-    private void autoPaletteRamp() {
-        if(SETTINGS.gradientStops.size()<2){paletteNotice="Нужны хотя бы 2 крайних блока";refresh();return;}
-        String first=SETTINGS.gradientStops.get(0), last=SETTINGS.gradientStops.get(SETTINGS.gradientStops.size()-1);
-        List<PerceptualPalette.Sample> choices=new ArrayList<>();
-        for(Block candidate:Registries.BLOCK) {
-            if(!MaskBlockCatalog.catalogEligible(candidate,SETTINGS.showGlazed))continue;
-            String id=Registries.BLOCK.getId(candidate).toString();
-            if(!previewTargetAllowed(first,id))continue;
-            if(!SETTINGS.showOtherCategories && !GradientCategories.matches(SETTINGS.gradientCategory,id))continue;
-            choices.add(sample(id));
-        }
-        List<String> suggested=PerceptualPalette.ramp(sample(first),sample(last),choices,SETTINGS.rampSteps,SETTINGS.rampSpace,SETTINGS.textureBias);
-        if(suggested.size()<3){paletteNotice="Недостаточно подходящих промежуточных блоков";refresh();return;}
-        
-        rememberPalette();SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(suggested);
-        SETTINGS.gradientWeights.clear();for(String ignored:suggested)SETTINGS.gradientWeights.add(1);
-        normalizeWeights();activeStop=-1;stopScroll=0;
-        paletteNotice="Автопереход: "+suggested.size()+" целых блоков ("+SETTINGS.rampSpace.toUpperCase(Locale.ROOT)+")";
-        updateGradient();
-    }
-    private void sampleWorldBlock() {
-        if(client==null || client.world==null || lastWorldX<0 || lastWorldY<0){
-            paletteNotice="Сначала наведи мышь на блок в мире";refresh();return;
-        }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,SETTINGS.reach);
-        if(hit==null){paletteNotice="Под курсором нет блока";refresh();return;}
-        Block block=client.world.getBlockState(hit.getBlockPos()).getBlock();
-        if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed)){paletteNotice="Нужен полноценный кубический блок";refresh();return;}
-        String id=Registries.BLOCK.getId(block).toString();
-        if(SETTINGS.gradientStops.contains(id)){paletteNotice="Этот блок уже есть в палитре";refresh();return;}
-        
-        activeStop=-1;addGradientStop(id);
-        paletteNotice="Взят блок под курсором: "+blockLabel(id);refresh();
-    }
-    private void updateGradient() { SETTINGS.syncGradient(); refresh(); }
-    private void normalizeWeights() {
-        if (SETTINGS.gradientWeights.size()!=SETTINGS.gradientStops.size()) {
-            SETTINGS.gradientWeights.clear();for (int i=0;i<SETTINGS.gradientStops.size();i++) SETTINGS.gradientWeights.add(1);
-        }
-        List<Integer> normalized=GradientWeights.normalize(SETTINGS.gradientStops,SETTINGS.gradientWeights);
-        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(normalized);
-    }
-    private void addGradientStop(String id) {
-        Identifier parsed = Identifier.tryParse(id);
-        if (parsed == null || !Registries.BLOCK.containsId(parsed)
-                || !MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(parsed),SETTINGS.showGlazed)) return;
-        if (SETTINGS.gradientStops.contains(id)) {
-            
-            SETTINGS.gradientCategory=GradientCategories.infer(id);
-            SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти"; SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
-            SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();updateGradient();return;
-        }
-        int addedIndex;
-        boolean newlyAdded;
-        rememberPalette();
-        if (SETTINGS.importMode.equals("replace") && activeStop>=0 && activeStop<SETTINGS.gradientStops.size()) {
-            addedIndex=activeStop;
-            SETTINGS.gradientStops.set(activeStop,id);
-            activeStop=-1;
-            newlyAdded=false;
-        } else {
-            if (SETTINGS.gradientStops.size()>=SETTINGS.gradientLimit) {
-                paletteNotice="Лимит градиента: " + SETTINGS.gradientLimit + ". Настройки TerraIDE → Палитра.";
-                refresh();
-                return;
-            }
-            SETTINGS.gradientStops.add(id);SETTINGS.gradientWeights.add(1);
-            addedIndex=SETTINGS.gradientStops.size()-1;
-            newlyAdded=true;
-        }
-        SETTINGS.gradientCategory=GradientCategories.infer(id);
-        normalizeWeights();
-        if(newlyAdded) {
-            List<Integer> balanced=GradientWeights.set(SETTINGS.gradientStops,SETTINGS.gradientWeights,addedIndex,
-                    Math.max(1,100/SETTINGS.gradientStops.size()));
-            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(balanced);
-        }
-        SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
-        SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();updateGradient();
-    }
-    private void removeSelectedGradientStops() {
-        if(multiSelectedStops.isEmpty())return;
-        rememberPalette();
-        for(int i=SETTINGS.gradientStops.size()-1;i>=0;i--) {
-            if(multiSelectedStops.contains(SETTINGS.gradientStops.get(i))) {
-                SETTINGS.gradientStops.remove(i);SETTINGS.gradientWeights.remove(i);
-            }
-        }
-        multiSelectedStops.clear();
-        activeStop=-1;normalizeWeights();
-        paletteNotice="Выбранные ступени удалены";updateGradient();
-    }
-    private void removeGradientStop(int index) {
-        if(index<0||index>=SETTINGS.gradientStops.size())return;
-        rememberPalette();
-        SETTINGS.gradientStops.remove(index);SETTINGS.gradientWeights.remove(index);
-        activeStop=-1;stopScroll=0;normalizeWeights();
-        if(SETTINGS.gradientStops.isEmpty()) {SETTINGS.showOtherCategories=true;SETTINGS.rightFilter="";rightPage=0;}
-        updateGradient();
-    }
-    private void moveGradientStop(int i,int delta) {
-        int to=i+delta;
-        if(i<0||to<0||i>=SETTINGS.gradientStops.size()||to>=SETTINGS.gradientStops.size())return;
-        rememberPalette();
-        List<String> moved=GradientPalette.move(SETTINGS.gradientStops,i,to);
-        List<Integer> movedWeights=GradientPalette.move(SETTINGS.gradientWeights,i,to);
-        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(moved);
-        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(movedWeights);
-        updateGradient();
-    }
-    private void changeWeight(int index,double x) {
-        if(index<0||index>=SETTINGS.gradientStops.size())return;
-        int percent=(int)Math.round(100*Math.clamp((x-(gradientPopupX()+25))/(double)Math.max(1,gradientPopupWidth()-97),0,1));
-        List<Integer> weighted=GradientWeights.set(SETTINGS.gradientStops,SETTINGS.gradientWeights,index,percent);
-        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(weighted);
-    }
-    private void reverseGradient() {
-        if(SETTINGS.gradientStops.size()<2)return;rememberPalette();
-        Collections.reverse(SETTINGS.gradientStops);Collections.reverse(SETTINGS.gradientWeights);updateGradient();
-    }
-    private void clearGradient() {
-        if(SETTINGS.gradientStops.isEmpty())return;rememberPalette();
-        SETTINGS.gradientStops.clear();SETTINGS.gradientWeights.clear();stopScroll=0;activeStop=-1;
-        gradientListScroll=0;
-        multiSelectedStops.clear();
-        SETTINGS.showOtherCategories=true;SETTINGS.rightFilter="";rightPage=0;
-        updateGradient();
-    }
-    private void changeGradientCategoryAutomatically(String blockId) {
-        String next=GradientCategories.infer(blockId);
-        if(!next.equals(SETTINGS.gradientCategory)) {
-            SETTINGS.gradientCategory=next;
-            SETTINGS.send("terrainfx gradient category "+SETTINGS.gradientCategory);
-        }
-    }
-    private void sortGradient() {
-        if(SETTINGS.gradientStops.size()<2)return;rememberPalette();
-        MinecraftClient client = MinecraftClient.getInstance();
-        List<String> oldStops=new ArrayList<>(SETTINGS.gradientStops);
-        List<Integer> oldWeights=new ArrayList<>(SETTINGS.gradientWeights);
-        SETTINGS.gradientStops.sort(Comparator.comparingDouble(id -> {
-            Integer c = TexturePaletteAnalyzer.color(id);
-            if (c == null) {
-                Identifier parsed = Identifier.tryParse(id);
-                if (parsed != null && Registries.BLOCK.containsId(parsed) && client.world != null)
-                    c = Registries.BLOCK.get(parsed).getDefaultState().getMapColor(client.world,
-                            BlockPos.ORIGIN).color & 0xFFFFFF;
-            }
-            return -ColorScience.toLab(c == null ? 0x808080 : c).l();
-        }));
-        SETTINGS.gradientWeights.clear();
-        for(String id:SETTINGS.gradientStops) SETTINGS.gradientWeights.add(oldWeights.get(oldStops.indexOf(id)));
-        updateGradient();
-    }
-    private ButtonWidget btn(String title, String help, int x, int y, int w, int h, Runnable onClick) {
+    void rememberPalette() {gradientController.rememberPalette();}
+    void undoPalette() {gradientController.undoPalette();}
+    void redoPalette() {gradientController.redoPalette();}
+    int actualColor(String id) {return gradientController.actualColor(id);}
+    PerceptualPalette.Sample sample(String id) {return gradientController.sample(id);}
+    List<PerceptualPalette.Sample> paletteSamples() {return gradientController.paletteSamples();}
+    void smartSortPalette() {gradientController.smartSortPalette();}
+    void equalPaletteWeights() {gradientController.equalPaletteWeights();}
+    void autoPaletteRamp() {gradientController.autoPaletteRamp();}
+    void sampleWorldBlock() {gradientController.sampleWorldBlock();}
+    void updateGradient() {gradientController.updateGradient();}
+    void normalizeWeights() {gradientController.normalizeWeights();}
+    void addGradientStop(String id) {gradientController.addGradientStop(id);}
+    void removeSelectedGradientStops() {gradientController.removeSelectedGradientStops();}
+    void removeGradientStop(int index) {gradientController.removeGradientStop(index);}
+    void moveGradientStop(int i,int delta) {gradientController.moveGradientStop(i,delta);}
+    void changeWeight(int index,double x) {gradientController.changeWeight(index,x);}
+    void reverseGradient() {gradientController.reverseGradient();}
+    void clearGradient() {gradientController.clearGradient();}
+    void changeGradientCategoryAutomatically(String blockId) {gradientController.changeGradientCategoryAutomatically(blockId);}
+    void sortGradient() {gradientController.sortGradient();}
+    ButtonWidget btn(String title, String help, int x, int y, int w, int h, Runnable onClick) {
         return coloredButton(title, help, x, y, w, h, false, onClick);
     }
-    private ButtonWidget coloredButton(String title, String help, int x, int y, int w, int h,
+    ButtonWidget coloredButton(String title, String help, int x, int y, int w, int h,
                                        boolean warning, Runnable onClick) {
         
         ButtonWidget widget = addDrawableChild(ButtonWidget.builder(Text.empty(), b -> onClick.run())
@@ -506,27 +319,26 @@ public final class TerrainMorphScreen extends Screen {
                     || !gradientCheckbox && y>=parameterTop() && y<toolSectionTop()))
             widget.visible=false;
         compactLabels.add(new CompactLabel(widget, title, warning));
-        
-        
+
         helpTips.add(new HelpTip(x,y,w,h,ToolHelp.expandedHelp(title,help)));
         return widget;
     }
 
-    private boolean gradientEnabled(String id) {
+    boolean gradientEnabled(String id) {
         int index=SETTINGS.gradientStops.indexOf(id);
         return index>=0 && index<SETTINGS.gradientWeights.size() && SETTINGS.gradientWeights.get(index)>0
                 && previewTargetAllowed(id,id);
     }
-    private List<Integer> visibleStops() {
+    List<Integer> visibleStops() {
         return derivedState.visible(SETTINGS.gradientStops,SETTINGS.gradientCategory,SETTINGS.showOtherCategories);
     }
-    private int activeStopCount() {
+    int activeStopCount() {
         int count=0;for(String id:SETTINGS.gradientStops) if(gradientEnabled(id)) count++;
         return count;
     }
-    private int maxStopScroll() {return Math.max(0,visibleStops().size()-visibleStopRows());}
-    private int stopListY() {return gradientTop+15;}
-    private void updateStopScroll(double y) {
+    int maxStopScroll() {return Math.max(0,visibleStops().size()-visibleStopRows());}
+    int stopListY() {return gradientTop+15;}
+    void updateStopScroll(double y) {
         int max = maxStopScroll();
         if (max == 0) {stopScroll=0;return;}
         int thumb = Math.max(15,(int)Math.round(stopTrackH*(visibleStopRows()/(double)Math.max(1,visibleStops().size()))));
@@ -534,10 +346,10 @@ public final class TerrainMorphScreen extends Screen {
         int next=(int)Math.round(fraction*max);
         if (next!=stopScroll) {stopScroll=next;refreshLayout();}
     }
-    private void refresh() { savePreferences(); clearAndInit(); }
+    void refresh() { savePreferences(); clearAndInit(); }
     
-    private void refreshLayout() { clearAndInit(); }
-    private void selectTool(Tool t) {
+    void refreshLayout() { clearAndInit(); }
+    void selectTool(Tool t) {
         if (NatureBrush.isNatureTool(SETTINGS.tool)) SETTINGS.rememberCurrentNatureProfile();
         SETTINGS.tool = t.id;
         if (NatureBrush.isNatureTool(SETTINGS.tool)) {
@@ -550,101 +362,95 @@ public final class TerrainMorphScreen extends Screen {
         SETTINGS.syncInternalInfluence();
         refresh();
     }
-    private void applyNatureDefaults() {
-        
-        
+    void applyNatureDefaults() {
+
     }
-    
 
-
-    private void applyNatureQuickPreset(int selectedIndex) {
+    void applyNatureQuickPreset(int selectedIndex) {
         if (!NatureBrush.isNatureTool(SETTINGS.tool)) return;
         int[] profile = NatureSettingsProfile.applyQuickPreset(selectedIndex, SETTINGS.currentNatureProfile());
         SETTINGS.natureAngle=profile[0];SETTINGS.natureMoisture=profile[1];SETTINGS.naturePatch=profile[2];SETTINGS.natureDetail=profile[3];
         SETTINGS.natureSeed=profile[6];SETTINGS.natureFeather=profile[7];
         SETTINGS.natureStrataThickness=profile[8];SETTINGS.natureStrataTilt=profile[9];
         SETTINGS.rememberCurrentNatureProfile();
-        
-        
+
         SETTINGS.syncNatureProfile();
     }
 
-    private int pw() { return EditorLayout.rightWidth(width); }
-    private int rx() { return EditorLayout.rightX(width); }
-    private int gradientPopupWidth(){return Math.min(254,Math.max(178,width/4));}
-    private int gradientPopupX(){return (width-gradientPopupWidth())/2;}
-    private boolean insideGradientPopup(double mx,double my){
+    int pw() { return EditorLayout.rightWidth(width); }
+    int rx() { return EditorLayout.rightX(width); }
+    int gradientPopupWidth(){return Math.min(254,Math.max(178,width/4));}
+    int gradientPopupX(){return (width-gradientPopupWidth())/2;}
+    boolean insideGradientPopup(double mx,double my){
         return mx>=gradientPopupX()-4 && mx<gradientPopupX()+gradientPopupWidth()+4 && my>=5 && my<height-4;
     }
-    private int rail() { return EditorLayout.railWidth(width); }
-    private int listX() { return rail() + 3; }
-    private int listW() { return EditorLayout.toolListWidth(width); }
-    private int toolX() { return listX() + listW() + 5; }
-    private int toolW() { return EditorLayout.toolWidth(width); }
-    private int rightBottom() { return EditorLayout.rightBottom(height); }
-    private static final Tool[][] ALL_TOOL_GROUPS=ToolCatalog.ALL_TOOL_GROUPS;
-    private static final String[] ALL_TOOL_TITLES={"КИСТИ","ТОН","ЦВЕТ","МОРФОЛОГИЯ","СГЛАЖИВАНИЕ","ПРИРОДА"};
+    int rail() { return EditorLayout.railWidth(width); }
+    int listX() { return rail() + 3; }
+    int listW() { return EditorLayout.toolListWidth(width); }
+    int toolX() { return listX() + listW() + 5; }
+    int toolW() { return EditorLayout.toolWidth(width); }
+    int rightBottom() { return EditorLayout.rightBottom(height); }
+    static final Tool[][] ALL_TOOL_GROUPS=ToolCatalog.ALL_TOOL_GROUPS;
+    static final String[] ALL_TOOL_TITLES={"КИСТИ","ТОН","ЦВЕТ","МОРФОЛОГИЯ","СГЛАЖИВАНИЕ","ПРИРОДА"};
     
-    private static final int TOOL_ICON_SIZE = 18, TOOL_ICON_STEP = 19, TOOL_GROUP_HEADER = 16;
-    private static final int TOOL_ICON_COLUMNS = 3;
-    private int listContentHeight() {
+    static final int TOOL_ICON_SIZE = 18, TOOL_ICON_STEP = 19, TOOL_GROUP_HEADER = 16;
+    static final int TOOL_ICON_COLUMNS = 3;
+    int listContentHeight() {
         int total=0;
         for(Tool[] group:ALL_TOOL_GROUPS)total+=TOOL_GROUP_HEADER + ((group.length+TOOL_ICON_COLUMNS-1)/TOOL_ICON_COLUMNS)*TOOL_ICON_STEP + 7;
         return total+9;
     }
-    private int maxToolScroll() {return Math.max(0,listContentHeight()-(height-44));}
-    private int toolListScroll=0, settingsScroll=0;
-    private boolean toolScrollbarDrag=false, settingsScrollbarDrag=false;
-    private boolean recentScrollbarDrag=false;
-    private static int recentPage=0;
-    private String optionMenuKind=null;
-    private boolean gradientEditorOpen=false;
-    private boolean weightDragInline;
-    private int gradientListScroll;
-    private boolean gradientAdvancedOpen;
-    private boolean gradientHistoryExpanded;
-    private static final int GRADIENT_INLINE_ROW = GradientPanelLayout.ROW_HEIGHT;
-    private boolean gradientTool() { return SETTINGS.tool.equals("gradient_brush") && !biomeMode(); }
+    int maxToolScroll() {return Math.max(0,listContentHeight()-(height-44));}
+    int toolListScroll=0, settingsScroll=0;
+    boolean toolScrollbarDrag=false, settingsScrollbarDrag=false;
+    boolean recentScrollbarDrag=false;
+    static int recentPage=0;
+    String optionMenuKind=null;
+    boolean gradientEditorOpen=false;
+    boolean weightDragInline;
+    int gradientListScroll;
+    boolean gradientAdvancedOpen;
+    boolean gradientHistoryExpanded;
+    static final int GRADIENT_INLINE_ROW = GradientPanelLayout.ROW_HEIGHT;
+    boolean gradientTool() { return SETTINGS.tool.equals("gradient_brush") && !biomeMode(); }
     // A dedicated viewport avoids pushing the palette below the history on compact screens.
-    private int gradientPanelY() { return actionsY()+35; }
-    private int gradientRowsY() { return gradientPanelY()+49; }
-    private int gradientInnerX() { return toolX()+5; }
-    private int gradientInnerWidth() { return toolW()-14; }
-    private int gradientRowsBottom() { return toolSectionBottom()-5; }
-    private int gradientVisibleRows() {
+    int gradientPanelY() { return actionsY()+35; }
+    int gradientRowsY() { return gradientPanelY()+49; }
+    int gradientInnerX() { return toolX()+5; }
+    int gradientInnerWidth() { return toolW()-14; }
+    int gradientRowsBottom() { return toolSectionBottom()-5; }
+    int gradientVisibleRows() {
         return GradientPanelLayout.visibleRows(gradientRowsY(),gradientRowsBottom(),GRADIENT_INLINE_ROW);
     }
-    private int gradientEntryCount() { return gradientAdvancedOpen?10:SETTINGS.gradientStops.size(); }
-    private int maxGradientListScroll() {
+    int gradientEntryCount() { return gradientAdvancedOpen?10:SETTINGS.gradientStops.size(); }
+    int maxGradientListScroll() {
         return GradientPanelLayout.maxScroll(gradientEntryCount(),gradientVisibleRows());
     }
-    private void clampGradientListScroll() {
+    void clampGradientListScroll() {
         gradientListScroll=Math.clamp(gradientListScroll,0,maxGradientListScroll());
     }
-    private boolean overGradientList(double x,double y) {
+    boolean overGradientList(double x,double y) {
         return gradientTool() && x>=toolX() && x<toolX()+toolW()
                 && y>=gradientRowsY() && y<gradientRowsBottom();
     }
-    private int historyRows() {
+    int historyRows() {
         return Math.clamp((height-historyTop()-36)/14,3,11);
     }
-    private int historyTop() {
+    int historyTop() {
         int preferred=EditorPanelSizing.historyHeight(height,gradientTool(),gradientHistoryExpanded);
         int minimumTop=gradientTool() ? gradientRowsY()+GRADIENT_INLINE_ROW+12
                 : parameterTop()+commonSliderCount()*SLIDER_ROW+35;
         return Math.min(height-65,Math.max(minimumTop,height-preferred));
     }
-    private int gradientListRowY(int index) {return gradientRowsY()+(index-gradientListScroll)*GRADIENT_INLINE_ROW;}
+    int gradientListRowY(int index) {return gradientRowsY()+(index-gradientListScroll)*GRADIENT_INLINE_ROW;}
 
-    
-    
-    private final Set<ButtonWidget> gradientModalButtons = new java.util.LinkedHashSet<>();
-    private boolean buildingGradientModalButtons;
-    private boolean anyModalOpen() {
+    final Set<ButtonWidget> gradientModalButtons = new java.util.LinkedHashSet<>();
+    boolean buildingGradientModalButtons;
+    boolean anyModalOpen() {
         return picker.mode != null || manualOpen || natureEnvironmentOpen
                 || optionMenuKind != null || gradientEditorOpen;
     }
-    private void lockBackgroundWidgets() {
+    void lockBackgroundWidgets() {
         boolean modal = anyModalOpen();
         if (!modal) return;
         sliderDrag=-1;
@@ -656,43 +462,12 @@ public final class TerrainMorphScreen extends Screen {
                 optionMenuKind != null || manualOpen || natureEnvironmentOpen,
                 gradientEditorOpen, maskSearch, presetName, gradientModalButtons);
     }
-    private int optionMenuX, optionMenuY, optionMenuW;
-    private record ToolListWidget(ButtonWidget widget,Tool item) { }
-    private final List<ToolListWidget> visibleToolList=new ArrayList<>();
-    private void addAllToolButtons() {
-        visibleToolList.clear();
-        int y=36-toolListScroll;
-        for(int group=0;group<ALL_TOOL_GROUPS.length;group++) {
-            y+=TOOL_GROUP_HEADER;
-            String label=CATEGORIES[group];
-            Tool[] items=ALL_TOOL_GROUPS[group];
-            for(int index=0;index<items.length;index++) {
-                Tool item=items[index];
-                int iconGroupWidth=TOOL_ICON_SIZE+(TOOL_ICON_COLUMNS-1)*TOOL_ICON_STEP;
-                int px=listX()+Math.max(3,(listW()-iconGroupWidth)/2)
-                        +(index%TOOL_ICON_COLUMNS)*TOOL_ICON_STEP;
-                int py=y+(index/TOOL_ICON_COLUMNS)*TOOL_ICON_STEP;
-                if(py>=32 && py+TOOL_ICON_SIZE<=height-10) {
-                    ButtonWidget widget=addDrawableChild(ButtonWidget.builder(Text.empty(), b -> selectFromList(label,item))
-                            .dimensions(px,py,TOOL_ICON_SIZE,TOOL_ICON_SIZE).build());
-                    visibleToolList.add(new ToolListWidget(widget,item));
-                    Identifier icon=TOOL_ICONS.get(item.id);
-                    if(icon!=null)toolGlyphs.add(new ToolGlyph(widget,item.id,icon));
-                    helpTips.add(new HelpTip(px,py,TOOL_ICON_SIZE,TOOL_ICON_SIZE,
-                            ToolHelp.expandedHelp(item.title,item.help)));
-                }
-            }
-            y+=((items.length+TOOL_ICON_COLUMNS-1)/TOOL_ICON_COLUMNS)*TOOL_ICON_STEP+7;
-        }
-        
-    }
-    private void addMaskRailButton(String side,int x,int y,Identifier texture,String title,String description) {
-        ButtonWidget widget=addDrawableChild(ButtonWidget.builder(Text.empty(), b -> openMaskDialog(side))
-                .dimensions(x,y,TOOL_ICON_SIZE,TOOL_ICON_SIZE).build());
-        toolGlyphs.add(new ToolGlyph(widget,"mask_"+side,texture));
-        helpTips.add(new HelpTip(x,y,TOOL_ICON_SIZE,TOOL_ICON_SIZE,ToolHelp.expandedHelp(title,description)));
-    }
-    private void selectFromList(String label,Tool item) {
+    int optionMenuX, optionMenuY, optionMenuW;
+    record ToolListWidget(ButtonWidget widget,Tool item) { }
+    final List<ToolListWidget> visibleToolList=new ArrayList<>();
+    void addAllToolButtons() {widgetBuilder.addAllToolButtons();}
+    void addMaskRailButton(String side,int x,int y,Identifier texture,String title,String description) {widgetBuilder.addMaskRailButton(side,x,y,texture,title,description);}
+    void selectFromList(String label,Tool item) {
         SETTINGS.rememberToolMaterials();
         if(NatureBrush.isNatureTool(SETTINGS.tool))SETTINGS.rememberCurrentNatureProfile();
         SETTINGS.category=label;
@@ -709,31 +484,31 @@ public final class TerrainMorphScreen extends Screen {
         }
         refresh();
     }
-    private int commonSliderCount() {
+    int commonSliderCount() {
         return EditorToolLayout.commonSliderCount(SETTINGS.tool,SETTINGS.category,SETTINGS.brushShape);
     }
 
-    private String brushShapeLabel(){return switch(SETTINGS.brushShape){
+    String brushShapeLabel(){return switch(SETTINGS.brushShape){
         case "oval"->"Овал";case "square"->"Квадрат";
         case "rectangle"->"Прямоугольник";case "diamond"->"Ромб";
         default->"Круг";
     };}
-    private int toolSectionTop() {return parameterTop()+commonSliderCount()*SLIDER_ROW+6;}
-    private int toolSectionBottom() {return historyTop()-9;}
-    private int sliderY(int row) {
+    int toolSectionTop() {return parameterTop()+commonSliderCount()*SLIDER_ROW+6;}
+    int toolSectionBottom() {return historyTop()-9;}
+    int sliderY(int row) {
         return parameterTop()+row*SLIDER_ROW+(row>=commonSliderCount()?6:0);
     }
-    private int settingsContentHeight() {return activeSliders().length*SLIDER_ROW+67;}
-    private int maxSettingsScroll() {
+    int settingsContentHeight() {return activeSliders().length*SLIDER_ROW+67;}
+    int maxSettingsScroll() {
         // Parameter controls should stay fully visible and use the free vertical
         // space in the left panel instead of creating a second tiny scrollbar.
         return 0;
     }
-    private int settingsScrollbarTop() {return toolSectionTop()+9;}
-    private int settingsScrollbarHeight() {return Math.max(12,toolSectionBottom()-settingsScrollbarTop());}
-    private int listScrollbarTop() {return 35;}
-    private int listScrollbarHeight() {return Math.max(24,height-47);}
-    private void updateSettingsScroll(double mouseY) {
+    int settingsScrollbarTop() {return toolSectionTop()+9;}
+    int settingsScrollbarHeight() {return Math.max(12,toolSectionBottom()-settingsScrollbarTop());}
+    int listScrollbarTop() {return 35;}
+    int listScrollbarHeight() {return Math.max(24,height-47);}
+    void updateSettingsScroll(double mouseY) {
         int max=maxSettingsScroll();
         if(max==0){settingsScroll=0;return;}
         int track=settingsScrollbarHeight(),visible=Math.max(1,toolSectionBottom()-toolSectionTop());
@@ -741,7 +516,7 @@ public final class TerrainMorphScreen extends Screen {
         double factor=Math.clamp((mouseY-settingsScrollbarTop()-thumb/2.0)/Math.max(1.0,track-thumb),0.0,1.0);
         settingsScroll=(int)Math.round(max*factor);refreshLayout();
     }
-    private void updateToolListScroll(double mouseY) {
+    void updateToolListScroll(double mouseY) {
         int max=maxToolScroll();
         if(max==0){toolListScroll=0;return;}
         int track=listScrollbarHeight(),visible=Math.max(1,height-44);
@@ -749,24 +524,24 @@ public final class TerrainMorphScreen extends Screen {
         double factor=Math.clamp((mouseY-listScrollbarTop()-thumb/2.0)/Math.max(1.0,track-thumb),0.0,1.0);
         toolListScroll=(int)Math.round(max*factor);refreshLayout();
     }
-    private int recentVisibleCount() {return 4;}
-    private int recentRowX() {return toolX()+4;}
-    private int recentRowY() {return 60;}
-    private int recentClearW() {return 18;}
-    private int recentGap() {return 3;}
-    private int recentItemsWidth() {return Math.max(40,toolW()-8);}
-    private int recentCellWidth() {return Math.max(16,(recentItemsWidth()-recentGap()*(recentVisibleCount()-1))/recentVisibleCount());}
-    private int recentTrackX() {return recentRowX();}
-    private int recentTrackY() {return 79;}
-    private int recentTrackW() {return recentItemsWidth();}
-    private int maxRecentOffset() {return Math.max(0,RECENT_BLOCKS.size()-recentVisibleCount());}
-    private void updateRecentScroll(double mouseX) {
+    int recentVisibleCount() {return 4;}
+    int recentRowX() {return toolX()+4;}
+    int recentRowY() {return 60;}
+    int recentClearW() {return 18;}
+    int recentGap() {return 3;}
+    int recentItemsWidth() {return Math.max(40,toolW()-8);}
+    int recentCellWidth() {return Math.max(16,(recentItemsWidth()-recentGap()*(recentVisibleCount()-1))/recentVisibleCount());}
+    int recentTrackX() {return recentRowX();}
+    int recentTrackY() {return 79;}
+    int recentTrackW() {return recentItemsWidth();}
+    int maxRecentOffset() {return Math.max(0,RECENT_BLOCKS.size()-recentVisibleCount());}
+    void updateRecentScroll(double mouseX) {
         int max=maxRecentOffset();
         if(max==0){recentPage=0;return;}
         double factor=Math.clamp((mouseX-recentTrackX())/Math.max(1.0,recentTrackW()),0.0,1.0);
         recentPage=(int)Math.round(max*factor);refreshLayout();
     }
-    private void openOptionMenu(String kind,int x,int y,int w){
+    void openOptionMenu(String kind,int x,int y,int w){
         String[] choices=OptionMenuChoices.optionMenuLabels(kind);
         optionMenuKind=kind;
         optionMenuX=Math.clamp(x,4,Math.max(4,width-w-4));
@@ -775,7 +550,7 @@ public final class TerrainMorphScreen extends Screen {
         refreshLayout();
     }
 
-    private void selectOptionMenu(int index){
+    void selectOptionMenu(int index){
         if(optionMenuKind==null)return;
         switch(optionMenuKind){
             case "harmony" -> {
@@ -830,8 +605,8 @@ public final class TerrainMorphScreen extends Screen {
         }
         optionMenuKind=null;refresh();
     }
-    private void addToolGlyphButton(Tool item,int ignored) { }
-    private String shortToolLabel(String title) {
+    void addToolGlyphButton(Tool item,int ignored) { }
+    String shortToolLabel(String title) {
         String[] parts = title.split(" ");
         if (parts.length == 0) return "?";
         if (parts.length == 1) return textRenderer == null ? title.substring(0, Math.min(3, title.length())) : title;
@@ -840,7 +615,7 @@ public final class TerrainMorphScreen extends Screen {
         return letters.substring(0, Math.min(3, letters.length())).toUpperCase(Locale.ROOT);
     }
 
-    private void changeCategory(String label) {
+    void changeCategory(String label) {
         SETTINGS.category = label;
         listScroll = 0;
         if (!label.equals("Биомы") && !label.equals("Маски")) {
@@ -860,326 +635,21 @@ public final class TerrainMorphScreen extends Screen {
         refresh();
     }
 
-    
-    private void validateSavedGradient() {
-        if (client == null || client.world == null) return;
-        List<String> valid = new ArrayList<>();
-        List<Integer> shares = new ArrayList<>();
-        for (int i=0;i<SETTINGS.gradientStops.size();i++) {
-            String id=SETTINGS.gradientStops.get(i);
-            Identifier key=Identifier.tryParse(id);
-            if(key!=null && Registries.BLOCK.containsId(key) && MaskBlockCatalog.catalogEligible(Registries.BLOCK.get(key),SETTINGS.showGlazed)) {
-                valid.add(id);
-                shares.add(i<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(i):1);
-            }
-        }
-        if(valid.size()!=SETTINGS.gradientStops.size()) {
-            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(valid);
-            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(GradientWeights.normalize(valid,shares));
-            activeStop=-1;stopScroll=0;
-        }
-    }
+    void validateSavedGradient() {gradientController.validateSavedGradient();}
     
     // Reinitializing the GUI on resize must not overwrite the user's fallback choice.
-    private boolean gpuModeInitialized;
+    boolean gpuModeInitialized;
 
-    @Override protected void init() {
-        if (!gpuModeInitialized) {
-            EditorWorldViewportTarget.setEnabled(client, true);
-            gpuModeInitialized = true;
-        }
-        EditorFreeCamera.activate(client);
-        cameraController.resetFrame();
-        validateSavedGradient();
-        settingsScroll=Math.clamp(settingsScroll,0,maxSettingsScroll());
+    @Override protected void init() {widgetBuilder.init();}
 
-        search = null;
-        rightSearch=null;
-        presetName=null;
-        helpTips.clear();
-        recentBlockWidgets.clear();
-        gradientModalButtons.clear();
-        compactLabels.clear();
-        toolGlyphs.clear();
-        tabGlyphs.clear();
-        addAllToolButtons();
-        {
-            int shapeX=toolX()+4,shapeY=brushShapeButtonY();
-            int shapeW=toolW()-10;
-            ButtonWidget shapeButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->
-                    openOptionMenu("brush_shape",shapeX,shapeY,shapeW)).dimensions(shapeX,shapeY,shapeW,18).build());
-            compactLabels.add(new CompactLabel(shapeButton,"Форма: "+brushShapeLabel()+" ▾",false));
-            helpTips.add(new HelpTip(shapeX,shapeY,shapeW,18,
-                    "Форма мазка и подсветки: круг, овал, квадрат, прямоугольник, ромб. Второй радиус есть у овала и прямоугольника."));
-        }
-        if (biomeMode()) biomeWidgets();
-        boolean natureSelection=SETTINGS.category.equals("Природа") && !biomeMode();
-        boolean environmentRelevant=NatureToolOptions.environmentRelevant(SETTINGS.tool);
-        // Only the single-block brush needs a material picker. The gradient
-        // has its own palette; tonal, color, morphology, smoothing and nature
-        // tools calculate replacement blocks from their own algorithms.
-        if (natureSelection && environmentRelevant) {
-            int x=toolX()+4, y=EditorToolLayout.NATURE_MATERIAL_ROW_Y, w=toolW()-10;
-            ButtonWidget environmentButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-                natureEnvironmentOpen=true;refreshLayout();
-            }).dimensions(x,y,w,19).build());
-            compactLabels.add(new CompactLabel(environmentButton,"Материалы: "+NatureEnvironment.label(SETTINGS.natureEnvironment)+" ▾",false));
-            helpTips.add(new HelpTip(x,y,w,19,
-                    "Какие блоки использовать. Авто — подбирать по биому мира; вручную — выбрать лес, тайгу, пустыню и другие наборы. Не меняет биом мира и рисунок покрытия."));
-        } else if (natureSelection && NatureToolOptions.geologyRelevant(SETTINGS.tool)) {
-            int x=toolX()+4, y=EditorToolLayout.NATURE_MATERIAL_ROW_Y, w=toolW()-10;
-            ButtonWidget geologyButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->
-                    openOptionMenu("nature_geology",x,y,w)).dimensions(x,y,w,19).build());
-            compactLabels.add(new CompactLabel(geologyButton,"Порода: "+GeologyProfile.label(SETTINGS.natureGeology)+" ▾",false));
-            helpTips.add(new HelpTip(x,y,w,19,
-                    "Какие породы использовать: выбирает подходящие виды камня для скал и других природных инструментов. Не меняет рисунок покрытия."));
-        } else if (ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)) {
-            int x=toolX()+4, y=41, w=toolW()-10;
-            ButtonWidget currentBlock=addDrawableChild(ButtonWidget.builder(Text.empty(),b->openMaskDialog("paint"))
-                    .dimensions(x,y,w,18).build());
-            compactLabels.add(new CompactLabel(currentBlock,"    "+blockLabel(SETTINGS.paintBlock),false));
-            helpTips.add(new HelpTip(x,y,w,18,"Выбрать блок для обычной кисти."));
-            // The recent blocks picker is meaningful only for the ordinary brush.
-            int recentX=recentRowX();
-            int cellWidth=recentCellWidth();
-            List<String> recentItems=new ArrayList<>(RECENT_BLOCKS);
-            recentPage=Math.clamp(recentPage,0,maxRecentOffset());
-            for (int i=0;i<recentVisibleCount();i++) {
-                int at=recentPage+i;
-                if(at>=recentItems.size())break;
-                String recentId=recentItems.get(at);
-                int recentButtonX=recentX+i*(cellWidth+recentGap());
-                ButtonWidget recentButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-                    SETTINGS.paintBlock=recentId;rememberPaintBlock(recentId);
-                    SETTINGS.send("terrainfx paint-block "+recentId);savePreferences();refresh();
-                }).dimensions(recentButtonX,recentRowY(),cellWidth,16).build());
-                recentBlockWidgets.add(new RecentBlockWidget(recentButton,recentId));
-                helpTips.add(new HelpTip(recentButtonX,recentRowY(),cellWidth,16,
-                        "Недавний блок: "+blockLabel(recentId)+" · "+recentId));
-            }
-            if(maxRecentOffset()>0)helpTips.add(new HelpTip(recentTrackX(),recentTrackY()-2,recentTrackW(),8,
-                    "Прокрути ползунок, чтобы посмотреть больше недавних блоков."));
-        }
-        if (natureSelection) {
-            int x = toolX()+4, y = EditorToolLayout.NATURE_LOOK_ROW_Y, w = toolW()-10;
-            String look = NatureSettingsProfile.currentLookLabel(SETTINGS.currentNatureProfile());
-            ButtonWidget lookButton = addDrawableChild(ButtonWidget.builder(Text.empty(),b->
-                    openOptionMenu("nature_preset",x,y,w)).dimensions(x,y,w,18).build());
-            compactLabels.add(new CompactLabel(lookButton,"Рисунок: "+look+" ▾",false));
-            helpTips.add(new HelpTip(x,y,w,18,
-                    "Как распределить материалы: влажность, размер пятен, детализация и плавность переходов. " +
-                    "Не переключает материал, среду, породу, маски или инструмент. " +
-                    "После ручной настройки ползунков показывается «Свой»."));
-        }
-        int bx = toolX();
-        int w = toolW() - 4;
-        int actions = actionsY();
-        // Gradient palette editor is integrated into the scrolling left tool settings.
-        
-        
-        
-        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("harmony")) {
-            btn("Гармония: " + harmonyName(),
-                    "Список цветовых схем в виде столбика: аналоговая, комплементарная, триада и другие.",
-                    bx, actions + 21, w, 18, () -> openOptionMenu("harmony",bx,actions + 21,w));
-        }
-        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("saturation")) {
-            btn("Направление: " + (SETTINGS.saturationMode.equals("more") ? "+ насыщеннее" : "− менее насыщенно"),
-                    "Открыть список направления насыщенности в виде столбика.",
-                    bx,actions+21,w,18,()->openOptionMenu("saturation_mode",bx,actions+21,w));
-        }
-        if (SETTINGS.category.equals("Цвет") && SETTINGS.tool.equals("temperature")) {
-            btn("Температура: " + (SETTINGS.temperature.equals("warm") ? "теплее" : "холоднее"),
-                    "Открыть список направления температуры.",
-                    bx, actions + 21, w, 18, () -> openOptionMenu("temperature_mode",bx,actions + 21,w));
-            btn("Светлота: "+(SETTINGS.temperatureKeepLight?"сохранить":"разрешить сдвиг"),
-                    "Открыть список режима светлоты.",
-                    bx,actions+42,w,18,()->openOptionMenu("temperature_light",bx,actions+42,w));
-        }
-        if (SETTINGS.category.equals("Природа") && !biomeMode()) {
-            if(SETTINGS.tool.equals("nature_grass")) {
-                btn("Покров: " + (SETTINGS.natureGrassMode.equals("mostly")?"густой":"обычный"),
-                        "Переключить естественный и преимущественно травяной покров. На отвесных скалах траву не создаёт.",
-                        bx,actions+6,w,18,()->{
-                            SETTINGS.natureGrassMode=SETTINGS.natureGrassMode.equals("mostly")?"natural":"mostly";
-                            SETTINGS.send("terrainfx nature grass-mode "+SETTINGS.natureGrassMode);refresh();});
-            }
-        }
-        if(isNeighborTool() && !SETTINGS.tool.equals("blend_scatter")) {
-            btn("Ядро: "+(SETTINGS.squareKernel?"квадрат":"круг"),
-                    "Открыть список формы ядра: круг или квадрат.",
-                    bx,actions+21,w,18,()->openOptionMenu("kernel_shape",bx,actions+21,w));
-        }
-        if(!biomeMode()) {
-            boolean internalRelevant=ToolSliderCatalog.usesNeighbourSamples(SETTINGS.tool);
-            int foundationOffset=SETTINGS.category.equals("Природа")?(SETTINGS.tool.equals("nature_grass")?30:6):
-                    SETTINGS.tool.equals("temperature")?66:
-                    SETTINGS.tool.equals("gradient_brush")?1:
-                    isNeighborTool() || SETTINGS.tool.equals("saturation") || SETTINGS.tool.equals("harmony")?46:16;
-            int internalY=actions+foundationOffset;
-            if(internalRelevant && internalY>=toolSectionTop() && internalY+17<=toolSectionBottom()) {
-                boolean enabled=SETTINGS.internalInfluenceTools.contains(SETTINGS.tool);
-                btn((enabled?"☑ ":"☐ ")+"Внутр. блоки влияют",
-                    "Выключено: фильтр получает цвета только открытых поверхностных блоков. " +
-                    "Включено: погребённые под поверхностью блоки могут участвовать в вычислении цвета/морфологии, " +
-                    "но сами не перекрашиваются. Для кистей без фильтра соседей эффект может быть незаметен. " +
-                    "Настройка отдельная для каждого инструмента.",
-                    bx,internalY,w,16,()->{
-                        if(!SETTINGS.internalInfluenceTools.add(SETTINGS.tool))SETTINGS.internalInfluenceTools.remove(SETTINGS.tool);
-                        SETTINGS.syncInternalInfluence();
-                        savePreferences();refresh();
-                    });
-            }
-            int foundationY=internalY+(internalRelevant?17:0);
-            if(foundationY>=toolSectionTop() && foundationY+17<=toolSectionBottom()) {
-                boolean enabled=SETTINGS.fallingFoundationTools.contains(SETTINGS.tool);
-                btn((enabled?"☑ ":"☐ ")+"Опора для сыпучих",
-                    "Выключено: песок, гравий и другие падающие блоки без опоры не ставятся. Включено: при необходимости в воздухе под всем столбом песка или гравия создаётся одна прочная опора. Это меняет форму рельефа; оба блока попадают в одну отмену Ctrl+Z. Настройка отдельная для каждой кисти.",
-                    bx,foundationY,w,16,()->{
-                        if(!SETTINGS.fallingFoundationTools.add(SETTINGS.tool))SETTINGS.fallingFoundationTools.remove(SETTINGS.tool);
-                        SETTINGS.send("terrainfx falling-foundation "+(SETTINGS.fallingFoundationTools.contains(SETTINGS.tool)?"on":"off"));
-                        savePreferences();refresh();
-                    });
-            }
-        }
-        for(int i=0;i<activeSliders().length;i++) {
-            int parameter=activeSliders()[i],y=sliderY(i);
-            if(y>=parameterTop() && y+SLIDER_ROW<historyTop()-5
-                    && (i<commonSliderCount() || y>=toolSectionTop() && y+SLIDER_ROW<=toolSectionBottom()))
-                helpTips.add(new HelpTip(sliderLeft(),y,sliderWidth(),SLIDER_ROW,detailedSliderHelp(parameter)));
-        }
-        
-        ButtonWidget settingsGear=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{manualOpen=true;manualPage=0;refreshLayout();})
-                .dimensions(toolX()+toolW()-24,7,19,19).build());
-        toolGlyphs.add(new ToolGlyph(settingsGear,"settings_gear",Identifier.of("terrainmorph","textures/gui/tools/settings_gear.png")));
-        helpTips.add(new HelpTip(toolX()+toolW()-24,7,19,19,"Настройки TerraIDE: клавиши, справка и новая вкладка «Коррекция цвета»."));
-        int clearX=toolX()+toolW()-27, clearY=historyTop()+8;
-        ButtonWidget clearOps=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-            TerrainMorphClient.finishBeforeHistory();SETTINGS.send("terrainfx clear-history");
-        }).dimensions(clearX,clearY,20,18).build());
-        compactLabels.add(new CompactLabel(clearOps,"×",false));
-        helpTips.add(new HelpTip(clearX,clearY,20,18,"Очистить всю историю редактирования (Ctrl+Z/Y после этого будут недоступны). Мир не меняется."));
-        if(gradientTool()) {
-            int toggleX=toolX()+toolW()-46;
-            ButtonWidget historyToggle=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{
-                gradientHistoryExpanded=!gradientHistoryExpanded;
-                gradientListScroll=0;
-                refreshLayout();
-            }).dimensions(toggleX,historyTop()+8,17,18).build());
-            compactLabels.add(new CompactLabel(historyToggle,gradientHistoryExpanded?"▴":"▾",false));
-            helpTips.add(new HelpTip(toggleX,historyTop()+8,17,18,
-                    gradientHistoryExpanded?"Свернуть историю и увеличить список градиента":"Показать полную историю"));
-        }
-        rightWidgets();
-        inlineGradientWidgets();
-        // The old full-screen gradient popup is retired; its controls live on the left.
-        lockBackgroundWidgets();
-    }
-
-
-    private String maskShort(String value){
+    String maskShort(String value){
         return switch(value){case "custom"->"свои";case "same"->"сем.";case "all"->"все";default->value;};
     }
     
-    private void rightWidgets() {
-        int x=rx(),w=pw();
-        if(!SETTINGS.rightPanel.equals("help")&&!SETTINGS.rightPanel.equals("masks"))SETTINGS.rightPanel="help";
-        String[] modes={"help", "masks"};
-        String[] iconNames={"harmony", "mask_source"};
-        String[] labels={"HSV · подбор", "Маска по блокам"};
-        int tabSize=21, tabSpacing=4;
-        int tabsStart=x+(w-modes.length*tabSize-(modes.length-1)*tabSpacing)/2;
-        for(int i=0;i<modes.length;i++){
-            String target=modes[i];int posX=tabsStart+i*(tabSize+tabSpacing);
-            ButtonWidget widget=addDrawableChild(ButtonWidget.builder(Text.empty(),b->{SETTINGS.rightPanel=target;refresh();})
-                    .dimensions(posX,8,tabSize,tabSize).build());
-            helpTips.add(new HelpTip(posX,8,tabSize,tabSize,labels[i]));
-            tabGlyphs.add(new TabGlyph(widget,Identifier.of("terrainmorph","textures/gui/tools/"+iconNames[i]+".png"),target));
-        }
-        if(SETTINGS.rightPanel.equals("masks")){maskRightWidgets();return;}
-        if(SETTINGS.rightPanel.equals("help")){helpWidgets();return;}
-
-        if(SETTINGS.rightPanel.equals("settings")){settingsWidgets();return;}
-        
-    }
+    void rightWidgets() {widgetBuilder.rightWidgets();}
     /** Compact, independently scrollable gradient palette below both checkboxes. */
-    private void inlineGradientWidgets() {
-        if(!gradientTool())return;
-        clampGradientListScroll();
-        // Use exactly the same bounds for widgets, hit-testing and rendering.
-        int x=gradientInnerX(),w=gradientInnerWidth();
-        int head=gradientPanelY();
-        // The full-palette clear action remains visible with expanded palettes.
-        int clearX=x+w-19;
-        btn("×","Очистить все блоки градиента (можно отменить Ctrl+Alt+Z)",
-                clearX,head,18,18,()->{clearGradient();gradientListScroll=0;});
-        String gradientSwitchLabel=gradientAdvancedOpen?"‹ Список":"Параметры ▾";
-        int buttonY=head+19;
-        int half=EditorTextFit.firstButtonWidth(w,4,"+ Блок",gradientSwitchLabel,
-                label->textRenderer.getWidth(EditorFont.body(label)));
-        btn("+ Блок","Выбрать блок для градиента",x,buttonY,half,16,
-                ()->openMaskDialog("gradient"));
-        btn(gradientSwitchLabel,
-                "Переключить список материалов и параметры градиента",
-                x+half+4,buttonY,w-half-4,16,()->{
-                    gradientAdvancedOpen=!gradientAdvancedOpen;
-                    gradientListScroll=0;refreshLayout();
-                });
-        int visible=gradientVisibleRows();
-        for(int row=0;row<visible;row++){
-            final int index=gradientListScroll+row;
-            if(index>=gradientEntryCount())break;
-            int y=gradientListRowY(index);
-            if(y<gradientRowsY() || y+GRADIENT_INLINE_ROW>gradientRowsBottom())break;
-            if(gradientAdvancedOpen){
-                switch(index){
-                    case 0 -> btn("Мазок: "+(SETTINGS.gradientContinue?"вдоль пути":"от центра"),
-                            "Вдоль пути: весь градиент распределён по длине мазка. От центра: внутри каждого отпечатка.",
-                            x,y,w,17,()->{
-                                SETTINGS.gradientContinue=!SETTINGS.gradientContinue;
-                                SETTINGS.send("terrainfx gradient mode "+(SETTINGS.gradientContinue?"continue":"overwrite"));
-                                savePreferences();refreshLayout();
-                            });
-                    case 1 -> btn("Кривая: "+bezierLabel()+" ▾",
-                            "Профиль продвижения по ступеням",x,y,w,17,
-                            ()->openOptionMenu("gradient_curve",x,y,w));
-                    case 2 -> btn("Плавность: "+SETTINGS.gradientSoftness+"%",
-                            "Ширина перехода между соседними материалами",x,y,w,17,()->{
-                                SETTINGS.gradientSoftness=(SETTINGS.gradientSoftness+25)%125;
-                                SETTINGS.send("terrainfx gradient softness "+SETTINGS.gradientSoftness);
-                                savePreferences();refreshLayout();
-                            });
-                    case 3 -> btn("Равные доли","Сделать доли одинаковыми",x,y,w,17,this::equalPaletteWeights);
-                    case 4 -> btn("Сортировать по цвету","Выровнять порядок близких цветов",x,y,w,17,this::smartSortPalette);
-                    case 5 -> btn("Обратить порядок","Поменять начало и конец",x,y,w,17,this::reverseGradient);
-                    case 6 -> btn("Отменить палитру","Отменить последнее изменение списка",x,y,w,17,this::undoPalette);
-                    case 7 -> btn("Вернуть палитру","Повторить отменённое изменение",x,y,w,17,this::redoPalette);
-                    case 8 -> btn("Импорт: "+importModeTitle(),
-                            "Заменить палитру, добавить или смешать при импорте HSV",x,y,w,17,()->{
-                                cycleImportMode();savePreferences();refreshLayout();
-                            });
-                    case 9 -> btn("Новый переход","Начать новую область градиента без очистки блоков",x,y,w,17,
-                            ()->SETTINGS.send("terrainfx gradient new"));
-                    default -> { }
-                }
-                continue;
-            }
-            int controlWidth=GradientPanelLayout.CONTROL_WIDTH;
-            int controlsX=GradientPanelLayout.controlsX(x,w);
-            int rowButtonY=y+GradientPanelLayout.CONTROL_OFFSET_Y;
-            btn("↑","Переместить "+blockLabel(SETTINGS.gradientStops.get(index))+" выше",
-                    controlsX,rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,()->moveGradientStop(index,-1));
-            btn("↓","Переместить "+blockLabel(SETTINGS.gradientStops.get(index))+" ниже",
-                    controlsX+controlWidth+1,rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,()->moveGradientStop(index,1));
-            btn("×","Удалить только "+blockLabel(SETTINGS.gradientStops.get(index)),
-                    controlsX+2*(controlWidth+1),rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,
-                    ()->{removeGradientStop(index);clampGradientListScroll();});
-            helpTips.add(new HelpTip(x+1,y,Math.max(12,controlsX-x-2),GRADIENT_INLINE_ROW,
-                    blockLabel(SETTINGS.gradientStops.get(index))+" — "+SETTINGS.gradientWeights.get(index)+"%. " +
-                    "Нажми полосу доли или перетащи её для изменения процента."));
-        }
-    }
-    private boolean gradientInlineBarHit(double mx,double my) {
+    void inlineGradientWidgets() {widgetBuilder.inlineGradientWidgets();}
+    boolean gradientInlineBarHit(double mx,double my) {
         if(!overGradientList(mx,my) || gradientAdvancedOpen)return false;
         int row=(int)(my-gradientRowsY())/GRADIENT_INLINE_ROW;
         int index=gradientListScroll+row;
@@ -1193,7 +663,7 @@ public final class TerrainMorphScreen extends Screen {
         changeWeightInline(index,mx);
         return true;
     }
-    private void changeWeightInline(int index,double mouseX) {
+    void changeWeightInline(int index,double mouseX) {
         if(index<0||index>=SETTINGS.gradientStops.size())return;
         int x=GradientPanelLayout.barX(toolX());
         int w=GradientPanelLayout.barWidth(toolW());
@@ -1202,78 +672,17 @@ public final class TerrainMorphScreen extends Screen {
         SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(adjusted);
     }
 
-    private void gradientPopupWidgets(){
-        if(!gradientEditorOpen)return;
-        int x=gradientPopupX(),w=gradientPopupWidth();
-        btn("×", "Закрыть редактор градиента",x+w-27,11,21,18,()->{gradientEditorOpen=false;optionMenuKind=null;refreshLayout();});
-        
-        btn("+ Выбрать блок", "Открыть поиск всех пригодных блоков, добавить выбранный в градиент.",
-                x+6,35,w-12,18,()->openMaskDialog("gradient"));
-        presetNames=PresetLibrary.names();
-        presetName=new TextFieldWidget(textRenderer,x+6,57,w-57,17,Text.literal("Имя пресета"));
-        presetName.setMaxLength(64);addDrawableChild(presetName);
-        btn("Сохр.","Сохранить полный пресет с текущими настройками.",x+w-49,57,43,17,()->{
-            try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,SETTINGS.prefPath());presetMessage="Сохранено: "+name;refresh();}
-            catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-        });
-        String preset=presetNames.isEmpty()?"Нет пресета":presetNames.get(Math.floorMod(selectedPreset,presetNames.size()));
-        btn("◀", "Предыдущий пресет", x+6,78,22,17,()->{selectedPreset=Math.max(0,selectedPreset-1);refresh();});
-        btn(preset,"Загрузить пресет: "+preset,x+31,78,w-85,17,()->{
-            if(presetNames.isEmpty())return;
-            try {PresetLibrary.load(preset,SETTINGS.prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружено: "+preset;refresh();}
-            catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-        });
-        btn("▶","Следующий пресет",x+w-51,78,21,17,()->{selectedPreset=Math.min(presetNames.size()-1,selectedPreset+1);refresh();});
-        btn("×","Удалить пресет: "+preset,x+w-27,78,21,17,()->{
-            if(presetNames.isEmpty())return;
-            try{PresetLibrary.delete(preset);selectedPreset=0;refresh();}catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-        });
-        
-        gradientTop=99;
-        stopScroll=Math.clamp(stopScroll,0,maxStopScroll());
-        stopTrackY=stopListY();
-        stopTrackH=visibleStopRows()*STOP_ROW-2;
-        List<Integer> indices=visibleStops();
-        for(int j=0;j<visibleStopRows();j++) {
-            int visible=stopScroll+j;
-            if(visible>=indices.size())break;
-            int index=indices.get(visible);
-            String id=SETTINGS.gradientStops.get(index);
-            int sy=stopListY()+j*STOP_ROW;
-            helpTips.add(new HelpTip(x+6,sy,19,18,"Перетащи иконку вверх/вниз. Ctrl+клик — выбрать несколько, Delete — удалить."));
-            boolean inactive=!gradientEnabled(id);
-            coloredButton((activeStop==index?"▶ ":"")+blockLabel(id),
-                    "Активная ступень: "+id+". Клик для выбора ступени, затем можно заменить её через каталог.",
-                    x+25,sy,w-92,19,inactive,()->{activeStop=activeStop==index?-1:index;refresh();});
-            btn("↑","Выше",x+w-65,sy,17,18,()->moveGradientStop(index,-1));
-            btn("↓","Ниже",x+w-46,sy,17,18,()->moveGradientStop(index,1));
-            btn("×","Удалить блок",x+w-27,sy,17,18,()->removeGradientStop(index));
-        }
-        int y=stopListY()+visibleStopRows()*STOP_ROW+4;
-        int half=(w-15)/2;
-        btn("По светлоте", "Сортировка по светлоте OKLab",x+6,y,half,17,this::sortGradient);
-        btn("Обратить", "Поменять порядок ступеней",x+9+half,y,w-15-half,17,this::reverseGradient);
-        btn(SETTINGS.gradientContinue?"✓ Продолжение":"□ Продолжение",
-                "Открыть список режима мазка: продолжение или перекрытие.",
-                x+6,y+21,w-12,17,()->openOptionMenu("gradient_mode",x+6,y+21,w-12));
-        btn("Кривая: "+bezierLabel(),"Открыть список профилей перехода между цветовыми ступенями.",x+6,y+42,w-12,17,()->
-                openOptionMenu("gradient_curve",x+6,y+42,w-12));
-        btn("Новая обл.","Создать новый рисунок градиента, не удаляя блоки",x+6,y+63,half,17,()->SETTINGS.send("terrainfx gradient new"));
-        btn("Очистить", "Очистить палитру",x+9+half,y+63,w-15-half,17,this::clearGradient);
-        
-        helpTips.add(new HelpTip(x+7,gradientPreviewY(),w-14,19,
-                "Сверху доли реальных блоков. Снизу — идеальный непрерывный цветовой переход для сравнения."));
-     }
+    void gradientPopupWidgets(){widgetBuilder.gradientPopupWidgets();}
 
-    private boolean gradientExtraRow() {return false;}
-    private int gradientPreviewY() {return stopListY()+visibleStopRows()*STOP_ROW+113;}
-    private int gradientSoftnessY() {return stopListY()+visibleStopRows()*STOP_ROW+88;}
-    private void updateGradientSoftness(double mouseX) {
+    boolean gradientExtraRow() {return false;}
+    int gradientPreviewY() {return stopListY()+visibleStopRows()*STOP_ROW+113;}
+    int gradientSoftnessY() {return stopListY()+visibleStopRows()*STOP_ROW+88;}
+    void updateGradientSoftness(double mouseX) {
         SETTINGS.gradientSoftness = (int)Math.round(100 * Math.clamp((mouseX - gradientPopupX() - 10) / (gradientPopupWidth() - 20.0), 0.0, 1.0));
     }
 
-    private static final String[] IMPORT_MODES={"append","replace","merge","sort"};
-    private String importModeTitle() {
+    static final String[] IMPORT_MODES={"append","replace","merge","sort"};
+    String importModeTitle() {
         return switch(SETTINGS.importMode) {
             case "replace" -> "Заменить";
             case "merge" -> "Смешать";
@@ -1281,12 +690,12 @@ public final class TerrainMorphScreen extends Screen {
             default -> "Добавить";
         };
     }
-    private void cycleImportMode() {
+    void cycleImportMode() {
         int index=java.util.Arrays.asList(IMPORT_MODES).indexOf(SETTINGS.importMode);
         SETTINGS.importMode=IMPORT_MODES[(index+1)%IMPORT_MODES.length];
         paletteNotice="Импорт: "+importModeTitle();
     }
-    private void toggleWorldComparison() {
+    void toggleWorldComparison() {
         if(SETTINGS.worldPreviewMode.equals("off")) {
             SETTINGS.worldPreviewMode="colors";
             SETTINGS.compareBefore=false; 
@@ -1294,7 +703,7 @@ public final class TerrainMorphScreen extends Screen {
         savePreferences();refresh();
     }
 
-    private void cycleWorldPreview() {
+    void cycleWorldPreview() {
         SETTINGS.worldPreviewMode=switch(SETTINGS.worldPreviewMode) {
             case "off" -> "colors";
             case "colors" -> "coverage";
@@ -1304,453 +713,44 @@ public final class TerrainMorphScreen extends Screen {
         savePreferences();refresh();
     }
 
-    private void previewWidgets() {
-        int x=rx(),w=pw();
-        btn("Поверхность: "+switch(SETTINGS.previewTerrain) {
-                case "cliff" -> "скала";
-                case "shore" -> "берег";
-                default -> "лесная земля";
-            },"Моделирование распределения цветов на 2D-макете. Не изменяет мир и не показывает реальные грани текстуры.",
-                x+7,53,w-14,21,()->{SETTINGS.previewTerrain=switch(SETTINGS.previewTerrain){
-                    case "ground"->"cliff";case "cliff"->"shore";default->"ground";};refresh();});
-        btn("Размер пятен: "+SETTINGS.previewPatchSize+" б.",
-                "Размер больших цветовых пятен; предпросмотр использует реальные цвета материалов, но не меняет параметры кисти.",
-                x+7,80,w-14,21,()->{SETTINGS.previewPatchSize=SETTINGS.previewPatchSize>=32?4:SETTINGS.previewPatchSize+4;refresh();});
-        btn("Взять палитру участка (Alt+B)",
-                "Считывает блоки и их доли из квадрата 7×7 около последней точки прицеливания. Только существующие полноценные кубы; мир не меняется.",
-                x+7,275,w-14,23,this::sampleNearbyPalette);
-        int half=(w-22)/2;
-        btn("Равные доли", "Распределить глобальные 100% поровну между ступенями.",
-                x+7,307,half,21,this::equalPaletteWeights);
-        btn("Порядок ΔOK", "Сортировка по восприятию цвета; крайние ступени сохраняются.",
-                x+12+half,307,half,21,this::smartSortPalette);
-        btn("Управление цветом", "Открыть настройки коррекции цветов через шестерёнку редактора.",
-                x+7,342,w-14,21,()->{manualOpen=true;manualPage=6;refreshLayout();});
-        if(height>475) {
-            btn("На рельефе: " + switch(SETTINGS.worldPreviewMode) {
-                    case "colors" -> "цвета";
-                    case "coverage" -> "маска";
-                    default -> "выкл";
-                },"3D-подсветка видимых граней: приближённые ожидаемые цвета или покрытие."
-                        + " Не изменяет блоки и ограничена 256 гранями на кисть. Alt+O.",
-                    x+7,370,w-14,22,this::cycleWorldPreview);
-            btn("Сравнение: " + (SETTINGS.compareBefore?"ДО (оригинал)":"ПОСЛЕ (предпросмотр)"),
-                    "Показать оригинальную поверхность без цветовой подсветки или вернуть цветовую подсветку."
-                        + " Alt+J. Мир не меняется.",
-                    x+7,398,w-14,22,this::toggleWorldComparison);
-        }
-    }
+    void previewWidgets() {widgetBuilder.previewWidgets();}
     
-    private void drawPalettePatchPreview(DrawContext context) {
-        int x=rx()+8,y=123,w=pw()-16;
-        drawFittedReadableText(context,SETTINGS.tool.equals("gradient_brush")
-                ? "ГРАДИЕНТ ВДОЛЬ МАЗКА" : "ПРЕДПРОСМОТР ПАЛИТРЫ",
-                x,y-11,w,ACCENT,0.90f);
-        context.fill(x-1,y-1,x+w+1,y+143,BORDER);
-        context.fill(x,y,x+w,y+142,PANEL_ALT);
-        if(SETTINGS.gradientStops.isEmpty()) {
-            drawScaledReadableText(context,textRenderer.trimToWidth("Нет блоков. Открой градиент.",Math.max(30,w-10)),x+5,y+12,WHITE,0.86f);
-            return;
-        }
-        boolean gradientSweep=gradientTool() && SETTINGS.gradientStops.size()==SETTINGS.gradientWeights.size();
-        if(gradientSweep) {
-            drawFittedReadableText(context,"ПЕРЕХОД ВДОЛЬ МАЗКА",x+5,y+6,w-10,ACCENT,0.83f);
-            drawGradientMaterialRibbon(context,x+5,y+23,w-10,26);
-            drawFittedReadableText(context,"НАЧАЛО",x+5,y+54,w/3,MUTED,0.77f);
-            drawFittedReadableText(context,"КОНЕЦ",x+w-47,y+54,42,MUTED,0.77f);
-            drawFittedReadableText(context,"МАТЕРИАЛЫ В ПОРЯДКЕ",x+5,y+68,w-10,MUTED,0.79f);
-            int shown=Math.min(8,SETTINGS.gradientStops.size());
-            for(int i=0;i<shown;i++) {
-                int cellW=(w-12)/4;
-                int xx=x+6+(i%4)*cellW,yy=y+83+(i/4)*28;
-                int color=0xFF000000|actualColor(SETTINGS.gradientStops.get(i));
-                context.fill(xx,yy,xx+cellW-3,yy+14,color);
-                drawFittedReadableText(context,(i+1)+" · "+SETTINGS.gradientWeights.get(i)+"%",
-                        xx,yy+15,cellW-4,WHITE,0.65f);
-            }
-            if(SETTINGS.gradientStops.size()>8)drawFittedReadableText(context,
-                    "+ ещё "+(SETTINGS.gradientStops.size()-8)+" в списке слева",
-                    x+5,y+140,w-10,MUTED,0.75f);
-        } else {
-            int cols=Math.max(8,w/10),rows=13;
-            int cellW=Math.max(1,w/cols),cellH=10;
-            int[] colors=patchColors(cols,rows);
-            for(int row=0;row<rows;row++)for(int col=0;col<cols;col++) {
-                int left=x+col*cellW,top=y+4+row*cellH;
-                int right=col==cols-1?x+w:x+(col+1)*cellW;
-                context.fill(left,top,right,top+cellH,colors[row*cols+col]);
-            }
-        }
-        
-        
-        if(height>485) {
-            drawReadableText(context,textRenderer,"3D: "+(SETTINGS.worldPreviewMode.equals("off")?"выкл":
-                    SETTINGS.compareBefore?"оригинал":SETTINGS.worldPreviewMode.equals("coverage")?"маска":"цвет")
-                    +" • "+BrushOverlayRenderer.predictedSurfaceCount()+" граней",x,y+326,ACCENT);
-            drawReadableText(context,textRenderer,"Оценка • Природа / градиент",x,y+340,MUTED);
-            if(!paletteNotice.isBlank()) {
-                String notice=paletteNotice;
-                if(textRenderer.getWidth(notice)>w)
-                    notice=textRenderer.trimToWidth(notice,Math.max(8,w-textRenderer.getWidth("…")))+"…";
-                drawReadableText(context,textRenderer,notice,x,y+354,ACCENT);
-            }
-        }
-        if(height>y+448 && !SETTINGS.gradientStops.isEmpty()) {
-            int graphTop=y+382;
-            drawFittedReadableText(context,"РАСПРЕДЕЛЕНИЕ ВДОЛЬ МАЗКА",x,graphTop,w,ACCENT,0.83f);
-            drawGradientMaterialRibbon(context,x,graphTop+17,w,20);
-            drawFittedReadableText(context,"0%",x,graphTop+43,w/3,MUTED,0.80f);
-            drawFittedReadableText(context,"50%",x+w/2-11,graphTop+43,w/3,MUTED,0.80f);
-            drawFittedReadableText(context,"100%",x+w-42,graphTop+43,42,MUTED,0.80f);
-        }
-    }
+    void drawPalettePatchPreview(DrawContext context) {screenRenderer.drawPalettePatchPreview(context);}
     
-    private void sampleNearbyPalette() {
-        if(client==null || client.world==null || lastWorldX<0 || lastWorldY<0) {
-            paletteNotice="Наведи курсор на участок мира";refresh();return;
-        }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,lastWorldX,lastWorldY,SETTINGS.reach);
-        if(hit==null) {paletteNotice="Нет поверхности под курсором";refresh();return;}
-        net.minecraft.util.math.Direction.Axis axis=hit.getSide().getAxis();
-        java.util.Map<String,Integer> counted=new java.util.HashMap<>();
-        for(int a=-3;a<=3;a++)for(int b=-3;b<=3;b++) {
-            BlockPos pos=switch(axis) {
-                case X -> hit.getBlockPos().add(0,a,b);
-                case Z -> hit.getBlockPos().add(a,b,0);
-                default -> hit.getBlockPos().add(a,0,b);
-            };
-            if(!client.world.isChunkLoaded(pos))continue;
-            Block block=client.world.getBlockState(pos).getBlock();
-            if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed))continue;
-            String id=Registries.BLOCK.getId(block).toString();
-            counted.merge(id,1,Integer::sum);
-        }
-        List<String> imported=counted.entrySet().stream()
-                .sorted(java.util.Map.Entry.<String,Integer>comparingByValue().reversed()
-                        .thenComparing(java.util.Map.Entry::getKey))
-                .limit(12).map(java.util.Map.Entry::getKey).toList();
-        if(imported.isEmpty()) {paletteNotice="В радиусе нет подходящих кубических блоков";refresh();return;}
-        rememberPalette();
-        GradientImport.Result result=GradientImport.importStops(SETTINGS.gradientStops,SETTINGS.gradientWeights,
-                imported,SETTINGS.importMode,SETTINGS.gradientLimit);
-        SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(result.stops());
-        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(result.weights());
-        
-        
-        List<Integer> observedWeights=ru.gravityforest.terrainmorph.core.PaletteComposition.blend(
-                SETTINGS.gradientStops,SETTINGS.gradientWeights,counted,SETTINGS.importMode);
-        SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(observedWeights);
-        if("sort".equals(SETTINGS.importMode) && SETTINGS.gradientStops.size()>=4) {
-            List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
-            List<String> previous=new ArrayList<>(SETTINGS.gradientStops);
-            List<Integer> shares=new ArrayList<>(SETTINGS.gradientWeights);
-            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
-            SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(shares.get(previous.indexOf(id)));
-        }
-        if(!SETTINGS.gradientStops.isEmpty())SETTINGS.gradientCategory=GradientCategories.infer(SETTINGS.gradientStops.get(0));
-        normalizeWeights();SETTINGS.syncGradient();
-        paletteNotice="Участок: "+result.added()+" новых, "+imported.size()+" материалов; доли учтены";
-        SETTINGS.rightPanel="help";refresh();
-    }
-    private void settingsWidgets() {
-        int x=rx(),w=pw();
-        btn("Палитра: "+SETTINGS.mode,"Выбор безопасных/натуральных/пользовательских блоков."
-                ,x+6,52,w-12,18,()->{SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);refresh();});
-        btn("Цвет текстур: "+(SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
-                "Вычисление цвета PNG; после смены метода требуется пересчёт.",x+6,74,w-12,18,()->{
-            SETTINGS.statistic=SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;refresh();});
-        btn("Пересчитать текстуры","Запустить фоновый анализ ресурсов текущей сборки.",x+6,97,w-12,18,()->{helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),SETTINGS.statistic);});
-        btn("Переход: "+(SETTINGS.showGlazed?"с керамикой":"без керамики"),
-                "Глазурованная керамика скрыта по умолчанию.",x+6,120,w-12,18,()->{SETTINGS.showGlazed=!SETTINGS.showGlazed;refresh();});
-        int flightControlHalf = (w - 15) / 2;
-        btn("WASD: " + SETTINGS.cameraFlySpeed,
-                "Базовая скорость полёта (блоков/с). Ctrl — ×3, Space/Shift — ×1,5. Нажмите для изменения (5–120).",
-                x+6,145,flightControlHalf,18,()->{
-                    SETTINGS.cameraFlySpeed = SETTINGS.cameraFlySpeed >= 120 ? 12 : Math.min(120, SETTINGS.cameraFlySpeed + 12);
-                    savePreferences();refresh();
-                });
-        btn("Колесо: " + SETTINGS.cameraStep,
-                "Шаг перемещения к точке курсора при прокрутке в мире. Независимо от WASD.",
-                x+9+flightControlHalf,145,w-15-flightControlHalf,18,()->{
-                    SETTINGS.cameraStep=SETTINGS.cameraStep==20?1:Math.min(20,SETTINGS.cameraStep+1);refresh();
-                });
+    void sampleNearbyPalette() {gradientController.sampleNearbyPalette();}
+    void settingsWidgets() {widgetBuilder.settingsWidgets();}
+    
+    boolean sampleHsvAt(double x,double y) {return hsvController.sampleHsvAt(x,y);}
+    int chosenHelpRgb() {return hsvController.chosenHelpRgb();}
+    int firstHelpRgb() {return hsvController.firstHelpRgb();}
+    int secondHelpRgb() {return hsvController.secondHelpRgb();}
+    boolean helpCandidate(String id) {return hsvController.helpCandidate(id);}
+    java.util.List<GradientHelp.Sample> eligibleGradientSamples(MinecraftClient current) {return hsvController.eligibleGradientSamples(current);}
 
-        btn("Модель: "+SETTINGS.rampSpace.toUpperCase(Locale.ROOT),
-                "OKLab: равномерная светлота и визуальная дистанция. OKLCH: кратчайший путь по тону с сохранением цветности. Промежуточный цвет округляется до существующего кубического блока.",
-                x+6,170,w-12,19,()->{SETTINGS.rampSpace=SETTINGS.rampSpace.equals("oklab")?"oklch":"oklab";refresh();});
-        btn("Ступеней: "+SETTINGS.rampSteps,
-                "Число блоков в автоматически созданном переходе, включая два выбранных крайних блока.",
-                x+6,193,w-12,19,()->{SETTINGS.rampSteps=switch(SETTINGS.rampSteps){case 4->6;case 6->8;case 8->12;default->4;};refresh();});
-        btn("Фактура: "+SETTINGS.textureBias+"%",
-                "Вес сходства неоднородности текстуры при автоподборе и умной сортировке. 0% — только OKLab. 60% — цвет и фактура; цвет остаётся приоритетом.",
-                x+6,216,w-12,19,()->{SETTINGS.textureBias=SETTINGS.textureBias>=60?0:SETTINGS.textureBias+15;refresh();});
-        btn("Автопереход: края",
-                "Сохраняет первый и последний блок; заменяет промежуточные на подходящие полноценные блоки из материалов текущего инструмента. Отмена — Ctrl+Alt+Z.",
-                x+6,239,w-12,19,this::autoPaletteRamp);
-        btn("Умный порядок ΔOK",
-                "Минимизирует суммарные резкие переходы между соседними цветами в OKLab, учитывая фактуру. Первый и последний блок остаются на месте.",
-                x+6,262,w-12,19,this::smartSortPalette);
-        btn("Равные доли: 100%",
-                "Распределяет глобальные 100% равномерно между всеми выбранными блоками. Не редактирует мир.",
-                x+6,285,w-12,19,this::equalPaletteWeights);
-        int half=(w-15)/2;
-        btn("↶ Палитра", "Ctrl+Alt+Z — отменить изменение палитры, отдельно от истории блоков.",
-                x+6,308,half,19,this::undoPalette);
-        btn("Палитра ↷", "Ctrl+Alt+Y — вернуть изменение палитры.",
-                x+9+half,308,w-15-half,19,this::redoPalette);
-        btn("Взять блок (B)",
-                "Наведи курсор на поверхность мира, затем нажми B. Подбирается настоящий полный блок без изменений мира.",
-                x+6,331,w-12,19,this::sampleWorldBlock);
-        if(!SETTINGS.gradientStops.isEmpty()) {
-            PerceptualPalette.Audit report=auditPalette();
-            helpTips.add(new HelpTip(x+6,356,w-12,24,"Качество перехода: "+report.verdict()
-                    +". Максимальное расстояние соседей ΔOK="+String.format(Locale.ROOT,"%.3f",report.largestJump())
-                    +"; похожих пар: "+report.nearDuplicates()+". Это эвристика по текстурному цвету, а не гарантия результата в мире."));
-        }
-    }
-    
-    private boolean sampleHsvAt(double x,double y) {
-        if(client==null || client.world==null) {
-            paletteNotice="Нет загруженного мира";return false;
-        }
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,x,y,SETTINGS.reach);
-        if(hit==null || !client.world.isChunkLoaded(hit.getBlockPos())) {
-            paletteNotice="Выбери видимую грань блока";return false;
-        }
-        net.minecraft.block.BlockState state=client.world.getBlockState(hit.getBlockPos());
-        String id=Registries.BLOCK.getId(state.getBlock()).toString();
-        Integer rgb=TexturePaletteAnalyzer.color(id,hit.getSide());
-        if(rgb==null)rgb=state.getMapColor(client.world,hit.getBlockPos()).color&0xFFFFFF;
-        if(rgb==null) {paletteNotice="Не удалось определить цвет блока";return false;}
-        setPickedRgb(rgb);
-        boolean eligible=MaskBlockCatalog.catalogEligible(state.getBlock(),SETTINGS.showGlazed);
-        sampledHsvBlockId=eligible ? id : "";
-        sampledHsvRgb=chosenHelpRgb();
-        sampledHsvStage=SETTINGS.wheelStage;
-        helpMatchesCacheKey="";
-        helpScroll=0;
-        paletteNotice=eligible
-                ? "Пипетка: "+blockLabel(id)+" — первый в рекомендациях"
-                : "Пипетка: взят цвет "+blockLabel(id)+" (неполный или служебный блок нельзя добавить в градиент)";
-        hsvEyedropperActive=false;
-        return true;
-    }
-    private int chosenHelpRgb() {return SETTINGS.wheelStage==0?SETTINGS.helpRgb:SETTINGS.endRgb;}
-    private int firstHelpRgb() {return SETTINGS.helpRgb;}
-    private int secondHelpRgb() {return SETTINGS.endRgb;}
-    private boolean helpCandidate(String id) {
-        if(SETTINGS.helpSearch.equals("all"))return true;
-        if(SETTINGS.helpSearch.equals("natural"))return
-                GradientCategories.matches("stone",id) || GradientCategories.matches("soil",id)
-                || GradientCategories.matches("sand",id) || GradientCategories.matches("mud",id)
-                || GradientCategories.matches("moss",id) || GradientCategories.matches("leaves",id)
-                || GradientCategories.matches("wood",id);
-        // "Only current mask" refers to the source blocks users can edit.
-        return SourceBlockMask.allows(SETTINGS.sourceMask,SETTINGS.sourceBlocks,id);
-    }
-    private java.util.List<GradientHelp.Sample> eligibleGradientSamples(MinecraftClient current) {
-        java.util.List<GradientHelp.Sample> candidates=new java.util.ArrayList<>();
-        // Stable candidate colors are independent of the RGB cursor.
-        for(Block block:Registries.BLOCK) {
-            if(!MaskBlockCatalog.catalogEligible(block,SETTINGS.showGlazed))continue;
-            String id=Registries.BLOCK.getId(block).toString();
-            if(!helpCandidate(id))continue;
-            Integer colour=TexturePaletteAnalyzer.color(id);
-            if(colour==null && current.world!=null)
-                colour=block.getDefaultState().getMapColor(current.world,BlockPos.ORIGIN).color&0xFFFFFF;
-            if(colour==null)continue;
-            candidates.add(new GradientHelp.Sample(id,colour,TexturePaletteAnalyzer.variation(id)));
-        }
-        return candidates;
-    }
-
-    private java.util.List<GradientHelp.Match> matchesFor(int rgb, int limit) {
-        MinecraftClient current=MinecraftClient.getInstance();
-        GradientCandidateCache.Key candidateKey = new GradientCandidateCache.Key(
-                SETTINGS.helpSearch, SETTINGS.sourceMask, SETTINGS.sourceBlocks, SETTINGS.showGlazed, TexturePaletteAnalyzer.revision());
-        java.util.List<GradientHelp.Sample> candidates=gradientCandidateCache.resolve(
-                candidateKey,current.world,()->eligibleGradientSamples(current));
-        GradientHelp.Sample sampled=null;
-        if(!sampledHsvBlockId.isBlank() && SETTINGS.wheelStage==sampledHsvStage && rgb==sampledHsvRgb) {
-            // The picked material is kept even if the current automatic category
-            // (such as "natural") would normally filter it out.
-            sampled=new GradientHelp.Sample(sampledHsvBlockId,sampledHsvRgb,
-                    TexturePaletteAnalyzer.variation(sampledHsvBlockId));
-        }
-        return GradientHelp.rankWithPinned(rgb,SETTINGS.helpVariation/100.0,SETTINGS.helpColorWeight,
-                candidates,sampled,limit);
-    }
-    private int helpListTop() { return HsvPanelLayout.matchesY(rgbY()); }
-    private int helpColumns() {
+    java.util.List<GradientHelp.Match> matchesFor(int rgb, int limit) {return hsvController.matchesFor(rgb,limit);}
+    int helpListTop() { return HsvPanelLayout.matchesY(rgbY()); }
+    int helpColumns() {
         return HsvPanelLayout.columns(height,helpListTop(),pw(),helpMatches.size());
     }
-    private int helpVisibleRows() {
+    int helpVisibleRows() {
         return HsvPanelLayout.visibleMatches(height,helpListTop(),helpColumns(),helpMatches.size());
     }
-    private int helpCellX(int index) {
+    int helpCellX(int index) {
         return HsvPanelLayout.cellX(rx(),pw(),helpColumns(),index);
     }
-    private int helpCellY(int index) {
+    int helpCellY(int index) {
         return HsvPanelLayout.cellY(helpListTop(),helpColumns(),index);
     }
-    private int maxHelpScroll() {
+    int maxHelpScroll() {
         return HsvPanelLayout.maximumScroll(helpMatches.size(),helpVisibleRows());
     }
-    private void helpWidgets() {
-        int x=rx(),w=pw();
-        
-        String cacheKey=chosenHelpRgb()+":"+SETTINGS.helpVariation+":"+SETTINGS.helpColorWeight+":"+SETTINGS.helpSearch+
-                ":"+SETTINGS.sourceMask+":"+SETTINGS.sourceBlocks.hashCode()+":"+SETTINGS.showGlazed+
-                ":"+sampledHsvBlockId+":"+sampledHsvRgb+":"+sampledHsvStage+":"+SETTINGS.wheelStage+
-                ":"+TexturePaletteAnalyzer.revision();
-        if(!cacheKey.equals(helpMatchesCacheKey)){
-            helpMatches=matchesFor(chosenHelpRgb(),HELP_RECOMMENDATIONS);
-            helpMatchesCacheKey=cacheKey;
-        }
-        btn("Поиск: "+switch(SETTINGS.helpSearch){
-                    case "natural" -> "природные";
-                    case "mask" -> "материалы кисти";
-                    default -> "все безопасные";
-                },
-                "Все безопасные включают стекло, кораллы и необычные блоки. Природные: скалы, почва, песок, мох, дерево и листва. Нажми для смены фильтра.",
-                x+6,53,w-12,21,()->{
-                    SETTINGS.helpSearch=switch(SETTINGS.helpSearch){case "all"->"natural";case "natural"->"mask";default->"all";};
-                    helpScroll=0;refresh();
-                });
-        // Always keep matches visible on this same page. There is no separate
-        // recommendations screen: changing HSV simply refreshes this list.
-        btn("Цвет: "+(SETTINGS.wheelStage==0?"начальный":"конечный"),
-                "Переключить цветовую точку. По двум точкам можно построить переход градиента.",
-                x+6,79,w-12,20,()->{SETTINGS.wheelStage=1-SETTINGS.wheelStage;helpScroll=0;refresh();});
-        btn(hsvEyedropperActive?"● Пипетка: выбери блок":"Пипетка HSV",
-                "Выбери грань блока в мире. Если это полноценный блок, он станет первой рекомендацией; ещё семь будут подобраны по цвету и фактуре. Повторное нажатие или Esc отменяет выбор.",
-                x+6,103,w-12,19,()->{
-                    hsvEyedropperActive=!hsvEyedropperActive;
-                    TerrainMorphClient.stopPaint();refresh();
-                });
-        int swatchX=HsvPanelLayout.paletteX(hsvX(),hsvSize());
-        int swatchW=HsvPanelLayout.paletteWidth(pw(),hsvSize());
-        int swatchY=HsvPanelLayout.palettePatchY(hsvY());
-        int swatchH=HsvPanelLayout.palettePatchHeight(hsvSize());
-        if(swatchW>=20) {
-            String names = helpMatches.isEmpty()
-                    ? "Нет текущих рекомендаций по HSV."
-                    : "Рекомендованные материалы HSV-подбора: " + helpMatches.stream()
-                        .map(match -> blockLabel(match.id()))
-                        .limit(8)
-                        .collect(java.util.stream.Collectors.joining(", "));
-            helpTips.add(new HelpTip(swatchX,swatchY,swatchW,swatchH,names));
-        }
-        helpTips.add(new HelpTip(hsvX(),hsvY(),hsvSize(),hsvSize(),
-                "HSV: насыщенность слева направо; яркость сверху вниз. Список найденных блоков расположен ниже ползунков."));
-        helpTips.add(new HelpTip(hsvX(),hueY(),hsvSize(),12,
-                "Hue — оттенок 0–359°. Перемещай маркер по цветной полосе."));
-        for(int i=0;i<3;i++)helpTips.add(new HelpTip(hsvX(),HsvPanelLayout.rgbY(rgbY(),i)+10,pw()-22,11,
-                "RGB-канал "+("RGB".charAt(i))+": числовое значение 0–255. RGB и HSV связаны."));
-        for(int i=0;i<2;i++)helpTips.add(new HelpTip(hsvX(),HsvPanelLayout.textureY(rgbY(),i)+11,pw()-22,11,
-                i==0?"Приоритет цвета: 100% — только цвет, 0% — только фактура."
-                    :"Пестрота текстуры: 0% — почти однотонная; 100% — очень неоднородная. Подбирается характер текстуры, а не разброс мазка."));
-        int headerY=HsvPanelLayout.matchesHeaderY(rgbY());
-        int importWidth=Math.min(86,Math.max(57,w/3));
-        btn("+ Все", "Добавить подходящие блоки в градиент. Режим импорта: "+importModeTitle(),
-                x+w-importWidth-7,headerY,importWidth,18,this::importRecommendations);
-        helpScroll=Math.clamp(helpScroll,0,maxHelpScroll());
-        int columns=helpColumns();
-        int cellWidth=HsvPanelLayout.cellWidth(w,columns);
-        for(int slot=0;slot<helpVisibleRows();slot++) {
-            int index=helpScroll+slot;
-            if(index>=helpMatches.size())break;
-            GradientHelp.Match match=helpMatches.get(index);
-            String id=match.id();
-            boolean added=SETTINGS.gradientStops.contains(id);
-            int bx=helpCellX(slot),by=helpCellY(slot);
-            boolean sampled=id.equals(sampledHsvBlockId) && SETTINGS.wheelStage==sampledHsvStage
-                    && chosenHelpRgb()==sampledHsvRgb;
-            btn("",(sampled?"ВЗЯТО ПИПЕТКОЙ · ":"ПОХОЖИЙ БЛОК · ")+blockLabel(id)
-                    +(sampled?"":" · оценка похожести: "+Math.round((1-match.score())*100)+"%")
-                    +". Нажми, чтобы "+(added?"выбрать уже добавленный блок":"добавить блок в градиент"),
-                    bx,by,cellWidth,HELP_ROW-2,()->addGradientStop(id));
-        }
-    }
+    void helpWidgets() {widgetBuilder.helpWidgets();}
 
-    private void changeHelp(int which,int value) {
-        value=Math.clamp(value,0,100);
-        switch(which){
-            case 0 -> SETTINGS.helpColorWeight=value;
-            case 1 -> {if(SETTINGS.wheelStage==0)SETTINGS.helpSat=value;else SETTINGS.endSat=value;syncPickedRgbFromHsv();}
-            case 2 -> {if(SETTINGS.wheelStage==0)SETTINGS.helpLight=value;else SETTINGS.endLight=value;syncPickedRgbFromHsv();}
-            case 3 -> SETTINGS.helpVariation=value;
-        }
-    }
-    private void importRecommendations() {
-        // What users see in the right-hand recommendation cards / pixel preview
-        // is exactly what "+ Все" imports, for both initial and final HSV colors.
-        java.util.List<String> additions=new java.util.ArrayList<>();
-        boolean replacePalette="replace".equals(SETTINGS.importMode);
-        for(GradientHelp.Match match:helpMatches)
-            if((replacePalette || !SETTINGS.gradientStops.contains(match.id()))
-                    && !additions.contains(match.id())) additions.add(match.id());
-        if(!additions.isEmpty())rememberPalette();
-        if(!additions.isEmpty()) {
-            GradientImport.Result result=GradientImport.importStops(SETTINGS.gradientStops,SETTINGS.gradientWeights,
-                    additions,SETTINGS.importMode,SETTINGS.gradientLimit);
-            SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(result.stops());
-            SETTINGS.gradientWeights.clear();SETTINGS.gradientWeights.addAll(result.weights());
-            activeStop=-1;
-            // Similarity ranking is not necessarily a smooth gradient order.
-            if(("sort".equals(SETTINGS.importMode) || "replace".equals(SETTINGS.importMode))
-                    && SETTINGS.gradientStops.size()>=4) {
-                List<String> sorted=PerceptualPalette.smoothOrder(SETTINGS.gradientStops,paletteSamples(),SETTINGS.textureBias);
-                List<String> previous=new ArrayList<>(SETTINGS.gradientStops);
-                List<Integer> weights=new ArrayList<>(SETTINGS.gradientWeights);
-                SETTINGS.gradientStops.clear();SETTINGS.gradientStops.addAll(sorted);
-                SETTINGS.gradientWeights.clear();for(String id:sorted)SETTINGS.gradientWeights.add(weights.get(previous.indexOf(id)));
-            }
-        }
-        if(!additions.isEmpty()) {
-            
-            
-            
-            SETTINGS.gradientCategory=GradientCategories.infer(additions.get(0));
-            normalizeWeights();
-            SETTINGS.rememberToolMaterials(); SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();
-            SETTINGS.send("terrainfx studio gradient_brush");SETTINGS.syncInternalInfluence();SETTINGS.syncGradient();
-        }
-        SETTINGS.rememberToolMaterials();SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";
-        SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();gradientEditorOpen=false;helpScroll=0;
-        settingsScroll=0;
-        gradientListScroll=0;
-        gradientAdvancedOpen=false;
-        paletteNotice=additions.isEmpty()?"Новых подходящих блоков не найдено"
-                :"Палитра: "+SETTINGS.gradientStops.size()+" блоков. Список слева.";
-        refresh();
-    }
-    private void presetWidgets() {
-        int x=rx(),w=pw();
-        presetNames=PresetLibrary.names();
-        presetName=new TextFieldWidget(textRenderer,x+6,43,w-12,19,Text.literal("Имя пресета"));
-        presetName.setMaxLength(64);addDrawableChild(presetName);
-        btn("Сохранить текущие настройки","Полный JSON-пресет создаётся в config/terrainmorph/presets текущего профиля Modrinth.",
-                x+6,67,w-12,22,()->{
-                    try {String name=presetName.getText();savePreferences();PresetLibrary.save(name,SETTINGS.prefPath());presetMessage="Сохранено: "+name;refresh();}
-                    catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-                });
-        for(int i=0;i<presetNames.size()&&i<7;i++) {
-            final String name=presetNames.get(i);
-            int y=101+i*33;
-            String label=name.length()>23?name.substring(0,22)+"…":name;
-            btn(label,"Загрузить полный пресет, восстановить маски, градиент и параметры кисти.",x+6,y,w-42,28,()->{
-                try {PresetLibrary.load(name,SETTINGS.prefPath());loadPreferences();sync(MinecraftClient.getInstance());presetMessage="Загружен: "+name;refresh();}
-                catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-            });
-            btn("×","Удалить JSON-файл пресета: "+name,x+w-31,y,25,28,()->{
-                try {PresetLibrary.delete(name);presetMessage="Удалён: "+name;refresh();}
-                catch(Exception ex){presetMessage="Ошибка: "+ex.getMessage();}
-            });
-        }
-    }
+    void changeHelp(int which,int value) {hsvController.changeHelp(which,value);}
+    void importRecommendations() {gradientController.importRecommendations();}
+    void presetWidgets() {widgetBuilder.presetWidgets();}
 
-    private static String bezierLabel() {
+    static String bezierLabel() {
         return switch (SETTINGS.gradientCurve) {
             case "soft" -> "плавный";
             case "ease_in" -> "ускорение";
@@ -1760,43 +760,16 @@ public final class TerrainMorphScreen extends Screen {
         };
     }
 
-    private void maskRightWidgets() {
-        int x=rx(),w=pw();
-        btn("Выбрать блоки маски", "Выбери блоки, на которых можно работать, либо которые нужно исключить. Это НЕ материалы замены.",
-                x+7,73,w-14,24,()->openMaskDialog("source"));
-        String currentMode=MaskModeOptions.buttonLabel(SETTINGS.sourceMask);
-        btn(currentMode,
-                "Выбрать действие для отмеченных блоков: трогать только их или все блоки, кроме них. Пустой список не ограничивает рисование в обоих режимах.",
-                x+7,MaskPageLayout.MODE_BUTTON_Y,w-14,MaskPageLayout.MODE_BUTTON_HEIGHT,
-                ()->openOptionMenu("source_mask_mode",x+7,MaskPageLayout.MODE_BUTTON_Y,w-14));
-        int clearX=x+w-31;
-        int clearY=maskSelectedListTop()-3;
-        btn("×", "Очистить весь список выбранных блоков маски. Рисование не изменяется, когда список пуст.",
-                clearX,clearY,21,19,()->clearSourceBlocks());
-        // The height button's label is drawn next to its checkbox, not under it.
-        btn("",
-                "Ограничение высоты Y для всех кистей. Выключено по умолчанию.",
-                x+7,MaskPageLayout.HEIGHT_BUTTON_Y,w-14,MaskPageLayout.HEIGHT_BUTTON_HEIGHT,()->{
-                    SETTINGS.heightMaskEnabled=!SETTINGS.heightMaskEnabled;
-                    SETTINGS.send("terrainfx height-mask "+(SETTINGS.heightMaskEnabled ? 1 : 0));
-                    savePreferences();refresh();
-                });
-        if(SETTINGS.heightMaskEnabled) {
-            helpTips.add(new HelpTip(x+7,MaskPageLayout.LOWER_LABEL_Y,w-14,35,
-                    "Нижняя граница Y, включительно. Перетащи ползунок, чтобы изменить высоту."));
-            helpTips.add(new HelpTip(x+7,MaskPageLayout.UPPER_LABEL_Y,w-14,35,
-                    "Верхняя граница Y, включительно. Перетащи ползунок, чтобы изменить высоту."));
-        }
-    }
-    private int heightMaskDrag=-1;
-    private void updateHeightMaskSlider(int which,double mouseX) {
+    void maskRightWidgets() {widgetBuilder.maskRightWidgets();}
+    int heightMaskDrag=-1;
+    void updateHeightMaskSlider(int which,double mouseX) {
         int x=rx()+9, width=Math.max(20,pw()-18);
         double progress=Math.clamp((mouseX-x)/(double)width,0.0,1.0);
         int value=-64+(int)Math.round(progress*384.0);
         if(which==0) SETTINGS.natureMinY=Math.min(value,SETTINGS.natureMaxY);
         else SETTINGS.natureMaxY=Math.max(value,SETTINGS.natureMinY);
     }
-    private void completeHeightMaskSlider() {
+    void completeHeightMaskSlider() {
         if(heightMaskDrag<0)return;
         SETTINGS.send("terrainfx nature min-y " + SETTINGS.natureMinY);
         SETTINGS.send("terrainfx nature max-y " + SETTINGS.natureMaxY);
@@ -1804,7 +777,7 @@ public final class TerrainMorphScreen extends Screen {
         heightMaskDrag=-1;
     }
 
-    private List<String> maskSelectedEntries() {
+    List<String> maskSelectedEntries() {
         long revision=TexturePaletteAnalyzer.revision();
         if(selectedMaskRevision!=revision || !selectedMaskCache.equals(SETTINGS.sourceBlocks)){
             selectedMaskSorted=SETTINGS.sourceBlocks.stream()
@@ -1814,25 +787,25 @@ public final class TerrainMorphScreen extends Screen {
         }
         return selectedMaskSorted;
     }
-    private int maskSelectedListTop() { return MaskPageLayout.selectedListTop(SETTINGS.heightMaskEnabled); }
-    private int maskSelectedListBottom() { return Math.max(maskSelectedListTop()+44, height-18); }
-    private int maskSelectedListRows() { return MaskPageLayout.selectedListVisibleRows(maskSelectedListTop(), maskSelectedListBottom()); }
-    private int maskSelectedMaxScroll() { return Math.max(0, maskSelectedEntries().size()-maskSelectedListRows()); }
-    private void clampMaskSelectedScroll() { maskSelectedScroll=Math.clamp(maskSelectedScroll,0,maskSelectedMaxScroll()); }
-    private boolean insideMaskSelectedList(double mouseX,double mouseY) {
+    int maskSelectedListTop() { return MaskPageLayout.selectedListTop(SETTINGS.heightMaskEnabled); }
+    int maskSelectedListBottom() { return Math.max(maskSelectedListTop()+44, height-18); }
+    int maskSelectedListRows() { return MaskPageLayout.selectedListVisibleRows(maskSelectedListTop(), maskSelectedListBottom()); }
+    int maskSelectedMaxScroll() { return Math.max(0, maskSelectedEntries().size()-maskSelectedListRows()); }
+    void clampMaskSelectedScroll() { maskSelectedScroll=Math.clamp(maskSelectedScroll,0,maskSelectedMaxScroll()); }
+    boolean insideMaskSelectedList(double mouseX,double mouseY) {
         int x=rx()+8, w=Math.max(24,pw()-16);
         int top=maskSelectedListTop(), bottom=maskSelectedListBottom();
         return SETTINGS.rightPanel.equals("masks") && mouseX>=x && mouseX<=x+w && mouseY>=top && mouseY<=bottom;
     }
 
-    private static void setSourceMode(String nextMode) {
+    static void setSourceMode(String nextMode) {
         SETTINGS.sourceMask=nextMode;
         SETTINGS.send("terrainfx source-mask " + nextMode);
         savePreferences();
         MinecraftClient client=MinecraftClient.getInstance();
         if(client.currentScreen instanceof TerrainMorphScreen screen && screen.picker.mode==null)screen.refresh();
     }
-    private static void clearSourceBlocks() {
+    static void clearSourceBlocks() {
         SETTINGS.sourceBlocks.clear();SETTINGS.send("terrainfx source-block clear");savePreferences();
         MinecraftClient client=MinecraftClient.getInstance();
         if(client.currentScreen instanceof TerrainMorphScreen screen && screen.picker.mode==null) {
@@ -1840,196 +813,43 @@ public final class TerrainMorphScreen extends Screen {
             screen.refresh();
         }
     }
-    private void openMaskDialog(String chosenMode) {
-        TerrainMorphClient.stopPaint();cameraController.release(client);
-        picker.open(chosenMode);
-        hsvEyedropperActive=false;
-        picker.catalog.clear();
-        maskSearch=new TextFieldWidget(textRenderer,maskModalX()+12,maskModalY()+41,maskModalW()-24,22,Text.literal("Поиск блока"));
-        maskSearch.setMaxLength(65);
-        maskSearch.setChangedListener(value->picker.resetScroll());
-        addDrawableChild(maskSearch);
-        setFocused(maskSearch);
-        lockBackgroundWidgets();
-    }
-    private void closeMaskDialog() {
-        picker.close();maskSearch=null;refresh();
-    }
-    private BlockPickerState.Layout pickerLayout(){return picker.layout(width,height);}
-    private int maskModalW(){return pickerLayout().width();}
-    private int maskModalH(){return pickerLayout().height();}
-    private int maskModalX(){return pickerLayout().x();}
-    private int maskModalY(){return pickerLayout().y();}
-    private int maskColumns(){return pickerLayout().columns();}
-    private boolean maskGroupMode(){return picker.groupMode();}
-    private int maskListTop(){return pickerLayout().listTop();}
-    private int maskRows(){return pickerLayout().rows();}
-    private List<String> maskBlockEntries(){return picker.entries(maskSearch==null?"":maskSearch.getText(),SETTINGS.showGlazed);}
-    private void applyMaskGroup(boolean add) {
-        if(!maskGroupMode() || "all".equals(picker.category)) {
-            picker.notice="Выбери конкретную категорию";return;
-        }
-        boolean sourceSide="source".equals(picker.mode);
-        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
-        List<String> ids=picker.catalog.group(picker.category,SETTINGS.showGlazed);
-        int changed=0;
-        for(String id:ids) {
-            if(add) {
-                if(!chosen.contains(id) && chosen.size()<128){chosen.add(id);changed++;}
-            } else if(chosen.remove(id))changed++;
-        }
-        if(add){if(sourceSide)SETTINGS.sourceMask=PaintMask.CUSTOM;else SETTINGS.targetMask=PaintMask.CUSTOM;}
-        if(changed>0)SETTINGS.send("terrainfx "+(sourceSide?"source":"target")+"-group "+(add?"add ":"remove ")+picker.category);
-        if(add)SETTINGS.send("terrainfx "+(sourceSide?"source":"target")+"-mask custom");
-        // An empty custom destination set blocks every tool, often invisibly.
-        if (!sourceSide && PaintMask.CUSTOM.equals(SETTINGS.targetMask) && chosen.isEmpty()) {
-            SETTINGS.targetMask=PaintMask.ALL;
-            SETTINGS.send("terrainfx target-mask all");
-        }
-        picker.notice=(add?"Добавлено: ":"Убрано: ")+changed+(chosen.size()>=128?" · предел 128":"");
-        if (sourceSide) savePreferences(); else SETTINGS.saveToolMaterials();
-    }
-    private int maskMaxScroll() { return maskScrollMetrics().maxScroll(); }
-    private ru.gravityforest.terrainmorph.core.GridScrollbar maskScrollMetrics() {
+    void openMaskDialog(String chosenMode) {pickerController.openMaskDialog(chosenMode);}
+    void closeMaskDialog() {pickerController.closeMaskDialog();}
+    BlockPickerState.Layout pickerLayout(){return picker.layout(width,height);}
+    int maskModalW(){return pickerLayout().width();}
+    int maskModalH(){return pickerLayout().height();}
+    int maskModalX(){return pickerLayout().x();}
+    int maskModalY(){return pickerLayout().y();}
+    int maskColumns(){return pickerLayout().columns();}
+    boolean maskGroupMode(){return picker.groupMode();}
+    int maskListTop(){return pickerLayout().listTop();}
+    int maskRows(){return pickerLayout().rows();}
+    List<String> maskBlockEntries(){return picker.entries(maskSearch==null?"":maskSearch.getText(),SETTINGS.showGlazed);}
+    void applyMaskGroup(boolean add) {pickerController.applyMaskGroup(add);}
+    int maskMaxScroll() { return maskScrollMetrics().maxScroll(); }
+    ru.gravityforest.terrainmorph.core.GridScrollbar maskScrollMetrics() {
         return pickerLayout().metrics(maskBlockEntries().size(),picker.scroll);
     }
-    private int maskCellWidth() {return pickerLayout().cellWidth();}
-    private int maskTrackX() {return pickerLayout().trackX();}
-    private int maskTrackY() {return pickerLayout().trackY();}
-    private void dragMaskScroll(double mouseY) {
-        var bar=maskScrollMetrics();
-        picker.scroll=bar.scrollAt(mouseY-maskTrackY()-picker.grab);
-    }
-    private boolean modalHit(double x,double y,int a,int b,int w,int h) {
+    int maskCellWidth() {return pickerLayout().cellWidth();}
+    int maskTrackX() {return pickerLayout().trackX();}
+    int maskTrackY() {return pickerLayout().trackY();}
+    void dragMaskScroll(double mouseY) {pickerController.dragMaskScroll(mouseY);}
+    boolean modalHit(double x,double y,int a,int b,int w,int h) {
         return x>=a && x<a+w && y>=b && y<b+h;
     }
-    private boolean clickMaskDialog(Click click) {
-        if(click.button()!=GLFW.GLFW_MOUSE_BUTTON_LEFT)return true;
-        double mx=click.x(),my=click.y();
-        int x=maskModalX(),y=maskModalY(),w=maskModalW(),h=maskModalH();
-        if(!modalHit(mx,my,x,y,w,h)||modalHit(mx,my,x+w-35,y+8,25,24)){
-            closeMaskDialog();return true;
-        }
-        if(maskSearch!=null && modalHit(mx,my,x+12,y+41,w-24,22)) {
-            setFocused(maskSearch);
-            maskSearch.setFocused(true);
-            return maskSearch.mouseClicked(click,false);
-        }
-        if("paint".equals(picker.mode) && modalHit(mx,my,x+w-161,y+h-32,149,23)) {
-            RECENT_BLOCKS.clear();recentPage=0;savePreferences();return true;
-        }
-        boolean selectingPaint="paint".equals(picker.mode)||"gradient".equals(picker.mode);
-        boolean sourceSide="source".equals(picker.mode);
-        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
-        String prefix=sourceSide?"source":"target";
-        if(sourceSide) {
-            int half=(w-28)/2;
-            if(modalHit(mx,my,x+12,y+71,half,22)) {setSourceMode(SourceBlockMask.ONLY);return true;}
-            if(modalHit(mx,my,x+16+half,y+71,half,22)) {setSourceMode(SourceBlockMask.EXCLUDE);return true;}
-            if(modalHit(mx,my,x+12,y+101,w-24,22)) {clearSourceBlocks();return true;}
-        }
-        if(maskGroupMode()) {
-            if(modalHit(mx,my,x+12,y+101,27,22)
-                    || modalHit(mx,my,x+w-39,y+101,27,22)) {
-                int step=mx<x+w/2?-1:1;
-                int index=Math.floorMod(MaskBlockCategories.index(picker.category)+step,
-                        MaskBlockCategories.IDS.length);
-                picker.category=MaskBlockCategories.IDS[index];
-                picker.scroll=0;picker.grab=-1;picker.notice="";
-                return true;
-            }
-            int groupW=(w-28)/2;
-            if(modalHit(mx,my,x+12,y+128,groupW,22)){applyMaskGroup(true);return true;}
-            if(modalHit(mx,my,x+16+groupW,y+128,groupW,22)){applyMaskGroup(false);return true;}
-        }
-        var bar=maskScrollMetrics();
-        if(modalHit(mx,my,maskTrackX()-2,maskTrackY(),12,bar.trackHeight())) {
-            if(bar.maxScroll()>0) {
-                int local=(int)(my-maskTrackY());
-                picker.grab=local>=bar.thumbTop() && local<bar.thumbTop()+bar.thumbHeight()
-                        ? local-bar.thumbTop():bar.thumbHeight()/2;
-                dragMaskScroll(my);
-            }
-            return true;
-        }
-        picker.scroll=Math.clamp(picker.scroll,0,bar.maxScroll());
-        if(selectingPaint){
-            int cols=maskColumns(),cellW=maskCellWidth();
-            List<String> entries=maskBlockEntries();
-            int first=picker.scroll*cols;
-            for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
-                int local=index-first,cx=x+12+(local%cols)*cellW,cy=y+maskListTop()+(local/cols)*49;
-                if(modalHit(mx,my,cx,cy,cellW-4,46)) {
-                    if("gradient".equals(picker.mode)) addGradientStop(entries.get(index));
-                    else {SETTINGS.paintBlock=entries.get(index);rememberPaintBlock(SETTINGS.paintBlock);
-                        SETTINGS.send("terrainfx paint-block "+SETTINGS.paintBlock);savePreferences();}
-                    closeMaskDialog();return true;
-                }
-            }
-            return true;
-        }
-        int optionWidth=(w-34)/3;
-        if(!sourceSide && modalHit(mx,my,x+12,y+71,optionWidth,22)) {
-            
-            SETTINGS.targetMask=PaintMask.SAME;
-            SETTINGS.send("terrainfx target-mask same");
-            SETTINGS.saveToolMaterials();return true;
-        }
-        if(!sourceSide && modalHit(mx,my,x+16+optionWidth,y+71,optionWidth,22)) {
-            SETTINGS.targetMask=PaintMask.ALL;
-            SETTINGS.send("terrainfx target-mask all");
-            SETTINGS.saveToolMaterials();return true;
-        }
-        if(!sourceSide && modalHit(mx,my,x+20+optionWidth*2,y+71,optionWidth,22)) {
-            chosen.clear();SETTINGS.send("terrainfx "+prefix+"-block clear");
-            if(!sourceSide) {
-                // Clearing the list means unrestricted output, not a permanently
-                // unpaintable empty custom material list.
-                targetMask=PaintMask.ALL;
-                SETTINGS.send("terrainfx target-mask all");
-                SETTINGS.saveToolMaterials();
-            } else savePreferences();
-            return true;
-        }
-        int cols=maskColumns(), cellW=maskCellWidth();
-        List<String> entries=maskBlockEntries();
-        int first=picker.scroll*cols;
-        for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
-            int local=index-first,cx=x+12+(local%cols)*cellW,cy=y+maskListTop()+(local/cols)*49;
-            if(!modalHit(mx,my,cx,cy,cellW-4,46))continue;
-            String id=entries.get(index);
-            if(chosen.contains(id)){chosen.remove(id);SETTINGS.send("terrainfx "+prefix+"-block remove "+id);}
-            else if(chosen.size()<128){chosen.add(id);SETTINGS.send("terrainfx "+prefix+"-block add "+id);}
-            if (!sourceSide) {
-                SETTINGS.targetMask=chosen.isEmpty()?PaintMask.ALL:PaintMask.CUSTOM;
-                SETTINGS.send("terrainfx target-mask " + SETTINGS.targetMask);
-                SETTINGS.saveToolMaterials();
-            } else savePreferences();
-            return true;
-        }
-        return true;
-    }
-    private void drawMaskDialog(DrawContext context){BlockPickerRenderer.draw(context,textRenderer,width,height,SETTINGS,picker,maskSearch==null?"":maskSearch.getText(),toolName(),this::itemIcon);}
-    private String harmonyName() { return switch (SETTINGS.harmony) {
+    boolean clickMaskDialog(Click click) {return pickerController.clickMaskDialog(click);}
+    void drawMaskDialog(DrawContext context){BlockPickerRenderer.draw(context,textRenderer,width,height,SETTINGS,picker,maskSearch==null?"":maskSearch.getText(),toolName(),this::itemIcon);}
+    String harmonyName() { return switch (SETTINGS.harmony) {
         case "complement" -> "контрастная"; case "triad" -> "триадная";
         case "split_complement" -> "разделённая"; case "tetrad" -> "тетра́да";
         case "monochrome" -> "монохромная"; default -> "аналоговая";
     }; }
-    private void biomeWidgets() {
-        int x=toolX()+4;
-        int y=brushShapeButtonY()+27;
-        int w=toolW()-10;
-        ButtonWidget biomeButton=addDrawableChild(ButtonWidget.builder(Text.empty(),b->
-                openOptionMenu("biome_select",x,y,w)).dimensions(x,y,w,24).build());
-        compactLabels.add(new CompactLabel(biomeButton,"Биом: "+biomeLabel(SETTINGS.biome)+" ▾",false));
-        helpTips.add(new HelpTip(x,y,w,24,
-                "Выбор биома для кисти. Список открывается в одной табличке и включает больше биомов, чем быстрые кнопки прежней версии."));
-    }
-    private static String shortId(String id) {
+    void biomeWidgets() {widgetBuilder.biomeWidgets();}
+    static String shortId(String id) {
         String text = id.replace("minecraft:", "");
         return text.length() > 19 ? text.substring(0, 18) + "…" : text;
     }
-    private static String biomeLabel(String id) {
+    static String biomeLabel(String id) {
         for (int i = 0; i < BIOME_IDS.length; i++) {
             if (BIOME_IDS[i].equals(id)) {
                 String[] labels = OptionMenuChoices.optionMenuLabels("biome_select");
@@ -2038,29 +858,29 @@ public final class TerrainMorphScreen extends Screen {
         }
         return shortId(id);
     }
-    private static final int SLIDER_ROW = EditorSliderLayout.ROW_HEIGHT;
+    static final int SLIDER_ROW = EditorSliderLayout.ROW_HEIGHT;
 
-    private boolean isNeighborTool() { return ToolSliderCatalog.isNeighborTool(SETTINGS.tool); }
-    private boolean isDiscreteTool() { return ToolSliderCatalog.isDiscreteTool(SETTINGS.tool); }
+    boolean isNeighborTool() { return ToolSliderCatalog.isNeighborTool(SETTINGS.tool); }
+    boolean isDiscreteTool() { return ToolSliderCatalog.isDiscreteTool(SETTINGS.tool); }
     
-    private int[] activeSliders() { return derivedState.sliders(SETTINGS.tool,SETTINGS.category,SETTINGS.brushShape); }
-    private boolean natureHeaderRow() {
+    int[] activeSliders() { return derivedState.sliders(SETTINGS.tool,SETTINGS.category,SETTINGS.brushShape); }
+    boolean natureHeaderRow() {
         return SETTINGS.category.equals("Природа") && !biomeMode();
     }
-    private int brushShapeButtonY() {
+    int brushShapeButtonY() {
         return EditorToolLayout.shapeY(SETTINGS.tool, biomeMode(), natureHeaderRow());
     }
-    private int parameterTop() {
+    int parameterTop() {
         return EditorToolLayout.parametersY(SETTINGS.tool, biomeMode(), natureHeaderRow());
     }
-    private int actionsY() {return sliderY(activeSliders().length)+4;}
-    private int sliderLeft() { return toolX() + 4; }
-    private int sliderWidth() { return toolW() - 16; }
+    int actionsY() {return sliderY(activeSliders().length)+4;}
+    int sliderLeft() { return toolX() + 4; }
+    int sliderWidth() { return toolW() - 16; }
     
-    private String detailedSliderHelp(int index) { return ToolSliderCatalog.detailedSliderHelp(index,SETTINGS.tool,SETTINGS.brushShape,toolName()); }
-    private String sliderHint(int index) { return ToolSliderCatalog.sliderHint(index,SETTINGS.tool); }
-    private String sliderName(int type) { return ToolSliderCatalog.sliderName(type,SETTINGS.brushShape); }
-    private String sliderValue(int type) { return switch(type) {
+    String detailedSliderHelp(int index) { return ToolSliderCatalog.detailedSliderHelp(index,SETTINGS.tool,SETTINGS.brushShape,toolName()); }
+    String sliderHint(int index) { return ToolSliderCatalog.sliderHint(index,SETTINGS.tool); }
+    String sliderName(int type) { return ToolSliderCatalog.sliderName(type,SETTINGS.brushShape); }
+    String sliderValue(int type) { return switch(type) {
         case 0 -> SETTINGS.reach + " б."; case 1 -> SETTINGS.radius + " б.";
         case 2 -> SETTINGS.strength + "%";case 3 -> (2 * SETTINGS.kernel + 1) + "×" + (2 * SETTINGS.kernel + 1);
         case 5 -> SETTINGS.slope+" б.";
@@ -2071,7 +891,7 @@ public final class TerrainMorphScreen extends Screen {
         case 16 -> SETTINGS.natureStrataTilt+"";case 17 -> SETTINGS.brushHeight+" б.";
         default -> SETTINGS.saturationSteps+" шт.";
     }; }
-    private double sliderProgress(int type) { return switch (type) {
+    double sliderProgress(int type) { return switch (type) {
         case 0 -> (SETTINGS.reach - 8) / 248.0; case 1 -> (SETTINGS.radius - 1) / 15.0;
         case 2 -> SETTINGS.strength / 100.0;case 3 -> (SETTINGS.kernel - 1) / 2.0;
         case 5 -> SETTINGS.slope/8.0;
@@ -2083,7 +903,7 @@ public final class TerrainMorphScreen extends Screen {
         case 17 -> (SETTINGS.brushHeight-1)/15.0;
         default -> (SETTINGS.saturationSteps-1)/3.0;
     }; }
-    private void updateSlider(int type, double x) {
+    void updateSlider(int type, double x) {
         double progress = Math.clamp((x - sliderLeft()) / sliderWidth(), 0.0, 1.0);
         int old = switch(type) {
             case 0 -> SETTINGS.reach;case 1 -> SETTINGS.radius;case 2 -> SETTINGS.strength;case 3 -> SETTINGS.kernel;
@@ -2126,7 +946,7 @@ public final class TerrainMorphScreen extends Screen {
         long now = System.nanoTime();
         if (now - lastReachSync > 120_000_000L) {sendSlider(type);lastReachSync=now;}
     }
-    private void sendSlider(int type) {
+    void sendSlider(int type) {
         switch(type) {
             case 0 -> SETTINGS.send("terrainfx reach " + SETTINGS.reach);
             case 1 -> SETTINGS.send("terrainfx radius " + SETTINGS.radius);
@@ -2147,7 +967,7 @@ public final class TerrainMorphScreen extends Screen {
             case 17 -> SETTINGS.send("terrainfx brush-height " + SETTINGS.brushHeight);
         }
     }
-    private int sliderAt(double x, double y) {
+    int sliderAt(double x, double y) {
         if (x < sliderLeft() - 3 || x > sliderLeft() + sliderWidth() + 3) return -1;
         int[] sliders = activeSliders();
         for(int row = 0;row < sliders.length;row++) {
@@ -2159,7 +979,7 @@ public final class TerrainMorphScreen extends Screen {
         return -1;
     }
 
-    private boolean isWorld(double x,double y) {
+    boolean isWorld(double x,double y) {
         return !gradientEditorOpen && optionMenuKind==null && EditorLayout.overWorld(x,y,width,height);
     }
     public static double mouseGuiX() {
@@ -2171,224 +991,27 @@ public final class TerrainMorphScreen extends Screen {
         return client.mouse.getY() / client.getWindow().getScaleFactor();
     }
 
-    private int hsvX() {return rx()+10;}
-    private int hsvY() {return HsvPanelLayout.PICKER_Y;}
-    private int hsvSize() {return HsvPanelLayout.pickerSize(pw(),height);}
-    private int hueY() {return hsvY()+hsvSize()+8;}
-    private int rgbY() {return hueY()+19;}
-    private void setPickedRgb(int rgb) {
-        int exactRgb=rgb&0xFFFFFF;
-        int[] hsv=HsvColor.hsv(exactRgb);
-        if(SETTINGS.wheelStage==0){SETTINGS.helpRgb=exactRgb;SETTINGS.helpHue=hsv[0];SETTINGS.helpSat=hsv[1];SETTINGS.helpLight=hsv[2];}
-        else {SETTINGS.endRgb=exactRgb;SETTINGS.endHue=hsv[0];SETTINGS.endSat=hsv[1];SETTINGS.endLight=hsv[2];}
-    }
-    private void syncPickedRgbFromHsv() {
-        if(SETTINGS.wheelStage==0)SETTINGS.helpRgb=HsvColor.rgb(SETTINGS.helpHue,SETTINGS.helpSat,SETTINGS.helpLight);
-        else SETTINGS.endRgb=HsvColor.rgb(SETTINGS.endHue,SETTINGS.endSat,SETTINGS.endLight);
-    }
-    private void setRgbChannel(int channel,double cursorX) {
-        int value=Math.clamp((int)Math.round(255*(cursorX-hsvX())/Math.max(1,pw()-22)),0,255);
-        // Other RGB channels must remain byte-for-byte unchanged.
-        setPickedRgb(HsvColor.channel(chosenHelpRgb(),channel,value));
-    }
-    private void updateHsvControl(int control,double mx,double my) {
-        if(control>=0 && control<3){setRgbChannel(control,mx);return;}
-        if(control==3){
-            int h=Math.clamp((int)Math.round(359*(mx-hsvX())/Math.max(1,hsvSize()-1)),0,359);
-            if(SETTINGS.wheelStage==0)SETTINGS.helpHue=h;else SETTINGS.endHue=h;
-        } else if(control==4){
-            int s=Math.clamp((int)Math.round(100*(mx-hsvX())/Math.max(1,hsvSize()-1)),0,100);
-            int v=Math.clamp((int)Math.round(100*(1-(my-hsvY())/(double)Math.max(1,hsvSize()-1))),0,100);
-            if(SETTINGS.wheelStage==0){SETTINGS.helpSat=s;SETTINGS.helpLight=v;}
-            else {SETTINGS.endSat=s;SETTINGS.endLight=v;}
-        } else if(control==5 || control==6){
-            int value=Math.clamp((int)Math.round(100*(mx-hsvX())/Math.max(1,pw()-22)),0,100);
-            if(control==5)SETTINGS.helpColorWeight=value;else SETTINGS.helpVariation=value;
-        }
-        // HSV is an intentional multi-channel edit; only RGB sliders preserve the other channels.
-        if(control==3 || control==4)syncPickedRgbFromHsv();
-    }
+    int hsvX() {return rx()+10;}
+    int hsvY() {return HsvPanelLayout.PICKER_Y;}
+    int hsvSize() {return HsvPanelLayout.pickerSize(pw(),height);}
+    int hueY() {return hsvY()+hsvSize()+8;}
+    int rgbY() {return hueY()+19;}
+    void setPickedRgb(int rgb) {hsvController.setPickedRgb(rgb);}
+    void syncPickedRgbFromHsv() {hsvController.syncPickedRgbFromHsv();}
+    void setRgbChannel(int channel,double cursorX) {hsvController.setRgbChannel(channel,cursorX);}
+    void updateHsvControl(int control,double mx,double my) {hsvController.updateHsvControl(control,mx,my);}
     
-    private void drawHelpWheel(DrawContext context) {
-        int x=hsvX(),y=hsvY(),size=hsvSize();
-        int hue=SETTINGS.wheelStage==0?SETTINGS.helpHue:SETTINGS.endHue;
-        int sat=SETTINGS.wheelStage==0?SETTINGS.helpSat:SETTINGS.endSat;
-        int val=SETTINGS.wheelStage==0?SETTINGS.helpLight:SETTINGS.endLight;
-        // HSV value is linear in RGB at a fixed hue/saturation. A vertical
-        // gradient is visually continuous and avoids ~1,000 GUI rectangles
-        // per frame (reduced to roughly size/5 vertical strips).
-        if (hsvCachedHue != hue || hsvCachedSize != size) {
-            hsvColumnColors = new int[(size + 4) / 5];
-            for(int col=0; col<size; col+=5) {
-                int saturation = Math.clamp((int)Math.round(100d*col/Math.max(1,size-1)),0,100);
-                hsvColumnColors[col/5] = 0xFF000000 | HsvColor.rgb(hue,saturation,100);
-            }
-            if(hsvCachedSize!=size){
-            hueBarColors = new int[(size+1)/2];
-            for(int col=0;col<size;col+=2) {
-                hueBarColors[col/2] = 0xFF000000 | HsvColor.rgb((int)(360d*col/size),100,100);
-            }
-            }
-            hsvCachedHue = hue;
-            hsvCachedSize = size;
-        }
-        for (int col=0;col<size;col+=5)
-            context.fillGradient(x+col,y,x+Math.min(size,col+5),y+size,
-                    hsvColumnColors[col/5],0xFF000000);
-        // Reference guides make SV coordinates readable without covering the colors.
-        for(int division=1;division<4;division++) {
-            int gx=x+size*division/4;
-            int gy=y+size*division/4;
-            context.fill(gx,y,gx+1,y+size,0x44FFFFFF);
-            context.fill(x,gy,x+size,gy+1,0x44FFFFFF);
-        }
-        int markerX=x+Math.clamp((int)Math.round((size-1)*sat/100d),0,size-1);
-        int markerY=y+Math.clamp((int)Math.round((size-1)*(100-val)/100d),0,size-1);
-        // A dark outline and bright center stay visible on both light and dark HSV colors.
-        context.fill(markerX-4,markerY-1,markerX+5,markerY+2,0xFF181818);
-        context.fill(markerX-1,markerY-4,markerX+2,markerY+5,0xFF181818);
-        context.fill(markerX-2,markerY,markerX+3,markerY+1,0xFFFFFFFF);
-        context.fill(markerX,markerY-2,markerX+1,markerY+3,0xFFFFFFFF);
-        for(int col=0;col<size;col+=2)
-            context.fill(x+col,hueY(),x+Math.min(size,col+2),hueY()+9,hueBarColors[col/2]);
-        int selection=x+(int)Math.round(size*hue/360d);
-        context.fill(selection-1,hueY()-2,selection+2,hueY()+11,WHITE);
-        // Compact RGB and texture sliders; the palette preview now sits next to HSV.
-        int[] parts={(chosenHelpRgb()>>16)&255,(chosenHelpRgb()>>8)&255,chosenHelpRgb()&255};
-        String[] labels={"R", "G", "B"};
-        for(int i=0;i<3;i++){
-            int yy=HsvPanelLayout.rgbY(rgbY(),i);
-            drawReadableText(context,textRenderer,labels[i]+": "+parts[i],x,yy,WHITE);
-            int track=yy+13,w=pw()-22;
-            context.fill(x,track,x+w,track+4,BORDER);
-            context.fill(x,track,x+(int)Math.round(w*parts[i]/255d),track+4,ACCENT);
-        }
-        int[] values={SETTINGS.helpColorWeight,SETTINGS.helpVariation};
-        String[] controls={"Приоритет цвета", "Пестрота текстуры"};
-        for(int i=0;i<2;i++){
-            int yy=HsvPanelLayout.textureY(rgbY(),i);
-            drawFittedReadableText(context,controls[i]+" · "+values[i]+"%",
-                    x,yy,Math.max(28,pw()-22),WHITE,1.0f);
-            context.fill(x,yy+13,x+pw()-22,yy+17,BORDER);
-            context.fill(x,yy+13,x+(int)Math.round((pw()-22)*values[i]/100d),yy+17,ACCENT);
-        }
-        drawHsvPalettePreview(context);
-        drawFittedReadableText(context,"БЛОКИ · "+helpMatches.size(),
-                x,HsvPanelLayout.matchesHeaderY(rgbY())+3,Math.max(20,pw()-106),MUTED,0.87f);
-        if(helpMatches.isEmpty())
-            drawFittedReadableText(context,"Блоки не найдены",x,helpListTop()+7,pw()-22,MUTED,0.89f);
-        else if(helpVisibleRows()==0)
-            drawFittedReadableText(context,"Увеличь высоту окна",x,helpListTop()+3,pw()-22,MUTED,0.85f);
-        if(maxHelpScroll()>0)
-            drawFittedReadableText(context,"Колёсико: "+(helpScroll+1)+"–"
-                    +Math.min(helpMatches.size(),helpScroll+helpVisibleRows())+" / "+helpMatches.size(),
-                    x,Math.min(height-13,helpListTop()
-                            +((helpVisibleRows()+helpColumns()-1)/helpColumns())*HELP_ROW+2),pw()-22,MUTED,0.82f);
-    }
+    void drawHelpWheel(DrawContext context) {screenRenderer.drawHelpWheel(context);}
 
-    private void drawHsvPalettePreview(DrawContext context) {
-        int size=hsvSize();
-        int x=HsvPanelLayout.paletteX(hsvX(),size);
-        int w=HsvPanelLayout.paletteWidth(pw(),size);
-        int y=hsvY();
-        if(w<20)return;
-        drawFittedReadableText(context,"ПРЕДПРОСМОТР",x,
-                HsvPanelLayout.paletteTitleY(y),w,MUTED,0.80f);
-        int previewY=HsvPanelLayout.palettePatchY(y);
-        int previewHeight=HsvPanelLayout.palettePatchHeight(size);
-        context.fill(x,previewY,x+w,previewY+previewHeight,EditorPalette.RAISED);
-        if(helpMatches.isEmpty()) {
-            drawFittedReadableText(context,"НЕТ РЕКОМЕНДАЦИЙ",x,previewY+previewHeight/2-4,w,MUTED,0.72f);
-            return;
-        }
-        // Right-side preview is a pixel graph built from HSV recommendations,
-        // not from the current gradient selection.
-        int pixel = 3;
-        int columns = Math.max(6, w / pixel);
-        int rows = Math.max(6, previewHeight / pixel);
-        int[] colors = recommendedPreviewColors(columns, rows);
-        for(int row=0; row<rows; row++) for(int col=0; col<columns; col++) {
-            int left = x + col * w / columns;
-            int right = x + (col + 1) * w / columns;
-            int top = previewY + row * previewHeight / rows;
-            int bottom = previewY + (row + 1) * previewHeight / rows;
-            context.fill(left, top, right, bottom, colors[row * columns + col]);
-        }
-        drawRecommendedMaterialRibbon(context,x,HsvPanelLayout.paletteRibbonY(y,size),w,7);
-        drawFittedReadableText(context,"РЕКОМЕНДОВАНО · "+helpMatches.size(),
-                x,HsvPanelLayout.paletteRibbonY(y,size)+10,w,MUTED,0.74f);
-    }
+    void drawHsvPalettePreview(DrawContext context) {screenRenderer.drawHsvPalettePreview(context);}
 
     /** Left-side full gradient: order, weight and transition softness of every active stop. */
-    private void drawGradientTransitionPreview(DrawContext context,int x,int y,int width,int barHeight) {
-        if(width<=0 || barHeight<=0)return;
-        context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
-        if(SETTINGS.gradientStops.isEmpty() || SETTINGS.gradientWeights.size()!=SETTINGS.gradientStops.size())return;
-        var raster=gradientRaster.transition(SETTINGS.gradientStops,SETTINGS.gradientWeights,SETTINGS.gradientSoftness,
-                TexturePaletteAnalyzer.revision(),width,barHeight,this::actualColor);
-        for(var run:raster.runs()){
-            int left=x+run.from()*width/raster.columns(),right=x+run.to()*width/raster.columns();
-            int top=y+run.row()*barHeight/raster.rows(),bottom=y+(run.row()+1)*barHeight/raster.rows();
-            if(right>left&&bottom>top)context.fill(left,top,right,bottom,run.color());
-        }
-    }
+    void drawGradientTransitionPreview(DrawContext context,int x,int y,int width,int barHeight) {screenRenderer.drawGradientTransitionPreview(context,x,y,width,barHeight);}
 
-    private void renderEditorTip(DrawContext context,int mx,int my) {
-        if(client==null)return;
-        HelpTip hovered=null;
-        for(HelpTip tip:helpTips) {
-            if(mx>=tip.x()&&mx<tip.x()+tip.w()&&my>=tip.y()&&my<tip.y()+tip.h()) {
-                hovered=tip;break;
-            }
-        }
-        if(hovered==null || anyModalOpen())return;
-        long handle=client.getWindow().getHandle();
-        boolean expanded=GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_LEFT_SHIFT)==GLFW.GLFW_PRESS ||
-                GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_RIGHT_SHIFT)==GLFW.GLFW_PRESS;
-        String detail=hovered.description();
-        String brief=detail;
-        int titleSeparator=brief.indexOf(" — ");
-        if(titleSeparator>=0) brief=brief.substring(0,titleSeparator);
-        else {int separator=brief.indexOf(". ");if(separator>=0)brief=brief.substring(0,separator+1);}
-        if(brief.length()>105)brief=brief.substring(0,102)+"…";
-        String content=expanded ? detail : brief+"  §7[Shift: подробнее]";
-        
-        int widthLimit=Math.min(expanded?340:228,Math.max(110,width-22));
-        java.util.List<String> lines=new java.util.ArrayList<>();
-        for(String segment:content.split("\\n")) {
-            StringBuilder line=new StringBuilder();
-            for(String word:segment.split(" ")) {
-                String candidate=line.isEmpty()?word:line+" "+word;
-                if(!line.isEmpty()&&textRenderer.getWidth(EditorFont.body(candidate))>widthLimit-18) {
-                    lines.add(line.toString());line.setLength(0);
-                }
-                if(!line.isEmpty())line.append(' ');
-                line.append(word);
-            }
-            if(!line.isEmpty())lines.add(line.toString());
-        }
-        if(lines.isEmpty())return;
-        int visible=Math.min(lines.size(),Math.max(1,(height-22)/12));
-        int boxH=visible*12+14;
-        int x=Math.clamp(mx+13,5,Math.max(5,width-widthLimit-5));
-        int y=Math.clamp(my+15,5,Math.max(5,height-boxH-5));
-        context.fill(x,y,x+widthLimit,y+boxH,PANEL);
-        context.fill(x,y,x+widthLimit,y+1,ACCENT);
-        context.fill(x,y,x+1,y+boxH,BORDER);
-        context.fill(x+widthLimit-1,y,x+widthLimit,y+boxH,BORDER);
-        for(int i=0;i<visible;i++) {
-            String line=lines.get(i).replace("§7", "");
-            if(textRenderer.getWidth(EditorFont.body(line))>widthLimit-16)
-                line=textRenderer.trimToWidth(line,widthLimit-23)+"…";
-            drawReadableText(context, textRenderer,Text.literal(line),x+8,y+7+i*12,WHITE);
-        }
-    }
+    void renderEditorTip(DrawContext context,int mx,int my) {screenRenderer.renderEditorTip(context,mx,my);}
 
-    private void drawEnvironmentDialog(DrawContext context) {
-        NatureEnvironmentDialog.draw(context, textRenderer, width, height,
-                SETTINGS.natureEnvironment, SETTINGS.natureGeology, WHITE, ACCENT, MUTED);
-    }
-    private boolean clickEnvironmentDialog(Click click) {
+    void drawEnvironmentDialog(DrawContext context) {screenRenderer.drawEnvironmentDialog(context);}
+    boolean clickEnvironmentDialog(Click click) {
         NatureEnvironmentDialog.Selection selection = NatureEnvironmentDialog.select(
                 width, height, click.x(), click.y());
         switch (selection.action()) {
@@ -2414,364 +1037,20 @@ public final class TerrainMorphScreen extends Screen {
         return true;
     }
 
-    @Override public boolean mouseClicked(Click click, boolean doubled) {
-        if(natureEnvironmentOpen)return clickEnvironmentDialog(click);
-        if (manualOpen) {
-            int mw=Math.min(540,width-32),mx=(width-mw)/2,my=(height-Math.min(360,height-28))/2;
-            if(click.y()>=my+37 && click.y()<my+61 && click.x()>=mx+10 && click.x()<mx+mw-10) {
-                manualPage=Math.clamp((int)((click.x()-mx-10)/(double)(mw-20)*7),0,6);
-                manualToolIndex=-1;
-                rebindAction=null;
-            } else if(manualPage==6 && click.y()>=my+73 && click.y()<my+73+8*29
-                    && click.x()>=mx+13 && click.x()<mx+mw-13) {
-                int column=click.x()<mx+mw/2?0:1;
-                int row=(int)((click.y()-my-73)/29);
-                applyCorrectionSetting(column*8+row);
-            } else if(manualPage==2 && click.y()>=my+88 && click.y()<my+124
-                    && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                SETTINGS.gradientLimit = ru.gravityforest.terrainmorph.core.GradientLimit.next(SETTINGS.gradientLimit);
-                SETTINGS.send("terrainfx gradient limit " + SETTINGS.gradientLimit);
-                savePreferences();
-                refreshLayout();
-            } else if(manualPage==4 && click.y()>=my+82 && click.y()<my+112
-                    && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                SETTINGS.affectOtherBlocks=!SETTINGS.affectOtherBlocks;
-                SETTINGS.send("terrainfx affect-other-blocks " + (SETTINGS.affectOtherBlocks ? 1 : 0));
-                savePreferences();
-                refreshLayout();
-            } else if(manualPage==4 && click.y()>=my+194 && click.y()<my+225
-                    && click.x()>=mx+17 && click.x()<mx+mw-17) {
-                SETTINGS.fastChunkWrites=!SETTINGS.fastChunkWrites;
-                SETTINGS.send("terrainfx fast-chunk-writes " + (SETTINGS.fastChunkWrites ? 1 : 0));
-                savePreferences();
-                refreshLayout();
-            } else if(manualPage==0 && click.y()>=my+72 && click.y()<my+72+6*27
-                    && click.x()>=mx+12 && click.x()<mx+mw-12) {
-                int column=click.x()<mx+mw/2?0:1;
-                int row=Math.clamp((int)((click.y()-my-72)/27),0,5);
-                int index=column*6+row;
-                if(index<SHORTCUT_ACTIONS.length) {
-                    rebindAction=SHORTCUT_ACTIONS[index];
-                    rebindMessage="Нажми свободную букву для: "+SHORTCUT_LABELS[index];
-                }
-            } else if(manualPage==5 && click.y()>=my+68 && click.y()<my+92) {
-                manualCategoryIndex=Math.floorMod(manualCategoryIndex+(click.x()<mx+mw/2?-1:1),5);
-                manualToolIndex=-1;
-            } else if(manualPage==5 && manualToolIndex>=0 && click.y()>my+Math.min(360,height-28)-39) {
-                manualToolIndex=-1;
-            } else if(manualPage==5 && click.y()>=my+102 && click.y()<my+102+9*29) {
-                Tool[][] catalog={TONAL,COLOUR,MORPHOLOGY,SMOOTHING,NATURE};
-                int row=(int)((click.y()-my-102)/29);
-                if(row<catalog[manualCategoryIndex].length) manualToolIndex=row;
-            } else if(click.y()<my || click.y()>my+Math.min(360,height-28) || click.x()<mx || click.x()>mx+mw
-                    || click.y()<my+34 && click.x()>mx+mw-38) {
-                manualOpen=false;
-                refreshLayout();
-            }
-            return true;
-        }
-        if(picker.mode!=null)return clickMaskDialog(click);
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && "masks".equals(SETTINGS.rightPanel)
-                && SETTINGS.heightMaskEnabled && !manualOpen && optionMenuKind==null) {
-            if(click.x()>=rx()+7 && click.x()<=rx()+pw()-7) {
-                if(click.y()>=MaskPageLayout.LOWER_SLIDER_HIT_TOP
-                        && click.y()<=MaskPageLayout.LOWER_SLIDER_HIT_BOTTOM)heightMaskDrag=0;
-                else if(click.y()>=MaskPageLayout.UPPER_SLIDER_HIT_TOP
-                        && click.y()<=MaskPageLayout.UPPER_SLIDER_HIT_BOTTOM)heightMaskDrag=1;
-                if(heightMaskDrag>=0) {
-                    updateHeightMaskSlider(heightMaskDrag,click.x());return true;
-                }
-            }
-        }
-        if(hsvEyedropperActive && !anyModalOpen() && isWorld(click.x(),click.y())) {
-            if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT || click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-                sampleHsvAt(click.x(),click.y());refresh();return true;
-            }
-        }
-        
-        if(optionMenuKind!=null){
-            String[] choices=OptionMenuChoices.optionMenuLabels(optionMenuKind);
-            int rowH=18,top=optionMenuY+17;
-            if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && click.x()>=optionMenuX && click.x()<optionMenuX+optionMenuW
-                    && click.y()>=top && click.y()<top+choices.length*rowH){
-                selectOptionMenu((int)((click.y()-top)/rowH));return true;
-            }
-            optionMenuKind=null;refreshLayout();return true;
-        }
-        if(gradientEditorOpen && !insideGradientPopup(click.x(),click.y())){
-            gradientEditorOpen=false;refreshLayout();return true;
-        }
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && !anyModalOpen()
-                && gradientInlineBarHit(click.x(),click.y()))return true;
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)
-                    && click.x()>=recentTrackX() && click.x()<=recentTrackX()+recentTrackW()
-                    && click.y()>=recentTrackY()-1 && click.y()<=recentTrackY()+6
-                    && maxRecentOffset()>0) {
-                recentScrollbarDrag=true;updateRecentScroll(click.x());return true;
-            }
-            if(click.x()>=listX()+listW()-7 && click.x()<=listX()+listW()+1
-                    && click.y()>=listScrollbarTop() && click.y()<=listScrollbarTop()+listScrollbarHeight()
-                    && maxToolScroll()>0) {
-                toolScrollbarDrag=true;updateToolListScroll(click.y());return true;
-            }
-            if(click.x()>=toolX()+toolW()-10 && click.x()<=toolX()+toolW()+1
-                    && click.y()>=settingsScrollbarTop() && click.y()<=toolSectionBottom()
-                    && maxSettingsScroll()>0) {
-                settingsScrollbarDrag=true;updateSettingsScroll(click.y());return true;
-            }
-        }
-        int logTop=historyTop();
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT && click.x()>=toolX() &&
-                click.x()<toolX()+toolW() && click.y()>=logTop+29 && click.y()<height-6) {
-            if(click.x()>=toolX()+toolW()-12) {
-                int usable=historyRows()*14-12;
-                int y=(int)(click.y()-(logTop+26));
-                operationScroll=Math.clamp((int)Math.round(Math.max(0,y)/Math.max(1.0,usable)
-                        *Math.max(0,OPERATIONS.size()-historyRows())),0,Math.max(0,OPERATIONS.size()-historyRows()));
-            }
-            return true;
-        }
-        if(SETTINGS.rightPanel.equals("help") && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            int control=-1;
-            double xx=click.x(),yy=click.y();
-            if(xx>=hsvX()&&xx<=hsvX()+hsvSize()&&yy>=hsvY()&&yy<=hsvY()+hsvSize())control=4;
-            else if(xx>=hsvX()&&xx<=hsvX()+hsvSize()&&yy>=hueY()-2&&yy<=hueY()+12)control=3;
-            else if(xx>=hsvX()&&xx<=hsvX()+pw()-22){
-                for(int i=0;i<3;i++)if(yy>=HsvPanelLayout.rgbY(rgbY(),i)+10
-                        &&yy<=HsvPanelLayout.rgbY(rgbY(),i)+21)control=i;
-                for(int i=0;i<2;i++)if(yy>=HsvPanelLayout.textureY(rgbY(),i)+11
-                        &&yy<=HsvPanelLayout.textureY(rgbY(),i)+22)control=i+5;
-            }
-            if(control>=0){helpDrag=control;updateHsvControl(control,xx,yy);return true;}
-        }
-        if(isWorld(click.x(),click.y())) {lastWorldX=click.x();lastWorldY=click.y();}
-        if (click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if (gradientEditorOpen && !SETTINGS.paletteSettingsOpen) {
-                List<Integer> visible=visibleStops();
-                for(int row=0;row<visibleStopRows();row++) {
-                    if(stopScroll+row>=visible.size())break;
-                    int index=visible.get(stopScroll+row);
-                    int sy=stopListY()+row*STOP_ROW;
-                    if(click.x()>=gradientPopupX()+6 && click.x()<gradientPopupX()+25 && click.y()>=sy && click.y()<sy+19) {
-                        stopReorderFrom=index;stopReorderTo=index;return true;
-                    }
-                    if(controlDown() && click.x()>=gradientPopupX()+26 && click.x()<gradientPopupX()+gradientPopupWidth()-32
-                            && click.y()>=sy && click.y()<sy+23) {
-                        String id=SETTINGS.gradientStops.get(index);
-                        if(!multiSelectedStops.add(id))multiSelectedStops.remove(id);
-                        return true;
-                    }
-                }
-            }
-            if (gradientEditorOpen && click.x() >= gradientPopupX()+7 && click.x() <= gradientPopupX()+gradientPopupWidth()-7
-                    && click.y() >= gradientSoftnessY() && click.y() <= gradientSoftnessY()+20) {
-                softnessDrag=true;
-                updateGradientSoftness(click.x());
-                return true;
-            }
-            List<Integer> visible=visibleStops();
-            for(int row=0;row<(SETTINGS.paletteSettingsOpen?0:visibleStopRows());row++) {
-                int at=stopScroll+row;
-                if(at>=visible.size())break;
-                int by=stopListY()+row*STOP_ROW+19;
-                if(click.x()>=gradientPopupX()+25&&click.x()<=gradientPopupX()+gradientPopupWidth()-72 && click.y()>=by&&click.y()<=by+10) {
-                    weightDrag=visible.get(at);rememberPalette();
-                    changeWeight(weightDrag,click.x());return true;
-                }
-            }
-            if (gradientEditorOpen && !SETTINGS.paletteSettingsOpen && click.x() >= gradientPopupX()+gradientPopupWidth()-12 && click.x() <= gradientPopupX()+gradientPopupWidth()-2
-                    && click.y() >= stopTrackY && click.y() <= stopTrackY+stopTrackH) {
-                stopScrollbarDrag=true;
-                updateStopScroll(click.y());
-                return true;
-            }
-            if (gradientEditorOpen) {
-                
-                
-                if (presetName != null && presetName.mouseClicked(click,doubled)) {
-                    setFocused(presetName);
-                    return true;
-                }
-                if (presetName != null) presetName.setFocused(false);
-                for (ButtonWidget modalButton : gradientModalButtons)
-                    if (modalButton.mouseClicked(click,doubled)) return true;
-                return true;
-            }
-            int i=sliderAt(click.x(),click.y());
-            if(i>=0) {sliderDrag=i;updateSlider(i,click.x());return true;}
-            if(isWorld(click.x(),click.y())) {cameraController.capture(client,click);return true;}
-        }
-        if (gradientEditorOpen) return true;
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT && isWorld(click.x(),click.y())) {
-            if(!TerrainMorphClient.paintBusy())TerrainMorphClient.startPaint(click.x(),click.y());
-            return true;
-        }
-        return super.mouseClicked(click,doubled);
-    }
-    private net.minecraft.util.math.Vec3d cameraForward() {
-        org.joml.Vector3f forward=new org.joml.Vector3f(0,0,-1)
-                .rotate(client.gameRenderer.getCamera().getRotation());
-        return new net.minecraft.util.math.Vec3d(forward.x(),forward.y(),forward.z());
-    }
+    @Override public boolean mouseClicked(Click click, boolean doubled) {return inputController.mouseClicked(click,doubled);}
+    net.minecraft.util.math.Vec3d cameraForward() {return inputController.cameraForward();}
 
-    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount) {
-        if(natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
-        if(picker.mode!=null) {
-            picker.scroll=Math.clamp(picker.scroll-(int)Math.signum(verticalAmount),0,maskMaxScroll());
-            return true;
-        }
-        
-        if(gradientEditorOpen){
-            if(insideGradientPopup(mouseX,mouseY)){
-                stopScroll=Math.clamp(stopScroll-(int)Math.signum(verticalAmount),0,maxStopScroll());
-                refreshLayout();
-            }
-            return true;
-        }
-        if(!isWorld(mouseX,mouseY)) {
-            int amount=(int)Math.signum(verticalAmount);
-            if(mouseX>=listX() && mouseX<toolX()-4){
-                toolListScroll=Math.clamp(toolListScroll-amount*52,0,maxToolScroll());refreshLayout();return true;
-            }
-            if(mouseX>=toolX()-4 && mouseX<toolX()+toolW()+2){
-                if(overGradientList(mouseX,mouseY) && verticalAmount!=0){
-                    gradientListScroll=Math.clamp(gradientListScroll-amount,0,maxGradientListScroll());
-                    refreshLayout();return true;
-                }
-                if(mouseY>=historyTop()){
-                    operationScroll=Math.clamp(operationScroll-amount,0,Math.max(0,OPERATIONS.size()-historyRows()));
-                    return true;
-                }
-                if(mouseY>=toolSectionTop() && mouseY<toolSectionBottom()){
-                    settingsScroll=Math.clamp(settingsScroll-amount*30,0,maxSettingsScroll());refreshLayout();
-                }
-                
-                return true;
-            }
-            if(insideMaskSelectedList(mouseX,mouseY)) {
-                maskSelectedScroll=Math.clamp(maskSelectedScroll-amount,0,maskSelectedMaxScroll());
-                refresh();return true;
-            }
-            if(SETTINGS.rightPanel.equals("help") && mouseX>=rx() && mouseX<rx()+pw()
-                    && mouseY>=helpListTop()-20 && mouseY<=height-10) {
-                helpScroll=Math.clamp(helpScroll-(int)Math.signum(verticalAmount),0,maxHelpScroll());
-                refreshLayout();return true;
-            }
-            if(gradientEditorOpen && insideGradientPopup(mouseX,mouseY)){
-                stopScroll=Math.clamp(stopScroll-(int)Math.signum(verticalAmount),0,maxStopScroll());
-                refreshLayout();return true;
-            }
-            return super.mouseScrolled(mouseX,mouseY,horizontalAmount,verticalAmount);
-        }
-        if(client==null || client.player==null)return true;
-        if(verticalAmount==0)return true;
-        BlockHitResult hit=TerrainMorphClient.pickAtCursor(client,mouseX,mouseY,SETTINGS.reach);
-        net.minecraft.util.math.Vec3d direction;
-        net.minecraft.util.math.Vec3d cameraEye=EditorFreeCamera.eyePosition();
-        if(cameraEye==null)return true;
-        if(hit!=null)direction=hit.getPos().subtract(cameraEye);
-        else direction=cameraForward();
-        if(direction.lengthSquared()<0.0001)return true;
-        
-        
-        
-        double worldDistance=hit==null?0.0:direction.length();
-        double stepSpeed=SETTINGS.cameraStep*0.45+Math.min(3.0,worldDistance*0.045);
-        double speed=Math.min(6.0,Math.abs(verticalAmount)*stepSpeed);
-        net.minecraft.util.math.Vec3d velocity=direction.normalize().multiply(Math.signum(verticalAmount)*speed);
-        EditorFreeCamera.move(velocity);
-        return true;
-    }
+    @Override public boolean mouseScrolled(double mouseX,double mouseY,double horizontalAmount,double verticalAmount) {return inputController.mouseScrolled(mouseX,mouseY,horizontalAmount,verticalAmount);}
 
-    @Override public void mouseMoved(double x,double y) {
-        if(anyModalOpen()) return;
-        if(!cameraController.dragging() && isWorld(x,y)) {lastWorldX=x;lastWorldY=y;}
-        super.mouseMoved(x,y);
-    }
-    @Override public boolean mouseDragged(Click click,double dx,double dy) {
-        if(picker.mode!=null) {
-            if(picker.grab>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT)dragMaskScroll(click.y());
-            return true;
-        }
-        if(natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
-        if(heightMaskDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateHeightMaskSlider(heightMaskDrag,click.x());return true;
-        }
-        if(toolScrollbarDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT){updateToolListScroll(click.y());return true;}
-        if(settingsScrollbarDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT){updateSettingsScroll(click.y());return true;}
-        if(recentScrollbarDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT){updateRecentScroll(click.x());return true;}
-        if(stopReorderFrom>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            int row=Math.clamp((int)((click.y()-stopListY())/STOP_ROW),0,visibleStopRows()-1);
-            List<Integer> visible=visibleStops();
-            int at=stopScroll+row;
-            if(at>=0 && at<visible.size())stopReorderTo=visible.get(at);
-            return true;
-        }
-        if(helpDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateHsvControl(helpDrag,click.x(),click.y());
-            return true;
-        }
-        if(softnessDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateGradientSoftness(click.x());return true;
-        }
-        if(weightDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if(weightDragInline)changeWeightInline(weightDrag,click.x());
-            else changeWeight(weightDrag,click.x());
-            return true;
-        }
-        if(stopScrollbarDrag && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateStopScroll(click.y());return true;
-        }
-        if (gradientEditorOpen) return true;
-        if(sliderDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            updateSlider(sliderDrag,click.x());return true;
-        }
-        if(cameraController.dragging() && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) return true;
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-            TerrainMorphClient.movePaintCursor(click.x(),click.y());
-            return true;
-        }
-        return super.mouseDragged(click,dx,dy);
-    }
-    @Override public boolean mouseReleased(Click click) {
-        if(picker.mode!=null && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {picker.grab=-1;return true;}
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if(heightMaskDrag>=0) {completeHeightMaskSlider();return true;}
-            if(toolScrollbarDrag || settingsScrollbarDrag || recentScrollbarDrag){
-                toolScrollbarDrag=false;settingsScrollbarDrag=false;recentScrollbarDrag=false;return true;
-            }
-            if(stopReorderFrom>=0) {
-                int from=stopReorderFrom,to=stopReorderTo;
-                stopReorderFrom=-1;stopReorderTo=-1;
-                if(from!=to) {
-                    int delta=to-from;
-                    moveGradientStop(from,delta);
-                }
-                return true;
-            }
-            if(helpDrag>=0){helpDrag=-1;refresh();return true;}
-            if(softnessDrag) {
-                softnessDrag=false;
-                SETTINGS.send("terrainfx gradient softness "+SETTINGS.gradientSoftness);
-                savePreferences();
-            }
-            if(weightDrag>=0) {SETTINGS.sendGradientWeights();savePreferences();weightDrag=-1;weightDragInline=false;}
-            stopScrollbarDrag=false;
-            if(sliderDrag>=0) {sendSlider(sliderDrag);savePreferences();}
-            sliderDrag=-1;cameraController.release(client);
-        }
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) TerrainMorphClient.stopPaint();
-        if (anyModalOpen()) return true;
-        return super.mouseReleased(click);
-    }
-    private boolean textInputActive() {
+    @Override public void mouseMoved(double x,double y) {inputController.mouseMoved(x,y);}
+    @Override public boolean mouseDragged(Click click,double dx,double dy) {return inputController.mouseDragged(click,dx,dy);}
+    @Override public boolean mouseReleased(Click click) {return inputController.mouseReleased(click);}
+    boolean textInputActive() {
         return (search != null && search.isFocused()) || (rightSearch != null && rightSearch.isFocused())
                 || (presetName != null && presetName.isFocused());
     }
     @Override public void tick() {
-        
-        
+
         if (client == null) return;
         long handle = client.getWindow().getHandle();
         
@@ -2784,7 +1063,7 @@ public final class TerrainMorphScreen extends Screen {
         if (client.player == null) return;
         releaseMovement();
     }
-    private void releaseMovement() {
+    void releaseMovement() {
         if (client==null) return;
         client.options.forwardKey.setPressed(false); client.options.backKey.setPressed(false);
         client.options.leftKey.setPressed(false);client.options.rightKey.setPressed(false);
@@ -2792,339 +1071,33 @@ public final class TerrainMorphScreen extends Screen {
     }
     @Override public boolean shouldPause() { return false; }
     @Override public void removed() { gradientCandidateCache.clear(); picker.catalog.clear(); gradientRaster.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); cameraController.release(client); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
-    private boolean altDown() {
+    boolean altDown() {
         if(client==null)return false;
         long handle=client.getWindow().getHandle();
         return GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_LEFT_ALT)==GLFW.GLFW_PRESS
                 || GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_RIGHT_ALT)==GLFW.GLFW_PRESS;
     }
-    private boolean controlDown() {
+    boolean controlDown() {
         if (client == null) return false;
         long handle = client.getWindow().getHandle();
         return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
                 || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
     }
 
-    @Override public boolean keyPressed(KeyInput input) {
-        if (input.key() == GLFW.GLFW_KEY_F9 && controlDown()) {
-            EditorRenderMetrics.toggle();
-            if (!EditorRenderMetrics.isEnabled()) EditorGpuBlitTimer.close();
-            return true;
-        }
-        if (input.key() == GLFW.GLFW_KEY_F10 && controlDown()) {
-            EditorWorldViewportTarget.cycleRenderScale();
-            return true;
-        }
-        if (input.key() == GLFW.GLFW_KEY_F8) {
-            // The smaller 3D target is the default. Ctrl+F8 switches back
-            // to the full-window fallback for visual and FPS comparisons.
-            if (!controlDown()) return true;
-            boolean enabled = !EditorWorldViewportTarget.isEnabled();
-            EditorWorldViewportTarget.setEnabled(client, enabled);
-            return true;
-        }
-        if(hsvEyedropperActive && input.key()==GLFW.GLFW_KEY_ESCAPE) {
-            hsvEyedropperActive=false;refresh();return true;
-        }
-        if(optionMenuKind!=null){
-            if(input.key()==GLFW.GLFW_KEY_ESCAPE){optionMenuKind=null;refreshLayout();}
-            return true;
-        }
-        if(picker.mode!=null) {
-            if(maskSearch!=null && maskSearch.isFocused() && input.key()!=GLFW.GLFW_KEY_ESCAPE)
-                return maskSearch.keyPressed(input);
-            if(input.key()==GLFW.GLFW_KEY_ESCAPE)closeMaskDialog();
-            return true;
-        }
-        if (gradientEditorOpen) {
-            if (input.key()==GLFW.GLFW_KEY_ESCAPE) {
-                gradientEditorOpen=false;refreshLayout();return true;
-            }
-            if (presetName != null && presetName.isFocused()) return presetName.keyPressed(input);
-            if (controlDown() && altDown() && input.key()==GLFW.GLFW_KEY_Z) {undoPalette();return true;}
-            if (controlDown() && altDown() && input.key()==GLFW.GLFW_KEY_Y) {redoPalette();return true;}
-            if (input.key()==GLFW.GLFW_KEY_DELETE && !multiSelectedStops.isEmpty())
-                removeSelectedGradientStops();
-            return true;
-        }
-        if (natureEnvironmentOpen) {
-            if(input.key()==GLFW.GLFW_KEY_ESCAPE){natureEnvironmentOpen=false;refreshLayout();}
-            return true;
-        }
-        if (manualOpen) {
-            if(rebindAction!=null) {
-                if(input.key()==GLFW.GLFW_KEY_ESCAPE){rebindAction=null;return true;}
-                int next=input.key();
-                if(next>='A' && next<='Z' && next!='G' && next!='I') {
-                    boolean alreadyUsed=false;
-                    for(String action:SHORTCUT_ACTIONS)
-                        if(!action.equals(rebindAction) && shortcutKeys.get(action)==next)alreadyUsed=true;
-                    if(alreadyUsed)rebindMessage="Эта клавиша уже занята. Выбери другую.";
-                    else {shortcutKeys.put(rebindAction,next);rebindMessage="Сочетание сохранено.";
-                        rebindAction=null;savePreferences();}
-                } else rebindMessage="Используй свободную букву A–Z (кроме G и I).";
-                return true;
-            }
-            if (input.key()==GLFW.GLFW_KEY_ESCAPE) {
-                manualOpen=false;manualToolIndex=-1;refreshLayout();
-            }
-            return true;
-        }
-        
-        if (altDown() && !controlDown() && !textInputActive()) {
-            int key=input.key();
-            if(matchesShortcut("help",key)) {manualOpen=true;manualPage=0;return true;}
-            if(matchesShortcut("nature",key)) {changeCategory("Природа");return true;}
-            if(matchesShortcut("presets",key)) {
-                SETTINGS.rememberToolMaterials();SETTINGS.category="Кисти";SETTINGS.tool="gradient_brush";
-                SETTINGS.activateToolMaterials();SETTINGS.syncToolMaterials();SETTINGS.send("terrainfx studio gradient_brush");
-                gradientEditorOpen=false;settingsScroll=0;refresh();return true;
-            }
-            if(matchesShortcut("color",key)) {manualOpen=true;manualPage=6;refreshLayout();return true;}
-            if(matchesShortcut("import",key)) {cycleImportMode();refresh();return true;}
-            if(matchesShortcut("preview",key)) {SETTINGS.rightPanel="help";refresh();return true;}
-            if(matchesShortcut("worldview",key)) {cycleWorldPreview();return true;}
-            if(matchesShortcut("compare",key)) {toggleWorldComparison();return true;}
-            if(matchesShortcut("sample",key)) {sampleNearbyPalette();return true;}
-            if(matchesShortcut("balance",key)) {equalPaletteWeights();return true;}
-            if(matchesShortcut("audit",key)) {manualOpen=true;manualPage=6;refreshLayout();return true;}
-            if(matchesShortcut("pattern",key)) {
-                if(SETTINGS.category.equals("Природа")) {SETTINGS.natureSeed=(SETTINGS.natureSeed+1)%10000;
-                    SETTINGS.send("terrainfx nature seed "+SETTINGS.natureSeed);SETTINGS.rememberCurrentNatureProfile();refresh();}
-                return true;
-            }
-        }
-        
-        
-        
-        if (input.key() == GLFW.GLFW_KEY_SPACE && !textInputActive()) return true;
-        if (controlDown() && !textInputActive() && client!=null &&
-                (GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_LEFT_ALT)==GLFW.GLFW_PRESS ||
-                 GLFW.glfwGetKey(client.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_ALT)==GLFW.GLFW_PRESS) &&
-                (input.key()==GLFW.GLFW_KEY_Z || input.key()==GLFW.GLFW_KEY_Y)) {
-            if(input.key()==GLFW.GLFW_KEY_Z)undoPalette();else redoPalette();
-            return true;
-        }
-        if(input.key()==GLFW.GLFW_KEY_B && !controlDown() && !textInputActive()) {
-            sampleWorldBlock(); return true;
-        }
-        if (controlDown() && (input.key() == GLFW.GLFW_KEY_Z || input.key() == GLFW.GLFW_KEY_Y)
-                && !textInputActive()) {
-            
-            if(TerrainMorphClient.paintBusy())return true;
-            TerrainMorphClient.finishBeforeHistory();
-            SETTINGS.send(input.key() == GLFW.GLFW_KEY_Z ? "terrainfx undo" : "terrainfx redo");
-            return true;
-        }
-        
-        if (input.key() == GLFW.GLFW_KEY_I && !controlDown()
-                && !textInputActive()) {
-            SETTINGS.invertCamera = !SETTINGS.invertCamera;
-            savePreferences();
-            return true;
-        }
-        if (input.key()==261  && !textInputActive() && !multiSelectedStops.isEmpty()) {
-            removeSelectedGradientStops();return true;
-        }
-        if (input.key()==GLFW.GLFW_KEY_G && !textInputActive()) {close();return true;}
-        if (input.key()==GLFW.GLFW_KEY_ESCAPE) {close();return true;}
-        return super.keyPressed(input);
-    }
+    @Override public boolean keyPressed(KeyInput input) {return inputController.keyPressed(input);}
     @Override public void renderBackground(DrawContext context,int mouseX,int mouseY,float delta) { }
     
-    private void drawBookFrame(DrawContext context,int x,int y,int w,int h,boolean spine) {
-        EditorBookRenderer.frame(context,x,y,w,h,spine);
-    }
+    void drawBookFrame(DrawContext context,int x,int y,int w,int h,boolean spine) {screenRenderer.drawBookFrame(context,x,y,w,h,spine);}
 
-    private void drawRecommendedMaterialRibbon(DrawContext context,int x,int y,int width,int barHeight) {
-        if(width<=0 || barHeight<=0)return;
-        if(helpMatches.isEmpty()) {
-            context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
-            return;
-        }
-        int[] colors=new int[helpMatches.size()];
-        for(int i=0;i<colors.length;i++)colors[i]=0xFF000000|actualColor(helpMatches.get(i).id());
-        for(int px=0;px<width;px+=2) {
-            double t=(px+0.5)/(double)width;
-            int index=Math.min(colors.length-1, Math.max(0,(int)Math.floor(t*colors.length)));
-            context.fill(x+px,y,x+Math.min(width,px+2),y+barHeight,colors[index]);
-        }
-        for(int q=0;q<=4;q++) {
-            int xx=x+(int)Math.round(q*width/4.0);
-            context.fill(xx,y-1,xx+1,y+barHeight+1,0x88ACD4CF);
-        }
-    }
+    void drawRecommendedMaterialRibbon(DrawContext context,int x,int y,int width,int barHeight) {screenRenderer.drawRecommendedMaterialRibbon(context,x,y,width,barHeight);}
 
-    private void drawGradientMaterialRibbon(DrawContext context,int x,int y,int width,int barHeight) {
-        if(width<=0 || barHeight<=0)return;
-        if(SETTINGS.gradientStops.isEmpty() || SETTINGS.gradientStops.size()!=SETTINGS.gradientWeights.size()) {
-            context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
-            return;
-        }
-        var raster=gradientRaster.ribbon(SETTINGS.gradientStops,SETTINGS.gradientWeights,SETTINGS.gradientSoftness,
-                TexturePaletteAnalyzer.revision(),width,this::actualColor);
-        for(var run:raster.runs())context.fill(x+run.from()*2,y,x+Math.min(width,run.to()*2),y+barHeight,run.color());
-        for(int q=0;q<=4;q++) {
-            int xx=x+(int)Math.round(q*width/4.0);
-            context.fill(xx,y-1,xx+1,y+barHeight+1,0x88ACD4CF);
-        }
-    }
+    void drawGradientMaterialRibbon(DrawContext context,int x,int y,int width,int barHeight) {screenRenderer.drawGradientMaterialRibbon(context,x,y,width,barHeight);}
 
-    private void renderInlineGradient(DrawContext context) {
-        if(!gradientTool())return;
-        clampGradientListScroll();
-        int x=gradientInnerX(),w=gradientInnerWidth(),head=gradientPanelY();
-        context.fill(x,head-3,x+w,head-2,BORDER);
-        drawFittedReadableText(context,"ГРАДИЕНТ · "+SETTINGS.gradientStops.size(),
-                x,head,w-22,ACCENT,0.82f);
-        // A single left-to-right transition across the complete ordered gradient.
-        drawGradientTransitionPreview(context,x,head+36,w,10);
-        int top=gradientRowsY(),bottom=gradientRowsBottom();
-        if(bottom<=top)return;
-        context.fill(x,top-1,x+w,top,BOOK_GOLD);
-        if(!gradientAdvancedOpen && SETTINGS.gradientStops.isEmpty()) {
-            drawWrappedPanelText(context,"Палитра пуста. Нажми «+ Блок».",
-                    x+2,top+7,w-6,Math.min(bottom,top+51),MUTED);
-        }
-        int count=gradientEntryCount();
-        for(int row=0;row<gradientVisibleRows();row++) {
-            int index=gradientListScroll+row;
-            if(index>=count)break;
-            int y=gradientListRowY(index);
-            if(y+GRADIENT_INLINE_ROW>bottom)break;
-            context.fill(x,y,x+w-4,y+GRADIENT_INLINE_ROW-2,(row&1)==0?PANEL_ALT:PANEL);
-            if(gradientAdvancedOpen)continue;
-            String id=SETTINGS.gradientStops.get(index);
-            Identifier blockId=Identifier.tryParse(id);
-            if(blockId!=null && Registries.BLOCK.containsId(blockId))context.drawItem(itemIcon(id),x+1,y+2);
-            int percent=index<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(index):0;
-            int controlsX=GradientPanelLayout.controlsX(x,w);
-            // Native 1:1 text: never shrink a wide block name into blurry 0.6x glyphs.
-            drawFittedReadableText(context,blockLabel(id),x+20,y+5,
-                    Math.max(12,controlsX-x-23),WHITE,1.0f);
-            int barX=GradientPanelLayout.barX(toolX());
-            int barW=GradientPanelLayout.barWidth(toolW());
-            int barY=y+GradientPanelLayout.BAR_OFFSET_Y;
-            context.fill(barX,barY,barX+barW,barY+3,EditorPalette.RAISED);
-            context.fill(barX,barY,barX+(int)Math.round(barW*percent/100.0),barY+3,ACCENT);
-            drawReadableText(context,textRenderer,percent+"%",barX+barW+4,y+GradientPanelLayout.PERCENT_OFFSET_Y,MUTED);
-        }
-        if(count>gradientVisibleRows()) {
-            int trackX=x+w-3,trackY=top+2,trackH=Math.max(10,bottom-top-5);
-            int thumbH=Math.max(12,(int)Math.round(trackH*(gradientVisibleRows()/(double)count)));
-            int thumbY=trackY+(int)Math.round((trackH-thumbH)*gradientListScroll/(double)maxGradientListScroll());
-            context.fill(trackX,trackY,trackX+3,trackY+trackH,EditorPalette.BORDER);
-            context.fill(trackX,thumbY,trackX+3,thumbY+thumbH,ACCENT);
-        }
-    }
+    void renderInlineGradient(DrawContext context) {screenRenderer.renderInlineGradient(context);}
 
-    private void renderGradientPopupForeground(DrawContext context,int mouseX,int mouseY,float delta) {
-        if (!gradientEditorOpen) return;
-        drawBookFrame(context,gradientPopupX()-4,5,gradientPopupWidth()+8,height-9,true);
-        int px=gradientPopupX(),panelW=gradientPopupWidth();
-        if (gradientEditorOpen) {
-        px=gradientPopupX();panelW=gradientPopupWidth();
-        drawReadableText(context,textRenderer,"ГРАДИЕНТ · "+activeStopCount()+"/"+SETTINGS.gradientStops.size(),
-                px+7,103,ACCENT);
-        List<Integer> visible=visibleStops();
-        for(int i=0;i<visibleStopRows();i++) {
-            int at=stopScroll+i;
-            if(at>=visible.size())break;
-            int index=visible.get(at);
-            String id=SETTINGS.gradientStops.get(index);
-            Identifier parsed=Identifier.tryParse(id);
-            int sy=stopListY()+i*STOP_ROW;
-            if(multiSelectedStops.contains(id))context.fill(px+3,sy,px+6,sy+23,ACCENT);
-            if(stopReorderFrom==index || stopReorderTo==index)context.fill(px+5,sy+18,px+panelW-15,sy+20,ACCENT);
-            if(parsed!=null && Registries.BLOCK.containsId(parsed))
-                context.drawItem(itemIcon(parsed.toString()),px+7,sy+2);
-            int percent=index<SETTINGS.gradientWeights.size()?SETTINGS.gradientWeights.get(index):0;
-            drawReadableText(context, textRenderer,Text.literal(percent+"%"),px+panelW-29,sy+4,
-                    gradientEnabled(id)?ACCENT:EditorPalette.WARNING);
-            int barLeft=px+25,barRight=px+panelW-72,barY=sy+23;
-            context.fill(barLeft,barY,barRight,barY+4,EditorPalette.RAISED);
-            int fill=barLeft+(int)Math.round((barRight-barLeft)*percent/100.0);
-            context.fill(barLeft,barY,fill,barY+4,gradientEnabled(id)?EditorPalette.ACCENT:EditorPalette.ACCENT_DEEP);
-        }
-        context.fill(px+panelW-10,stopTrackY,px+panelW-5,stopTrackY+stopTrackH,EditorPalette.RAISED);
-        int scrollMax=maxStopScroll();
-        int thumb=Math.max(15,(int)Math.round(stopTrackH*(visibleStopRows()/(double)Math.max(visibleStopRows(),visible.size()))));
-        int thumbTop=stopTrackY+(scrollMax==0?0:(int)Math.round((stopTrackH-thumb)*stopScroll/(double)scrollMax));
-        context.fill(px+panelW-10,thumbTop,px+panelW-5,thumbTop+thumb,EditorPalette.ACCENT);
-        int softnessY = gradientSoftnessY();
-        drawReadableText(context, textRenderer, "Плавность", px+10, softnessY, WHITE);
-        String value = SETTINGS.gradientSoftness+"%";
-        drawReadableText(context, textRenderer, value, px+panelW-10-textRenderer.getWidth(value), softnessY, ACCENT);
-        int softBarLeft=px+10,softBarRight=px+panelW-10,softBarY=softnessY+13;
-        context.fill(softBarLeft,softBarY,softBarRight,softBarY+4,EditorPalette.RAISED);
-        int softKnob=softBarLeft+(int)Math.round(SETTINGS.gradientSoftness/100.0*(softBarRight-softBarLeft));
-        context.fill(softBarLeft,softBarY,softKnob,softBarY+4,EditorPalette.ACCENT);
-        context.fill(softKnob-2,softBarY-2,softKnob+2,softBarY+6,ACCENT);
-        int stripeY=gradientPreviewY();
-        if(stripeY+17<height-7 && !SETTINGS.gradientStops.isEmpty()) {
-            List<String> active = new ArrayList<>();
-            List<Integer> weights = new ArrayList<>();
-            for(int i=0;i<SETTINGS.gradientStops.size() && i<SETTINGS.gradientWeights.size();i++) {
-                if(gradientEnabled(SETTINGS.gradientStops.get(i))) {
-                    active.add(SETTINGS.gradientStops.get(i));weights.add(SETTINGS.gradientWeights.get(i));
-                }
-            }
-            if(!active.isEmpty()) {
-                int trackLeft=px+7,trackWidth=panelW-14;
-                List<Integer> normalized=GradientWeights.normalize(active,weights);
-                
-                int cursor=trackLeft,cumulative=0;
-                for(int i=0;i<active.size();i++) {
-                    cumulative += normalized.get(i);
-                    int next=i==active.size()-1?trackLeft+trackWidth
-                            :trackLeft+(int)Math.round(trackWidth*cumulative/100.0);
-                    context.fill(cursor,stripeY,next,stripeY+6,0xFF000000|actualColor(active.get(i)));
-                    cursor=next;
-                }
-                
-                
-                if(active.size()>1) {
-                    int[] ideal=idealPreview(actualColor(active.get(0)),actualColor(active.get(active.size()-1)),trackWidth);
-                    for(int step=0;step<ideal.length;step++)
-                        context.fill(trackLeft+step,stripeY+9,trackLeft+step+1,stripeY+14,0xFF000000|ideal[step]);
-                }
-                
-                int available=Math.max(0,height-stripeY-30);
-                int gridRows=Math.min(8,available/9);
-                if(gridRows>=2){
-                    int gridCols=Math.max(14,Math.min(28,trackWidth/8));
-                    int cell=Math.max(1,trackWidth/gridCols);
-                    context.fill(trackLeft-1,stripeY+17,trackLeft+trackWidth+1,
-                            stripeY+19+gridRows*9,BOOK_GOLD);
-                    ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
-                            ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                                    normalized, Math.max(4,SETTINGS.previewPatchSize),SETTINGS.natureSeed,SETTINGS.previewTerrain);
-                    int[] materialColors = new int[active.size()];
-                    for (int i = 0; i < active.size(); i++) materialColors[i] =
-                            0xFF000000 | actualColor(active.get(i));
-                    for(int r=0;r<gridRows;r++)for(int c=0;c<gridCols;c++){
-                        int pick=distribution.pick(c,r);
-                        if(pick<0||pick>=active.size())continue;
-                        int ax=trackLeft+c*cell;
-                        context.fill(ax,stripeY+19+r*9,
-                                c==gridCols-1?trackLeft+trackWidth:ax+cell,
-                                stripeY+28+r*9,materialColors[pick]);
-                    }
-                    if(stripeY+30+gridRows*9<height-5)
-                        drawReadableText(context,textRenderer,"МАТЕРИАЛЫ · ПЯТНА",trackLeft,stripeY+21+gridRows*9,MUTED);
-                }
-            }
-        }
-        }
-        if (optionMenuKind==null && picker.mode==null) {
-            for (ButtonWidget button : gradientModalButtons)
-                if (button.visible) button.render(context,mouseX,mouseY,delta);
-            if (presetName!=null && presetName.visible) presetName.render(context,mouseX,mouseY,delta);
-            drawCompactLabels(context);
-        }
-    }
+    void renderGradientPopupForeground(DrawContext context,int mouseX,int mouseY,float delta) {screenRenderer.renderGradientPopupForeground(context,mouseX,mouseY,delta);}
 
-    private boolean shiftTooltipActive() {
+    boolean shiftTooltipActive() {
         if (client == null || anyModalOpen()) return false;
         long handle = client.getWindow().getHandle();
         boolean shift = GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
@@ -3142,409 +1115,8 @@ public final class TerrainMorphScreen extends Screen {
 
     public void updateCameraForWorldFrame(){cameraController.updateFrame(client,!anyModalOpen()&&!textInputActive(),SETTINGS.cameraFlySpeed,shiftTooltipActive(),SETTINGS.invertCamera);}
 
-    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        EditorRenderMetrics.beginGui();
-        EditorViewport.Area viewport = EditorViewport.area(width, height);
-        int leather = EditorPalette.BACKDROP;
-        context.fill(0,0,viewport.left(),height,leather);
-        context.fill(viewport.right(),0,width,height,leather);
-        context.fill(viewport.left(),0,viewport.right(),viewport.top(),leather);
-        context.fill(viewport.left(),viewport.bottom(),viewport.right(),height,leather);
-        context.fill(viewport.left()-1,viewport.top()-1,viewport.left(),viewport.bottom()+1,BORDER);
-        context.fill(viewport.right(),viewport.top()-1,viewport.right()+1,viewport.bottom()+1,BORDER);
-        context.fill(viewport.left(),viewport.top()-1,viewport.right(),viewport.top(),BORDER);
-        context.fill(viewport.left(),viewport.bottom(),viewport.right(),viewport.bottom()+1,BORDER);
-        if(TerrainMorphClient.paintProgressVisible()) {
-            int progress=TerrainMorphClient.paintPercent();
-            int barW=Math.min(320,Math.max(160,viewport.right()-viewport.left()-40));
-            int px=(viewport.left()+viewport.right()-barW)/2;
-            int py=viewport.bottom()-53;
-            context.fill(px-9,py-23,px+barW+9,py+22,0xE51A232A);
-            context.fill(px-9,py-23,px+barW+9,py-21,BOOK_GOLD);
-            drawFittedReadableText(context,"Применение кисти: "+progress+"%",
-                    px,py-15,barW,WHITE,0.92f);
-            context.fill(px,py+2,px+barW,py+12,EditorPalette.RAISED);
-            context.fill(px,py+2,px+(int)(barW*(progress/100.0)),py+12,EditorPalette.ACCENT);
-        }
-        int lx = toolX();
-        
-        boolean hasColorOption = SETTINGS.category.equals("Цвет") && (SETTINGS.tool.equals("harmony") || SETTINGS.tool.equals("temperature") || SETTINGS.tool.equals("saturation"));
-        int extra = SETTINGS.category.equals("Природа") ? 52 : SETTINGS.tool.equals("temperature") ? 62
-                : hasColorOption || isNeighborTool() && !SETTINGS.tool.equals("blend_scatter") ? 44 : 25;
-        int bottom = Math.min(height - 4, SETTINGS.category.equals("Маски") ? 207 : actionsY() + extra);
-        drawBookFrame(context,listX()-3,5,listW()+4,height-10,false);
-        drawBookFrame(context,toolX()-5,5,toolW()+7,height-10,true);
-        // Keep the entire section title on one line, even with a wider Cyrillic font.
-        drawToolListHeading(context,"ИНСТРУМЕНТЫ",listX()+3,14,Math.max(8,listW()-10));
-        context.fill(listX()+3,30,listX()+listW()-8,31,BOOK_GOLD);
-        drawReadableText(context,textRenderer,
-                textRenderer.trimToWidth("TerraIDE 0.7.75",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
-        int titleWidth=Math.max(28,toolW()-12);
-        drawFittedReadableText(context,toolName(),toolX()+4,26,titleWidth,ACCENT,1.0f);
-        drawScaledReadableText(context,"ОБЩИЕ",toolX()+4,parameterTop()-16,MUTED,0.82f);
-        if(activeSliders().length>commonSliderCount()) {
-            int divider=toolSectionTop()-10;
-            if(divider>125&&divider<historyTop()-8){
-                context.fill(toolX()+4,divider,toolX()+toolW()-5,divider+1,BORDER);
-                drawScaledReadableText(context,textRenderer.trimToWidth("ПАРАМЕТРЫ ИНСТРУМЕНТА",Math.max(60,toolW()-12)),toolX()+4,divider+3,MUTED,0.84f);
-            }
-        }
-        int yTop = parameterTop();
-        context.fill(lx + 2, yTop - 7, lx + toolW() - 1, yTop - 6, EditorPalette.ACTIVE);
-        for (int row = 0; row < activeSliders().length; row++) {
-            int type = activeSliders()[row];
-            int y = sliderY(row);
-            if(y<parameterTop() || y+SLIDER_ROW>historyTop()-5)continue;
-            if(row>=commonSliderCount() && (y<toolSectionTop() || y+SLIDER_ROW>toolSectionBottom()))continue;
-            String value = sliderValue(type);
-            int valueWidth = textRenderer.getWidth(EditorFont.body(value));
-            int labelWidth = Math.max(20, sliderWidth() - valueWidth - 12);
-            String name = sliderName(type);
-            drawFittedReadableText(context,name,sliderLeft(),y,labelWidth,WHITE,1.0f);
-            drawReadableText(context,textRenderer,value,
-                    sliderLeft() + sliderWidth() - valueWidth, y, ACCENT);
-            int barY = y + EditorSliderLayout.BAR_OFFSET;
-            context.fill(sliderLeft(), barY, sliderLeft() + sliderWidth(), barY + EditorSliderLayout.BAR_HEIGHT, EditorPalette.RAISED);
-            int knob = sliderLeft() + (int)Math.round(sliderProgress(type) * sliderWidth());
-            context.fill(sliderLeft(), barY, knob, barY + EditorSliderLayout.BAR_HEIGHT, EditorPalette.ACCENT);
-            context.fill(knob - 2, barY - 2, knob + 2, barY + 5, ACCENT);
-        }
-        if (biomeMode() && actionsY()+3<height-125) {
-            int textX=lx+4;
-            int textWidth=Math.max(16,toolW()-17);
-            int textBottom=toolSectionBottom();
-            if(actionsY()+11<=textBottom)
-                drawFittedReadableText(context,"РЕЗУЛЬТАТ СМЕНЫ БИОМА",
-                        textX,actionsY()+2,textWidth,ACCENT,1.0f);
-            int infoY=actionsY()+25;
-            if(infoY+9<=textBottom) {
-                int nextY=drawWrappedPanelText(context,EditorOperationFeedback.biomeFeedback(),
-                        textX,infoY,textWidth,textBottom,MUTED);
-                drawWrappedPanelText(context,"Проверка: F3 → Biome · Ctrl+Z не отменяет",
-                        textX,nextY+2,textWidth,textBottom,ACCENT);
-            }
-        }
-        
-        renderInlineGradient(context);
-        if(maxToolScroll()>0){
-            int top=listScrollbarTop(),track=listScrollbarHeight(),visible=Math.max(1,height-44);
-            int thumb=Math.max(12,Math.min(track,(int)Math.round(track*visible/(double)(visible+maxToolScroll()))));
-            int sy=top+(int)Math.round((track-thumb)*toolListScroll/(double)maxToolScroll());
-            context.fill(listX()+listW()-6,top,listX()+listW()-3,top+track,EditorPalette.BORDER);
-            context.fill(listX()+listW()-6,sy,listX()+listW()-3,sy+thumb,ACCENT);
-        }
-        if(maxSettingsScroll()>0 && settingsScrollbarHeight()>0){
-            int top=settingsScrollbarTop(),track=settingsScrollbarHeight();
-            int visible=Math.max(1,toolSectionBottom()-toolSectionTop());
-            int thumb=Math.max(12,Math.min(track,(int)Math.round(track*visible/(double)(visible+maxSettingsScroll()))));
-            int sy=top+(int)Math.round((track-thumb)*settingsScroll/(double)maxSettingsScroll());
-            context.fill(toolX()+toolW()-8,top,toolX()+toolW()-5,top+track,EditorPalette.BORDER);
-            context.fill(toolX()+toolW()-8,sy,toolX()+toolW()-5,sy+thumb,ACCENT);
-        }
-        
-        int reportY=historyTop();
-        context.fill(toolX()+1,reportY,toolX()+toolW(),height-5,PANEL_ALT);
-        context.fill(toolX()+3,reportY+1,toolX()+toolW()-3,reportY+2,BORDER);
-        String status=OPERATIONS.currentIndex()<0?"НАЧАЛО":
-                "№ "+(OPERATIONS.currentIndex()+1)+" / "+OPERATIONS.size();
-        drawScaledReadableText(context,"ИСТОРИЯ",toolX()+5,reportY+6,ACCENT,0.84f);
-        drawScaledReadableText(context,status,toolX()+5,reportY+17,MUTED,0.80f);
-        int historyRows=historyRows();
-        int maxLogScroll=Math.max(0,OPERATIONS.size()-historyRows);
-        operationScroll=Math.clamp(operationScroll,0,maxLogScroll);
-        for(int row=0;row<historyRows;row++){
-            int index=OPERATIONS.size()-1-operationScroll-row;
-            if(index<0)break;
-            OperationTimeline.Action op=OPERATIONS.get(index);
-            int yy=reportY+31+row*14;
-            if(index==OPERATIONS.currentIndex())context.fill(toolX()+4,yy-2,
-                    toolX()+toolW()-13,yy+12,EditorPalette.RAISED);
-            int color=OPERATIONS.isApplied(index)?WHITE:EditorPalette.MUTED;
-            drawFittedReadableText(context,op.abbreviation(),toolX()+8,yy,
-                    Math.max(20,toolW()-31-textRenderer.getWidth(EditorFont.body(String.valueOf(op.changedBlocks())))),
-                    color,1.0f);
-            String qty=String.valueOf(op.changedBlocks());
-            drawReadableText(context,textRenderer,qty,toolX()+toolW()-17-textRenderer.getWidth(EditorFont.body(qty)),yy,
-                    index==OPERATIONS.currentIndex()?ACCENT:color);
-        }
-        int trackTop=reportY+30,trackH=historyRows*14;
-        context.fill(toolX()+toolW()-10,trackTop,toolX()+toolW()-6,trackTop+trackH,EditorPalette.RAISED);
-        int thumbH=Math.max(9,(int)Math.round(trackH*historyRows/(double)Math.max(historyRows,OPERATIONS.size())));
-        int thumbY=trackTop+(maxLogScroll==0?0:(int)Math.round((trackH-thumbH)*operationScroll/(double)maxLogScroll));
-        context.fill(toolX()+toolW()-10,thumbY,toolX()+toolW()-6,thumbY+thumbH,ACCENT);
-        
-        int px=rx(), panelW=pw();
-        int buttonsBottom=gradientEditorOpen?gradientPreviewY()+19:height-8;
-        int panelBottom=height-4;
-        drawBookFrame(context,px-3,5,panelW+5,panelBottom-5,true);
-        if (SETTINGS.rightPanel.equals("masks")) {
-            String maskSummary="МАСКА: "+(SETTINGS.sourceMask.equals(SourceBlockMask.ONLY)?"только":"исключить")+" ("+SETTINGS.sourceBlocks.size()+")";
-            drawFittedReadableText(context,maskSummary,px+7,34,panelW-15,ACCENT,1.0f);
-        }
-        
-        px=rx();panelW=pw();
-        if(SETTINGS.rightPanel.equals("masks")) {
-            int textX=px+9;
-            int textWidth=Math.max(20,panelW-20);
-            drawFittedReadableText(context,"МАСКА ПО БЛОКУ",textX,52,textWidth,ACCENT,0.92f);
-            if(SETTINGS.heightMaskEnabled) {
-                int sx=px+9,sw=Math.max(20,panelW-18);
-                drawFittedReadableText(context,"Нижняя Y: " + SETTINGS.natureMinY,
-                        textX,MaskPageLayout.LOWER_LABEL_Y,textWidth,WHITE,0.86f);
-                context.fill(sx,MaskPageLayout.LOWER_SLIDER_Y,sx+sw,MaskPageLayout.LOWER_SLIDER_Y+5,EditorPalette.RAISED);
-                int minX=sx+(int)Math.round(sw*(SETTINGS.natureMinY+64)/384.0);
-                context.fill(sx,MaskPageLayout.LOWER_SLIDER_Y,minX,MaskPageLayout.LOWER_SLIDER_Y+5,EditorPalette.ACCENT);
-                context.fill(minX-2,MaskPageLayout.LOWER_SLIDER_Y-4,minX+2,MaskPageLayout.LOWER_SLIDER_Y+10,ACCENT);
-                drawFittedReadableText(context,"Верхняя Y: " + SETTINGS.natureMaxY,
-                        textX,MaskPageLayout.UPPER_LABEL_Y,textWidth,WHITE,0.86f);
-                context.fill(sx,MaskPageLayout.UPPER_SLIDER_Y,sx+sw,MaskPageLayout.UPPER_SLIDER_Y+5,EditorPalette.RAISED);
-                int maxX=sx+(int)Math.round(sw*(SETTINGS.natureMaxY+64)/384.0);
-                context.fill(sx,MaskPageLayout.UPPER_SLIDER_Y,maxX,MaskPageLayout.UPPER_SLIDER_Y+5,EditorPalette.ACCENT);
-                context.fill(maxX-2,MaskPageLayout.UPPER_SLIDER_Y-4,maxX+2,MaskPageLayout.UPPER_SLIDER_Y+10,ACCENT);
-            }
-            clampMaskSelectedScroll();
-            int listTop=maskSelectedListTop();
-            // The selection count is already displayed in the mask header.
-            // Give the entire area below the Y controls to the selected-block list.
-            context.fill(textX,listTop-9,textX+textWidth,listTop-8,BORDER);
-            int listBottom=maskSelectedListBottom();
-            int listBoxY=listTop+16;
-            int listBoxH=Math.max(34,listBottom-listBoxY);
-            int listBoxX=textX;
-            int listBoxW=textWidth;
-            drawFittedReadableText(context,"Блоки маски",textX,listTop,textWidth,ACCENT,0.88f);
-            context.fill(listBoxX,listBoxY,listBoxX+listBoxW,listBoxY+listBoxH,0x3A101A22);
-            context.fill(listBoxX,listBoxY,listBoxX+listBoxW,listBoxY+1,BORDER);
-            context.fill(listBoxX,listBoxY+listBoxH-1,listBoxX+listBoxW,listBoxY+listBoxH,BORDER);
-            context.fill(listBoxX,listBoxY,listBoxX+1,listBoxY+listBoxH,BORDER);
-            context.fill(listBoxX+listBoxW-1,listBoxY,listBoxX+listBoxW,listBoxY+listBoxH,BORDER);
-            java.util.List<String> entries=maskSelectedEntries();
-            int innerX=listBoxX+4;
-            int innerW=Math.max(24,listBoxW-8);
-            int rowHeight=19;
-            int visibleRows=maskSelectedListRows();
-            int contentX=innerX;
-            int contentW=innerW;
-            boolean showScrollbar=entries.size()>visibleRows;
-            if(showScrollbar) contentW-=8;
-            if(entries.isEmpty()) {
-                drawFittedReadableText(context,"Здесь появится список",contentX,listBoxY+8,contentW,EditorPalette.MUTED,0.82f);
-                drawFittedReadableText(context,"выбранных блоков маски.",contentX,listBoxY+22,contentW,EditorPalette.MUTED,0.82f);
-            } else {
-                int start=maskSelectedScroll;
-                int end=Math.min(entries.size(),start+visibleRows);
-                for(int i=start;i<end;i++) {
-                    int rowY=listBoxY+4+(i-start)*rowHeight;
-                    String id=entries.get(i);
-                    if(((i-start)&1)==0) context.fill(contentX,rowY-1,contentX+contentW,rowY+17,0x22141E26);
-                    Identifier parsed=Identifier.tryParse(id);
-                    if(parsed!=null && Registries.BLOCK.containsId(parsed)) context.drawItem(itemIcon(id),contentX+1,rowY+1);
-                    String label=blockLabel(id);
-                    drawFittedReadableText(context,label,contentX+23,rowY+2,contentW-25,WHITE,0.84f);
-                }
-            }
-            if(showScrollbar) {
-                int maskTrackX=listBoxX+listBoxW-6;
-                int maskTrackY=listBoxY+4;
-                int maskTrackH=listBoxH-8;
-                context.fill(maskTrackX,maskTrackY,maskTrackX+3,maskTrackY+maskTrackH,EditorPalette.RAISED);
-                int maskMaxScroll=Math.max(1,entries.size()-visibleRows);
-                int maskThumbH=Math.max(12,(int)Math.round(maskTrackH*(visibleRows/(double)entries.size())));
-                int maskThumbTravel=Math.max(0,maskTrackH-maskThumbH);
-                int maskThumbY=maskTrackY+(maskMaxScroll==0?0:(int)Math.round(maskThumbTravel*(maskSelectedScroll/(double)maskMaxScroll)));
-                context.fill(maskTrackX,maskThumbY,maskTrackX+3,maskThumbY+maskThumbH,ACCENT);
-            }
-        }
-        if (SETTINGS.rightPanel.equals("help"))drawHelpWheel(context);
-        if (SETTINGS.rightPanel.equals("settings")) {
-            if(!SETTINGS.gradientStops.isEmpty()) {
-                PerceptualPalette.Audit quality=auditPalette();
-                drawReadableText(context, textRenderer, "ΔOK max "+String.format(Locale.ROOT,"%.3f",quality.largestJump()),px+8,356,ACCENT);
-                drawFittedReadableText(context,quality.verdict(),px+8,370,panelW-16,MUTED,1.0f);
-            }
-        }
-        if (gradientEditorOpen && !paletteNotice.isBlank()) {
-            String brief=paletteNotice;
-            if(textRenderer.getWidth(brief)>panelW-14)
-                brief=textRenderer.trimToWidth(brief,panelW-26)+"…";
-            int noteY=gradientPreviewY()+18;
-            if(noteY+11<height-5) drawReadableText(context, textRenderer,brief,px+7,noteY,ACCENT);
-        }
-        if (SETTINGS.rightPanel.equals("presets")) {
-            drawWrappedPanelText(context,presetMessage,px+6,335,panelW-13,
-                    Math.min(height-8,399),ACCENT);
-        }
-        
-        lockBackgroundWidgets();
-        super.render(context,mouseX,mouseY,delta);
-        drawCompactLabels(context);
-        if("masks".equals(SETTINGS.rightPanel)) {
-            // The button is clickable as before, but its checkbox has a reserved area.
-            int buttonX=rx()+7;
-            int checkX=buttonX+11,checkY=MaskPageLayout.HEIGHT_BUTTON_Y+7;
-            context.fill(checkX,checkY,checkX+10,checkY+10,BOOK_GOLD);
-            context.fill(checkX+1,checkY+1,checkX+9,checkY+9,PANEL);
-            if(SETTINGS.heightMaskEnabled) {
-                context.fill(checkX+2,checkY+4,checkX+5,checkY+7,EditorPalette.ACCENT);
-                context.fill(checkX+5,checkY+2,checkX+8,checkY+7,EditorPalette.ACCENT);
-            }
-            int labelX=buttonX+32;
-            int labelWidth=Math.max(15,pw()-53);
-            drawFittedReadableText(context,"Ограничение",labelX,
-                    MaskPageLayout.HEIGHT_BUTTON_Y+3,labelWidth,WHITE,0.88f);
-            drawFittedReadableText(context,"высоты Y",labelX,
-                    MaskPageLayout.HEIGHT_BUTTON_Y+13,labelWidth,WHITE,0.88f);
-        }
-
-        for(RecentBlockWidget entry:recentBlockWidgets){
-            ButtonWidget cell=entry.widget();
-            int cx=cell.getX(),cy=cell.getY(),cw=cell.getWidth(),ch=cell.getHeight();
-            context.fill(cx,cy,cx+cw,cy+ch,SETTINGS.paintBlock.equals(entry.id())?EditorPalette.ACTIVE:EditorPalette.PANEL);
-            int edge=SETTINGS.paintBlock.equals(entry.id())?EditorPalette.ACCENT:BOOK_GOLD;
-            context.fill(cx,cy,cx+cw,cy+1,edge);
-            context.fill(cx,cy,cx+1,cy+ch,edge);
-            context.fill(cx+cw-1,cy,cx+cw,cy+ch,edge);
-            context.fill(cx,cy+ch-1,cx+cw,cy+ch,edge);
-        }
-        
-        Identifier paintKey=Identifier.tryParse(SETTINGS.paintBlock);
-        if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool) && paintKey!=null && Registries.BLOCK.containsId(paintKey)) {
-            context.drawItem(itemIcon(paintKey.toString()),toolX()+7,42);
-        }
-        List<String> recentItems=ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool)
-                ? new ArrayList<>(RECENT_BLOCKS) : List.of();
-        int recentCellWidth=recentCellWidth();
-        int from=Math.min(recentPage,recentItems.size());
-        for(int i=0;i<recentVisibleCount() && from+i<recentItems.size();i++) {
-            Identifier key=Identifier.tryParse(recentItems.get(from+i));
-            if(key!=null && Registries.BLOCK.containsId(key)) {
-                int itemX=recentRowX()+i*(recentCellWidth+recentGap());
-                context.getMatrices().pushMatrix();
-                float scale=Math.min(1.0f,(recentCellWidth-2)/16.0f);
-                context.getMatrices().translate(itemX+1,recentRowY()+2);
-                context.getMatrices().scale(scale,scale);
-                context.drawItem(itemIcon(key.toString()),0,0);
-                context.getMatrices().popMatrix();
-            }
-        }
-        if(ToolMaterialPolicy.hasExplicitBlockPicker(SETTINGS.tool) && maxRecentOffset()>0){
-            int trackX=recentTrackX(), trackY=recentTrackY(), trackW=recentTrackW();
-            context.fill(trackX,trackY,trackX+trackW,trackY+3,EditorPalette.RAISED);
-            int thumb=Math.max(12,(int)Math.round(trackW*(recentVisibleCount()/(double)Math.max(recentVisibleCount(),recentItems.size()))));
-            int thumbX=trackX+(maxRecentOffset()==0?0:(int)Math.round((trackW-thumb)*recentPage/(double)maxRecentOffset()));
-            context.fill(trackX,trackY,thumbX+thumb,trackY+3,EditorPalette.ACCENT);
-            context.fill(thumbX,trackY-1,thumbX+thumb,trackY+4,ACCENT);
-        }
-        drawVerticalTools(context);
-        drawToolGlyphs(context);
-        drawTabGlyphs(context);
-        drawCategoryIcons(context);
-
-        if(SETTINGS.rightPanel.equals("help")) {
-            int columns=helpColumns();
-            int cellWidth=HsvPanelLayout.cellWidth(pw(),columns);
-            for(int slot=0;slot<helpVisibleRows();slot++) {
-                int index=helpScroll+slot;
-                if(index>=helpMatches.size())break;
-                String id=helpMatches.get(index).id();
-                int bx=helpCellX(slot),by=helpCellY(slot);
-                boolean added=SETTINGS.gradientStops.contains(id);
-                if(added)context.fill(bx+1,by+1,bx+3,by+HELP_ROW-3,ACCENT);
-                Identifier parsed=Identifier.tryParse(id);
-                if(parsed!=null && Registries.BLOCK.containsId(parsed))
-                    context.drawItem(itemIcon(id),bx+3,by+2);
-                boolean sampled=id.equals(sampledHsvBlockId) && SETTINGS.wheelStage==sampledHsvStage
-                        && chosenHelpRgb()==sampledHsvRgb;
-                drawFittedReadableText(context,(sampled?"★ ":added?"✓ ":"")+blockLabel(id),
-                        bx+21,by+6,Math.max(8,cellWidth-24),(added||sampled)?ACCENT:WHITE,0.83f);
-            }
-        }
-        renderEditorTip(context,mouseX,mouseY);
-        // Gradient palette now renders inline in tool settings.
-        if(optionMenuKind!=null){
-            context.fill(0,0,width,height,0x75000000);
-            String[] labels=OptionMenuChoices.optionMenuLabels(optionMenuKind);
-            int rowH=18;
-            int menuH=labels.length*rowH;
-            drawBookFrame(context,optionMenuX-1,optionMenuY+16,optionMenuW+2,menuH+2,false);
-            for(int i=0;i<labels.length;i++){
-                int yy=optionMenuY+17+i*rowH;
-                boolean currentMaskChoice="source_mask_mode".equals(optionMenuKind)
-                        && SETTINGS.sourceMask.equals(MaskModeOptions.modeForIndex(i));
-                context.fill(optionMenuX,yy,optionMenuX+optionMenuW,yy+rowH-1,
-                        currentMaskChoice?EditorPalette.ACTIVE:i%2==0?PANEL_ALT:PANEL);
-                if("source_mask_mode".equals(optionMenuKind)) {
-                    drawFittedReadableText(context,(currentMaskChoice?"● ":"")+labels[i],
-                            optionMenuX+6,yy+5,optionMenuW-12,currentMaskChoice?ACCENT:WHITE,0.9f);
-                } else {
-                    drawFittedReadableText(context,labels[i],optionMenuX+6,yy+5,
-                            optionMenuW-12,WHITE,1.0f);
-                }
-            }
-        }
-        if(mouseX>=toolX()+2 && mouseX<toolX()+toolW()-12 && mouseY>=historyTop()+29
-                && mouseY<historyTop()+30+historyRows()*14 && picker.mode==null && !manualOpen){
-            int row=(mouseY-(historyTop()+30))/14;
-            int idx=OPERATIONS.size()-1-operationScroll-row;
-            if(row>=0 && row<historyRows() && idx>=0 && idx<OPERATIONS.size()){
-                OperationTimeline.Action op=OPERATIONS.get(idx);
-                String title=switch(op.abbreviation()){
-                    case "КСТ"->"Обычная кисть";case "ГРД"->"Градиентная кисть";
-                    case "ПРР"->"Природа";case "ТОН"->"Тон";case "СГЛ"->"Сглаживание";
-                    default->"Цветовая коррекция";};
-                String label=title+" · "+op.changedBlocks()+" блоков";
-                int tooltipW=Math.min(250,textRenderer.getWidth(label)+18);
-                int tx=Math.clamp(mouseX+12,4,Math.max(4,width-tooltipW-4));
-                int ty=Math.clamp(mouseY+10,4,Math.max(4,height-29));
-                context.fill(tx,ty,tx+tooltipW,ty+23,PANEL_ALT);
-                context.fill(tx,ty,tx+tooltipW,ty+1,ACCENT);
-                drawReadableText(context,textRenderer,label,tx+7,ty+7,WHITE);
-            }
-        }
-        if(picker.mode!=null){
-            context.fill(0,0,width,height,0x99000000);
-            drawMaskDialog(context);
-            if(maskSearch!=null)maskSearch.render(context,mouseX,mouseY,delta);
-        }
-        if(manualOpen){context.fill(0,0,width,height,0x99000000);drawManual(context);}
-        if(natureEnvironmentOpen){context.fill(0,0,width,height,0x99000000);drawEnvironmentDialog(context);}
-        // Warnings are on-screen only. Normal brush activity never spams chat.
-        if (!anyModalOpen() && TerrainMorphClient.strokeQueueLimitReached()) {
-            String warning = "Лимит точек мазка: отпусти ПКМ, чтобы применить накопленное";
-            int x=viewport.left()+8, y=viewport.top()+28;
-            int labelWidth=Math.min(textRenderer.getWidth(warning)+10,viewport.width()-12);
-            context.fill(x-4,y-3,x+labelWidth,y+13,0xC1000000);
-            drawReadableText(context,textRenderer,textRenderer.trimToWidth(warning,Math.max(12,labelWidth-8)),x,y,EditorPalette.WARNING);
-        }
-        String paintNotice=TerrainMorphClient.paintNotice();
-        if (paintNotice!=null && !anyModalOpen() && !TerrainMorphClient.strokeQueueLimitReached()) {
-            int x=viewport.left()+8, y=viewport.top()+28;
-            int labelWidth=Math.min(textRenderer.getWidth(paintNotice)+10,Math.max(20,viewport.width()-12));
-            context.fill(x-4,y-3,x+labelWidth,y+13,0xD0000000);
-            drawReadableText(context,textRenderer,textRenderer.trimToWidth(paintNotice,Math.max(12,labelWidth-8)),x,y,EditorPalette.WARNING);
-        }
-        if (EditorRenderMetrics.isEnabled() && !anyModalOpen()) {
-            String timings = EditorRenderMetrics.display();
-            int x = viewport.left() + 8;
-            int y = viewport.bottom() - 18;
-            int labelWidth = Math.min(textRenderer.getWidth(timings) + 10, viewport.width() - 12);
-            context.fill(x - 4, y - 3, x + labelWidth, y + 13, 0xB7000000);
-            drawReadableText(context, textRenderer, timings, x, y, EditorPalette.MUTED);
-        }
-        if (EditorRenderMetrics.isEnabled() && !anyModalOpen()) {
-            String resources = EditorResourceMetrics.display();
-            double blitGpu = EditorGpuBlitTimer.lastMilliseconds();
-            String info = resources + (blitGpu >= 0 ? String.format(Locale.ROOT, " | GPU blit %.3f мс", blitGpu) : "");
-            int x = viewport.left() + 8;
-            int y = viewport.bottom() - (EditorWorldViewportTarget.isEnabled() ? 50 : 34);
-            int available = Math.max(16, viewport.width() - 12);
-            if (textRenderer.getWidth(info) > available) info = textRenderer.trimToWidth(info, available);
-            context.fill(x - 4, y - 3, x + Math.min(available,textRenderer.getWidth(info) + 10), y + 13, 0xB7000000);
-            drawReadableText(context, textRenderer, info, x, y, EditorPalette.ACCENT);
-        }
-        EditorRenderMetrics.endGui();
-    }
-    private void applyCorrectionSetting(int index) {
+    @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {screenRenderer.render(context,mouseX,mouseY,delta);}
+    void applyCorrectionSetting(int index) {
         switch(index) {
             case 0 -> {SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);}
             case 1 -> SETTINGS.statistic=SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;
@@ -3567,69 +1139,23 @@ public final class TerrainMorphScreen extends Screen {
         refreshLayout();
     }
 
-    private void drawManual(DrawContext context){EditorManualRenderer.draw(context,textRenderer,width,height,SETTINGS,manualPage,manualCategoryIndex,manualToolIndex,rebindAction,rebindMessage);}
-    private void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,Text text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
-    private void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,String text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
-    private void drawScaledReadableText(DrawContext context,String text,int x,int y,int color,float scale){EditorTextRenderer.drawScaledReadableText(context,textRenderer,text,x,y,color,scale);}
-    private void drawFittedReadableText(DrawContext context,String text,int x,int y,int width,int color,float scale){EditorTextRenderer.drawFittedReadableText(context,textRenderer,text,x,y,width,color,scale);}
-    private void drawToolListHeading(DrawContext context,String title,int x,int y,int availableWidth) {
-        int textWidth=textRenderer.getWidth(EditorFont.body(title));
-        if(textWidth<=availableWidth) {
-            drawReadableText(context,textRenderer,title,x,y,WHITE);
-            return;
-        }
-        // Only compress this heading horizontally when the GUI font requires it.
-        // Its height remains the native pixel-aligned Minecraft font height.
-        float scaleX=availableWidth/(float)Math.max(1,textWidth);
-        context.getMatrices().pushMatrix();
-        context.getMatrices().translate(x,y);
-        context.getMatrices().scale(scaleX,1.0f);
-        context.drawText(textRenderer,EditorFont.body(title),0,0,WHITE,false);
-        context.getMatrices().popMatrix();
-    }
+    void drawManual(DrawContext context){EditorManualRenderer.draw(context,textRenderer,width,height,SETTINGS,manualPage,manualCategoryIndex,manualToolIndex,rebindAction,rebindMessage);}
+    void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,Text text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
+    void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,String text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
+    void drawScaledReadableText(DrawContext context,String text,int x,int y,int color,float scale){EditorTextRenderer.drawScaledReadableText(context,textRenderer,text,x,y,color,scale);}
+    void drawFittedReadableText(DrawContext context,String text,int x,int y,int width,int color,float scale){EditorTextRenderer.drawFittedReadableText(context,textRenderer,text,x,y,width,color,scale);}
+    void drawToolListHeading(DrawContext context,String title,int x,int y,int availableWidth) {screenRenderer.drawToolListHeading(context,title,x,y,availableWidth);}
 
     /** Wrap notes by actual font pixel width, never painting beyond the tool panel. */
-    private int drawWrappedPanelText(DrawContext context,String content,int x,int y,
-                                     int availableWidth,int bottom,int color) {
-        StringBuilder line=new StringBuilder();
-        for(String word:content.strip().split("\\s+")) {
-            if(word.isEmpty())continue;
-            String candidate=line.isEmpty()?word:line+" "+word;
-            if(!line.isEmpty()&&textRenderer.getWidth(EditorFont.body(candidate))>availableWidth) {
-                if(y+9>bottom)return y;
-                drawFittedReadableText(context,line.toString(),x,y,availableWidth,color,1.0f);
-                y+=12;
-                line.setLength(0);
-            }
-            if(!line.isEmpty())line.append(' ');
-            line.append(word);
-        }
-        if(!line.isEmpty()&&y+9<=bottom) {
-            drawFittedReadableText(context,line.toString(),x,y,availableWidth,color,1.0f);
-            y+=12;
-        }
-        return y;
-    }
+    int drawWrappedPanelText(DrawContext context,String content,int x,int y,
+                                     int availableWidth,int bottom,int color) {return screenRenderer.drawWrappedPanelText(context,content,x,y,availableWidth,bottom,color);}
 
-    private void drawCompactLabels(DrawContext context) {
-        EditorChromeRenderer.drawCompactLabels(context, textRenderer, compactLabels,
-                width, height, rx(), pw(), CHROME_THEME);
-    }
-    private void drawTabGlyphs(DrawContext context) {
-        EditorChromeRenderer.drawTabGlyphs(context, tabGlyphs, SETTINGS.rightPanel,
-                CHROME_THEME);
-    }
-    private void drawToolGlyphs(DrawContext context) {
-        EditorChromeRenderer.drawToolGlyphs(context, toolGlyphs, SETTINGS.tool,
-                SETTINGS.sourceMask, SETTINGS.targetMask, CHROME_THEME);
-    }
-    private void drawVerticalTools(DrawContext context) {
-        EditorChromeRenderer.drawVerticalTools(context, textRenderer, ALL_TOOL_GROUPS,
-                ALL_TOOL_TITLES, listX(), listW(), height, toolListScroll,
-                TOOL_GROUP_HEADER, TOOL_ICON_COLUMNS, TOOL_ICON_STEP, CHROME_THEME);
-    }
-    private void drawCategoryIcons(DrawContext context) { }
-    private int toolIndex() {
+    void drawCompactLabels(DrawContext context) {screenRenderer.drawCompactLabels(context);}
+    void drawTabGlyphs(DrawContext context) {screenRenderer.drawTabGlyphs(context);}
+    void drawToolGlyphs(DrawContext context) {screenRenderer.drawToolGlyphs(context);}
+    void drawVerticalTools(DrawContext context) {screenRenderer.drawVerticalTools(context);}
+    void drawCategoryIcons(DrawContext context) {screenRenderer.drawCategoryIcons(context);}
+    int toolIndex() {
         Tool[] items=tools();
         for(int i=0;i<items.length;i++) if(items[i].id.equals(SETTINGS.tool)) return i;
         return -1;
