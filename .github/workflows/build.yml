@@ -20,6 +20,8 @@ jobs:
           java-version: '25'
       - name: Core regression suite on Java 25
         run: python tests/run_core_tests.py
+      - name: World edit and history integration mocks
+        run: python tests/test_direct_chunk_writer.py
   build:
     needs: core
     runs-on: ubuntu-latest
