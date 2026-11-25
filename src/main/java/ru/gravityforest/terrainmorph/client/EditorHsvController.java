@@ -107,7 +107,7 @@ final class EditorHsvController {
         host.sampledHsvBlockId=eligible ? id : "";
         host.sampledHsvRgb=chosenHelpRgb();
         host.sampledHsvStage=TerrainMorphScreen.SETTINGS.wheelStage;
-        host.helpMatchesCacheKey="";
+        host.invalidateHelpMatches();
         host.helpScroll=0;
         host.paletteNotice=eligible
                 ? "Пипетка: "+blockLabel(id)+" — первый в рекомендациях"

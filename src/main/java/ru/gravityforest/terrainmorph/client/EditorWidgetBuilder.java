@@ -503,7 +503,7 @@ final class EditorWidgetBuilder {
         host.btn("Цвет текстур: "+(TerrainMorphScreen.SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
                 "Вычисление цвета PNG; после смены метода требуется пересчёт.",x+6,74,w-12,18,()->{
             TerrainMorphScreen.SETTINGS.statistic=TerrainMorphScreen.SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?TextureColorMath.Statistic.MEAN:TextureColorMath.Statistic.MEDIAN;host.refresh();});
-        host.btn("Пересчитать текстуры","Запустить фоновый анализ ресурсов текущей сборки.",x+6,97,w-12,18,()->{host.helpMatchesCacheKey="";TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),TerrainMorphScreen.SETTINGS.statistic);});
+        host.btn("Пересчитать текстуры","Запустить фоновый анализ ресурсов текущей сборки.",x+6,97,w-12,18,()->{host.invalidateHelpMatches();TexturePaletteAnalyzer.scan(MinecraftClient.getInstance(),TerrainMorphScreen.SETTINGS.statistic);});
         host.btn("Переход: "+(TerrainMorphScreen.SETTINGS.showGlazed?"с керамикой":"без керамики"),
                 "Глазурованная керамика скрыта по умолчанию.",x+6,120,w-12,18,()->{TerrainMorphScreen.SETTINGS.showGlazed=!TerrainMorphScreen.SETTINGS.showGlazed;host.refresh();});
         int flightControlHalf = (w - 15) / 2;
