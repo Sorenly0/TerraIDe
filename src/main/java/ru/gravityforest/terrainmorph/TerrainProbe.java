@@ -304,13 +304,10 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
         // A water tile samples up to 49 columns, normally in 1–4 chunks.
         // Reset between tile scans to avoid using stale loaded status.
         chunkChecks.reset();
-        double nearest = 0.0;
         int minY = world.getBottomY(), maxY = world.getTopYInclusive();
-        for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
-            int dist2 = dx * dx + dz * dz;
-            if (dist2 > 16) continue;
-            int x = surface.getX() + dx, z = surface.getZ() + dz;
-            if (!chunkChecks.isLoaded(x,z,chunkLoader)) continue;
+        return ru.gravityforest.terrainmorph.core.RadialWaterSearch.nearest((dx,dz)->{
+            int x=surface.getX()+dx,z=surface.getZ()+dz;
+            if(!chunkChecks.isLoaded(x,z,chunkLoader))return false;
             for (int dy = -2; dy <= 1; dy++) {
                 int y=surface.getY()+dy;
                 if (y < minY || y > maxY) continue;
@@ -326,12 +323,9 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
                     BlockState state = directChunks.read(world,fluidCursor);
                     water = state != null && state.getFluidState().isIn(FluidTags.WATER);
                 }
-                if (water) {
-                    nearest = Math.max(nearest, 1.0 - Math.sqrt(dist2) / 5.0);
-                    break;
-                }
+                if(water)return true;
             }
-        }
-        return nearest;
+            return false;
+        });
     }
 }

@@ -86,6 +86,8 @@ public final class TerrainMorphScreen extends Screen {
     private boolean hsvEyedropperActive;
     private TextFieldWidget maskSearch;
     private final MaskBlockCatalog.Session blockPickerCatalog=new MaskBlockCatalog.Session();
+    private final EditorDerivedState derivedState=new EditorDerivedState();
+    private final ru.gravityforest.terrainmorph.core.GradientPreviewRaster gradientRaster=new ru.gravityforest.terrainmorph.core.GradientPreviewRaster();
     private Set<String> selectedMaskCache=Set.of();
     private List<String> selectedMaskSorted=List.of();
     private long selectedMaskRevision=-1;
@@ -141,7 +143,7 @@ public final class TerrainMorphScreen extends Screen {
     }
 
     private int[] patchColors(int columns, int rows) {
-        List<Integer> shares = GradientWeights.normalize(gradientStops, gradientWeights);
+        List<Integer> shares = derivedState.normalized(gradientStops,gradientWeights);
         long revision = TexturePaletteAnalyzer.revision();
         if (cachedPatchCols != columns || cachedPatchColors.length != columns * rows
                 || cachedPatchSize != previewPatchSize || cachedPatchSeed != natureSeed
@@ -1004,11 +1006,7 @@ public final class TerrainMorphScreen extends Screen {
                 && previewTargetAllowed(id,id);
     }
     private List<Integer> visibleStops() {
-        List<Integer> indices=new ArrayList<>();
-        for(int i=0;i<gradientStops.size();i++) {
-            if(showOtherCategories || gradientStops.isEmpty() || GradientCategories.matches(gradientCategory,gradientStops.get(i))) indices.add(i);
-        }
-        return indices;
+        return derivedState.visible(gradientStops,gradientCategory,showOtherCategories);
     }
     private int activeStopCount() {
         int count=0;for(String id:gradientStops) if(gradientEnabled(id)) count++;
@@ -2648,7 +2646,7 @@ public final class TerrainMorphScreen extends Screen {
     private boolean isNeighborTool() { return ToolSliderCatalog.isNeighborTool(tool); }
     private boolean isDiscreteTool() { return ToolSliderCatalog.isDiscreteTool(tool); }
     
-    private int[] activeSliders() { return ToolSliderCatalog.activeSliders(tool,category,brushShape); }
+    private int[] activeSliders() { return derivedState.sliders(tool,category,brushShape); }
     private boolean natureHeaderRow() {
         return category.equals("Природа") && !biomeMode();
     }
@@ -3017,22 +3015,12 @@ public final class TerrainMorphScreen extends Screen {
         if(width<=0 || barHeight<=0)return;
         context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
         if(gradientStops.isEmpty() || gradientWeights.size()!=gradientStops.size())return;
-        java.util.List<Integer> weights=GradientWeights.normalize(gradientStops,gradientWeights);
-        int columns=Math.max(gradientStops.size(),(width+1)/2);
-        int rows=Math.max(1,(barHeight+1)/2);
-        int[] bands=ru.gravityforest.terrainmorph.core.GradientPreviewBands.indices(weights,columns);
-        ru.gravityforest.terrainmorph.core.GradientDither.Prepared preparedDither =
-                ru.gravityforest.terrainmorph.core.GradientDither.prepare(weights,gradientSoftness);
-        int[] colors=new int[gradientStops.size()];
-        for(int i=0;i<colors.length;i++)colors[i]=0xFF000000|actualColor(gradientStops.get(i));
-        for(int row=0;row<rows;row++)for(int column=0;column<columns;column++) {
-            int base=bands[column];
-            int mixed=preparedDither.index(
-                    (column+0.5)/(double)columns,column*2,row*2,0);
-            int index=Math.abs(mixed-base)<=1?mixed:base;
-            int left=x+column*width/columns,right=x+(column+1)*width/columns;
-            int top=y+row*barHeight/rows,bottom=y+(row+1)*barHeight/rows;
-            if(right>left && bottom>top)context.fill(left,top,right,bottom,colors[index]);
+        var raster=gradientRaster.transition(gradientStops,gradientWeights,gradientSoftness,
+                TexturePaletteAnalyzer.revision(),width,barHeight,this::actualColor);
+        for(var run:raster.runs()){
+            int left=x+run.from()*width/raster.columns(),right=x+run.to()*width/raster.columns();
+            int top=y+run.row()*barHeight/raster.rows(),bottom=y+(run.row()+1)*barHeight/raster.rows();
+            if(right>left&&bottom>top)context.fill(left,top,right,bottom,run.color());
         }
     }
 
@@ -3494,7 +3482,7 @@ public final class TerrainMorphScreen extends Screen {
         client.options.jumpKey.setPressed(false);client.options.sneakKey.setPressed(false);
     }
     @Override public boolean shouldPause() { return false; }
-    @Override public void removed() { gradientCandidateCache.clear(); blockPickerCatalog.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); releaseCameraCursor(); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
+    @Override public void removed() { gradientCandidateCache.clear(); blockPickerCatalog.clear(); gradientRaster.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); releaseCameraCursor(); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
     private boolean altDown() {
         if(client==null)return false;
         long handle=client.getWindow().getHandle();
@@ -3664,14 +3652,9 @@ public final class TerrainMorphScreen extends Screen {
             context.fill(x,y,x+width,y+barHeight,EditorPalette.RAISED);
             return;
         }
-        int[] colors=new int[gradientStops.size()];
-        for(int i=0;i<colors.length;i++)colors[i]=0xFF000000|actualColor(gradientStops.get(i));
-        for(int px=0;px<width;px+=2) {
-            double t=(px+0.5)/(double)width;
-            int index=ru.gravityforest.terrainmorph.core.GradientDither.indexAtProgress(
-                    t,gradientWeights,gradientSoftness,px*3,0,0);
-            context.fill(x+px,y,x+Math.min(width,px+2),y+barHeight,colors[index]);
-        }
+        var raster=gradientRaster.ribbon(gradientStops,gradientWeights,gradientSoftness,
+                TexturePaletteAnalyzer.revision(),width,this::actualColor);
+        for(var run:raster.runs())context.fill(x+run.from()*2,y,x+Math.min(width,run.to()*2),y+barHeight,run.color());
         for(int q=0;q<=4;q++) {
             int xx=x+(int)Math.round(q*width/4.0);
             context.fill(xx,y-1,xx+1,y+barHeight+1,0x88ACD4CF);

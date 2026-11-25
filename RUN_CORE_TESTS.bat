@@ -378,4 +378,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\BlockSear
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" CoordinateHistoryAndCatalogTest
 if errorlevel 1 exit /b 1
+rem Render raster and radial water parity
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GradientPreviewRaster.java" "%SRC%\core\RadialWaterSearch.java" "tests\PreviewRasterAndWaterTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" PreviewRasterAndWaterTest
+if errorlevel 1 exit /b 1
 exit /b 0
