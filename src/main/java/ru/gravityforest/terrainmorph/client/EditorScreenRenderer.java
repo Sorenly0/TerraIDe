@@ -10,6 +10,7 @@ import static ru.gravityforest.terrainmorph.client.MaskBlockCatalog.blockLabel;
 import static ru.gravityforest.terrainmorph.client.EditorShortcuts.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import ru.gravityforest.terrainmorph.core.PixelRuns;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -593,7 +594,7 @@ final class EditorScreenRenderer {
             host.drawReadableText(context,host.font(),"RGB".charAt(i)+": "+part,x,yy,TerrainMorphScreen.WHITE);
             int track=yy+13,w=host.pw()-22;
             context.fill(x,track,x+w,track+4,TerrainMorphScreen.BORDER);
-            context.fill(x,track,x+(int)Math.round(w*part),track+4,TerrainMorphScreen.ACCENT);
+            context.fill(x,track,x+(int)Math.round(w*part/255d),track+4,TerrainMorphScreen.ACCENT);
         }
         for(int i=0;i<2;i++){
             int value=i==0?TerrainMorphScreen.SETTINGS.helpColorWeight:TerrainMorphScreen.SETTINGS.helpVariation;
@@ -602,7 +603,7 @@ final class EditorScreenRenderer {
             host.drawFittedReadableText(context,control+" · "+value+"%",
                     x,yy,Math.max(28,host.pw()-22),TerrainMorphScreen.WHITE,1.0f);
             context.fill(x,yy+13,x+host.pw()-22,yy+17,TerrainMorphScreen.BORDER);
-            context.fill(x,yy+13,x+(int)Math.round((host.pw()-22)*value),yy+17,TerrainMorphScreen.ACCENT);
+            context.fill(x,yy+13,x+(int)Math.round((host.pw()-22)*value/100d),yy+17,TerrainMorphScreen.ACCENT);
         }
         drawHsvPalettePreview(context);
         host.drawFittedReadableText(context,"БЛОКИ · "+host.helpMatches.size(),
