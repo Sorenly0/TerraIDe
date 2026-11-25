@@ -17,11 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Prepare initial source tree
         id: prepare
-        env:
-          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -30,12 +28,18 @@ jobs:
             echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          archive=TerraIDE_v0.7.65_GitHub_Actions_SOURCE.zip
-          if [[ "$GITHUB_EVENT_NAME" == pull_request || ! -f "$archive" ]]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Upload the prepared TerraIDE source ZIP to the repository root."
-            exit 0
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            echo "::error::Source tree is missing; import the source on main first."
+            exit 1
           fi
+          shopt -s nullglob
+          archives=(TerraIDE_v0.7.65_GitHub_Actions_SOURCE*.zip)
+          if [[ ${#archives[@]} -ne 1 ]]; then
+            echo "::error::Expected exactly one TerraIDE 0.7.65 source ZIP at the repository root."
+            exit 1
+          fi
+          archive="${archives[0]}"
+          echo "Importing $archive"
           python - "$archive" <<'PYTHON'
           import pathlib, sys, zipfile, stat
           with zipfile.ZipFile(sys.argv[1]) as z:
@@ -43,7 +47,7 @@ jobs:
                   p = pathlib.PurePosixPath(info.filename)
                   if p.is_absolute() or '..' in p.parts or '\\' in info.filename or stat.S_ISLNK(info.external_attr >> 16):
                       raise ValueError(f'Unsafe ZIP entry: {info.filename}')
-                  if not p.parts or p.parts[0] in {'.github', '.git'} or info.is_dir():
+                  if not p.parts or info.is_dir() or p.parts[0] not in {'src', 'tests', 'build.gradle', 'gradle.properties', 'settings.gradle', 'BUILD_WINDOWS.bat', 'BUILD_WINDOWS.ps1', 'RUN_CORE_TESTS.bat', 'GITHUB_BUILD_RU.txt', 'gradle', 'gradlew', 'gradlew.bat'}:
                       continue
                   if pathlib.Path(info.filename).exists():
                       raise ValueError(f'Refusing to overwrite {info.filename}')
@@ -52,9 +56,12 @@ jobs:
           test -f build.gradle && test -d src/main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- src tests build.gradle gradle.properties settings.gradle BUILD_WINDOWS.bat BUILD_WINDOWS.ps1 RUN_CORE_TESTS.bat GITHUB_BUILD_RU.txt
+          git add -- src build.gradle gradle.properties settings.gradle
+          for entry in tests BUILD_WINDOWS.bat BUILD_WINDOWS.ps1 RUN_CORE_TESTS.bat GITHUB_BUILD_RU.txt gradle gradlew gradlew.bat; do
+            if [[ -e "$entry" ]]; then git add -- "$entry"; fi
+          done
           git commit -m "Import TerraIDE 0.7.65 source"
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:main
+          git push origin HEAD:main
           echo "ready=true" >> "$GITHUB_OUTPUT"
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
@@ -81,7 +88,8 @@ jobs:
         run: |
           set -euo pipefail
           version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
-          archive="build/libs/terraide-${version}.jar"
+          base=$(sed -n 's/^archives_base_name=//p' gradle.properties | tr -d '\r')
+          archive="build/libs/${base:-terraide}-${version}.jar"
           test -s "$archive"
           unzip -t "$archive"
           mkdir -p dist
