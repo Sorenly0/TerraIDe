@@ -343,4 +343,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PendingPa
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" LongStrokeIntakeTest
 if errorlevel 1 exit /b 1
+rem Coordinate-based chunk windows
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\CoordinateChunkWindow.java" "tests\CoordinateChunkWindowTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" CoordinateChunkWindowTest
+if errorlevel 1 exit /b 1
 exit /b 0

@@ -83,6 +83,11 @@ jobs:
           gradle-version: '8.14.6'
       - name: Compile and remap Fabric mod
         run: gradle clean build --no-daemon --stacktrace
+      - name: Verify coordinate window (Java 21)
+        run: |
+          mkdir -p build/window-test
+          javac -encoding UTF-8 -d build/window-test src/main/java/ru/gravityforest/terrainmorph/core/CoordinateChunkWindow.java tests/CoordinateChunkWindowTest.java
+          java -ea -cp build/window-test CoordinateChunkWindowTest
       - name: Verify game JAR
         shell: bash
         run: |
@@ -106,3 +111,22 @@ jobs:
           name: TerraIDE-Fabric-1.21.10-${{ github.run_id }}
           path: dist/*.jar
           if-no-files-found: error
+  java25-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: prepare
+    if: needs.prepare.outputs.ready == 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify coordinate scheduler on Java 25
+        run: |
+          mkdir -p build/window-test
+          javac --release 21 -encoding UTF-8 -d build/window-test src/main/java/ru/gravityforest/terrainmorph/core/CoordinateChunkWindow.java tests/CoordinateChunkWindowTest.java
+          java -ea -cp build/window-test CoordinateChunkWindowTest

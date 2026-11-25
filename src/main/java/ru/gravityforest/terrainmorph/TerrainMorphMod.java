@@ -257,6 +257,8 @@ public final class TerrainMorphMod implements ModInitializer {
         final java.util.EnumMap<Direction,List<MaterialCandidate>> candidatesByFace =
                 new java.util.EnumMap<>(Direction.class);
         final Stroke stroke;
+        final PaintChunkWindow chunkWindow;
+        int preparedAnchor = -1;
         final GradientMaterialCache gradientMaterials;
         // Nature brushes never remove the terrain, so re-examining the same voxel
         // in every overlapping stamp is wasted work. A primitive set avoids boxing.
@@ -282,7 +284,7 @@ public final class TerrainMorphMod implements ModInitializer {
         long captureNanos, applyNanos, directNanos;
         int processingPasses;
         final int totalLayers;
-        int index, normal, completedLayers, unavailableLayers, displayedPercent = -1;
+        int index, normal, completedLayers, displayedPercent = -1;
         TerrainProbe probe;
         PaintJob(ServerPlayerEntity player, List<PaintStrokePayload.Stamp> stamps,
                  TerrainBrushSettings settings, List<MaterialCandidate> available, long queuedAtNanos) {
@@ -293,6 +295,7 @@ public final class TerrainMorphMod implements ModInitializer {
             this.layerWorkspace.retainChunksForPass=true;
             this.owner=player.getUuid();
             this.worldKey=player.getEntityWorld().getRegistryKey();
+            this.chunkWindow=new PaintChunkWindow(player.getEntityWorld());
             this.stamps=NatureBrush.isNatureTool(settings.studioTool)
                     ? reduceNatureStamps(stamps,settings.radius)
                     : settings.studioTool.equals("single_brush")
@@ -330,6 +333,20 @@ public final class TerrainMorphMod implements ModInitializer {
                 this.layerWorkspace.alreadyPainted=this.stroke.changes::containsPacked;
             this.normal=-settings.radius;
             this.totalLayers=PaintJobProgress.totalLayers(this.stamps.size(),settings.radius);
+        }
+        void advanceAnchor() {
+            normal=-settings.radius;
+            index++;
+            if((index & 15)==0)probe=null;
+            if((index & 63)==0 && sampledNaturePositions!=null)sampledNaturePositions.clear();
+        }
+        void skipAnchor() {
+            completedLayers+=2*settings.radius+1;
+            advanceAnchor();
+        }
+        void advanceLayer() {
+            completedLayers++;
+            if(++normal>settings.radius)advanceAnchor();
         }
     }
 
@@ -527,7 +544,7 @@ public final class TerrainMorphMod implements ModInitializer {
                     now,deadline,jobsRemaining--);
             PaintJob job=jobs.next().getValue();
             ServerPlayerEntity player=server.getPlayerManager().getPlayer(job.owner);
-            if(player==null) { jobs.remove();continue; }
+            if(player==null) { job.chunkWindow.close();jobs.remove();continue; }
             if(!player.getEntityWorld().getRegistryKey().equals(job.worldKey)) {
                 // Preserve the partial stroke in history if the player changes dimension.
                 finishPaintJob(player,job);
@@ -540,14 +557,21 @@ public final class TerrainMorphMod implements ModInitializer {
             job.processingPasses++;
             int layerLimit=rescue?1:directSingle?MAX_SINGLE_LAYERS_PER_TICK:MAX_LAYERS_PER_TICK;
             int iterations=0;
+            job.chunkWindow.beginPass();
             try {
                 do {
                     if(job.index>=job.stamps.size() || job.stroke.capped) break;
                     PaintStrokePayload.Stamp stamp=job.stamps.get(job.index);
                     BlockPos anchor=stamp.pos();
                     Direction face=stamp.face();
-                    // Reuse the same per-pass loaded-chunk lookup for every 3D
-                    // layer of this anchor. No force-load or chunk generation.
+                    // Hold only the current coordinate window, independent of camera position.
+                    // Missing chunks are requested asynchronously by vanilla tickets.
+                    // Never consume a layer while its required terrain is unavailable.
+                    if(job.preparedAnchor!=job.index) {
+                        if(job.chunkWindow.prepareBrush(anchor,face,job.settings)) job.probe=null;
+                        job.preparedAnchor=job.index;
+                    }
+                    if(!job.chunkWindow.ready()) break;
                     LoadedWorldChunkCache anchorChunks=directSingle
                             ? job.singleLayerWorldChunks : job.layerWorkspace.worldChunks;
                     if(anchor.getY()>=world.getBottomY() && anchor.getY()<=world.getTopYInclusive()
@@ -565,23 +589,13 @@ public final class TerrainMorphMod implements ModInitializer {
                                     || !SurfaceSampler.safeBrushAnchor(world,anchor,base)) {
                                 if(base==null || (front==null && ahead.getY()>=world.getBottomY()
                                         && ahead.getY()<=world.getTopYInclusive()))
-                                    job.unavailableLayers+=2*job.settings.radius+1;
-                                job.completedLayers+=2*job.settings.radius+1;
-                                job.normal=-job.settings.radius;
-                                job.index++;
-                                if((job.index & 15)==0)job.probe=null;
-                                if((job.index & 63)==0 && job.sampledNaturePositions!=null)
-                                    job.sampledNaturePositions.clear();
+                                    throw new IllegalStateException("Чанк стал недоступен после загрузки; мазок остановлен.");
+                                job.skipAnchor();
                                 iterations++;
                                 continue;
                             }
                             if (SurfaceSampler.brushSolid(world,ahead,front)) {
-                                job.completedLayers+=2*job.settings.radius+1;
-                                job.normal=-job.settings.radius;
-                                job.index++;
-                                if((job.index & 15)==0)job.probe=null;
-                                if((job.index & 63)==0 && job.sampledNaturePositions!=null)
-                                    job.sampledNaturePositions.clear();
+                                job.skipAnchor();
                                 iterations++;
                                 continue;
                             }
@@ -637,18 +651,11 @@ public final class TerrainMorphMod implements ModInitializer {
                                 }
                             }
                         }
-                    } else job.unavailableLayers++;
-                    job.completedLayers++;
-                    job.normal++;
-                    if(job.normal>job.settings.radius) {
-                        job.normal=-job.settings.radius;
-                        job.index++;
-                        // Reuse terrain-height, water and feature observations over
-                        // nearby stamps; limit cache lifetime to bound memory.
-                        if((job.index & 15)==0)job.probe=null;
-                        if((job.index & 63)==0 && job.sampledNaturePositions!=null)
-                            job.sampledNaturePositions.clear();
+                    } else {
+                        // A missing chunk must not turn into an apparently completed layer.
+                        throw new IllegalStateException("Чанк мазка недоступен после загрузки.");
                     }
+                    job.advanceLayer();
                     iterations++;
                 } while(iterations<layerLimit && System.nanoTime()<jobDeadline);
             } catch (Exception exception) {
@@ -679,11 +686,9 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     private static void finishPaintJob(ServerPlayerEntity player,PaintJob job) {
+        job.chunkWindow.close();
         ServerCommandSource source=player.getCommandSource();
         int effective=completeStroke(source,job.stroke,job.settings.studioTool);
-        if(job.unavailableLayers>0)
-            player.sendMessage(Text.literal("§eTerraIDE: пропущено слоёв в недоступных чанках: "
-                    +job.unavailableLayers+". Незагруженные чанки не создаются принудительно."),false);
         if(job.stroke.capped)
             player.sendMessage(Text.literal("§eTerraIDE: достигнут лимит изменений мазка (1 000 000 блоков). Записанная часть сохранена в Undo."),false);
         if(effective==0)
@@ -712,6 +717,12 @@ public final class TerrainMorphMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PaintChunkWindow.initialize();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            for(PaintJob job:ACTIVE_PAINT_JOBS.values())job.chunkWindow.close();
+            ACTIVE_PAINT_JOBS.clear();
+            INCOMING_STROKES.clear();
+        });
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) ->
                 dispatcher.register(TerrainCommandTree.commands()));
         
@@ -733,7 +744,8 @@ public final class TerrainMorphMod implements ModInitializer {
             TerrainEditingSessions.clearPlayer(id);
             BIOME_FEEDBACK_TIMES.remove(id);
             INCOMING_STROKES.remove(id);
-            ACTIVE_PAINT_JOBS.remove(id);
+            PaintJob removed=ACTIVE_PAINT_JOBS.remove(id);
+            if(removed!=null)removed.chunkWindow.close();
             PAINT_PROFILES.remove(id);
         });
     }
@@ -999,7 +1011,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.65§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.66§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
