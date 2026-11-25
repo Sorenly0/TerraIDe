@@ -90,21 +90,6 @@ public final class TerrainMorphScreen extends Screen {
     private int hsvCachedSize = -1;
     private int[] hsvColumnColors = new int[0];
     private int[] hueBarColors = new int[0];
-    private List<String> cachedAuditStops = List.of();
-    private long cachedAuditRevision = -1;
-    private PerceptualPalette.Audit cachedAudit;
-    private List<String> cachedPatchStops = List.of();
-    private List<Integer> cachedPatchShares = List.of();
-    private String cachedPatchTerrain = "";
-    private int cachedPatchSize = -1, cachedPatchSeed, cachedPatchCols;
-    private long cachedPatchRevision = -1;
-    private int[] cachedPatchColors = new int[0];
-    private List<GradientHelp.Match> cachedRecommendedMatches = List.of();
-    private int cachedRecommendedColumns = -1, cachedRecommendedRows = -1;
-    private int cachedRecommendedPatchSize = -1, cachedRecommendedSeed = -1;
-    private String cachedRecommendedTerrain = "";
-    private long cachedRecommendedRevision = -1;
-    private int[] cachedRecommendedColors = new int[0];
     private final java.util.Map<String, ItemStack> itemIconCache = new java.util.LinkedHashMap<>(128, .75f, true) {
         @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, ItemStack> eldest) {
             return size() > 128;
@@ -121,45 +106,11 @@ public final class TerrainMorphScreen extends Screen {
         return created;
     }
 
-    private PerceptualPalette.Audit auditPalette() {
-        long revision = TexturePaletteAnalyzer.revision();
-        if (cachedAudit == null || cachedAuditRevision != revision || !cachedAuditStops.equals(SETTINGS.gradientStops)) {
-            cachedAudit = PerceptualPalette.audit(paletteSamples());
-            cachedAuditStops = List.copyOf(SETTINGS.gradientStops);
-            cachedAuditRevision = revision;
-        }
-        return cachedAudit;
-    }
-
-    private int[] patchColors(int columns, int rows) {
-        List<Integer> shares = derivedState.normalized(SETTINGS.gradientStops,SETTINGS.gradientWeights);
-        long revision = TexturePaletteAnalyzer.revision();
-        if (cachedPatchCols != columns || cachedPatchColors.length != columns * rows
-                || cachedPatchSize != SETTINGS.previewPatchSize || cachedPatchSeed != SETTINGS.natureSeed
-                || cachedPatchRevision != revision || !cachedPatchTerrain.equals(SETTINGS.previewTerrain)
-                || !cachedPatchStops.equals(SETTINGS.gradientStops) || !cachedPatchShares.equals(shares)) {
-            int[] colors = new int[columns * rows];
-            int[] palette = new int[SETTINGS.gradientStops.size()];
-            for (int i = 0; i < palette.length; i++) palette[i] = 0xFF000000 | actualColor(SETTINGS.gradientStops.get(i));
-            ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
-                    ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                            shares, SETTINGS.previewPatchSize, SETTINGS.natureSeed, SETTINGS.previewTerrain);
-            for (int row = 0; row < rows; row++) for (int col = 0; col < columns; col++) {
-                int index = distribution.pick(col, row);
-                colors[row * columns + col] = index >= 0 && index < palette.length ? palette[index] : EditorPalette.PANEL;
-            }
-            cachedPatchColors = colors;
-            cachedPatchCols = columns;
-            cachedPatchSize = SETTINGS.previewPatchSize;
-            cachedPatchSeed = SETTINGS.natureSeed;
-            cachedPatchRevision = revision;
-            cachedPatchTerrain = SETTINGS.previewTerrain;
-            cachedPatchStops = List.copyOf(SETTINGS.gradientStops);
-            cachedPatchShares = List.copyOf(shares);
-        }
-        return cachedPatchColors;
-    }
-
+    private final EditorPreviewCache previewCache=new EditorPreviewCache();
+    private PerceptualPalette.Audit auditPalette(){return previewCache.auditPalette(SETTINGS,this::paletteSamples);}
+    private int[] patchColors(int columns,int rows){return previewCache.patchColors(SETTINGS,derivedState.normalized(SETTINGS.gradientStops,SETTINGS.gradientWeights),columns,rows,this::actualColor);}
+    private int[] recommendedPreviewColors(int columns,int rows){return previewCache.recommendedPreviewColors(SETTINGS,helpMatches,columns,rows,this::actualColor);}
+    private int[] idealPreview(int start,int end,int width){return previewCache.idealPreview(SETTINGS,start,end,width);}
     private int operationScroll = 0;
     private static final int OPERATION_ROWS = 5;
     public static void resetSessionHistory() { OPERATIONS.clear(); }
@@ -217,9 +168,6 @@ public final class TerrainMorphScreen extends Screen {
 
 
     private String paletteNotice = "";
-    private int[] idealPreviewCache = new int[0];
-    private int previewStartRgb = -1, previewEndRgb = -1;
-    private String previewSpace = "";
     private final GradientPaletteHistory paletteHistory = new GradientPaletteHistory(32);
 
 
@@ -420,17 +368,6 @@ public final class TerrainMorphScreen extends Screen {
         
         activeStop=-1;addGradientStop(id);
         paletteNotice="Взят блок под курсором: "+blockLabel(id);refresh();
-    }
-    private int[] idealPreview(int startRgb, int finalRgb, int width) {
-        if(idealPreviewCache.length != width || previewStartRgb != startRgb || previewEndRgb != finalRgb
-                || !previewSpace.equals(SETTINGS.rampSpace)) {
-            idealPreviewCache=new int[Math.max(0,width)];
-            previewStartRgb=startRgb;previewEndRgb=finalRgb;previewSpace=SETTINGS.rampSpace;
-            for(int i=0;i<idealPreviewCache.length;i++)
-                idealPreviewCache[i]=PerceptualPalette.interpolateRgb(startRgb,finalRgb,
-                        i/(double)Math.max(1,idealPreviewCache.length-1),SETTINGS.rampSpace);
-        }
-        return idealPreviewCache;
     }
     private void updateGradient() { SETTINGS.syncGradient(); refresh(); }
     private void normalizeWeights() {
@@ -2072,86 +2009,7 @@ public final class TerrainMorphScreen extends Screen {
         }
         return true;
     }
-    private void drawMaskDialog(DrawContext context) {
-        int x=maskModalX(),y=maskModalY(),w=maskModalW(),h=maskModalH();
-        context.fill(0,0,width,height,0xC600090B);
-        context.fill(x,y,x+w,y+h,PANEL);
-        context.fill(x,y,x+w,y+3,ACCENT);
-        boolean sourceSide="source".equals(picker.mode);
-        Set<String> chosen=sourceSide?SETTINGS.sourceBlocks:SETTINGS.targetBlocks;
-        drawReadableText(context,textRenderer,"paint".equals(picker.mode)?"ВЫБОР БЛОКА ДЛЯ КИСТИ":"gradient".equals(picker.mode)?"ДОБАВИТЬ БЛОК В ГРАДИЕНТ":sourceSide?"МАСКА ПО БЛОКУ":"МАТЕРИАЛЫ: "+toolName(),x+12,y+13,WHITE);
-        drawReadableText(context,textRenderer,"×",x+w-27,y+12,ACCENT);
-        int optionWidth=(w-34)/3;
-        String[] captions={sourceSide?"Все ист.":"Семейство","Все","Очистить"};
-        if("paint".equals(picker.mode)||"gradient".equals(picker.mode))drawReadableText(context,textRenderer,"Только полные блоки · поиск и прокрутка",x+12,y+78,MUTED);
-        else if(sourceSide) {
-            int half=(w-28)/2;
-            context.fill(x+12,y+71,x+12+half,y+93,PANEL_ALT);
-            context.fill(x+16+half,y+71,x+16+half*2,y+93,PANEL_ALT);
-            drawScaledReadableText(context,(SETTINGS.sourceMask.equals(SourceBlockMask.ONLY)?"● ":"")+"Только на них",x+16,y+77,ACCENT,0.80f);
-            drawScaledReadableText(context,(SETTINGS.sourceMask.equals(SourceBlockMask.EXCLUDE)?"● ":"")+"Не трогать",x+20+half,y+77,ACCENT,0.80f);
-            context.fill(x+12,y+101,x+w-12,y+123,PANEL_ALT);
-            drawReadableText(context,textRenderer,"Очистить список блоков",x+18,y+107,WHITE);
-        } else for(int i=0;i<3;i++) {
-            int bx=x+12+i*(optionWidth+4);
-            context.fill(bx,y+71,bx+optionWidth,y+93,PANEL_ALT);
-            String caption=captions[i];
-            int textX=bx+Math.max(3,(optionWidth-textRenderer.getWidth(caption))/2);
-            drawReadableText(context,textRenderer,caption,textX,y+77,WHITE);
-        }
-        if(maskGroupMode()) {
-            int groupW=(w-28)/2;
-            context.fill(x+12,y+101,x+w-12,y+123,PANEL_ALT);
-            drawReadableText(context,textRenderer,"‹",x+18,y+107,ACCENT);
-            drawReadableText(context,textRenderer,"›",x+w-30,y+107,ACCENT);
-            String groupLabel=MaskBlockCategories.label(picker.category);
-            drawReadableText(context,textRenderer,groupLabel,
-                    x+Math.max(40,(w-textRenderer.getWidth(groupLabel))/2),y+107,WHITE);
-            context.fill(x+12,y+128,x+12+groupW,y+150,PANEL_ALT);
-            context.fill(x+16+groupW,y+128,x+16+groupW*2,y+150,PANEL_ALT);
-            drawReadableText(context,textRenderer,"+ Вся категория",x+18,y+134,ACCENT);
-            drawReadableText(context,textRenderer,"− Вся категория",x+22+groupW,y+134,WHITE);
-        }
-        int cols=maskColumns(),cellW=maskCellWidth();
-        List<String> entries=maskBlockEntries();
-        picker.scroll=Math.clamp(picker.scroll,0,maskMaxScroll());
-        int first=picker.scroll*cols;
-        for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++){
-            int k=index-first,bx=x+12+(k%cols)*cellW,by=y+maskListTop()+(k/cols)*49;
-            String id=entries.get(index);
-            context.fill(bx,by,bx+cellW-4,by+46,("paint".equals(picker.mode)?SETTINGS.paintBlock.equals(id):"gradient".equals(picker.mode)?SETTINGS.gradientStops.contains(id):chosen.contains(id))?EditorPalette.ACTIVE:PANEL_ALT);
-            Identifier parsed=Identifier.tryParse(id);
-            if(parsed!=null&&Registries.BLOCK.containsId(parsed))context.drawItem(itemIcon(parsed.toString()),bx+5,by+5);
-            if("paint".equals(picker.mode)?SETTINGS.paintBlock.equals(id):"gradient".equals(picker.mode)?SETTINGS.gradientStops.contains(id):chosen.contains(id))drawReadableText(context,textRenderer,"✓",bx+cellW-17,by+5,ACCENT);
-            String label=blockLabel(id);
-            int maxText=cellW-10;
-            if(textRenderer.getWidth(label)>maxText)label=textRenderer.trimToWidth(label,Math.max(2,maxText-textRenderer.getWidth("…")))+"…";
-            drawReadableText(context,textRenderer,label,bx+5,by+29,WHITE);
-        }
-        var bar=maskScrollMetrics();
-        int tx=maskTrackX(),ty=maskTrackY();
-        context.fill(tx,ty,tx+8,ty+bar.trackHeight(),EditorPalette.RAISED);
-        int thumbY=ty+bar.thumbTop();
-        context.fill(tx,thumbY,tx+8,thumbY+bar.thumbHeight(),bar.maxScroll()>0?ACCENT:MUTED);
-        String range=entries.isEmpty()?"0 / 0":
-                (first+1)+"–"+Math.min(entries.size(),first+maskRows()*cols)+" / "+entries.size();
-        if("paint".equals(picker.mode)) {
-            drawScaledReadableText(context,range,x+12,y+h-23,MUTED,0.88f);
-            context.fill(x+w-161,y+h-32,x+w-12,y+h-9,PANEL_ALT);
-            context.fill(x+w-161,y+h-32,x+w-12,y+h-31,BOOK_GOLD);
-            drawScaledReadableText(context,"Очистить недавние",x+w-153,y+h-25,WHITE,0.88f);
-        }
-        if(!"paint".equals(picker.mode)) {
-            String footer="gradient".equals(picker.mode)?"В градиенте: "+SETTINGS.gradientStops.size()+" блока(ов)":
-                    "Выбрано: "+chosen.size()+"/128 · "+(picker.scroll+1)+"/"+(maskMaxScroll()+1);
-            if(maskGroupMode() && !picker.notice.isBlank())footer=picker.notice+" · "+chosen.size()+"/128";
-            drawReadableText(context,textRenderer,footer,x+12,y+h-20,MUTED);
-            int rangeW=textRenderer.getWidth(range);
-            if(rangeW+textRenderer.getWidth(footer)+34<w)
-                drawReadableText(context,textRenderer,range,x+w-12-rangeW,y+h-20,MUTED);
-        }
-    }
-
+    private void drawMaskDialog(DrawContext context){BlockPickerRenderer.draw(context,textRenderer,width,height,SETTINGS,picker,maskSearch==null?"":maskSearch.getText(),toolName(),this::itemIcon);}
     private String harmonyName() { return switch (SETTINGS.harmony) {
         case "complement" -> "контрастная"; case "triad" -> "триадная";
         case "split_complement" -> "разделённая"; case "tetrad" -> "тетра́да";
@@ -2365,9 +2223,11 @@ public final class TerrainMorphScreen extends Screen {
                 int saturation = Math.clamp((int)Math.round(100d*col/Math.max(1,size-1)),0,100);
                 hsvColumnColors[col/5] = 0xFF000000 | HsvColor.rgb(hue,saturation,100);
             }
+            if(hsvCachedSize!=size){
             hueBarColors = new int[(size+1)/2];
             for(int col=0;col<size;col+=2) {
                 hueBarColors[col/2] = 0xFF000000 | HsvColor.rgb((int)(360d*col/size),100,100);
+            }
             }
             hsvCachedHue = hue;
             hsvCachedSize = size;
@@ -2424,41 +2284,6 @@ public final class TerrainMorphScreen extends Screen {
                     +Math.min(helpMatches.size(),helpScroll+helpVisibleRows())+" / "+helpMatches.size(),
                     x,Math.min(height-13,helpListTop()
                             +((helpVisibleRows()+helpColumns()-1)/helpColumns())*HELP_ROW+2),pw()-22,MUTED,0.82f);
-    }
-
-    private int[] recommendedPreviewColors(int columns, int rows) {
-        if (columns <= 0 || rows <= 0 || helpMatches.isEmpty()) return new int[0];
-        long revision = TexturePaletteAnalyzer.revision();
-        if (cachedRecommendedMatches != helpMatches
-                || cachedRecommendedColumns != columns || cachedRecommendedRows != rows
-                || cachedRecommendedPatchSize != SETTINGS.previewPatchSize || cachedRecommendedSeed != SETTINGS.natureSeed
-                || cachedRecommendedRevision != revision || !cachedRecommendedTerrain.equals(SETTINGS.previewTerrain)) {
-            int count = helpMatches.size();
-            List<Integer> shares = new ArrayList<>(count);
-            int[] palette = new int[count];
-            for (int i = 0; i < count; i++) {
-                shares.add(Math.max(1, count - i));
-                palette[i] = 0xFF000000 | actualColor(helpMatches.get(i).id());
-            }
-            ru.gravityforest.terrainmorph.core.PalettePatchPreview.Prepared distribution =
-                    ru.gravityforest.terrainmorph.core.PalettePatchPreview.prepare(
-                            shares, Math.max(4, SETTINGS.previewPatchSize), SETTINGS.natureSeed + 31, SETTINGS.previewTerrain);
-            int[] colors = new int[columns * rows];
-            for (int row = 0; row < rows; row++) for (int col = 0; col < columns; col++) {
-                int index = distribution.pick(col, row);
-                colors[row * columns + col] = index >= 0 && index < count
-                        ? palette[index] : EditorPalette.PANEL;
-            }
-            cachedRecommendedColors = colors;
-            cachedRecommendedMatches = helpMatches;
-            cachedRecommendedColumns = columns;
-            cachedRecommendedRows = rows;
-            cachedRecommendedPatchSize = SETTINGS.previewPatchSize;
-            cachedRecommendedSeed = SETTINGS.natureSeed;
-            cachedRecommendedRevision = revision;
-            cachedRecommendedTerrain = SETTINGS.previewTerrain;
-        }
-        return cachedRecommendedColors;
     }
 
     private void drawHsvPalettePreview(DrawContext context) {
@@ -3719,25 +3544,6 @@ public final class TerrainMorphScreen extends Screen {
         }
         EditorRenderMetrics.endGui();
     }
-    private String[] correctionSettingLabels() {
-        return new String[]{
-                "Палитра: "+SETTINGS.mode,
-                "Цвет текстур: "+(SETTINGS.statistic==TextureColorMath.Statistic.MEDIAN?"медиана":"среднее"),
-                "Пересчитать текстуры",
-                "Керамика: "+(SETTINGS.showGlazed?"включена":"выключена"),
-                "WASD: "+SETTINGS.cameraFlySpeed+" блоков/с",
-                "Колесо: "+SETTINGS.cameraStep,
-                "Модель: "+SETTINGS.rampSpace.toUpperCase(Locale.ROOT),
-                "Ступеней: "+SETTINGS.rampSteps,
-                "Фактура: "+SETTINGS.textureBias+"%",
-                "Автопереход: края",
-                "Умный порядок ΔOK",
-                "Равные доли: 100%",
-                "↶ Палитра (отмена)",
-                "Палитра ↷ (повтор)",
-                "Взять блок (B)"
-        };
-    }
     private void applyCorrectionSetting(int index) {
         switch(index) {
             case 0 -> {SETTINGS.mode=switch(SETTINGS.mode){case "safe"->"natural";case "natural"->"custom";default->"safe";};SETTINGS.send("terrainfx palette mode "+SETTINGS.mode);}
@@ -3761,173 +3567,11 @@ public final class TerrainMorphScreen extends Screen {
         refreshLayout();
     }
 
-    private void drawManual(DrawContext context) {
-        int mw=Math.min(540,width-32),mh=Math.min(360,height-28);
-        int mx=(width-mw)/2,my=(height-mh)/2;
-        context.fill(mx-2,my-2,mx+mw+2,my+mh+2,EditorPalette.BORDER);
-        context.fill(mx,my,mx+mw,my+mh,EditorPalette.PANEL);
-        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.75 • Руководство и клавиши"),mx+12,my+13,WHITE);
-        drawReadableText(context, textRenderer,Text.literal("×"),mx+mw-22,my+13,WHITE);
-        String[] tabs={"Клавиши","Природа","Палитра","Интерфейс","Защита","Инструменты","Коррекция"};
-        int tabW=(mw-20)/tabs.length;
-        for(int i=0;i<tabs.length;i++) {
-            int x=mx+10+i*tabW,y=my+37;
-            context.fill(x,y,x+tabW-3,y+22,i==manualPage?EditorPalette.ACTIVE:EditorPalette.RAISED);
-            String tabLabel=tabs[i];
-            int tabSpace=Math.max(10,tabW-8);
-            if(textRenderer.getWidth(EditorFont.body(tabLabel))>tabSpace)
-                tabLabel=textRenderer.trimToWidth(tabLabel,Math.max(1,tabSpace-textRenderer.getWidth("…")))+"…";
-            context.drawText(textRenderer,EditorFont.body(tabLabel),
-                    x+(tabW-textRenderer.getWidth(EditorFont.body(tabLabel)))/2,y+7,WHITE,false);
-        }
-        String info=switch(manualPage) {
-            case 0 -> "G — закрыть редактор. I — инверсия управления. B — взять кубический блок под курсором. Alt+H — справка; Alt+N — Природа; Alt+P — пресеты; Alt+C — настройки цвета; Alt+T — режим импорта; Alt+R — новый узор природы. Alt+B — взять палитру участка; Alt+V — HSV-подбор; Alt+O — подсветка на рельефе; Alt+J — до/после; Alt+Q — равные доли; Alt+L — анализ. Ctrl+Z / Ctrl+Y — перемещение по истории мазков. Ctrl+Alt+Z / Ctrl+Alt+Y — история палитры. ПКМ по миру — рисование. ЛКМ в мире — поворот камеры. Shift при наведении — развёрнутая справка. Колёсико над списком — прокрутка, над миром в полёте — движение к цели.";
-            case 1 -> "Axiom используется для формы земли и гор, TerrainMorph — только для замены существующих блоков. Во вкладке ПРИРОДА каждая кисть имеет собственные параметры. Страница Кисть содержит общие дальность, радиус и силу; Характер, Фактура и Зона меняют художественные правила текущего инструмента. Лесная почва теперь отдаёт приоритет подзолу и земле, а мох кладёт небольшими пятнами во влажных местах.";
-            case 2 -> "Справа две вкладки: HSV-подбор и маска по блокам. Градиент: перетаскивай иконки блоков для изменения порядка. Ctrl+клик выделяет несколько ступеней; Delete удаляет выделенные. Импорт по умолчанию добавляет новые блоки. Режимы импорта: добавить, заменить, смешать доли, добавить с сортировкой. По светлоте, Порядок ΔOK и OKLab/OKLCH помогают уменьшать визуальные скачки. Только полноценные кубические блоки. Ctrl+Alt+Z отменяет редактирование палитры независимо от мира.";
-            case 4 -> "Защита: «Влиять на другие блоки» включает обычные обновления соседей. Без галочки TerraIDE записывает состояние напрямую, не проверяя опору соседних блоков. Игровые тики и физика сущностей продолжают работать.";
-            case 3 -> "Цветовой 3D-слой над рельефом включается сочетанием Alt+O. Он показывает примерную замену, но не полноценные текстуры блоков. Alt+O переключает цвет/маску/выкл, Alt+J временно показывает оригинал для сравнения. Серверный /terrainfx preview3d рассчитывает свою, авторитетную оценку без изменения мира. Тёмная непрозрачная тема обеспечивает читаемость на любом фоне. Левая панель содержит инструменты и общие настройки и параметры инструмента одной прокручиваемой колонкой, правая — HSV-подбор с градиентом и маску по блокам. У обычной кисти выбирается конкретный блок; у градиентной — собственная палитра. Остальные инструменты подбирают материалы автоматически. В списке действует колёсико мыши. Shift над кнопкой открывает расширенную подсказку. Большой монитор 2560×1440 не гарантирует одинаковое число GUI-пикселей: масштаб Minecraft настраивается отдельно.";
-            default -> "Всегда делай резервную копию карты. Nature Studio не создаёт воздух и не изменяет форму Axiom-рельефа. Маска ограничивает исходные блоки. У обычной кисти выбирается блок, у градиента — палитра; остальные инструменты используют автоматический подбор. Новая покраска может затронуть до 1 000 000 блоков за одно действие: проверяй сначала на маленьком участке. Большие действия могут задерживать игру, а ограниченная история — не сохранить каждое огромное изменение. Клавиша Esc закрывает эту справку.";
-        };
-        if(manualPage==0) {
-            int rowY=my+75;
-            int colWidth=(mw-36)/2;
-            for(int i=0;i<SHORTCUT_ACTIONS.length;i++) {
-                int col=i/6,row=i%6;
-                int x=mx+13+col*(colWidth+8),y=rowY+row*27;
-                context.fill(x,y-3,x+colWidth,y+21,i%2==0?EditorPalette.PANEL_ALT:EditorPalette.RAISED);
-                String label=SHORTCUT_LABELS[i];
-                int maxWidth=colWidth-68;
-                if(textRenderer.getWidth(EditorFont.body(label))>maxWidth)
-                    label=textRenderer.trimToWidth(label,Math.max(1,maxWidth-textRenderer.getWidth("…")))+"…";
-                drawReadableText(context,textRenderer,label,x+6,y+4,WHITE);
-                String assigned="Alt+"+(char)(int)shortcutKeys.get(SHORTCUT_ACTIONS[i]);
-                if(SHORTCUT_ACTIONS[i].equals(rebindAction))assigned="[ ... ]";
-                drawReadableText(context,textRenderer,assigned,x+colWidth-50,y+4,ACCENT);
-            }
-            String msg=rebindMessage;
-            if(textRenderer.getWidth(EditorFont.body(msg))>mw-28)msg=textRenderer.trimToWidth(msg,mw-36)+"…";
-            drawReadableText(context,textRenderer,msg,mx+17,my+mh-25,MUTED);
-        } else if(manualPage==2) {
-            int x=mx+17,y=my+88,w=mw-34;
-            drawReadableText(context,textRenderer,"Градиент — максимальное число блоков",x,my+73,WHITE);
-            context.fill(x,y,x+w,y+36,EditorPalette.RAISED);
-            drawFittedReadableText(context,"Лимит блоков: " + SETTINGS.gradientLimit + "   ▾",x+12,y+12,w-24,ACCENT,1.0f);
-            context.drawWrappedText(textRenderer,EditorFont.body(
-                    "Нажми на лимит для переключения: 24 → 32 → 48 → 64 → 96. " +
-                    "Настройка сохраняется и применяется к импорту и добавлению блоков."),
-                    x,my+137,w,MUTED,false);
-            context.drawWrappedText(textRenderer,EditorFont.body(
-                    "В градиенте сейчас: " + SETTINGS.gradientStops.size() + " блоков. " +
-                    "Если уменьшить лимит, существующие материалы останутся, но новые не добавятся " +
-                    "до освобождения места. Чем больше блоков, тем сложнее редактировать доли " +
-                    "и тем больше команд потребуется для синхронизации."),
-                    x,my+193,w,WHITE,false);
-        } else if(manualPage==4) {
-            int x=mx+17, y=my+82, w=mw-34;
-            context.fill(x,y,x+w,y+30,EditorPalette.RAISED);
-            context.fill(x,y,x+w,y+2,BOOK_GOLD);
-            context.fill(x+10,y+9,x+23,y+22,EditorPalette.BACKDROP);
-            context.fill(x + 10, y + 9, x + 23, y + 10, BOOK_GOLD);
-            context.fill(x + 10, y + 21, x + 23, y + 22, BOOK_GOLD);
-            context.fill(x + 10, y + 10, x + 11, y + 21, BOOK_GOLD);
-            context.fill(x + 22, y + 10, x + 23, y + 21, BOOK_GOLD);
-            if (SETTINGS.affectOtherBlocks) drawReadableText(context,textRenderer,"✓",x+12,y+11,ACCENT);
-            drawFittedReadableText(context,"Влиять на другие блоки",x+32,y+11,w-42,WHITE,1.0f);
-            String explanation = SETTINGS.affectOtherBlocks
-                    ? "Включено: после замены Minecraft обновляет соседние блоки. Трава, цветы, факелы и другие зависимые блоки могут сломаться, если их новая опора не подходит."
-                    : "Выключено: редактор сохраняет соседние блоки без проверки опоры. Трава, цветы, факелы и другие зависимые блоки не должны исчезать из-за самого мазка.";
-            context.drawWrappedText(textRenderer,EditorFont.body(explanation),mx+20,my+120,mw-40,WHITE,false);
-            int fastY=my+194;
-            context.fill(x,fastY,x+w,fastY+30,EditorPalette.RAISED);
-            context.fill(x+10,fastY+9,x+23,fastY+22,EditorPalette.BACKDROP);
-            context.fill(x+10,fastY+9,x+23,fastY+10,BOOK_GOLD);
-            context.fill(x+10,fastY+21,x+23,fastY+22,BOOK_GOLD);
-            context.fill(x+10,fastY+10,x+11,fastY+21,BOOK_GOLD);
-            context.fill(x+22,fastY+10,x+23,fastY+21,BOOK_GOLD);
-            if(SETTINGS.fastChunkWrites)drawReadableText(context,textRenderer,"✓",x+12,fastY+11,ACCENT);
-            drawFittedReadableText(context,"Быстрая запись в чанки (эксперимент)",x+32,fastY+11,w-42,WHITE,0.92f);
-            context.drawWrappedText(textRenderer,EditorFont.body(
-                    "По умолчанию выключена. Работает только у обычной кисти, без обновления соседей, " +
-                    "для проверенных каменных и почвенных блоков. Остальное — обычная запись. " +
-                    "Испытывай на копии мира; состояние фиксируется при начале мазка."),
-                    mx+20,my+230,mw-40,MUTED,false);
-        } else if(manualPage==6) {
-            String[] controls=correctionSettingLabels();
-            int colWidth=(mw-36)/2;
-            for(int i=0;i<controls.length;i++) {
-                int col=i/8,row=i%8;
-                int x=mx+13+col*(colWidth+8), y=my+73+row*29;
-                context.fill(x,y,x+colWidth,y+25,i%2==0?EditorPalette.PANEL_ALT:EditorPalette.RAISED);
-                context.fill(x,y,x+colWidth,y+1,BOOK_GOLD);
-                drawFittedReadableText(context,controls[i],x+6,y+8,colWidth-12,WHITE,1.0f);
-            }
-            drawScaledReadableText(context,"Настройки цвета, палитры, скорости камеры и градиента",mx+15,my+mh-31,MUTED,0.8f);
-        } else if(manualPage==5) {
-            Tool[][] catalog={TONAL,COLOUR,MORPHOLOGY,SMOOTHING,NATURE};
-            String[] names={"Тон","Цвет","Морфология","Сглаживание","Природа"};
-            Tool[] list=catalog[manualCategoryIndex];
-            context.fill(mx+13,my+68,mx+mw-13,my+92,EditorPalette.RAISED);
-            drawReadableText(context,textRenderer,"◀",mx+22,my+75,ACCENT);
-            drawReadableText(context,textRenderer,names[manualCategoryIndex],mx+75,my+75,WHITE);
-            drawReadableText(context,textRenderer,"▶",mx+mw-30,my+75,ACCENT);
-            if(manualToolIndex>=0 && manualToolIndex<list.length) {
-                Tool item=list[manualToolIndex];
-                drawReadableText(context,textRenderer,item.title,mx+20,my+110,ACCENT);
-                context.drawWrappedText(textRenderer,EditorFont.body(item.help+"  Настройки расположены в единой панели под общими параметрами, а для природных кистей: общие настройки, характеристики, фактура и зона без переключения вкладок. Shift над инструментом показывает подробную теорию."),
-                        mx+20,my+131,mw-40,WHITE,false);
-                drawReadableText(context,textRenderer,"◀ Назад к инструментам",mx+20,my+mh-28,ACCENT);
-            } else {
-                for(int i=0;i<list.length;i++) {
-                    int y=my+102+i*29;
-                    context.fill(mx+16,y,mx+mw-16,y+26,i%2==0?EditorPalette.PANEL_ALT:EditorPalette.RAISED);
-                    drawReadableText(context,textRenderer,list[i].title,mx+22,y+4,WHITE);
-                    String description=list[i].help;
-                    if(textRenderer.getWidth(EditorFont.body(description))>mw-200)
-                        description=textRenderer.trimToWidth(description,mw-217)+"…";
-                    drawReadableText(context,textRenderer,description,mx+174,y+4,MUTED);
-                }
-            }
-        } else {
-            context.drawWrappedText(textRenderer,EditorFont.body(info),mx+16,my+72,mw-32,WHITE,false);
-        }
-    }
-    
-    
-    private void drawReadableText(DrawContext context, net.minecraft.client.font.TextRenderer font,
-                                  Text text, int x, int y, int color) {
-        context.drawText(font,EditorFont.body(text),x,y,color,false);
-    }
-    private void drawReadableText(DrawContext context, net.minecraft.client.font.TextRenderer font,
-                                  String text, int x, int y, int color) {
-        context.drawText(font,EditorFont.body(text),x,y,color,false);
-    }
-    private void drawScaledReadableText(DrawContext context,String text,int x,int y,int color,float scale){
-        // Density is controlled by layout spacing and clipping, not subpixel
-        // scaling of individual glyphs. Fractional scales blur thin Cyrillic.
-        context.drawText(textRenderer,EditorFont.body(text),x,y,color,false);
-    }
-    private void drawFittedReadableText(DrawContext context,String text,int x,int y,int maxWidth,int color,float maxScale){
-        int w=Math.max(8,maxWidth);
-        int natural=textRenderer.getWidth(EditorFont.body(text));
-        if(natural<=w){
-            drawReadableText(context,textRenderer,text,x,y,color);
-            return;
-        }
-        float scaleX=w/(float)Math.max(1,natural);
-        if(scaleX>=0.73f){
-            // Compression is horizontal only: keep Minecraft's sharp nine-pixel glyph height.
-            context.getMatrices().pushMatrix();
-            context.getMatrices().translate(x,y);
-            context.getMatrices().scale(scaleX,1.0f);
-            context.drawText(textRenderer,EditorFont.body(text),0,0,color,false);
-            context.getMatrices().popMatrix();
-            return;
-        }
-        int ellipsis=textRenderer.getWidth(EditorFont.body("…"));
-        String visible=textRenderer.trimToWidth(text,Math.max(1,w-ellipsis))+"…";
-        drawReadableText(context,textRenderer,visible,x,y,color);
-    }
-
+    private void drawManual(DrawContext context){EditorManualRenderer.draw(context,textRenderer,width,height,SETTINGS,manualPage,manualCategoryIndex,manualToolIndex,rebindAction,rebindMessage);}
+    private void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,Text text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
+    private void drawReadableText(DrawContext context,net.minecraft.client.font.TextRenderer font,String text,int x,int y,int color){EditorTextRenderer.drawReadableText(context,font,text,x,y,color);}
+    private void drawScaledReadableText(DrawContext context,String text,int x,int y,int color,float scale){EditorTextRenderer.drawScaledReadableText(context,textRenderer,text,x,y,color,scale);}
+    private void drawFittedReadableText(DrawContext context,String text,int x,int y,int width,int color,float scale){EditorTextRenderer.drawFittedReadableText(context,textRenderer,text,x,y,width,color,scale);}
     private void drawToolListHeading(DrawContext context,String title,int x,int y,int availableWidth) {
         int textWidth=textRenderer.getWidth(EditorFont.body(title));
         if(textWidth<=availableWidth) {

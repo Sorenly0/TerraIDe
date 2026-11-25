@@ -38,26 +38,31 @@ final class MaskBlockCatalog {
         private Object world;
         private long revision=Long.MIN_VALUE;
         private boolean glazed;
+        private java.util.Map<String,String> labels=java.util.Map.of();
         private ru.gravityforest.terrainmorph.core.BlockSearchIndex index;
         private ru.gravityforest.terrainmorph.core.BlockSearchIndex get(boolean showGlazed) {
             Object current=MinecraftClient.getInstance().world;
             long nextRevision=TexturePaletteAnalyzer.revision();
             if(index==null||world!=current||glazed!=showGlazed||revision!=nextRevision){
+                var names=new java.util.HashMap<String,String>();
                 var entries=new ArrayList<ru.gravityforest.terrainmorph.core.BlockSearchIndex.Entry>();
                 for(Block block:Registries.BLOCK) {
                     if(!catalogEligible(block,showGlazed))continue;
                     Identifier key=Registries.BLOCK.getId(block);
+                    String label=block.getName().getString();
+                    names.put(key.toString(),label);
                     entries.add(new ru.gravityforest.terrainmorph.core.BlockSearchIndex.Entry(
-                            key.toString(),block.getName().getString(),
+                            key.toString(),label,
                             "minecraft".equals(key.getNamespace())&&!key.getPath().contains("glazed_terracotta")));
                 }
                 index=new ru.gravityforest.terrainmorph.core.BlockSearchIndex(entries,MaskBlockCategories::matches);
-                world=current;revision=nextRevision;glazed=showGlazed;
+                labels=names;world=current;revision=nextRevision;glazed=showGlazed;
             }
             return index;
         }
         List<String> search(String group,String query,boolean showGlazed){return get(showGlazed).search(group,query);}
         List<String> group(String group,boolean showGlazed){return get(showGlazed).group(group);}
-        void clear(){index=null;world=null;}
+        String label(String id,boolean showGlazed){get(showGlazed);String label=labels.get(id);return label==null?id:label;}
+        void clear(){index=null;world=null;labels=java.util.Map.of();}
     }
 }
