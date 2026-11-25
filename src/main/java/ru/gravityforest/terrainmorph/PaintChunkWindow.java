@@ -27,7 +27,7 @@ final class PaintChunkWindow implements AutoCloseable {
     static void initialize() {
         if(type==null) type=Registry.register(Registries.TICKET_TYPE,
                 Identifier.of("terrainmorph","paint_window"),
-                new ChunkTicketType(0L,false,ChunkTicketType.Use.LOADING));
+                new ChunkTicketType(72_000L,ChunkTicketType.FOR_LOADING));
     }
 
     private final CoordinateChunkWindow window;
