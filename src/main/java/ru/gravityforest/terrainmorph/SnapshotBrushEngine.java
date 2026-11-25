@@ -45,7 +45,7 @@ final class SnapshotBrushEngine {
     }
 
     static int applySnapshot(ServerWorld world,TerrainSnapshot snap,TerrainBrushSettings s,
-                             FaceMaterialWorkspace materials,boolean preview,Stroke stroke,
+                             FaceMaterialWorkspace faceMaterials,boolean preview,Stroke stroke,
                              Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
                              GradientMaterialCache sharedGradientMaterials,SnapshotScratch sharedScratch,
                              int[][] preparedFilter) {
@@ -53,7 +53,7 @@ final class SnapshotBrushEngine {
             return applySingleBrush(world,snap,s,preview,stroke,proposed);
         if (s.studioTool.equals("gradient_brush"))
             return applyGradientSnapshot(world, snap, s, preview, stroke, proposed,sharedGradientMaterials);
-        List<MaterialCandidate> available=materials.candidates();
+        List<MaterialCandidate> available=faceMaterials.candidates();
         SnapshotScratch scratch = sharedScratch != null ? sharedScratch : new SnapshotScratch();
         boolean studio = !s.studioTool.equals("none");
         boolean tonalStepping = s.studioTool.equals("tonal_dark") || s.studioTool.equals("tonal_light");
@@ -76,14 +76,14 @@ final class SnapshotBrushEngine {
         LocalSmoothingPalette.CandidateWorkspace<MaterialCandidate> smoothingWorkspace =
                 localSmoothing ? scratch.smoothing : null;
         if(localSmoothing) {
-            smoothingCatalog=materials.lookup();
+            smoothingCatalog=faceMaterials.lookup();
             smoothingIds = scratch.grid(snap);
             populateMaterialIds(snap,smoothingIds);
         }
         int[][] out = preparedFilter != null ? preparedFilter
                 : SnapshotFilter.compute(snap,s,preview,sharedScratch!=null,scratch);
-        ColorMatchMemo<Block,MaterialCandidate> memo = localSmoothing||stepping||nature?null:materials.selection();
-        Map<String,MaterialCandidateSelector.StepPalette> steppingPalettes=stepping?materials.steps():null;
+        ColorMatchMemo<Block,MaterialCandidate> memo = localSmoothing||stepping||nature?null:faceMaterials.selection();
+        Map<String,MaterialCandidateSelector.StepPalette> steppingPalettes=stepping?faceMaterials.steps():null;
         
         
         String[][] blendIds = null;
@@ -92,14 +92,14 @@ final class SnapshotBrushEngine {
         if (s.studioTool.equals("blend_scatter")) {
             blendIds = scratch.grid(snap);
             populateMaterialIds(snap,blendIds);
-            blendCandidates=materials.lookup();
+            blendCandidates=faceMaterials.lookup();
         }
         Map<String, MaterialCandidate> natureCandidates = null;
         NatureBrush.Options natureOptions = null;
         TerrainProbe.Observation[][] terrainObservations = null;
         TerrainProbe probe = sharedProbe;
         if (nature) {
-            natureCandidates=materials.lookup();
+            natureCandidates=faceMaterials.lookup();
             if (probe == null) probe = new TerrainProbe(world);
             natureOptions = probe.options(s);
             terrainObservations = probe.observationGrid(snap.grid().height(),snap.grid().width(),
