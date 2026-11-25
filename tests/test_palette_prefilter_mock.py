@@ -89,7 +89,7 @@ public final class PalettePrefilterMockTest{
 }'''
 }
 ACTUAL=[SOURCE/'MaterialCandidateSelector.java',SOURCE/'MaterialCandidate.java',
- SOURCE/'core/ColorScience.java',SOURCE/'core/ColorCandidateDistance.java',
+ SOURCE/'core/PreparedColorSteps.java',SOURCE/'core/ColorScience.java',SOURCE/'core/ColorCandidateDistance.java',
  SOURCE/'core/RgbLabMemo.java']
 with tempfile.TemporaryDirectory() as directory:
     root=Path(directory)

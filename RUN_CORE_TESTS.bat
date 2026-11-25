@@ -7,7 +7,7 @@ javac -encoding UTF-8 -d ".build-tests" "%SRC%\core\NeighborUpdatePolicy.java" "
 if errorlevel 1 exit /b 1
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GradientLimit.java" "%SRC%\core\GradientPalette.java" "tests\GradientLimitTest.java"
 if errorlevel 1 exit /b 1
-javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\ColorScience.java" "%SRC%\core\GradientHelp.java" "%SRC%\client\GradientCandidateCache.java" "tests\GradientCandidateCacheTest.java" "tests\GradientHelpTopKTest.java" "tests\GradientHelpPinnedTest.java"
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PreparedColorSteps.java" "%SRC%\core\ColorScience.java" "%SRC%\core\GradientHelp.java" "%SRC%\client\GradientCandidateCache.java" "tests\GradientCandidateCacheTest.java" "tests\GradientHelpTopKTest.java" "tests\GradientHelpPinnedTest.java"
 if errorlevel 1 exit /b 1
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\RgbNeighborhoodKernel.java" "%SRC%\core\FilterComputePool.java" "%SRC%\core\RgbFilter.java" "%SRC%\core\ColorCandidateDistance.java" "%SRC%\core\LoadedChunkNeighbor.java" "tests\RgbFilterOptimizationTest.java" "tests\ColorCandidateDistanceTest.java" "tests\LoadedChunkNeighborTest.java"
 if errorlevel 1 exit /b 1
@@ -264,7 +264,7 @@ if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" PaintTickBudgetFairnessTest
 if errorlevel 1 exit /b 1
 rem TerraIDE 0.7.47 - sparse filters with exact dense-filter selected outputs.
-javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\ColorScience.java" "%SRC%\core\RgbNeighborhoodKernel.java" "%SRC%\core\RgbFilter.java" "%SRC%\core\TonalNeighborhood.java" "tests\SparseRgbFilterTest.java" "tests\SparseTonalNeighborhoodTest.java"
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PreparedColorSteps.java" "%SRC%\core\ColorScience.java" "%SRC%\core\RgbNeighborhoodKernel.java" "%SRC%\core\RgbFilter.java" "%SRC%\core\TonalNeighborhood.java" "tests\SparseRgbFilterTest.java" "tests\SparseTonalNeighborhoodTest.java"
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" SparseRgbFilterTest
 if errorlevel 1 exit /b 1
@@ -382,5 +382,10 @@ rem Render raster and radial water parity
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GradientPreviewRaster.java" "%SRC%\core\RadialWaterSearch.java" "tests\PreviewRasterAndWaterTest.java"
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" PreviewRasterAndWaterTest
+if errorlevel 1 exit /b 1
+rem Prepared immutable color stepping
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\PreparedColorStepsTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" PreparedColorStepsTest
 if errorlevel 1 exit /b 1
 exit /b 0

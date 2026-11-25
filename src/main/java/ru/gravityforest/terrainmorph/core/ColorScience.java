@@ -145,29 +145,7 @@ public final class ColorScience {
 
     public static int temperatureCandidate(int original, int[] palette,
                                            boolean warmer, int strength, boolean preserveLight) {
-        if (strength <= 0 || palette.length == 0) return -1;
-        Lab base = toLab(original);
-        double baseline = warmth(original);
-        double direction = warmer ? 1 : -1;
-        double goal = Math.max(0, Math.min(100, strength)) * 0.00125;
-        double minAdvance = 0.0025;
-        int bestIndex = -1;
-        double bestScore = Double.POSITIVE_INFINITY;
-        for (int i = 0; i < palette.length; i++) {
-            Lab candidate = toLab(palette[i]);
-            double advance = (warmth(palette[i]) - baseline) * direction;
-            
-            if (advance < minAdvance || advance > goal * 2.5 + 0.005) continue;
-            double lightnessDiff = Math.abs(candidate.l() - base.l());
-            double chromaDiff = Math.abs(candidate.chroma() - base.chroma());
-            if (lightnessDiff > (preserveLight ? 0.15 : 0.30)) continue;
-            
-            double score = Math.abs(advance - goal) * 1.30
-                    + lightnessDiff * (preserveLight ? 1.30 : 0.28)
-                    + chromaDiff * 0.18;
-            if (score < bestScore) { bestScore = score; bestIndex = i; }
-        }
-        return bestIndex;
+        return new PreparedColorSteps(palette).temperature(original,warmer,strength,preserveLight);
     }
     public static int balance(int rgb, int anchor, int strength) {
         return balance(toLab(rgb),toLab(anchor),strength);

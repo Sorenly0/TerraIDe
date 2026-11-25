@@ -72,12 +72,19 @@ final class MaterialCandidateSelector {
     }
 
     /** Reuse each source block's eligible palette for all voxels in a job. */
-    record StepPalette(List<MaterialCandidate> candidates,int[] colors) { }
+    record StepPalette(List<MaterialCandidate> candidates,
+                       ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace steps) {
+        MaterialCandidate choose(ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace.Mode mode,
+                                 int rgb,boolean direction,int amount,boolean light) {
+            int index=steps.choose(mode,rgb,direction,amount,light);
+            return index<0?null:candidates.get(index);
+        }
+    }
 
     private static StepPalette stepPalette(Block original,List<MaterialCandidate> available,
                                            TerrainBrushSettings settings,
                                            java.util.Map<String,StepPalette> cache) {
-        String source=Registries.BLOCK.getId(original).toString();
+        String source=BlockIdCache.id(original);
         StepPalette existing=cache.get(source);
         if(existing!=null)return existing;
         List<MaterialCandidate> matches=new ArrayList<>();
@@ -85,7 +92,7 @@ final class MaterialCandidateSelector {
             if(targetAllowed(settings,source,entry.id()))matches.add(entry);
         int[] colors=new int[matches.size()];
         for(int index=0;index<colors.length;index++)colors[index]=matches.get(index).rgb();
-        StepPalette palette=new StepPalette(List.copyOf(matches),colors);
+        StepPalette palette=new StepPalette(List.copyOf(matches),new ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace(colors));
         cache.put(source,palette);
         return palette;
     }
@@ -99,8 +106,7 @@ final class MaterialCandidateSelector {
                                        boolean darken,TerrainBrushSettings settings,
                                        java.util.Map<String,StepPalette> cache) {
         StepPalette palette=stepPalette(original,available,settings,cache);
-        int index=TonalSteps.next(rgb,palette.colors(),darken);
-        return index<0?null:palette.candidates().get(index);
+        return palette.choose(ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace.Mode.TONAL,rgb,darken,0,false);
     }
 
     static MaterialCandidate chromaStep(Block original,int rgb,List<MaterialCandidate> available,
@@ -112,13 +118,7 @@ final class MaterialCandidateSelector {
                                         boolean increase,TerrainBrushSettings settings,int steps,
                                         java.util.Map<String,StepPalette> cache) {
         StepPalette palette=stepPalette(original,available,settings,cache);
-        int index=-1,color=rgb;
-        for(int step=0;step<Math.clamp(steps,1,4);step++) {
-            int next=ru.gravityforest.terrainmorph.core.ChromaSteps.next(color,palette.colors(),increase);
-            if(next<0)break;
-            index=next;color=palette.colors()[index];
-        }
-        return index<0?null:palette.candidates().get(index);
+        return palette.choose(ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace.Mode.CHROMA,rgb,increase,steps,false);
     }
 
     static MaterialCandidate temperatureStep(Block original,int rgb,List<MaterialCandidate> available,
@@ -130,8 +130,7 @@ final class MaterialCandidateSelector {
                                               boolean warm,TerrainBrushSettings settings,int strength,boolean keepLight,
                                               java.util.Map<String,StepPalette> cache) {
         StepPalette palette=stepPalette(original,available,settings,cache);
-        int index=ColorScience.temperatureCandidate(rgb,palette.colors(),warm,strength,keepLight);
-        return index<0?null:palette.candidates().get(index);
+        return palette.choose(ru.gravityforest.terrainmorph.core.PreparedColorSteps.Workspace.Mode.TEMPERATURE,rgb,warm,strength,keepLight);
     }
 
     /** A frozen paint job can decide source/target policy once per source block
