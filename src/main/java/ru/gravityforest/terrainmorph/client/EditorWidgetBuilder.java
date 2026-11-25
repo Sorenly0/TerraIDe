@@ -259,7 +259,7 @@ final class EditorWidgetBuilder {
         rightWidgets();
         inlineGradientWidgets();
         // The old full-screen gradient popup is retired; its controls live on the left.
-        lockBackgroundWidgets();
+        host.lockBackgroundWidgets();
     }
 
     void addAllToolButtons() {
@@ -576,7 +576,7 @@ final class EditorWidgetBuilder {
                 });
         // Always keep matches visible on this same page. There is no separate
         // recommendations screen: changing HSV simply refreshes this list.
-        btn("Цвет: "+(TerrainMorphScreen.SETTINGS.wheelStage==0?"начальный":"конечный"),
+        host.btn("Цвет: "+(TerrainMorphScreen.SETTINGS.wheelStage==0?"начальный":"конечный"),
                 "Переключить цветовую точку. По двум точкам можно построить переход градиента.",
                 x+6,79,w-12,20,()->{TerrainMorphScreen.SETTINGS.wheelStage=1-TerrainMorphScreen.SETTINGS.wheelStage;host.helpScroll=0;host.refresh();});
         host.btn(host.hsvEyedropperActive?"● Пипетка: выбери блок":"Пипетка HSV",
@@ -669,7 +669,7 @@ final class EditorWidgetBuilder {
         host.btn("×", "Очистить весь список выбранных блоков маски. Рисование не изменяется, когда список пуст.",
                 clearX,clearY,21,19,()->TerrainMorphScreen.clearSourceBlocks());
         // The height button's label is drawn next to its checkbox, not under it.
-        btn("",
+        host.btn("",
                 "Ограничение высоты Y для всех кистей. Выключено по умолчанию.",
                 x+7,MaskPageLayout.HEIGHT_BUTTON_Y,w-14,MaskPageLayout.HEIGHT_BUTTON_HEIGHT,()->{
                     TerrainMorphScreen.SETTINGS.heightMaskEnabled=!TerrainMorphScreen.SETTINGS.heightMaskEnabled;

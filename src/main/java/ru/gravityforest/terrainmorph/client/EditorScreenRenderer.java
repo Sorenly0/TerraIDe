@@ -783,7 +783,7 @@ final class EditorScreenRenderer {
             int percent=index<TerrainMorphScreen.SETTINGS.gradientWeights.size()?TerrainMorphScreen.SETTINGS.gradientWeights.get(index):0;
             int controlsX=GradientPanelLayout.controlsX(x,w);
             // Native 1:1 text: never shrink a wide block name into blurry 0.6x glyphs.
-            drawFittedReadableText(context,blockLabel(id),x+20,y+5,
+            host.drawFittedReadableText(context,blockLabel(id),x+20,y+5,
                     Math.max(12,controlsX-x-23),TerrainMorphScreen.WHITE,1.0f);
             int barX=GradientPanelLayout.barX(host.toolX());
             int barW=GradientPanelLayout.barWidth(host.toolW());
