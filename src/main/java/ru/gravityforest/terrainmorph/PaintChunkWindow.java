@@ -89,7 +89,12 @@ final class PaintChunkWindow implements AutoCloseable {
         return moved;
     }
     boolean prepareHistory(BlockPos pos) {
-        return prepare(CoordinateChunkWindow.Bounds.around(pos.getX(),pos.getZ(),0,0,1,0,0,1));
+        int minX=(pos.getX()-1)>>4,maxX=(pos.getX()+1)>>4;
+        int minZ=(pos.getZ()-1)>>4,maxZ=(pos.getZ()+1)>>4;
+        if(current!=null && current.minX()==minX && current.maxX()==maxX
+                && current.minZ()==minZ && current.maxZ()==maxZ)return false;
+        current=new CoordinateChunkWindow.Bounds(minX,maxX,minZ,maxZ);
+        return prepare(current);
     }
     private boolean prepare(CoordinateChunkWindow.Bounds bounds) {
         boolean changed=window.prepare(bounds);

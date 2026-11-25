@@ -373,4 +373,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\DenseFilt
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" AsyncFilterRequestTest
 if errorlevel 1 exit /b 1
+rem Coordinate history and indexed catalog
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\BlockSearchIndex.java" "tests\CoordinateHistoryAndCatalogTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" CoordinateHistoryAndCatalogTest
+if errorlevel 1 exit /b 1
 exit /b 0

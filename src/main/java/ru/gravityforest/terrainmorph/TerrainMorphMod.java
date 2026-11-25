@@ -83,6 +83,7 @@ import ru.gravityforest.terrainmorph.core.SectionVoxelVisitSet;
 import net.minecraft.registry.tag.FluidTags;
 
 import static ru.gravityforest.terrainmorph.FallingBlockSupport.*;
+import static ru.gravityforest.terrainmorph.WorldEditWriter.*;
 import static ru.gravityforest.terrainmorph.MaterialCandidateSelector.*;
 import static ru.gravityforest.terrainmorph.SurfaceSampler.*;
 import static ru.gravityforest.terrainmorph.GradientPaletteCommands.validGradientBlock;
@@ -93,7 +94,6 @@ import static net.minecraft.server.command.CommandManager.literal;
 public final class TerrainMorphMod implements ModInitializer {
     static final int MAX_RADIUS = 16;
     static final int MAX_REACH = 768;
-    private static final int MAX_CHANGED_PER_STROKE = 1_000_000;
     private static final int MAX_INTERPOLATED_STAMPS = 24;
     private static final int MAX_INTERPOLATED_VOLUME_STAMPS = 3;
     private static final int MAX_GRADIENT_FIELD = 75_000;
@@ -120,6 +120,7 @@ public final class TerrainMorphMod implements ModInitializer {
         PaintChunkWindow.initialize();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             PAINT_SCHEDULER.close();
+            TerrainEditHistory.closeAll();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) ->
                 dispatcher.register(TerrainCommandTree.commands()));
@@ -406,7 +407,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.72§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.73§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
@@ -916,55 +917,6 @@ public final class TerrainMorphMod implements ModInitializer {
         });
     }
 
-    /** Sample normal world writes without timing every individual block. The
-     * Minecraft call remains fully authoritative; no neighbor, light or sync
-     * work is skipped. */
-    private static boolean writeVanilla(ServerWorld world,BlockPos pos,BlockState after,
-                                        int updateFlags,Stroke stroke) {
-        if(stroke==null)return world.setBlockState(pos,after,updateFlags);
-        boolean sample=stroke.vanillaWrites.shouldSampleWrite();
-        long started=sample?System.nanoTime():0L;
-        try {
-            return world.setBlockState(pos,after,updateFlags);
-        } finally {
-            if(sample)stroke.vanillaWrites.recordSample(System.nanoTime()-started);
-        }
-    }
-
-    /** Write an already validated stable full-cube replacement once.
-     *  Called ONLY by the section batch after verifying the expected state.
-     *  A fresh immutable coordinate is retained in Undo because cursor is reused. */
-    private static boolean commitPreparedSolidReplacement(ServerWorld world,BlockPos.Mutable cursor,
-            BlockState before,BlockState after,Stroke stroke,
-            LoadedWorldChunkCache directChunks) {
-        if (stroke.changes.size()>=MAX_CHANGED_PER_STROKE && !stroke.changes.containsKey(cursor)) {
-            stroke.capped=true;
-            return false;
-        }
-        boolean applied = false;
-        boolean directAttempted = false;
-        if (stroke.fastChunkWrites && stroke.directPairs.allows(before,after,stroke.directCompatibility)) {
-            directAttempted = true;
-            // The enclosing batch drain checked the live state above, so this
-            // entry point does not repeat the same chunk read.
-            applied = DirectChunkWriter.writeVerifiedCompatiblePair(world,cursor,before,after,directChunks);
-            if (applied) stroke.directChunkWrites++;
-            else stroke.directChunkFallbacks++;
-        }
-        if (!applied) {
-            // The default writer uses the state verified by the batch drain;
-            // no world write has occurred in between. If direct writing was
-            // attempted, re-read to handle a partially successful mutation.
-            BlockState actual=directAttempted ? world.getBlockState(cursor) : before;
-            if (actual.equals(after)) applied=true;
-            else if (actual.equals(before))
-                applied=writeVanilla(world,cursor,after,NeighborUpdatePolicy.flags(false),stroke);
-        }
-        if(!applied)return false;
-        stroke.changes.record(cursor, before, after);
-        return true;
-    }
-
     private static int applySingleBrush(ServerWorld world,TerrainSnapshot snap,TerrainBrushSettings s,boolean preview,
                                          Stroke stroke,Map<BlockPos,BlockState> proposed) {
         int changed=0;
@@ -1292,76 +1244,6 @@ public final class TerrainMorphMod implements ModInitializer {
 
     
 
-    private static boolean commitReplacement(ServerWorld world,BlockPos pos,BlockState before,BlockState after,
-                                             TerrainBrushSettings s,Stroke stroke){
-        return commitReplacement(world,pos,before,after,s,stroke,false);
-    }
-
-    /** Only pass true when the exact replacement state was validated immediately
-     *  before this call, with no world writes between validation and commit. */
-    private static boolean commitReplacement(ServerWorld world,BlockPos pos,BlockState before,BlockState after,
-                                             TerrainBrushSettings s,Stroke stroke,boolean placementAlreadyChecked){
-        return commitReplacement(world,pos,before,after,s,stroke,placementAlreadyChecked,false);
-    }
-
-    /** A state can be reused only if no world-changing operation occurred since
-     *  it was read. Never use this shortcut for queued writes or snapshots. */
-    private static boolean commitReplacement(ServerWorld world,BlockPos pos,BlockState before,BlockState after,
-                                             TerrainBrushSettings s,Stroke stroke,
-                                             boolean placementAlreadyChecked,boolean stateAlreadyChecked){
-        if(stroke==null || before.equals(after)
-                || (!stateAlreadyChecked && !world.getBlockState(pos).equals(before))
-                || (!placementAlreadyChecked && !stableReplacement(world,pos,after,s)))return false;
-        BlockPos foundation=stableMaterialAt(world,pos,after)?null:foundationPosition(world,pos,after,s);
-        // Most strokes are far below the limit. Avoid an extra journal hash
-        // probe for every replacement; only check exact membership when a
-        // new position (and its optional foundation) might cross the cap.
-        int size=stroke.changes.size();
-        if(size >= MAX_CHANGED_PER_STROKE - (foundation == null ? 0 : 1)) {
-            int extra=(stroke.changes.containsKey(pos)?0:1)
-                    +(foundation!=null && !stroke.changes.containsKey(foundation)?1:0);
-            if(size+extra>MAX_CHANGED_PER_STROKE){stroke.capped=true;return false;}
-        }
-        int updateFlags = NeighborUpdatePolicy.flags(stroke.affectOtherBlocks);
-        BlockState originalFoundation=null;
-        if(foundation!=null){
-            originalFoundation=world.getBlockState(foundation);
-            if(!originalFoundation.isAir() || !writeVanilla(world,foundation,foundationMaterial(after,s),updateFlags,stroke))return false;
-        }
-        boolean applied = false;
-        boolean directAttempted = false;
-        // Experimental opt-in: the same inert, fully opaque, light-equivalent
-        // material shortcut can safely accelerate color/tonal/gradient tools.
-        // The snapshot, masks, support and height restrictions were already
-        // verified above. Complex blocks and any foundations remain vanilla.
-        if (stroke.fastChunkWrites && foundation == null
-                && stroke.directPairs.allows(before,after,stroke.directCompatibility)
-                && before.isFullCube(world,pos) && after.isFullCube(world,pos)) {
-            directAttempted = true;
-            applied = DirectChunkWriter.writeVerifiedCompatiblePair(world,pos,before,after,stroke.otherToolChunks);
-            if (applied) stroke.directChunkWrites++;
-            else stroke.directChunkFallbacks++;
-        }
-        if (!applied) {
-            // If a direct writer partially changed the state, do not replace it
-            // twice or create a bogus failed undo. Read only after an attempt.
-            BlockState live = directAttempted ? world.getBlockState(pos) : before;
-            if (live.equals(after)) applied = true;
-            else if (live.equals(before)) applied = writeVanilla(world,pos,after,updateFlags,stroke);
-        }
-        if(!applied){
-            if(foundation!=null)writeVanilla(world,foundation,originalFoundation,updateFlags,stroke);
-            return false;
-        }
-        if(foundation!=null){
-            stroke.changes.record(foundation, originalFoundation, foundationMaterial(after,s));
-        }
-        stroke.changes.record(pos, before, after);
-        return true;
-    }
-
-    
-
     private static boolean natureTopExposed(ServerWorld world, BlockPos pos) {
         BlockPos above = pos.up();
         if (above.getY() > world.getTopYInclusive()
@@ -1371,51 +1253,6 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     
-    private static void applyInward(ServerWorld world, Direction face, BlockPos surface,
-                                    BlockState original, BlockState target, TerrainBrushSettings settings, Stroke stroke) {
-        if (settings.depth <= 1) return;
-        applyInward(world,face,surface,original,target,settings,stroke,stroke.inwardCursor);
-    }
-
-    private static void applyInward(ServerWorld world, Direction face, BlockPos surface,
-                                    BlockState original, BlockState target, TerrainBrushSettings settings,
-                                    Stroke stroke, BlockPos.Mutable inwardCursor) {
-        if (settings.depth <= 1) return;
-        String sourceId = Registries.BLOCK.getId(original.getBlock()).toString();
-        String targetId = Registries.BLOCK.getId(target.getBlock()).toString();
-        
-        if (NatureBrush.isNatureTool(settings.studioTool)
-                && !NaturePlacementRules.allowsInward(targetId)) return;
-        final int sx=surface.getX(),sy=surface.getY(),sz=surface.getZ();
-        final int dx=-face.getOffsetX(),dy=-face.getOffsetY(),dz=-face.getOffsetZ();
-        for (int n = 1; n < settings.depth; n++) {
-            // Depth 16 used to allocate 15 immutable BlockPos objects per
-            // successful surface voxel. Reuse one cursor without changing order.
-            BlockPos pos = inwardCursor.set(sx+n*dx,sy+n*dy,sz+n*dz);
-            if (!ru.gravityforest.terrainmorph.core.HeightRangeMask.allows(
-                    settings.heightMaskEnabled, settings.natureMinY, settings.natureMaxY, pos.getY())) continue;
-            if (pos.getY()<world.getBottomY() || pos.getY()>world.getTopYInclusive()
-                    || !world.isChunkLoaded(pos.getX()>>4,pos.getZ()>>4)
-                    || stroke.changes.containsKey(pos)) continue;
-            if (stroke.changes.size() >= MAX_CHANGED_PER_STROKE) {stroke.capped=true;return;}
-            BlockState current = world.getBlockState(pos);
-            String currentId = Registries.BLOCK.getId(current.getBlock()).toString();
-            if (!MaterialFamily.compatible(sourceId,currentId)
-                    || !sourceAllowed(settings,currentId)
-                    || !targetAllowed(settings,currentId,targetId)
-                    || !editable(world,pos,current,settings)) continue;
-            BlockState replacement = target;
-            if(current.contains(Properties.AXIS) && replacement.contains(Properties.AXIS))
-                replacement=replacement.with(Properties.AXIS,current.get(Properties.AXIS));
-            if(current.equals(replacement) || !stableReplacement(world,pos,replacement,settings))continue;
-            if(!commitReplacement(world,pos,current,replacement,settings,stroke,true) && stroke.capped)return;
-        }
-    }
-
-    
-
-
-
     private static int applyGradientSnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
                                             boolean preview, Stroke stroke,
                                             Map<BlockPos,BlockState> proposed,

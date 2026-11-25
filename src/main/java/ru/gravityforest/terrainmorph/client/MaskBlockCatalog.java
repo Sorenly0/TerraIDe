@@ -33,28 +33,31 @@ final class MaskBlockCatalog {
                         block.getDefaultState().isIn(BlockTags.LEAVES))
                 && !block.asItem().getDefaultStack().isEmpty();
     }
-    static List<String> search(String group, String query, boolean showGlazed) {
-        List<String> candidates = new ArrayList<>();
-        for (Block block : Registries.BLOCK) {
-            if (!catalogEligible(block, showGlazed)) continue;
-            String id = Registries.BLOCK.getId(block).toString();
-            if (MaskBlockCategories.matches(group, id)
-                    && (query.isEmpty() || id.contains(query)
-                    || blockLabel(id).toLowerCase(Locale.ROOT).contains(query))) candidates.add(id);
+    /** Scoped to one picker; released on close or resource reload. */
+    static final class Session {
+        private Object world;
+        private long revision=Long.MIN_VALUE;
+        private boolean glazed;
+        private ru.gravityforest.terrainmorph.core.BlockSearchIndex index;
+        private ru.gravityforest.terrainmorph.core.BlockSearchIndex get(boolean showGlazed) {
+            Object current=MinecraftClient.getInstance().world;
+            long nextRevision=TexturePaletteAnalyzer.revision();
+            if(index==null||world!=current||glazed!=showGlazed||revision!=nextRevision){
+                var entries=new ArrayList<ru.gravityforest.terrainmorph.core.BlockSearchIndex.Entry>();
+                for(Block block:Registries.BLOCK) {
+                    if(!catalogEligible(block,showGlazed))continue;
+                    Identifier key=Registries.BLOCK.getId(block);
+                    entries.add(new ru.gravityforest.terrainmorph.core.BlockSearchIndex.Entry(
+                            key.toString(),block.getName().getString(),
+                            "minecraft".equals(key.getNamespace())&&!key.getPath().contains("glazed_terracotta")));
+                }
+                index=new ru.gravityforest.terrainmorph.core.BlockSearchIndex(entries,MaskBlockCategories::matches);
+                world=current;revision=nextRevision;glazed=showGlazed;
+            }
+            return index;
         }
-        candidates.sort(Comparator.comparing(MaskBlockCatalog::blockLabel).thenComparing(String::compareTo));
-        return List.copyOf(candidates);
-    }
-
-    static List<String> group(String category, boolean showGlazed) {
-        List<String> ids = new ArrayList<>();
-        for (Block block : Registries.BLOCK) {
-            if (!catalogEligible(block, showGlazed)) continue;
-            Identifier key = Registries.BLOCK.getId(block);
-            if (!"minecraft".equals(key.getNamespace()) || key.getPath().contains("glazed_terracotta")) continue;
-            if (MaskBlockCategories.matches(category, key.toString())) ids.add(key.toString());
-        }
-        ids.sort(String::compareTo);
-        return List.copyOf(ids);
+        List<String> search(String group,String query,boolean showGlazed){return get(showGlazed).search(group,query);}
+        List<String> group(String group,boolean showGlazed){return get(showGlazed).group(group);}
+        void clear(){index=null;world=null;}
     }
 }

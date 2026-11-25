@@ -85,8 +85,10 @@ public final class TerrainMorphScreen extends Screen {
     private String maskBatchNotice = "";
     private boolean hsvEyedropperActive;
     private TextFieldWidget maskSearch;
-    private String maskCatalogCacheQuery=null;
-    private List<String> maskCatalogCache=List.of();
+    private final MaskBlockCatalog.Session blockPickerCatalog=new MaskBlockCatalog.Session();
+    private Set<String> selectedMaskCache=Set.of();
+    private List<String> selectedMaskSorted=List.of();
+    private long selectedMaskRevision=-1;
     private int maskSelectedScroll;
     
     private static final OperationTimeline OPERATIONS = EditorOperationFeedback.operations();
@@ -335,7 +337,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.72")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.73")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(tool)) return t.title;
         return tool;
@@ -2324,10 +2326,14 @@ public final class TerrainMorphScreen extends Screen {
     }
 
     private List<String> maskSelectedEntries() {
-        return sourceBlocks.stream()
-                .sorted(java.util.Comparator.comparing((String id) -> blockLabel(id), String.CASE_INSENSITIVE_ORDER)
-                        .thenComparing(java.util.Comparator.naturalOrder()))
-                .toList();
+        long revision=TexturePaletteAnalyzer.revision();
+        if(selectedMaskRevision!=revision || !selectedMaskCache.equals(sourceBlocks)){
+            selectedMaskSorted=sourceBlocks.stream()
+                    .sorted(java.util.Comparator.comparing((String id)->blockLabel(id),String.CASE_INSENSITIVE_ORDER)
+                            .thenComparing(java.util.Comparator.naturalOrder())).toList();
+            selectedMaskCache=Set.copyOf(sourceBlocks);selectedMaskRevision=revision;
+        }
+        return selectedMaskSorted;
     }
     private int maskSelectedListTop() { return MaskPageLayout.selectedListTop(heightMaskEnabled); }
     private int maskSelectedListBottom() { return Math.max(maskSelectedListTop()+44, height-18); }
@@ -2359,7 +2365,7 @@ public final class TerrainMorphScreen extends Screen {
         TerrainMorphClient.stopPaint();releaseCameraCursor();
         maskDialog=chosenMode;maskDialogCategory="all";maskBatchNotice="";maskDialogScroll=0;maskScrollGrab=-1;
         hsvEyedropperActive=false;
-        maskCatalogCacheQuery=null;
+        blockPickerCatalog.clear();
         maskSearch=new TextFieldWidget(textRenderer,maskModalX()+12,maskModalY()+41,maskModalW()-24,22,Text.literal("Поиск блока"));
         maskSearch.setMaxLength(65);
         maskSearch.setChangedListener(value->{maskDialogScroll=0;maskScrollGrab=-1;});
@@ -2368,7 +2374,7 @@ public final class TerrainMorphScreen extends Screen {
         lockBackgroundWidgets();
     }
     private void closeMaskDialog() {
-        maskDialog=null;maskDialogCategory=null;maskSearch=null;maskDialogScroll=0;maskScrollGrab=-1;refresh();
+        maskDialog=null;maskDialogCategory=null;maskSearch=null;maskDialogScroll=0;maskScrollGrab=-1;blockPickerCatalog.clear();refresh();
     }
     private int maskModalW() {return Math.max(210,Math.min(520,width-24));}
     private int maskModalH() {return Math.max(190,Math.min(430,height-24));}
@@ -2381,11 +2387,7 @@ public final class TerrainMorphScreen extends Screen {
     private List<String> maskBlockEntries() {
         String query=maskSearch==null?"":maskSearch.getText().trim().toLowerCase(Locale.ROOT);
         String group=maskGroupMode()?maskDialogCategory:"all";
-        String cacheKey=group+":"+query;
-        if(cacheKey.equals(maskCatalogCacheQuery))return maskCatalogCache;
-        maskCatalogCacheQuery=cacheKey;
-        maskCatalogCache=MaskBlockCatalog.search(group,query,showGlazed);
-        return maskCatalogCache;
+        return blockPickerCatalog.search(group,query,showGlazed);
     }
     
     private void applyMaskGroup(boolean add) {
@@ -2394,7 +2396,7 @@ public final class TerrainMorphScreen extends Screen {
         }
         boolean sourceSide="source".equals(maskDialog);
         Set<String> chosen=sourceSide?sourceBlocks:targetBlocks;
-        List<String> ids=MaskBlockCatalog.group(maskDialogCategory,showGlazed);
+        List<String> ids=blockPickerCatalog.group(maskDialogCategory,showGlazed);
         int changed=0;
         for(String id:ids) {
             if(add) {
@@ -2459,7 +2461,7 @@ public final class TerrainMorphScreen extends Screen {
                 int index=Math.floorMod(MaskBlockCategories.index(maskDialogCategory)+step,
                         MaskBlockCategories.IDS.length);
                 maskDialogCategory=MaskBlockCategories.IDS[index];
-                maskDialogScroll=0;maskCatalogCacheQuery=null;maskBatchNotice="";
+                maskDialogScroll=0;maskScrollGrab=-1;maskBatchNotice="";
                 return true;
             }
             int groupW=(w-28)/2;
@@ -3492,7 +3494,7 @@ public final class TerrainMorphScreen extends Screen {
         client.options.jumpKey.setPressed(false);client.options.sneakKey.setPressed(false);
     }
     @Override public boolean shouldPause() { return false; }
-    @Override public void removed() { gradientCandidateCache.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); releaseCameraCursor(); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
+    @Override public void removed() { gradientCandidateCache.clear(); blockPickerCatalog.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); releaseCameraCursor(); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
     private boolean altDown() {
         if(client==null)return false;
         long handle=client.getWindow().getHandle();
@@ -3892,7 +3894,7 @@ public final class TerrainMorphScreen extends Screen {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",listX()+3,14,Math.max(8,listW()-10));
         context.fill(listX()+3,30,listX()+listW()-8,31,BOOK_GOLD);
         drawReadableText(context,textRenderer,
-                textRenderer.trimToWidth("TerraIDE 0.7.72",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
+                textRenderer.trimToWidth("TerraIDE 0.7.73",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
         int titleWidth=Math.max(28,toolW()-12);
         drawFittedReadableText(context,toolName(),toolX()+4,26,titleWidth,ACCENT,1.0f);
         drawScaledReadableText(context,"ОБЩИЕ",toolX()+4,parameterTop()-16,MUTED,0.82f);
@@ -4305,7 +4307,7 @@ public final class TerrainMorphScreen extends Screen {
         int mx=(width-mw)/2,my=(height-mh)/2;
         context.fill(mx-2,my-2,mx+mw+2,my+mh+2,EditorPalette.BORDER);
         context.fill(mx,my,mx+mw,my+mh,EditorPalette.PANEL);
-        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.72 • Руководство и клавиши"),mx+12,my+13,WHITE);
+        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.73 • Руководство и клавиши"),mx+12,my+13,WHITE);
         drawReadableText(context, textRenderer,Text.literal("×"),mx+mw-22,my+13,WHITE);
         String[] tabs={"Клавиши","Природа","Палитра","Интерфейс","Защита","Инструменты","Коррекция"};
         int tabW=(mw-20)/tabs.length;

@@ -16,10 +16,11 @@ public final class HistoryBatchCursor {
     }
 
     public boolean hasNext() { return next >= 0; }
-    public int take() {
+    public int peek() {
         if (!hasNext()) throw new IllegalStateException("History batch exhausted");
-        return next--;
+        return next;
     }
+    public int take() { int result=peek();next--;return result; }
     public int total() { return total; }
     public int processed() { return total - next - 1; }
     public int remaining() { return next + 1; }

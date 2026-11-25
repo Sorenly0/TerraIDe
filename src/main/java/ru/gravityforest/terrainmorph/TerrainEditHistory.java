@@ -49,11 +49,11 @@ final class TerrainEditHistory {
     private static final int HISTORY_MAX_BLOCKS_PER_TICK = 4096;
     private static final long HISTORY_TIME_PER_TICK_NS = 8_000_000L;
     private static final Map<UUID, BoundedHistory<Undo>> HISTORY = new HashMap<>();
-    private static final Map<UUID, HistoryTask> ACTIVE = new HashMap<>();
+    private static final Map<UUID, HistoryTask> ACTIVE = new java.util.LinkedHashMap<>();
 
     private TerrainEditHistory() { }
 
-    private static final class HistoryTask {
+    private static final class HistoryTask implements AutoCloseable {
         final UUID playerId;
         final Undo entry;
         final BoundedHistory<Undo> log;
@@ -62,13 +62,16 @@ final class TerrainEditHistory {
         final CompactChangeLog.Builder<BlockState> applied;
         final int flags;
         final LoadedWorldChunkCache chunks = new LoadedWorldChunkCache();
+        final PaintChunkWindow window;
+        boolean waiting;
         // Reuse the world-edit cursor across the slice: the journal already
         // stores packed coordinates and never retains a BlockPos object.
         final BlockPos.Mutable editPos = new BlockPos.Mutable();
         int skipped;
         int displayedQuarter;
 
-        HistoryTask(UUID playerId, Undo entry, BoundedHistory<Undo> log, boolean undo) {
+        HistoryTask(UUID playerId, Undo entry, BoundedHistory<Undo> log, boolean undo,ServerWorld world) {
+            this.window=new PaintChunkWindow(world);
             this.playerId = playerId;
             this.entry = entry;
             this.log = log;
@@ -79,15 +82,19 @@ final class TerrainEditHistory {
             this.applied = new CompactChangeLog.Builder<>(Math.min(entry.changes().size(), 4096));
             this.flags = NeighborUpdatePolicy.flags(entry.affectOtherBlocks());
         }
+        void beginPass(){waiting=false;window.beginPass();}
+        @Override public void close(){window.close();chunks.clear();}
     }
 
     static boolean isBusy(UUID id) { return ACTIVE.containsKey(id); }
 
     static void clearPlayer(UUID id) {
         HistoryTask task = ACTIVE.remove(id);
-        if (task != null) task.chunks.clear();
+        if (task != null) task.close();
         HISTORY.remove(id);
     }
+
+    static void closeAll(){for(HistoryTask task:ACTIVE.values())task.close();ACTIVE.clear();HISTORY.clear();}
 
     /** Snapshot only net changes, without creating two intermediary lists of
      * Change/BlockPos records on the server thread. The live journal can then
@@ -171,37 +178,38 @@ final class TerrainEditHistory {
         }
         if (undo) log.pop(); else log.popRedo();
         TerrainMorphMod.resetGradientSession(source);
-        HistoryTask task = new HistoryTask(id, entry, log, undo);
+        HistoryTask task = new HistoryTask(id, entry, log, undo,source.getWorld());
         ACTIVE.put(id, task);
         if (entry.changes().size() <= ASYNC_THRESHOLD) {
-            // Preserve the original immediate behavior for small edits.
+            // Immediate small edits are bounded by time, not just block count.
+            // If a chunk is absent, keep the cursor and resume on a later tick.
+            task.beginPass();
             try {
-                processSlice(source.getWorld(), task, Integer.MAX_VALUE, Long.MAX_VALUE);
-                finishTask(source, task, false);
-                return task.applied.size();
-            } catch (RuntimeException ex) {
-                finishTask(source, task, true);
-                throw ex;
-            } finally {
-                task.chunks.clear();
-                ACTIVE.remove(id);
-            }
+                processSlice(source.getWorld(),task,ASYNC_THRESHOLD,System.nanoTime()+2_000_000L);
+                if(!task.cursor.hasNext()){
+                    finishTask(source,task,false);ACTIVE.remove(id);task.close();
+                    return task.applied.size();
+                }
+            } catch(RuntimeException ex) {
+                ACTIVE.remove(id);task.close();finishTask(source,task,true);throw ex;
+            } finally {task.chunks.clear();}
         }
-        // Large edits no longer block the server command thread for seconds.
-        info(source, "§8[TerraIDE:" + (undo ? "undo" : "redo") + "] §eБольшое действие ("
-                + entry.changes().size() + " блоков): обработка по серверным тикам начата.");
+        info(source,"§8[TerraIDE:history] §7"+(undo?"Отмена":"Повтор")+": обработка по координатам.");
         return 1;
     }
 
-    /** Runs after painting. Never force-loads chunks and does not hold chunk
-     * references between ticks. Shared time allowance prevents server stalls. */
+    /** Runs after painting. Temporary coordinate leases keep pending history
+     * available; live WorldChunk references never survive a tick. */
     static void serverTick(MinecraftServer server) {
         if (ACTIVE.isEmpty()) return;
         long start = System.nanoTime();
         long allowance = Math.min(HISTORY_TIME_PER_TICK_NS, TerrainMorphMod.remainingTickNanos(start));
-        if (allowance <= 0) return;
+        // A loaded server must not starve history indefinitely. Reserve at
+        // most 1 ms beyond the normal budget; no forced synchronous loading.
+        allowance=Math.max(1_000_000L,allowance);
         long deadline = start + allowance;
         int editedThisTick = 0;
+        for(HistoryTask task:ACTIVE.values())task.beginPass();
         // One loaded-chunk cache per history task PER TICK rather than per
         // 512-block slice. This preserves fair scheduling between users while
         // avoiding redundant chunk-manager probes for successive slices.
@@ -215,15 +223,16 @@ final class TerrainEditHistory {
                 while (it.hasNext() && editedThisTick < HISTORY_MAX_BLOCKS_PER_TICK
                         && System.nanoTime() < deadline) {
                     HistoryTask task = it.next().getValue();
+                    if(task.waiting)continue;
                     ServerPlayerEntity player = server.getPlayerManager().getPlayer(task.playerId);
                     if (player == null) {
-                        task.chunks.clear();
+                        task.close();
                         it.remove();
                         continue;
                     }
                     if (!player.getEntityWorld().getRegistryKey().equals(task.entry.worldKey())) {
                         // Do not silently lose an incomplete undo on dimension change.
-                        task.chunks.clear();
+                        task.close();
                         it.remove();
                         finishTask(player.getCommandSource(), task, true);
                         continue;
@@ -232,7 +241,7 @@ final class TerrainEditHistory {
                     try {
                         processSlice(player.getEntityWorld(), task, HISTORY_SLICE_BLOCKS, deadline);
                     } catch (RuntimeException ex) {
-                        task.chunks.clear();
+                        task.close();
                         it.remove();
                         finishTask(player.getCommandSource(), task, true);
                         error(player.getCommandSource(), "Не удалось продолжить историю: " + ex.getMessage());
@@ -246,13 +255,17 @@ final class TerrainEditHistory {
                                 + (task.undo ? "Отмена" : "Повтор") + ": " + (quarter*25) + "%.");
                     }
                     if (!task.cursor.hasNext()) {
-                        task.chunks.clear();
+                        task.close();
                         it.remove();
                         finishTask(player.getCommandSource(), task, false);
                     }
                 }
             }
         } finally {
+            if(ACTIVE.size()>1) {
+                var first=ACTIVE.entrySet().iterator().next();
+                UUID id=first.getKey();HistoryTask next=first.getValue();ACTIVE.remove(id);ACTIVE.put(id,next);
+            }
             // Cached WorldChunk references are never retained past a server tick.
             // Tasks removed above were cleared before removal; these are active.
             for (HistoryTask task : ACTIVE.values()) task.chunks.clear();
@@ -267,7 +280,7 @@ final class TerrainEditHistory {
         boolean undo = task.undo;
         while (task.cursor.hasNext() && processed < maxBlocks) {
             if ((processed & 31) == 0 && System.nanoTime() >= deadline) break;
-            int index = task.cursor.take();
+            int index = task.cursor.peek();
             BlockState before = journal.beforeAt(index);
             BlockState after = journal.afterAt(index);
             BlockState expected = undo ? after : before;
@@ -275,8 +288,12 @@ final class TerrainEditHistory {
             long packed = journal.coordinateAt(index);
             pos.set(BlockPos.unpackLongX(packed), BlockPos.unpackLongY(packed),
                     BlockPos.unpackLongZ(packed));
+            task.window.prepareHistory(pos);
+            if(!task.window.ready()) {task.waiting=true;break;}
             BlockState actual = chunks.read(world, pos);
-            if (actual == null || !actual.equals(expected)) task.skipped++;
+            if(actual==null)throw new IllegalStateException("Чанк истории недоступен после загрузки.");
+            task.cursor.take();
+            if (!actual.equals(expected)) task.skipped++;
             else if (world.setBlockState(pos, target, task.flags))
                 task.applied.add(packed, before, after);
             else task.skipped++;
