@@ -51,6 +51,8 @@ jobs:
               metadata=json.loads(z.read('fabric.mod.json'))
               assert metadata['version']==sys.argv[2],metadata
               assert metadata['depends']['java']=='>=25',metadata
+              icon=z.read(metadata['icon'])
+              assert icon.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack('>II',icon[16:24])==(64,64)
               classes=[n for n in z.namelist() if n.startswith('ru/gravityforest/') and n.endswith('.class')]
               assert classes
               for name in classes:

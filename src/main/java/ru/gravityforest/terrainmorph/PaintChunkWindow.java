@@ -32,6 +32,10 @@ final class PaintChunkWindow implements AutoCloseable {
 
     private final CoordinateChunkWindow window;
     private long waitingSince;
+    private CoordinateChunkWindow.Bounds current,lookahead;
+    private int nextScan;
+    private long waitingPasses;
+    long waitingPasses() { return waitingPasses; }
     PaintChunkWindow(ServerWorld world) {
         window=new CoordinateChunkWindow(new CoordinateChunkWindow.Access() {
             public void acquire(int x,int z) {
@@ -60,14 +64,29 @@ final class PaintChunkWindow implements AutoCloseable {
     }
     private static long key(int x,int z) { return ((long)x<<32)|(z&0xffffffffL); }
     void beginPass() { window.beginPass(); }
-    boolean prepareBrush(BlockPos pos,Direction face,TerrainBrushSettings settings) {
-        // All actual destinations, lateral exposure reads and inward writes
-        // are inside the window. Nature's local probe needs up to 6 blocks;
-        // its optional regional observations still use already-loaded data.
+    private static CoordinateChunkWindow.Bounds bounds(BlockPos pos,Direction face,TerrainBrushSettings settings) {
         int margin=NatureBrush.isNatureTool(settings.studioTool)?8:1;
         int vertical=BrushVolume.halfV(settings.brushShape,settings.radius,settings.brushHeight);
-        return prepare(CoordinateChunkWindow.Bounds.around(pos.getX(),pos.getZ(),
-                settings.radius,vertical,settings.depth,face.getOffsetX(),face.getOffsetZ(),margin));
+        return CoordinateChunkWindow.Bounds.around(pos.getX(),pos.getZ(),settings.radius,
+                vertical,settings.depth,face.getOffsetX(),face.getOffsetZ(),margin);
+    }
+    boolean prepareBrush(java.util.List<PaintStrokePayload.Stamp> stamps,int index,TerrainBrushSettings settings) {
+        var stamp=stamps.get(index);
+        var required=bounds(stamp.pos(),stamp.face(),settings);
+        boolean moved=!required.equals(current);
+        if(moved || index>=nextScan) {
+            current=required;
+            lookahead=null;
+            nextScan=Math.min(stamps.size(),index+64);
+            for(int i=index+1;i<nextScan;i++){
+                var future=stamps.get(i);
+                var candidate=bounds(future.pos(),future.face(),settings);
+                if(!candidate.equals(required)){lookahead=candidate;break;}
+            }
+            window.prepare(required,lookahead);
+            if(moved)waitingSince=0;
+        }
+        return moved;
     }
     boolean prepareHistory(BlockPos pos) {
         return prepare(CoordinateChunkWindow.Bounds.around(pos.getX(),pos.getZ(),0,0,1,0,0,1));
@@ -79,11 +98,12 @@ final class PaintChunkWindow implements AutoCloseable {
     }
     boolean ready() {
         if(window.ready()) { waitingSince=0; return true; }
+        waitingPasses++;
         long now=System.nanoTime();
         if(waitingSince==0) waitingSince=now;
         else if(now-waitingSince>WAIT_LIMIT_NS)
             throw new IllegalStateException("Чанки не загрузились за 60 секунд; операция остановлена, выполненная часть сохранена.");
         return false;
     }
-    @Override public void close() { window.close(); waitingSince=0; }
+    @Override public void close() { window.close(); waitingSince=0; current=null; lookahead=null; nextScan=0; }
 }

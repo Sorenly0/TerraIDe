@@ -334,7 +334,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.67")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.68")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(tool)) return t.title;
         return tool;
@@ -3854,7 +3854,7 @@ public final class TerrainMorphScreen extends Screen {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",listX()+3,14,Math.max(8,listW()-10));
         context.fill(listX()+3,30,listX()+listW()-8,31,BOOK_GOLD);
         drawReadableText(context,textRenderer,
-                textRenderer.trimToWidth("TerraIDE 0.7.67",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
+                textRenderer.trimToWidth("TerraIDE 0.7.68",Math.max(60,toolW()-34)),toolX()+4,13,WHITE);
         int titleWidth=Math.max(28,toolW()-12);
         drawFittedReadableText(context,toolName(),toolX()+4,26,titleWidth,ACCENT,1.0f);
         drawScaledReadableText(context,"ОБЩИЕ",toolX()+4,parameterTop()-16,MUTED,0.82f);
@@ -4267,7 +4267,7 @@ public final class TerrainMorphScreen extends Screen {
         int mx=(width-mw)/2,my=(height-mh)/2;
         context.fill(mx-2,my-2,mx+mw+2,my+mh+2,EditorPalette.BORDER);
         context.fill(mx,my,mx+mw,my+mh,EditorPalette.PANEL);
-        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.67 • Руководство и клавиши"),mx+12,my+13,WHITE);
+        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.68 • Руководство и клавиши"),mx+12,my+13,WHITE);
         drawReadableText(context, textRenderer,Text.literal("×"),mx+mw-22,my+13,WHITE);
         String[] tabs={"Клавиши","Природа","Палитра","Интерфейс","Защита","Инструменты","Коррекция"};
         int tabW=(mw-20)/tabs.length;

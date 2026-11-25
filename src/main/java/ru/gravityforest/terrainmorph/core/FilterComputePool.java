@@ -20,7 +20,7 @@ public final class FilterComputePool {
     private static final int CPU = Runtime.getRuntime().availableProcessors();
     private static final int WORKERS = Math.clamp(
             Integer.getInteger("terraide.compute.workers", Math.max(1, Math.min(4, CPU-2))), 1, 8);
-    private static final long MIN_WORK = 24000L;
+    private static final long MIN_WORK = 48000L;
     private static final AtomicInteger THREAD_IDS=new AtomicInteger();
     private static final ForkJoinPool POOL = WORKERS == 1 ? null : new ForkJoinPool(WORKERS,
             p -> {
@@ -39,8 +39,15 @@ public final class FilterComputePool {
             computation.compute(0,height);
             return;
         }
-        // One contiguous stripe per worker at most, no per-pixel futures.
-        POOL.invoke(new Stripe(0,height,Math.min(WORKERS,height),computation));
+        // The calling server thread computes its own stripe instead of
+        // blocking on an entirely external task. All borrowed input remains
+        // valid until the submitted stripes have joined, including failures.
+        int parts=Math.min(WORKERS,height);
+        int split=height/parts;
+        Stripe remainder=new Stripe(split,height,parts-1,computation);
+        POOL.execute(remainder);
+        try { computation.compute(0,split); }
+        finally { remainder.join(); }
     }
     private static final class Stripe extends RecursiveAction {
         private final int start,end,parts;

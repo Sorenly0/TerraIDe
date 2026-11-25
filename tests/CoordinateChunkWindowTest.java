@@ -31,6 +31,23 @@ public final class CoordinateChunkWindowTest {
             }
         }
         check(refs.isEmpty()&&acquired[0]==released[0],"all tickets released");
+        // Simulate one-chunk lookahead while the next chunk is still loading.
+        try(var window=new CoordinateChunkWindow(a)) {
+            var one=new CoordinateChunkWindow.Bounds(0,0,0,0);
+            var two=new CoordinateChunkWindow.Bounds(1,1,0,0);
+            var three=new CoordinateChunkWindow.Bounds(2,2,0,0);
+            loaded.clear();loaded.add(key(0,0));
+            window.prepare(one,two);
+            check(window.heldCount()==2 && window.ready(),"future must not block current");
+            int prior=acquired[0];loaded.add(key(1,0));
+            window.prepare(two,three);
+            check(acquired[0]==prior+1,"prefetched chunk not reacquired");
+            check(window.ready() && !refs.containsKey(key(0,0)),"promote and release old");
+            loaded.remove(key(2,0));window.prepare(three);
+            check(!window.ready(),"missing current still waits");
+            loaded.add(key(2,0));window.beginPass();check(window.ready(),"resume");
+        }
+        check(refs.isEmpty()&&acquired[0]==released[0],"prefetch cleanup");
         Random random=new Random(766);
         for(int i=0;i<20000;i++){
             int x=random.nextInt(60000001)-30000000,z=random.nextInt(60000001)-30000000;

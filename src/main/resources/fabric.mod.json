@@ -3,6 +3,7 @@
   "id": "terrainmorph",
   "version": "${version}",
   "name": "TerraIDE",
+  "icon": "assets/terrainmorph/icon.png",
   "description": "TerraIDE terrain editor: block-palette and Nature brushes for terrain-aware rock, soil, biome profiles, moss, riversides and talus; OKLab gradients and texture-aware palettes.",
   "authors": [
     "Gravity Forest"

@@ -26,6 +26,11 @@ public final class PaintTickBudgetFairnessTest {
             throw new AssertionError("startup safe");
         try { PaintTickBudget.fairJobDeadline(start,deadline,0);throw new AssertionError("bad job count"); }
         catch (IllegalArgumentException expected) { }
+        long late=start+80_000_000L;
+        if(PaintTickBudget.withReserve(late,late,4)!=late+4_000_000L)throw new AssertionError("guaranteed progress");
+        if(PaintTickBudget.withReserve(late,late,0)!=late)throw new AssertionError("reserve disabled");
+        if(PaintTickBudget.withReserve(late,late,999)!=late+12_000_000L)throw new AssertionError("reserve bounded");
+        if(PaintTickBudget.withReserve(deadline,start,4)!=deadline)throw new AssertionError("normal budget unchanged");
         System.out.println("PaintTickBudgetFairnessTest passed");
     }
 }

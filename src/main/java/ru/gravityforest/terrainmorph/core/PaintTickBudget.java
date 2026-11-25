@@ -14,7 +14,18 @@ public final class PaintTickBudget {
     public static final int STARVATION_TICKS = 8;
     public static final long RESCUE_PAINT_NS = 1_000_000L;
 
+    // Give editing a bounded slice even when vanilla rendering/ticking has
+    // consumed the nominal 46 ms ceiling. This is an explicit latency/throughput
+    // tradeoff, not a claim that a loaded server will retain 20 TPS.
+    public static final int RESERVED_PAINT_MS = Math.clamp(
+            Integer.getInteger("terraide.paint.reserveMs",4),0,12);
     private PaintTickBudget() { }
+    public static long paintDeadline(long tickStartNs,long nowNs,boolean directBrush) {
+        return withReserve(deadline(tickStartNs,nowNs,directBrush),nowNs,RESERVED_PAINT_MS);
+    }
+    public static long withReserve(long normalDeadline,long nowNs,int reserveMs) {
+        return Math.max(normalDeadline,nowNs+Math.clamp(reserveMs,0,12)*1_000_000L);
+    }
 
     public static boolean needsRescue(int consecutiveStarvedTicks) {
         return consecutiveStarvedTicks >= STARVATION_TICKS;

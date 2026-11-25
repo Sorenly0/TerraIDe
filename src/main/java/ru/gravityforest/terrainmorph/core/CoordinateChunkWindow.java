@@ -31,26 +31,37 @@ public final class CoordinateChunkWindow implements AutoCloseable {
     }
     private final Access access;
     private final java.util.HashSet<Long> held = new java.util.HashSet<>();
-    private Bounds bounds;
+    private Bounds bounds, ahead;
     private boolean checked, ready;
     public CoordinateChunkWindow(Access access) { this.access=java.util.Objects.requireNonNull(access); }
     private static long key(int x,int z) { return ((long)x<<32)|(z&0xffffffffL); }
-    public boolean prepare(Bounds next) {
-        if (next.equals(bounds)) return false;
-        // Acquire new chunks first; keep overlap pinned, including across ticks.
-        for(int z=next.minZ();z<=next.maxZ();z++) for(int x=next.minX();x<=next.maxX();x++) {
-            long k=key(x,z);
-            if(!held.contains(k)) { access.acquire(x,z); held.add(k); }
-        }
+    public boolean prepare(Bounds next) { return prepare(next,null); }
+
+    /** Hold current and one lookahead rectangle. Readiness only depends on
+     * current; loading the next rectangle must not stall the current one. */
+    public boolean prepare(Bounds next,Bounds lookahead) {
+        boolean moved=!next.equals(bounds);
+        if(!moved && java.util.Objects.equals(ahead,lookahead))return false;
+        acquire(next);
+        if(lookahead!=null)acquire(lookahead);
         var it=held.iterator();
         while(it.hasNext()) {
             long k=it.next();
             int x=(int)(k>>32),z=(int)k;
-            if(!next.contains(x,z)) { access.release(x,z); it.remove(); }
+            if(!next.contains(x,z) && (lookahead==null || !lookahead.contains(x,z))) {
+                access.release(x,z);it.remove();
+            }
         }
         bounds=next;
-        beginPass();
-        return true;
+        ahead=lookahead;
+        if(moved)beginPass();
+        return moved;
+    }
+    private void acquire(Bounds area) {
+        for(int z=area.minZ();z<=area.maxZ();z++)for(int x=area.minX();x<=area.maxX();x++){
+            long k=key(x,z);
+            if(!held.contains(k)){access.acquire(x,z);held.add(k);}
+        }
     }
     public void beginPass() { checked=false; ready=false; }
     public boolean ready() {
@@ -70,6 +81,7 @@ public final class CoordinateChunkWindow implements AutoCloseable {
             it.remove();
         }
         bounds=null;
+        ahead=null;
         beginPass();
     }
 }

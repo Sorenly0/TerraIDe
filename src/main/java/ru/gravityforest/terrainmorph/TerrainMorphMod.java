@@ -268,7 +268,7 @@ public final class TerrainMorphMod implements ModInitializer {
         UUID id=source.getPlayer().getUuid();
         PaintJob active=ACTIVE_PAINT_JOBS.get(id);
         if(active!=null) {
-            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+".");
+            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+", ожиданий чанков "+active.chunkWindow.waitingPasses()+".");
             return 1;
         }
         ru.gravityforest.terrainmorph.core.PaintStrokeProfile profile=PAINT_PROFILES.get(id);
@@ -388,7 +388,7 @@ public final class TerrainMorphMod implements ModInitializer {
         boolean oneDirect=ACTIVE_PAINT_JOBS.size()==1
                 && ACTIVE_PAINT_JOBS.values().iterator().next().sampledSinglePositions!=null;
         long start=paintTickStartedNs==0?now:paintTickStartedNs;
-        long deadline=ru.gravityforest.terrainmorph.core.PaintTickBudget.deadline(start,now,oneDirect);
+        long deadline=ru.gravityforest.terrainmorph.core.PaintTickBudget.paintDeadline(start,now,oneDirect);
         if(ru.gravityforest.terrainmorph.core.PaintTickBudget.hasBudget(deadline,now)) {
             paintStarvedTicks=0;
             processPaintJobs(server,deadline);
@@ -443,7 +443,7 @@ public final class TerrainMorphMod implements ModInitializer {
                     // Missing chunks are requested asynchronously by vanilla tickets.
                     // Never consume a layer while its required terrain is unavailable.
                     if(job.preparedAnchor!=job.index) {
-                        if(job.chunkWindow.prepareBrush(anchor,face,job.settings)) job.probe=null;
+                        if(job.chunkWindow.prepareBrush(job.stamps,job.index,job.settings)) job.probe=null;
                         job.preparedAnchor=job.index;
                     }
                     if(!job.chunkWindow.ready()) break;
@@ -556,7 +556,7 @@ public final class TerrainMorphMod implements ModInitializer {
                     job.displayedPercent=percent;
                 }
             }
-            if(rescue || System.nanoTime()>=jobDeadline)break;
+            if(rescue || System.nanoTime()>=deadline)break;
         }
     }
 
@@ -584,6 +584,7 @@ public final class TerrainMorphMod implements ModInitializer {
                 job.stroke.vanillaWrites.samples(),
                 job.stroke.vanillaWrites.estimatedNanos(),
                 job.layerWorkspace.skippedCoveredLayers));
+        if(job.chunkWindow.waitingPasses()>0) info(source,"§8[TerraIDE:profile] §7Ожидание загрузки чанков: "+job.chunkWindow.waitingPasses()+" проходов.");
         sendPaintProgress(player,100,false,job.stroke.changes.size());
     }
 
@@ -886,7 +887,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.67§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.68§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
@@ -1247,22 +1248,6 @@ public final class TerrainMorphMod implements ModInitializer {
             SourceEligibilityMemo eligibility,
             ru.gravityforest.terrainmorph.core.IdentityDecisionMemo<Block> targetMemo) {
         if(layer.halo()<0 || stroke.capped)return;
-        // The memo cannot outlive a layer: world writes from previous slices
-        // may have changed their neighbours and collision geometry.
-        neighborVisibility.reset();
-        // Read all states in this layer through the same loaded-chunk cache.
-        // The scheduler releases the chunk references at the end of its pass.
-        BlockState target=settings.paintBlock.getDefaultState();
-        String targetId=BlockIdCache.id(settings.paintBlock);
-        // A full non-falling cube always preserves the support of any block
-        // above it. The target chunk is already verified loaded, so no
-        // secondary support reads are necessary for this common material path.
-        boolean stableSolidTarget = !(settings.paintBlock instanceof FallingBlock)
-                && !target.hasBlockEntity() && target.getFluidState().isEmpty()
-                && target.isFullCube(world,anchor);
-        boolean batchCandidate = stableSolidTarget && !stroke.affectOtherBlocks
-                && settings.depth == 1
-                && !settings.foundationTools.contains(settings.studioTool);
         Direction.Axis axis=face.getAxis();
         int faceStep=face.getOffsetX()+face.getOffsetY()+face.getOffsetZ();
         int ax=anchor.getX(),ay=anchor.getY(),az=anchor.getZ();
@@ -1279,6 +1264,23 @@ public final class TerrainMorphMod implements ModInitializer {
         boolean sparse = planned >= 0;
         int[] uv = sparse ? layerPlan.offsets() : layer.packedUv();
         int count = sparse ? planned : uv.length;
+        if(count==0)return;
+        // The memo cannot outlive a layer: world writes from previous slices
+        // may have changed their neighbours and collision geometry.
+        neighborVisibility.reset();
+        // Read all states in this layer through the same loaded-chunk cache.
+        // The scheduler releases the chunk references at the end of its pass.
+        BlockState target=settings.paintBlock.getDefaultState();
+        String targetId=BlockIdCache.id(settings.paintBlock);
+        // A full non-falling cube always preserves the support of any block
+        // above it. The target chunk is already verified loaded, so no
+        // secondary support reads are necessary for this common material path.
+        boolean stableSolidTarget = !(settings.paintBlock instanceof FallingBlock)
+                && !target.hasBlockEntity() && target.getFluidState().isEmpty()
+                && target.isFullCube(world,anchor);
+        boolean batchCandidate = stableSolidTarget && !stroke.affectOtherBlocks
+                && settings.depth == 1
+                && !settings.foundationTools.contains(settings.studioTool);
         for(int uvIndex=0;uvIndex<count;uvIndex++) {
             int packedUv=uv[uvIndex];
             int u=BrushLayerStencil.u(packedUv),v=BrushLayerStencil.v(packedUv);
@@ -1314,11 +1316,6 @@ public final class TerrainMorphMod implements ModInitializer {
             boolean beforeFullCube=before.isFullCube(world,cursor);
             if(!ru.gravityforest.terrainmorph.core.SurfaceSamplePolicy.brushSurface(
                     beforeFullCube,!beforeFullCube && before.isIn(BlockTags.LEAVES)))continue;
-            // Match the original exposed-surface restriction, independently of
-            // which face the player clicked. Interior blocks never become paint
-            // targets merely by being inside the 3D brush.
-            boolean exposed=SurfaceExposure.isExposed(world,x,y,z,minY,maxY,neighborCursor,face,directChunks,neighborVisibility);
-            if(!exposed)continue;
             // Block material restrictions are fixed for a frozen paint job.
             // Cache both accepted and rejected source materials.
             Boolean targetAllowedFromCache=targetMemo.get(target,before.getBlock());
@@ -1327,6 +1324,11 @@ public final class TerrainMorphMod implements ModInitializer {
                 targetMemo.put(before.getBlock(),targetAllowedFromCache);
             }
             if(!targetAllowedFromCache)continue;
+            // Match the original exposed-surface restriction, independently of
+            // which face the player clicked. Interior blocks never become paint
+            // targets merely by being inside the 3D brush.
+            boolean exposed=SurfaceExposure.isExposed(world,x,y,z,minY,maxY,neighborCursor,face,directChunks,neighborVisibility);
+            if(!exposed)continue;
             // Reordering full-cube material changes within a layer is safe
             // when no neighbor physics, foundations or inward writes are used.
             // Non-cube blocks and other complex states retain strict order.
