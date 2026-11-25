@@ -406,7 +406,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.70§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.71§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
@@ -1011,20 +1011,6 @@ public final class TerrainMorphMod implements ModInitializer {
         }
     }
 
-    private static void populateMaterialFamilies(TerrainSnapshot snap,String[][] families,
-                                                  SnapshotScratch scratch) {
-        int width=snap.grid().width();
-        int[] offsets=snap.sampleOffsets();
-        int count=offsets==null ? snap.grid().height()*width : snap.sampledCount();
-        for(int i=0;i<count;i++) {
-            int offset=offsets==null ? i : offsets[i];
-            int row=offset/width,col=offset%width;
-            BlockState state=snap.states()[row][col];
-            if(state!=null && snap.grid().rgb()[row][col]>=0)
-                families[row][col]=scratch.family(state.getBlock());
-        }
-    }
-
     private static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
                                      List<MaterialCandidate> available, boolean preview, Stroke stroke,
                                      Map<BlockPos,BlockState> proposed) {
@@ -1045,6 +1031,18 @@ public final class TerrainMorphMod implements ModInitializer {
                                      Map<String,MaterialCandidateSelector.StepPalette> sharedStepPalettes,
                                      GradientMaterialCache sharedGradientMaterials,
                                      SnapshotScratch sharedScratch) {
+        return applySnapshot(world,snap,s,available,preview,stroke,proposed,sharedProbe,
+                sharedSelectionMemo,sharedCandidateLookup,sharedStepPalettes,sharedGradientMaterials,sharedScratch,null);
+    }
+
+    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
+                                     List<MaterialCandidate> available, boolean preview, Stroke stroke,
+                                     Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
+                                     ColorMatchMemo<Block,MaterialCandidate> sharedSelectionMemo,
+                                     Map<String,MaterialCandidate> sharedCandidateLookup,
+                                     Map<String,MaterialCandidateSelector.StepPalette> sharedStepPalettes,
+                                     GradientMaterialCache sharedGradientMaterials,
+                                     SnapshotScratch sharedScratch,int[][] preparedFilter) {
         if (s.studioTool.equals("single_brush"))
             return applySingleBrush(world,snap,s,preview,stroke,proposed);
         if (s.studioTool.equals("gradient_brush"))
@@ -1067,96 +1065,8 @@ public final class TerrainMorphMod implements ModInitializer {
             smoothingIds = scratch.grid(snap);
             populateMaterialIds(snap,smoothingIds);
         }
-        // Allocate/update a sparse-selection mask ONLY for neighborhood filters.
-        // Most pointwise tools use the captured RGB directly and do not consume
-        // that mask at all; updating it on every overlapping layer was wasted.
-        boolean canFilterSparse = !preview && sharedScratch != null
-                && !NatureBrush.isNatureTool(s.studioTool);
-        boolean indexedSparse = canFilterSparse && snap.paintOffsets() != null
-                && snap.paintCount() > 0 && snap.paintCount() * 4 <= snap.sampledCount();
-        boolean[][] sparseFilterTargets = null;
-        boolean tonalNeighbourhood = switch (s.studioTool) {
-            case "tonal_median", "tonal_erode", "tonal_dilate", "tonal_open", "tonal_close" -> true;
-            default -> false;
-        };
-        int[][] out;
-        if (tonalNeighbourhood) {
-            if (canFilterSparse && snap.paintOffsets() == null)
-                sparseFilterTargets = scratch.sparseTargets(snap);
-            String[][] families = scratch.familyGrid(snap);
-            // All layers of the same stroke use a frozen palette and the same
-            // identity-stable Block instances. Keep family classifications.
-
-            populateMaterialFamilies(snap,families,scratch);
-            TonalNeighborhood.Mode operation = switch (s.studioTool) {
-                case "tonal_erode" -> TonalNeighborhood.Mode.ERODE;
-                case "tonal_dilate" -> TonalNeighborhood.Mode.DILATE;
-                case "tonal_open" -> TonalNeighborhood.Mode.OPEN;
-                case "tonal_close" -> TonalNeighborhood.Mode.CLOSE;
-                default -> TonalNeighborhood.Mode.MEDIAN;
-            };
-            if (indexedSparse) {
-                out = scratch.sparseOutput(snap);
-                if (snap.sampleOffsets() != null)
-                    TonalNeighborhood.applySelectedSampleOffsetsInto(snap.samplingGrid(),families,operation,
-                            s.kernel,s.maxSlope,s.strength,s.squareKernel,
-                            snap.paintOffsets(),snap.paintCount(),
-                            snap.sampleOffsets(),snap.sampledCount(),out,scratch.tonalSparseWorkspace);
-                else
-                    TonalNeighborhood.applySelectedOffsetsInto(snap.samplingGrid(),families,operation,
-                            s.kernel,s.maxSlope,s.strength,s.squareKernel,
-                            snap.paintOffsets(),snap.paintCount(),out,scratch.tonalSparseWorkspace);
-            } else if (sparseFilterTargets == null)
-                out = TonalNeighborhood.apply(snap.samplingGrid(), families, operation,
-                        s.kernel, s.maxSlope, s.strength, s.squareKernel);
-            else {
-                out = scratch.sparseOutput(snap);
-                TonalNeighborhood.applySelectedInto(snap.samplingGrid(), families, operation,
-                        s.kernel, s.maxSlope, s.strength, s.squareKernel, sparseFilterTargets,
-                        out, scratch.tonalSparseWorkspace);
-            }
-        } else if (studio) {
-            RgbFilter.Operation rgbTool = switch (s.studioTool) {
-                case "gradient", "rgb_gaussian" -> RgbFilter.Operation.GAUSSIAN;
-                case "rgb_median" -> RgbFilter.Operation.MEDIAN;
-                case "rgb_mean" -> RgbFilter.Operation.MEAN;
-                case "rgb_contrast" -> RgbFilter.Operation.CONTRAST;
-                case "rgb_brighten" -> RgbFilter.Operation.BRIGHTEN;
-                case "rgb_darken" -> RgbFilter.Operation.DARKEN;
-                default -> null;
-            };
-            if (rgbTool != null && canFilterSparse && snap.paintOffsets() == null)
-                sparseFilterTargets = scratch.sparseTargets(snap);
-            if (rgbTool == null) out = snap.grid().rgb();
-            else if (indexedSparse) {
-                out = scratch.sparseOutput(snap);
-                RgbFilter.applySelectedOffsetsInto(snap.samplingGrid(), rgbTool, s.kernel,
-                        s.strength, s.maxSlope, s.squareKernel, snap.paintOffsets(),
-                        snap.paintCount(), out, scratch.rgbSparseWorkspace);
-            } else if (sparseFilterTargets == null)
-                out = RgbFilter.apply(snap.samplingGrid(), rgbTool, s.kernel, s.strength,
-                        s.maxSlope, s.squareKernel);
-            else {
-                out = scratch.sparseOutput(snap);
-                RgbFilter.applySelectedInto(snap.samplingGrid(), rgbTool, s.kernel,
-                        s.strength, s.maxSlope, s.squareKernel, sparseFilterTargets,
-                        out, scratch.rgbSparseWorkspace);
-            }
-        } else if (indexedSparse) {
-            out = scratch.sparseOutput(snap);
-            RgbFilter.applySelectedOffsetsInto(snap.samplingGrid(), s.operation, s.kernel,
-                    s.strength, s.maxSlope, s.squareKernel, snap.paintOffsets(),
-                    snap.paintCount(), out, scratch.rgbSparseWorkspace);
-        } else if (!canFilterSparse || (sparseFilterTargets = snap.paintOffsets() == null
-                    ? scratch.sparseTargets(snap) : null) == null)
-            out = RgbFilter.apply(snap.samplingGrid(), s.operation, s.kernel, s.strength,
-                    s.maxSlope, s.squareKernel);
-        else {
-            out = scratch.sparseOutput(snap);
-            RgbFilter.applySelectedInto(snap.samplingGrid(), s.operation, s.kernel,
-                    s.strength, s.maxSlope, s.squareKernel, sparseFilterTargets,
-                    out, scratch.rgbSparseWorkspace);
-        }
+        int[][] out = preparedFilter != null ? preparedFilter
+                : SnapshotFilter.compute(snap,s,preview,sharedScratch!=null,scratch);
         ColorMatchMemo<Block,MaterialCandidate> memo = sharedSelectionMemo != null
                 ? sharedSelectionMemo : new ColorMatchMemo<>();
         Map<String,MaterialCandidateSelector.StepPalette> steppingPalettes=

@@ -139,6 +139,8 @@ final class PaintJob implements AutoCloseable {
     final int totalLayers;
     int index, normal, completedLayers, displayedPercent = -1;
     TerrainProbe probe;
+    SnapshotFilter.Pending pendingFilter;
+    int asyncSubmitted,asyncApplied,asyncStale,asyncWaitPasses;
     PaintJob(ServerPlayerEntity player, List<PaintStrokePayload.Stamp> stamps,
              TerrainBrushSettings settings, List<MaterialCandidate> available, long queuedAtNanos) {
         this.queuedAtNanos=queuedAtNanos;
@@ -187,7 +189,9 @@ final class PaintJob implements AutoCloseable {
         this.normal=-settings.radius;
         this.totalLayers=PaintJobProgress.totalLayers(this.stamps.size(),settings.radius);
     }
+    void discardFilter() { if(pendingFilter!=null) { pendingFilter.cancel(); pendingFilter=null; } }
     void advanceAnchor() {
+        discardFilter();
         normal=-settings.radius;
         index++;
         if((index & 15)==0)probe=null;
@@ -198,6 +202,7 @@ final class PaintJob implements AutoCloseable {
         advanceAnchor();
     }
     void advanceLayer() {
+        discardFilter();
         completedLayers++;
         if(++normal>settings.radius)advanceAnchor();
     }
@@ -206,7 +211,7 @@ final class PaintJob implements AutoCloseable {
         singleLayerWorldChunks.clear();
         stroke.otherToolChunks.clear();
     }
-    @Override public void close() { chunkWindow.close(); clearPassCaches(); }
+    @Override public void close() { discardFilter(); chunkWindow.close(); clearPassCaches(); }
 
     /** Only the ordinary single-block brush is idempotent across identical
      * anchor/face stamps.  Color filters, gradients and nature tools must keep

@@ -5,6 +5,8 @@ import java.util.concurrent.ForkJoinWorkerThread;
 import java.util.concurrent.RecursiveAction;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 /**
  * Pure CPU computation only. Tasks read a frozen primitive grid and write
@@ -34,6 +36,30 @@ public final class FilterComputePool {
             }, null, false);
     private FilterComputePool() { }
     public static int workers() { return WORKERS; }
+
+    /**
+     * Non-blocking admission: at most one background computation or synchronous
+     * parallel batch owns the pool. A rejected caller may use its normal
+     * synchronous path. Cancellation never releases the permit before the
+     * running task exits. Suppliers must contain only owned, pure data.
+     */
+    public static <T> CompletableFuture<T> trySubmit(Supplier<T> computation) {
+        if(POOL==null || !ACTIVE_BATCH.tryAcquire())return null;
+        CompletableFuture<T> result=new CompletableFuture<>();
+        try {
+            POOL.execute(()->{
+                try {
+                    if(!result.isCancelled())result.complete(computation.get());
+                } catch(Throwable failure) {
+                    result.completeExceptionally(failure);
+                } finally { ACTIVE_BATCH.release(); }
+            });
+        } catch(RuntimeException|Error failure) {
+            ACTIVE_BATCH.release();
+            throw failure;
+        }
+        return result;
+    }
 
     public static void rows(int height,long workPerRow,boolean parallel,Rows computation) {
         if(height<0 || workPerRow<0) throw new IllegalArgumentException("Invalid filter dimensions");

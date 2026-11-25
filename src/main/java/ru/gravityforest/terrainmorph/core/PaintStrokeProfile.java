@@ -11,7 +11,16 @@ public record PaintStrokeProfile(long elapsedNanos, long workNanos, int passes,
                                  long directChunkWrites, long directChunkFallbacks,
                                  int directSamples, long directSetNanos, long directNotifyNanos,
                                  int vanillaSamples, long vanillaEstimatedNanos,
-                                 long skippedCoveredLayers) {
+                                 long skippedCoveredLayers,int asyncSubmitted,int asyncApplied,int asyncStale,int asyncWaitPasses) {
+    /** Previous full constructor for existing callers. */
+    public PaintStrokeProfile(long elapsedNanos,long workNanos,int passes,int stamps,int layers,int changedBlocks,
+            long captureNanos,long applyNanos,long directNanos,long batchedCandidates,int batchedSections,
+            long batchedWrites,long batchedConflicts,long directChunkWrites,long directChunkFallbacks,
+            int directSamples,long directSetNanos,long directNotifyNanos,int vanillaSamples,long vanillaEstimatedNanos,long skippedCoveredLayers) {
+        this(elapsedNanos,workNanos,passes,stamps,layers,changedBlocks,captureNanos,applyNanos,directNanos,
+                batchedCandidates,batchedSections,batchedWrites,batchedConflicts,directChunkWrites,directChunkFallbacks,
+                directSamples,directSetNanos,directNotifyNanos,vanillaSamples,vanillaEstimatedNanos,skippedCoveredLayers,0,0,0,0);
+    }
     /** Retains compatibility with existing callers and historical tests. */
     public PaintStrokeProfile(long elapsedNanos, long workNanos, int passes,
                               int stamps, int layers, int changedBlocks) {
@@ -95,7 +104,7 @@ public record PaintStrokeProfile(long elapsedNanos, long workNanos, int passes,
                 || batchedWrites < 0 || batchedConflicts < 0
                 || directChunkWrites < 0 || directChunkFallbacks < 0
                 || directSamples < 0 || directSetNanos < 0 || directNotifyNanos < 0
-                || vanillaSamples < 0 || vanillaEstimatedNanos < 0 || skippedCoveredLayers < 0)
+                || vanillaSamples < 0 || vanillaEstimatedNanos < 0 || skippedCoveredLayers < 0 || asyncSubmitted<0 || asyncApplied<0 || asyncStale<0 || asyncWaitPasses<0)
             throw new IllegalArgumentException("Negative stroke measurements");
     }
     public double vanillaEstimatedMillis() { return vanillaEstimatedNanos / 1_000_000.0; }
@@ -120,12 +129,12 @@ public record PaintStrokeProfile(long elapsedNanos, long workNanos, int passes,
                         + "прямых записей чанка %d, откатов к обычной записи %d; "
                         + "прямая запись (оценка по %d выборкам): запись чанка %.1f мс, уведомления клиента %.1f мс; "
                         + "обычная запись setBlockState (оценка по %d выборкам): %.1f мс; "
-                        + "целиком перекрытых слоёв %d",
+                        + "целиком перекрытых слоёв %d; фоновых фильтров %d/%d, пересчётов %d, ожиданий %d",
                 elapsedMillis(), workMillis(), otherMillis(), captureMillis(), applyMillis(),
                 directMillis(), overheadMillis(), passes, stamps, layers, changedBlocks,
                 batchedCandidates, batchedSections, batchedWrites, batchedConflicts,
                 directChunkWrites, directChunkFallbacks,
                 directSamples, sampledSetMillis(), sampledNotifyMillis(),
-                vanillaSamples, vanillaEstimatedMillis(), skippedCoveredLayers);
+                vanillaSamples, vanillaEstimatedMillis(), skippedCoveredLayers,asyncApplied,asyncSubmitted,asyncStale,asyncWaitPasses);
     }
 }

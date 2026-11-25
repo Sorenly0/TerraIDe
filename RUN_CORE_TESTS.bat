@@ -368,4 +368,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\ParallelSelect
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" ParallelSelectedFilterTest
 if errorlevel 1 exit /b 1
+rem Asynchronous filter ownership and validation
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\DenseFilterRequest.java" "tests\AsyncFilterRequestTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" AsyncFilterRequestTest
+if errorlevel 1 exit /b 1
 exit /b 0

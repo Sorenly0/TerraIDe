@@ -122,7 +122,7 @@ final class PaintScheduler implements AutoCloseable {
         UUID id=source.getPlayer().getUuid();
         PaintJob active=ACTIVE_PAINT_JOBS.get(id);
         if(active!=null) {
-            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+", ожиданий чанков "+active.chunkWindow.waitingPasses()+".");
+            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+", ожиданий чанков "+active.chunkWindow.waitingPasses()+", фоновые фильтры "+active.asyncApplied+"/"+active.asyncSubmitted+", повторных расчётов "+active.asyncStale+".");
             return 1;
         }
         ru.gravityforest.terrainmorph.core.PaintStrokeProfile profile=PAINT_PROFILES.get(id);
@@ -290,6 +290,7 @@ final class PaintScheduler implements AutoCloseable {
             try {
                 do {
                     if(job.index>=job.stamps.size() || job.stroke.capped) break;
+                    if(job.pendingFilter!=null && !job.pendingFilter.ready()) { job.asyncWaitPasses++; break; }
                     PaintStrokePayload.Stamp stamp=job.stamps.get(job.index);
                     BlockPos anchor=stamp.pos();
                     Direction face=stamp.face();
@@ -357,6 +358,23 @@ final class PaintScheduler implements AutoCloseable {
                                 job.captureNanos += System.nanoTime() - captureStart;
                             }
                             if(snapshot!=null) {
+                                int[][] prepared=null;
+                                if(job.pendingFilter!=null) {
+                                    // Re-capture live world state after the worker completes.
+                                    // Changed samples/families are never used for a stale write.
+                                    prepared=job.pendingFilter.validated(snapshot,job.snapshotScratch);
+                                    job.pendingFilter=null;
+                                    if(prepared!=null)job.asyncApplied++;
+                                    else job.asyncStale++;
+                                } else {
+                                    var pending=SnapshotFilter.tryStart(snapshot,job.settings,job.snapshotScratch,jobDeadline);
+                                    if(pending!=null) {
+                                        job.pendingFilter=pending;
+                                        job.asyncSubmitted++;
+                                        // Do not consume this layer until its result is ready.
+                                        break;
+                                    }
+                                }
                                 List<MaterialCandidate> candidates=job.candidatesByFace.computeIfAbsent(face,
                                         f->candidates(catalog,world,job.settings,f));
                                 ColorMatchMemo<Block,MaterialCandidate> selectionMemo=job.selectionMemoByFace
@@ -374,7 +392,7 @@ final class PaintScheduler implements AutoCloseable {
                                 try {
                                     applySnapshot(world,snapshot,job.settings,candidates,false,job.stroke,null,
                                             job.probe,selectionMemo,lookup,stepPalettes,job.gradientMaterials,
-                                            job.snapshotScratch);
+                                            job.snapshotScratch,prepared);
                                 } finally {
                                     job.applyNanos += System.nanoTime() - applyStart;
                                 }
@@ -443,7 +461,7 @@ final class PaintScheduler implements AutoCloseable {
                         + job.stroke.otherToolChunks.estimatedNotifyNanos(),
                 job.stroke.vanillaWrites.samples(),
                 job.stroke.vanillaWrites.estimatedNanos(),
-                job.layerWorkspace.skippedCoveredLayers));
+                job.layerWorkspace.skippedCoveredLayers,job.asyncSubmitted,job.asyncApplied,job.asyncStale,job.asyncWaitPasses));
         sendPaintProgress(player,100,false,job.stroke.changes.size());
     }
 
