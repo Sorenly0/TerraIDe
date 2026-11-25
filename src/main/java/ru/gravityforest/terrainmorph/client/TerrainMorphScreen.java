@@ -173,6 +173,7 @@ public final class TerrainMorphScreen extends Screen {
     private static void rememberPaintBlock(String id) { EditorOperationFeedback.rememberPaintBlock(id); }
     public static boolean captureOperationFeedback(String raw) { return EditorOperationFeedback.capture(raw); }
     private int maskDialogScroll = 0;
+    private int maskScrollGrab=-1;
     private static int radius = 6, brushHeight = 6, reach = 64, kernel = 1, strength = 100, slope = 2, cameraStep=5, cameraFlySpeed=48;
     private static String brushShape = "circle";
     private static int natureAngle = 48, natureMoisture = 55, naturePatch = 12, natureDetail = 25;
@@ -2356,16 +2357,18 @@ public final class TerrainMorphScreen extends Screen {
     }
     private void openMaskDialog(String chosenMode) {
         TerrainMorphClient.stopPaint();releaseCameraCursor();
-        maskDialog=chosenMode;maskDialogCategory="all";maskBatchNotice="";maskDialogScroll=0;
+        maskDialog=chosenMode;maskDialogCategory="all";maskBatchNotice="";maskDialogScroll=0;maskScrollGrab=-1;
         hsvEyedropperActive=false;
         maskCatalogCacheQuery=null;
         maskSearch=new TextFieldWidget(textRenderer,maskModalX()+12,maskModalY()+41,maskModalW()-24,22,Text.literal("Поиск блока"));
-        maskSearch.setMaxLength(65);addDrawableChild(maskSearch);
+        maskSearch.setMaxLength(65);
+        maskSearch.setChangedListener(value->{maskDialogScroll=0;maskScrollGrab=-1;});
+        addDrawableChild(maskSearch);
         setFocused(maskSearch);
         lockBackgroundWidgets();
     }
     private void closeMaskDialog() {
-        maskDialog=null;maskDialogCategory=null;maskSearch=null;maskDialogScroll=0;refresh();
+        maskDialog=null;maskDialogCategory=null;maskSearch=null;maskDialogScroll=0;maskScrollGrab=-1;refresh();
     }
     private int maskModalW() {return Math.max(210,Math.min(520,width-24));}
     private int maskModalH() {return Math.max(190,Math.min(430,height-24));}
@@ -2409,9 +2412,17 @@ public final class TerrainMorphScreen extends Screen {
         maskBatchNotice=(add?"Добавлено: ":"Убрано: ")+changed+(chosen.size()>=128?" · предел 128":"");
         if (sourceSide) savePreferences(); else saveToolMaterials();
     }
-    private int maskMaxScroll() {
-        int cols=maskColumns();
-        return Math.max(0,(maskBlockEntries().size()+cols-1)/cols-maskRows());
+    private int maskMaxScroll() { return maskScrollMetrics().maxScroll(); }
+    private ru.gravityforest.terrainmorph.core.GridScrollbar maskScrollMetrics() {
+        return ru.gravityforest.terrainmorph.core.GridScrollbar.of(
+                maskBlockEntries().size(),maskColumns(),maskRows(),maskRows()*49-3,maskDialogScroll);
+    }
+    private int maskCellWidth() {return (maskModalW()-38)/maskColumns();}
+    private int maskTrackX() {return maskModalX()+maskModalW()-21;}
+    private int maskTrackY() {return maskModalY()+maskListTop();}
+    private void dragMaskScroll(double mouseY) {
+        var bar=maskScrollMetrics();
+        maskDialogScroll=bar.scrollAt(mouseY-maskTrackY()-maskScrollGrab);
     }
     private boolean modalHit(double x,double y,int a,int b,int w,int h) {
         return x>=a && x<a+w && y>=b && y<b+h;
@@ -2455,8 +2466,19 @@ public final class TerrainMorphScreen extends Screen {
             if(modalHit(mx,my,x+12,y+128,groupW,22)){applyMaskGroup(true);return true;}
             if(modalHit(mx,my,x+16+groupW,y+128,groupW,22)){applyMaskGroup(false);return true;}
         }
+        var bar=maskScrollMetrics();
+        if(modalHit(mx,my,maskTrackX()-2,maskTrackY(),12,bar.trackHeight())) {
+            if(bar.maxScroll()>0) {
+                int local=(int)(my-maskTrackY());
+                maskScrollGrab=local>=bar.thumbTop() && local<bar.thumbTop()+bar.thumbHeight()
+                        ? local-bar.thumbTop():bar.thumbHeight()/2;
+                dragMaskScroll(my);
+            }
+            return true;
+        }
+        maskDialogScroll=Math.clamp(maskDialogScroll,0,bar.maxScroll());
         if(selectingPaint){
-            int cols=maskColumns(),cellW=(w-24)/cols;
+            int cols=maskColumns(),cellW=maskCellWidth();
             List<String> entries=maskBlockEntries();
             int first=maskDialogScroll*cols;
             for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
@@ -2493,7 +2515,7 @@ public final class TerrainMorphScreen extends Screen {
             } else savePreferences();
             return true;
         }
-        int cols=maskColumns(), cellW=(w-24)/cols;
+        int cols=maskColumns(), cellW=maskCellWidth();
         List<String> entries=maskBlockEntries();
         int first=maskDialogScroll*cols;
         for(int index=first;index<Math.min(entries.size(),first+maskRows()*cols);index++) {
@@ -2551,7 +2573,7 @@ public final class TerrainMorphScreen extends Screen {
             drawReadableText(context,textRenderer,"+ Вся категория",x+18,y+134,ACCENT);
             drawReadableText(context,textRenderer,"− Вся категория",x+22+groupW,y+134,WHITE);
         }
-        int cols=maskColumns(),cellW=(w-24)/cols;
+        int cols=maskColumns(),cellW=maskCellWidth();
         List<String> entries=maskBlockEntries();
         maskDialogScroll=Math.clamp(maskDialogScroll,0,maskMaxScroll());
         int first=maskDialogScroll*cols;
@@ -2567,7 +2589,15 @@ public final class TerrainMorphScreen extends Screen {
             if(textRenderer.getWidth(label)>maxText)label=textRenderer.trimToWidth(label,Math.max(2,maxText-textRenderer.getWidth("…")))+"…";
             drawReadableText(context,textRenderer,label,bx+5,by+29,WHITE);
         }
+        var bar=maskScrollMetrics();
+        int tx=maskTrackX(),ty=maskTrackY();
+        context.fill(tx,ty,tx+8,ty+bar.trackHeight(),EditorPalette.RAISED);
+        int thumbY=ty+bar.thumbTop();
+        context.fill(tx,thumbY,tx+8,thumbY+bar.thumbHeight(),bar.maxScroll()>0?ACCENT:MUTED);
+        String range=entries.isEmpty()?"0 / 0":
+                (first+1)+"–"+Math.min(entries.size(),first+maskRows()*cols)+" / "+entries.size();
         if("paint".equals(maskDialog)) {
+            drawScaledReadableText(context,range,x+12,y+h-23,MUTED,0.88f);
             context.fill(x+w-161,y+h-32,x+w-12,y+h-9,PANEL_ALT);
             context.fill(x+w-161,y+h-32,x+w-12,y+h-31,BOOK_GOLD);
             drawScaledReadableText(context,"Очистить недавние",x+w-153,y+h-25,WHITE,0.88f);
@@ -2577,6 +2607,9 @@ public final class TerrainMorphScreen extends Screen {
                     "Выбрано: "+chosen.size()+"/128 · "+(maskDialogScroll+1)+"/"+(maskMaxScroll()+1);
             if(maskGroupMode() && !maskBatchNotice.isBlank())footer=maskBatchNotice+" · "+chosen.size()+"/128";
             drawReadableText(context,textRenderer,footer,x+12,y+h-20,MUTED);
+            int rangeW=textRenderer.getWidth(range);
+            if(rangeW+textRenderer.getWidth(footer)+34<w)
+                drawReadableText(context,textRenderer,range,x+w-12-rangeW,y+h-20,MUTED);
         }
     }
 
@@ -3358,7 +3391,11 @@ public final class TerrainMorphScreen extends Screen {
         super.mouseMoved(x,y);
     }
     @Override public boolean mouseDragged(Click click,double dx,double dy) {
-        if(maskDialog!=null || natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
+        if(maskDialog!=null) {
+            if(maskScrollGrab>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT)dragMaskScroll(click.y());
+            return true;
+        }
+        if(natureEnvironmentOpen || manualOpen || optionMenuKind!=null)return true;
         if(heightMaskDrag>=0 && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             updateHeightMaskSlider(heightMaskDrag,click.x());return true;
         }
@@ -3399,6 +3436,7 @@ public final class TerrainMorphScreen extends Screen {
         return super.mouseDragged(click,dx,dy);
     }
     @Override public boolean mouseReleased(Click click) {
+        if(maskDialog!=null && click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {maskScrollGrab=-1;return true;}
         if(click.button()==GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             if(heightMaskDrag>=0) {completeHeightMaskSlider();return true;}
             if(toolScrollbarDrag || settingsScrollbarDrag || recentScrollbarDrag){

@@ -358,4 +358,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PaintNoti
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" ru.gravityforest.terrainmorph.client.QuietEditorFeedbackTest
 if errorlevel 1 exit /b 1
+rem Block picker scrollbar
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GridScrollbar.java" "tests\GridScrollbarTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" GridScrollbarTest
+if errorlevel 1 exit /b 1
 exit /b 0
