@@ -123,7 +123,7 @@ final class PaintScheduler implements AutoCloseable {
         UUID id=source.getPlayer().getUuid();
         PaintJob active=ACTIVE_PAINT_JOBS.get(id);
         if(active!=null) {
-            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+", ожиданий чанков "+active.chunkWindow.waitingPasses()+", фоновые фильтры "+active.asyncApplied+"/"+active.asyncSubmitted+", повторных расчётов "+active.asyncStale+".");
+            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.skippedCoveredLayers()+", ожиданий чанков "+active.chunkWindow.waitingPasses()+", фоновые фильтры "+active.asyncApplied+"/"+active.asyncSubmitted+", повторных расчётов "+active.asyncStale+".");
             return 1;
         }
         ru.gravityforest.terrainmorph.core.PaintStrokeProfile profile=PAINT_PROFILES.get(id);
@@ -281,7 +281,7 @@ final class PaintScheduler implements AutoCloseable {
                 jobs.remove();continue;
             }
             ServerWorld world=player.getEntityWorld();
-            boolean directSingle=job.sampledSinglePositions!=null;
+            boolean directSingle=job.singleBrush!=null;
             long jobDeadline=fairDeadline;
             long workStarted=System.nanoTime();
             job.processingPasses++;
@@ -304,7 +304,7 @@ final class PaintScheduler implements AutoCloseable {
                     }
                     if(!job.chunkWindow.ready()) break;
                     LoadedWorldChunkCache anchorChunks=directSingle
-                            ? job.singleLayerWorldChunks : job.layerWorkspace.worldChunks;
+                            ? job.singleBrush.chunks : job.layerWorkspace.worldChunks;
                     if(anchor.getY()>=world.getBottomY() && anchor.getY()<=world.getTopYInclusive()
                             && anchorChunks.get(world,anchor.getX()>>4,anchor.getZ()>>4)!=null) {
                         if(job.normal==-job.settings.radius) {
@@ -334,15 +334,11 @@ final class PaintScheduler implements AutoCloseable {
                         BrushLayerStencil.Layer brushLayer=job.stencil.layer(job.normal);
                         // A brand-new stamp has no overlapping slice voxels.
                         // Build sparse dependency halos only for subsequent stamps.
-                        job.layerWorkspace.optimizeOverlapSamples = job.index > 0;
+                        if(job.layerWorkspace!=null)job.layerWorkspace.optimizeOverlapSamples = job.index > 0;
                         if(directSingle) {
                             long stageStart = System.nanoTime();
                             try {
-                                applySingleBrushLayerFast(world,anchor,face,job.normal,brushLayer,
-                                        job.settings,job.stroke,job.sampledSinglePositions,job.singleLayerPlan,
-                                        job.singleCursor,job.singleNeighborCursor,job.singleNeighborVisibility,
-                                        job.singleSectionBatch,job.batchWriteCursor,job.singleLayerWorldChunks,
-                                        job.singleBrushEligibility,job.singleTargetMemo);
+                                job.singleBrush.apply(world,anchor,face,job.normal,brushLayer,job.settings,job.stroke);
                             } finally {
                                 job.directNanos += System.nanoTime() - stageStart;
                             }
@@ -376,24 +372,15 @@ final class PaintScheduler implements AutoCloseable {
                                         break;
                                     }
                                 }
-                                List<MaterialCandidate> candidates=job.candidatesByFace.computeIfAbsent(face,
-                                        f->candidates(catalog,world,job.settings,f));
-                                ColorMatchMemo<Block,MaterialCandidate> selectionMemo=job.selectionMemoByFace
-                                        .computeIfAbsent(face,f->new ColorMatchMemo<>());
-                                if(selectionMemo.size()>32768)selectionMemo.clear();
-                                Map<String,MaterialCandidate> lookup=job.candidateLookupByFace
-                                        .computeIfAbsent(face,f->materialLookup(candidates));
-                                Map<String,MaterialCandidateSelector.StepPalette> stepPalettes=
-                                        job.stepPaletteByFace.computeIfAbsent(face,f->new HashMap<>());
+                                FaceMaterialWorkspace materials=job.faceMaterials(catalog,world,face);
                                 // All 2*radius+1 slices of a stamp share the same progress.
                                 // Progress is based on the entire mouse path, not slice centers.
                                 job.settings.gradientStrokeProgress=job.gradientProgressByStamp==null
                                         ? Double.NaN : job.gradientProgressByStamp[job.index];
                                 long applyStart = System.nanoTime();
                                 try {
-                                    applySnapshot(world,snapshot,job.settings,candidates,false,job.stroke,null,
-                                            job.probe,selectionMemo,lookup,stepPalettes,job.gradientMaterials,
-                                            job.snapshotScratch,prepared);
+                                    applySnapshot(world,snapshot,job.settings,materials,false,job.stroke,null,
+                                            job.probe,job.gradientMaterials,job.snapshotScratch,prepared);
                                 } finally {
                                     job.applyNanos += System.nanoTime() - applyStart;
                                 }
@@ -455,14 +442,14 @@ final class PaintScheduler implements AutoCloseable {
                 job.stroke.batchedCandidates,job.stroke.batchedSections,
                 job.stroke.batchedWrites,job.stroke.batchedConflicts,
                 job.stroke.directChunkWrites,job.stroke.directChunkFallbacks,
-                job.singleLayerWorldChunks.sampledWrites() + job.stroke.otherToolChunks.sampledWrites(),
-                job.singleLayerWorldChunks.estimatedChunkWriteNanos()
+                job.sampledSingleWrites() + job.stroke.otherToolChunks.sampledWrites(),
+                job.estimatedSingleWriteNanos()
                         + job.stroke.otherToolChunks.estimatedChunkWriteNanos(),
-                job.singleLayerWorldChunks.estimatedNotifyNanos()
+                job.estimatedSingleNotifyNanos()
                         + job.stroke.otherToolChunks.estimatedNotifyNanos(),
                 job.stroke.vanillaWrites.samples(),
                 job.stroke.vanillaWrites.estimatedNanos(),
-                job.layerWorkspace.skippedCoveredLayers,job.asyncSubmitted,job.asyncApplied,job.asyncStale,job.asyncWaitPasses));
+                job.skippedCoveredLayers(),job.asyncSubmitted,job.asyncApplied,job.asyncStale,job.asyncWaitPasses));
         sendPaintProgress(player,100,false,job.stroke.changes.size());
     }
 

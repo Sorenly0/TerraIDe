@@ -96,18 +96,15 @@ final class PaintJob implements AutoCloseable {
     final List<PaintStrokePayload.Stamp> stamps;
     final TerrainBrushSettings settings;
     final BrushLayerStencil stencil;
-    final SurfaceSampler.LayerWorkspace layerWorkspace = new SurfaceSampler.LayerWorkspace();
-    final SnapshotScratch snapshotScratch = new SnapshotScratch();
+    final SurfaceSampler.LayerWorkspace layerWorkspace;
+    final SnapshotScratch snapshotScratch;
     final double[] gradientProgressByStamp;
-    // Candidate lists vary by visible block face, so memoization is face-local.
-    final java.util.EnumMap<Direction,ColorMatchMemo<Block,MaterialCandidate>> selectionMemoByFace =
+    private final java.util.EnumMap<Direction,FaceMaterialWorkspace> faceMaterials =
             new java.util.EnumMap<>(Direction.class);
-    final java.util.EnumMap<Direction,Map<String,MaterialCandidate>> candidateLookupByFace =
-            new java.util.EnumMap<>(Direction.class);
-    final java.util.EnumMap<Direction,Map<String,MaterialCandidateSelector.StepPalette>> stepPaletteByFace =
-            new java.util.EnumMap<>(Direction.class);
-    final java.util.EnumMap<Direction,List<MaterialCandidate>> candidatesByFace =
-            new java.util.EnumMap<>(Direction.class);
+    FaceMaterialWorkspace faceMaterials(ColorCatalog catalog,ServerWorld world,Direction face){
+        return faceMaterials.computeIfAbsent(face,key->new FaceMaterialWorkspace(
+                MaterialCandidateSelector.candidates(catalog,world,settings,key)));
+    }
     final Stroke stroke;
     final PaintChunkWindow chunkWindow;
     int preparedAnchor = -1;
@@ -115,22 +112,12 @@ final class PaintJob implements AutoCloseable {
     // Nature brushes never remove the terrain, so re-examining the same voxel
     // in every overlapping stamp is wasted work. A primitive set avoids boxing.
     final SectionVoxelVisitSet sampledNaturePositions;
-    // Tracks coordinates already checked by the simple brush. Each voxel
-    // is considered once per stroke even when stamps overlap heavily.
-    final SectionVoxelVisitSet sampledSinglePositions;
-    final ru.gravityforest.terrainmorph.core.SingleBrushLayerPlan singleLayerPlan =
-            new ru.gravityforest.terrainmorph.core.SingleBrushLayerPlan();
-    final ru.gravityforest.terrainmorph.core.ChunkSectionBatch<BlockState> singleSectionBatch =
-            new ru.gravityforest.terrainmorph.core.ChunkSectionBatch<>();
-    final BlockPos.Mutable singleCursor = new BlockPos.Mutable();
-    final BlockPos.Mutable singleNeighborCursor = new BlockPos.Mutable();
+    final SingleBrushWorkspace singleBrush;
     final BlockPos.Mutable frontCursor = new BlockPos.Mutable();
-    final LayerNeighborVisibilityCache singleNeighborVisibility;
-    final BlockPos.Mutable batchWriteCursor = new BlockPos.Mutable();
-    final LoadedWorldChunkCache singleLayerWorldChunks = new LoadedWorldChunkCache();
-    final SourceEligibilityMemo singleBrushEligibility = new SourceEligibilityMemo();
-    final ru.gravityforest.terrainmorph.core.IdentityDecisionMemo<Block> singleTargetMemo =
-            new ru.gravityforest.terrainmorph.core.IdentityDecisionMemo<>();
+    int sampledSingleWrites(){return singleBrush==null?0:singleBrush.chunks.sampledWrites();}
+    long estimatedSingleWriteNanos(){return singleBrush==null?0:singleBrush.chunks.estimatedChunkWriteNanos();}
+    long estimatedSingleNotifyNanos(){return singleBrush==null?0:singleBrush.chunks.estimatedNotifyNanos();}
+    long skippedCoveredLayers(){return layerWorkspace==null?0:layerWorkspace.skippedCoveredLayers;}
     final long queuedAtNanos;
     long workingNanos;
     long captureNanos, applyNanos, directNanos;
@@ -146,7 +133,11 @@ final class PaintJob implements AutoCloseable {
         // A paint scheduler pass runs synchronously on the server thread.
         // Retain already-loaded chunks across its dozens of neighboring
         // 3D slices, but never beyond the current pass / server tick.
-        this.layerWorkspace.retainChunksForPass=true;
+        boolean single=settings.studioTool.equals("single_brush");
+        this.singleBrush=single?new SingleBrushWorkspace():null;
+        this.layerWorkspace=single?null:new SurfaceSampler.LayerWorkspace();
+        this.snapshotScratch=single||settings.studioTool.equals("gradient_brush")?null:new SnapshotScratch();
+        if(layerWorkspace!=null)layerWorkspace.retainChunksForPass=true;
         this.owner=player.getUuid();
         this.worldKey=player.getEntityWorld().getRegistryKey();
         this.chunkWindow=new PaintChunkWindow(player.getEntityWorld());
@@ -170,12 +161,7 @@ final class PaintJob implements AutoCloseable {
         } else this.gradientProgressByStamp=null;
         this.sampledNaturePositions=NatureBrush.isNatureTool(settings.studioTool)
                 ? new SectionVoxelVisitSet() : null;
-        this.sampledSinglePositions=settings.studioTool.equals("single_brush")
-                ? new SectionVoxelVisitSet() : null;
-        // Avoid a 4096-slot visibility memo allocation for RGB/nature jobs.
-        this.singleNeighborVisibility=this.sampledSinglePositions==null
-                ? null : new LayerNeighborVisibilityCache();
-        this.candidatesByFace.put(stamps.get(0).face(),available);
+        if(!single)this.faceMaterials.put(stamps.get(0).face(),new FaceMaterialWorkspace(available));
         this.stroke=new Stroke(worldKey, settings.affectOtherBlocks, settings.fastChunkWrites);
         // applySnapshot already skips these positions, but skipping them
         // while CAPTURING removes an entire expensive filter invocation
@@ -206,8 +192,8 @@ final class PaintJob implements AutoCloseable {
         if(++normal>settings.radius)advanceAnchor();
     }
     void clearPassCaches() {
-        layerWorkspace.worldChunks.clear();
-        singleLayerWorldChunks.clear();
+        if(layerWorkspace!=null)layerWorkspace.worldChunks.clear();
+        if(singleBrush!=null)singleBrush.chunks.clear();
         stroke.otherToolChunks.clear();
     }
     @Override public void close() { discardFilter(); chunkWindow.close(); clearPassCaches(); }

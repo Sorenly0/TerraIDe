@@ -37,42 +37,23 @@ final class SnapshotBrushEngine {
         }
     }
 
-    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
-                                     List<MaterialCandidate> available, boolean preview, Stroke stroke,
-                                     Map<BlockPos,BlockState> proposed) {
-        return applySnapshot(world,snap,s,available,preview,stroke,proposed,null);
+    static int applySnapshot(ServerWorld world,TerrainSnapshot snap,TerrainBrushSettings s,
+                             List<MaterialCandidate> available,boolean preview,Stroke stroke,
+                             Map<BlockPos,BlockState> proposed) {
+        return applySnapshot(world,snap,s,new FaceMaterialWorkspace(available),preview,stroke,proposed,
+                null,null,null,null);
     }
 
-    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
-                                     List<MaterialCandidate> available, boolean preview, Stroke stroke,
-                                     Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe) {
-        return applySnapshot(world,snap,s,available,preview,stroke,proposed,sharedProbe,null,null,null,null,null);
-    }
-
-    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
-                                     List<MaterialCandidate> available, boolean preview, Stroke stroke,
-                                     Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
-                                     ColorMatchMemo<Block,MaterialCandidate> sharedSelectionMemo,
-                                     Map<String,MaterialCandidate> sharedCandidateLookup,
-                                     Map<String,MaterialCandidateSelector.StepPalette> sharedStepPalettes,
-                                     GradientMaterialCache sharedGradientMaterials,
-                                     SnapshotScratch sharedScratch) {
-        return applySnapshot(world,snap,s,available,preview,stroke,proposed,sharedProbe,
-                sharedSelectionMemo,sharedCandidateLookup,sharedStepPalettes,sharedGradientMaterials,sharedScratch,null);
-    }
-
-    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
-                                     List<MaterialCandidate> available, boolean preview, Stroke stroke,
-                                     Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
-                                     ColorMatchMemo<Block,MaterialCandidate> sharedSelectionMemo,
-                                     Map<String,MaterialCandidate> sharedCandidateLookup,
-                                     Map<String,MaterialCandidateSelector.StepPalette> sharedStepPalettes,
-                                     GradientMaterialCache sharedGradientMaterials,
-                                     SnapshotScratch sharedScratch,int[][] preparedFilter) {
+    static int applySnapshot(ServerWorld world,TerrainSnapshot snap,TerrainBrushSettings s,
+                             FaceMaterialWorkspace materials,boolean preview,Stroke stroke,
+                             Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
+                             GradientMaterialCache sharedGradientMaterials,SnapshotScratch sharedScratch,
+                             int[][] preparedFilter) {
         if (s.studioTool.equals("single_brush"))
             return applySingleBrush(world,snap,s,preview,stroke,proposed);
         if (s.studioTool.equals("gradient_brush"))
             return applyGradientSnapshot(world, snap, s, preview, stroke, proposed,sharedGradientMaterials);
+        List<MaterialCandidate> available=materials.candidates();
         SnapshotScratch scratch = sharedScratch != null ? sharedScratch : new SnapshotScratch();
         boolean studio = !s.studioTool.equals("none");
         boolean tonalStepping = s.studioTool.equals("tonal_dark") || s.studioTool.equals("tonal_light");
@@ -95,16 +76,14 @@ final class SnapshotBrushEngine {
         LocalSmoothingPalette.CandidateWorkspace<MaterialCandidate> smoothingWorkspace =
                 localSmoothing ? scratch.smoothing : null;
         if(localSmoothing) {
-            smoothingCatalog=sharedCandidateLookup!=null?sharedCandidateLookup:materialLookup(available);
+            smoothingCatalog=materials.lookup();
             smoothingIds = scratch.grid(snap);
             populateMaterialIds(snap,smoothingIds);
         }
         int[][] out = preparedFilter != null ? preparedFilter
                 : SnapshotFilter.compute(snap,s,preview,sharedScratch!=null,scratch);
-        ColorMatchMemo<Block,MaterialCandidate> memo = sharedSelectionMemo != null
-                ? sharedSelectionMemo : new ColorMatchMemo<>();
-        Map<String,MaterialCandidateSelector.StepPalette> steppingPalettes=
-                sharedStepPalettes!=null?sharedStepPalettes:new HashMap<>();
+        ColorMatchMemo<Block,MaterialCandidate> memo = localSmoothing||stepping||nature?null:materials.selection();
+        Map<String,MaterialCandidateSelector.StepPalette> steppingPalettes=stepping?materials.steps():null;
         
         
         String[][] blendIds = null;
@@ -113,14 +92,14 @@ final class SnapshotBrushEngine {
         if (s.studioTool.equals("blend_scatter")) {
             blendIds = scratch.grid(snap);
             populateMaterialIds(snap,blendIds);
-            blendCandidates=sharedCandidateLookup!=null?sharedCandidateLookup:materialLookup(available);
+            blendCandidates=materials.lookup();
         }
         Map<String, MaterialCandidate> natureCandidates = null;
         NatureBrush.Options natureOptions = null;
         TerrainProbe.Observation[][] terrainObservations = null;
         TerrainProbe probe = sharedProbe;
         if (nature) {
-            natureCandidates=sharedCandidateLookup!=null?sharedCandidateLookup:materialLookup(available);
+            natureCandidates=materials.lookup();
             if (probe == null) probe = new TerrainProbe(world);
             natureOptions = probe.options(s);
             terrainObservations = probe.observationGrid(snap.grid().height(),snap.grid().width(),
