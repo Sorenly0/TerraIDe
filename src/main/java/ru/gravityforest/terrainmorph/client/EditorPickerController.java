@@ -198,7 +198,7 @@ final class EditorPickerController {
             if(!sourceSide) {
                 // Clearing the list means unrestricted output, not a permanently
                 // unpaintable empty custom material list.
-                targetMask=PaintMask.ALL;
+                TerrainMorphScreen.SETTINGS.targetMask=PaintMask.ALL;
                 TerrainMorphScreen.SETTINGS.send("terrainfx target-mask all");
                 TerrainMorphScreen.SETTINGS.saveToolMaterials();
             } else TerrainMorphScreen.savePreferences();

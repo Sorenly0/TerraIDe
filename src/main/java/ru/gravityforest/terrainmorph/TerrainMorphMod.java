@@ -407,7 +407,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.74§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.75§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");

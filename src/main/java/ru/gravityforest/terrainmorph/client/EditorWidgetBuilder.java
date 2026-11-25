@@ -95,7 +95,7 @@ final class EditorWidgetBuilder {
             ButtonWidget shapeButton=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->
                     host.openOptionMenu("brush_shape",shapeX,shapeY,shapeW)).dimensions(shapeX,shapeY,shapeW,18).build());
             host.compactLabels.add(new CompactLabel(shapeButton,"Форма: "+host.brushShapeLabel()+" ▾",false));
-            host.helpTips.add(new host.HelpTip(shapeX,shapeY,shapeW,18,
+            host.helpTips.add(new HelpTip(shapeX,shapeY,shapeW,18,
                     "Форма мазка и подсветки: круг, овал, квадрат, прямоугольник, ромб. Второй радиус есть у овала и прямоугольника."));
         }
         if (TerrainMorphScreen.biomeMode()) biomeWidgets();
@@ -110,21 +110,21 @@ final class EditorWidgetBuilder {
                 host.natureEnvironmentOpen=true;host.refreshLayout();
             }).dimensions(x,y,w,19).build());
             host.compactLabels.add(new CompactLabel(environmentButton,"Материалы: "+NatureEnvironment.label(TerrainMorphScreen.SETTINGS.natureEnvironment)+" ▾",false));
-            host.helpTips.add(new host.HelpTip(x,y,w,19,
+            host.helpTips.add(new HelpTip(x,y,w,19,
                     "Какие блоки использовать. Авто — подбирать по биому мира; вручную — выбрать лес, тайгу, пустыню и другие наборы. Не меняет биом мира и рисунок покрытия."));
         } else if (natureSelection && NatureToolOptions.geologyRelevant(TerrainMorphScreen.SETTINGS.tool)) {
             int x=host.toolX()+4, y=EditorToolLayout.NATURE_MATERIAL_ROW_Y, w=host.toolW()-10;
             ButtonWidget geologyButton=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->
                     host.openOptionMenu("nature_geology",x,y,w)).dimensions(x,y,w,19).build());
             host.compactLabels.add(new CompactLabel(geologyButton,"Порода: "+GeologyProfile.label(TerrainMorphScreen.SETTINGS.natureGeology)+" ▾",false));
-            host.helpTips.add(new host.HelpTip(x,y,w,19,
+            host.helpTips.add(new HelpTip(x,y,w,19,
                     "Какие породы использовать: выбирает подходящие виды камня для скал и других природных инструментов. Не меняет рисунок покрытия."));
         } else if (ToolMaterialPolicy.hasExplicitBlockPicker(TerrainMorphScreen.SETTINGS.tool)) {
             int x=host.toolX()+4, y=41, w=host.toolW()-10;
             ButtonWidget currentBlock=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->host.openMaskDialog("paint"))
                     .dimensions(x,y,w,18).build());
             host.compactLabels.add(new CompactLabel(currentBlock,"    "+blockLabel(TerrainMorphScreen.SETTINGS.paintBlock),false));
-            host.helpTips.add(new host.HelpTip(x,y,w,18,"Выбрать блок для обычной кисти."));
+            host.helpTips.add(new HelpTip(x,y,w,18,"Выбрать блок для обычной кисти."));
             // The recent blocks picker is meaningful only for the ordinary brush.
             int recentX=host.recentRowX();
             int cellWidth=host.recentCellWidth();
@@ -139,11 +139,11 @@ final class EditorWidgetBuilder {
                     TerrainMorphScreen.SETTINGS.paintBlock=recentId;TerrainMorphScreen.rememberPaintBlock(recentId);
                     TerrainMorphScreen.SETTINGS.send("terrainfx paint-block "+recentId);TerrainMorphScreen.savePreferences();host.refresh();
                 }).dimensions(recentButtonX,host.recentRowY(),cellWidth,16).build());
-                host.recentBlockWidgets.add(new host.RecentBlockWidget(recentButton,recentId));
-                host.helpTips.add(new host.HelpTip(recentButtonX,host.recentRowY(),cellWidth,16,
+                host.recentBlockWidgets.add(new RecentBlockWidget(recentButton,recentId));
+                host.helpTips.add(new HelpTip(recentButtonX,host.recentRowY(),cellWidth,16,
                         "Недавний блок: "+blockLabel(recentId)+" · "+recentId));
             }
-            if(host.maxRecentOffset()>0)host.helpTips.add(new host.HelpTip(host.recentTrackX(),host.recentTrackY()-2,host.recentTrackW(),8,
+            if(host.maxRecentOffset()>0)host.helpTips.add(new HelpTip(host.recentTrackX(),host.recentTrackY()-2,host.recentTrackW(),8,
                     "Прокрути ползунок, чтобы посмотреть больше недавних блоков."));
         }
         if (natureSelection) {
@@ -152,7 +152,7 @@ final class EditorWidgetBuilder {
             ButtonWidget lookButton = host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->
                     host.openOptionMenu("nature_preset",x,y,w)).dimensions(x,y,w,18).build());
             host.compactLabels.add(new CompactLabel(lookButton,"Рисунок: "+look+" ▾",false));
-            host.helpTips.add(new host.HelpTip(x,y,w,18,
+            host.helpTips.add(new HelpTip(x,y,w,18,
                     "Как распределить материалы: влажность, размер пятен, детализация и плавность переходов. " +
                     "Не переключает материал, среду, породу, маски или инструмент. " +
                     "После ручной настройки ползунков показывается «Свой»."));
@@ -232,19 +232,19 @@ final class EditorWidgetBuilder {
             int parameter=host.activeSliders()[i],y=host.sliderY(i);
             if(y>=host.parameterTop() && y+TerrainMorphScreen.SLIDER_ROW<host.historyTop()-5
                     && (i<host.commonSliderCount() || y>=host.toolSectionTop() && y+TerrainMorphScreen.SLIDER_ROW<=host.toolSectionBottom()))
-                host.helpTips.add(new host.HelpTip(host.sliderLeft(),y,host.sliderWidth(),TerrainMorphScreen.SLIDER_ROW,host.detailedSliderHelp(parameter)));
+                host.helpTips.add(new HelpTip(host.sliderLeft(),y,host.sliderWidth(),TerrainMorphScreen.SLIDER_ROW,host.detailedSliderHelp(parameter)));
         }
         
         ButtonWidget settingsGear=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->{host.manualOpen=true;host.manualPage=0;host.refreshLayout();})
                 .dimensions(host.toolX()+host.toolW()-24,7,19,19).build());
         host.toolGlyphs.add(new ToolGlyph(settingsGear,"settings_gear",Identifier.of("terrainmorph","textures/gui/tools/settings_gear.png")));
-        host.helpTips.add(new host.HelpTip(host.toolX()+host.toolW()-24,7,19,19,"Настройки TerraIDE: клавиши, справка и новая вкладка «Коррекция цвета»."));
+        host.helpTips.add(new HelpTip(host.toolX()+host.toolW()-24,7,19,19,"Настройки TerraIDE: клавиши, справка и новая вкладка «Коррекция цвета»."));
         int clearX=host.toolX()+host.toolW()-27, clearY=host.historyTop()+8;
         ButtonWidget clearOps=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->{
             TerrainMorphClient.finishBeforeHistory();TerrainMorphScreen.SETTINGS.send("terrainfx clear-history");
         }).dimensions(clearX,clearY,20,18).build());
         host.compactLabels.add(new CompactLabel(clearOps,"×",false));
-        host.helpTips.add(new host.HelpTip(clearX,clearY,20,18,"Очистить всю историю редактирования (Ctrl+Z/Y после этого будут недоступны). Мир не меняется."));
+        host.helpTips.add(new HelpTip(clearX,clearY,20,18,"Очистить всю историю редактирования (Ctrl+Z/Y после этого будут недоступны). Мир не меняется."));
         if(host.gradientTool()) {
             int toggleX=host.toolX()+host.toolW()-46;
             ButtonWidget historyToggle=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->{
@@ -253,7 +253,7 @@ final class EditorWidgetBuilder {
                 host.refreshLayout();
             }).dimensions(toggleX,host.historyTop()+8,17,18).build());
             host.compactLabels.add(new CompactLabel(historyToggle,host.gradientHistoryExpanded?"▴":"▾",false));
-            host.helpTips.add(new host.HelpTip(toggleX,host.historyTop()+8,17,18,
+            host.helpTips.add(new HelpTip(toggleX,host.historyTop()+8,17,18,
                     host.gradientHistoryExpanded?"Свернуть историю и увеличить список градиента":"Показать полную историю"));
         }
         rightWidgets();
@@ -278,10 +278,10 @@ final class EditorWidgetBuilder {
                 if(py>=32 && py+TerrainMorphScreen.TOOL_ICON_SIZE<=host.height-10) {
                     ButtonWidget widget=host.addEditorWidget(ButtonWidget.builder(Text.empty(), b -> host.selectFromList(label,item))
                             .dimensions(px,py,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE).build());
-                    host.visibleToolList.add(new host.ToolListWidget(widget,item));
+                    host.visibleToolList.add(new ToolListWidget(widget,item));
                     Identifier icon=TerrainMorphScreen.TOOL_ICONS.get(item.id);
                     if(icon!=null)host.toolGlyphs.add(new ToolGlyph(widget,item.id,icon));
-                    host.helpTips.add(new host.HelpTip(px,py,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE,
+                    host.helpTips.add(new HelpTip(px,py,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE,
                             ToolHelp.expandedHelp(item.title,item.help)));
                 }
             }
@@ -294,7 +294,7 @@ final class EditorWidgetBuilder {
         ButtonWidget widget=host.addEditorWidget(ButtonWidget.builder(Text.empty(), b -> host.openMaskDialog(side))
                 .dimensions(x,y,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE).build());
         host.toolGlyphs.add(new ToolGlyph(widget,"mask_"+side,texture));
-        host.helpTips.add(new host.HelpTip(x,y,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE,ToolHelp.expandedHelp(title,description)));
+        host.helpTips.add(new HelpTip(x,y,TerrainMorphScreen.TOOL_ICON_SIZE,TerrainMorphScreen.TOOL_ICON_SIZE,ToolHelp.expandedHelp(title,description)));
     }
 
     void rightWidgets() {
@@ -309,7 +309,7 @@ final class EditorWidgetBuilder {
             String target=modes[i];int posX=tabsStart+i*(tabSize+tabSpacing);
             ButtonWidget widget=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->{TerrainMorphScreen.SETTINGS.rightPanel=target;host.refresh();})
                     .dimensions(posX,8,tabSize,tabSize).build());
-            host.helpTips.add(new host.HelpTip(posX,8,tabSize,tabSize,labels[i]));
+            host.helpTips.add(new HelpTip(posX,8,tabSize,tabSize,labels[i]));
             host.tabGlyphs.add(new TabGlyph(widget,Identifier.of("terrainmorph","textures/gui/tools/"+iconNames[i]+".png"),target));
         }
         if(TerrainMorphScreen.SETTINGS.rightPanel.equals("masks")){maskRightWidgets();return;}
@@ -390,7 +390,7 @@ final class EditorWidgetBuilder {
             host.btn("×","Удалить только "+blockLabel(TerrainMorphScreen.SETTINGS.gradientStops.get(index)),
                     controlsX+2*(controlWidth+1),rowButtonY,controlWidth,GradientPanelLayout.CONTROL_HEIGHT,
                     ()->{host.removeGradientStop(index);host.clampGradientListScroll();});
-            host.helpTips.add(new host.HelpTip(x+1,y,Math.max(12,controlsX-x-2),TerrainMorphScreen.GRADIENT_INLINE_ROW,
+            host.helpTips.add(new HelpTip(x+1,y,Math.max(12,controlsX-x-2),TerrainMorphScreen.GRADIENT_INLINE_ROW,
                     blockLabel(TerrainMorphScreen.SETTINGS.gradientStops.get(index))+" — "+TerrainMorphScreen.SETTINGS.gradientWeights.get(index)+"%. " +
                     "Нажми полосу доли или перетащи её для изменения процента."));
         }
@@ -434,7 +434,7 @@ final class EditorWidgetBuilder {
             int index=indices.get(visible);
             String id=TerrainMorphScreen.SETTINGS.gradientStops.get(index);
             int sy=host.stopListY()+j*TerrainMorphScreen.STOP_ROW;
-            host.helpTips.add(new host.HelpTip(x+6,sy,19,18,"Перетащи иконку вверх/вниз. Ctrl+клик — выбрать несколько, Delete — удалить."));
+            host.helpTips.add(new HelpTip(x+6,sy,19,18,"Перетащи иконку вверх/вниз. Ctrl+клик — выбрать несколько, Delete — удалить."));
             boolean inactive=!host.gradientEnabled(id);
             host.coloredButton((host.activeStop==index?"▶ ":"")+blockLabel(id),
                     "Активная ступень: "+id+". Клик для выбора ступени, затем можно заменить её через каталог.",
@@ -455,7 +455,7 @@ final class EditorWidgetBuilder {
         host.btn("Новая обл.","Создать новый рисунок градиента, не удаляя блоки",x+6,y+63,half,17,()->TerrainMorphScreen.SETTINGS.send("terrainfx gradient new"));
         host.btn("Очистить", "Очистить палитру",x+9+half,y+63,w-15-half,17,host::clearGradient);
         
-        host.helpTips.add(new host.HelpTip(x+7,host.gradientPreviewY(),w-14,19,
+        host.helpTips.add(new HelpTip(x+7,host.gradientPreviewY(),w-14,19,
                 "Сверху доли реальных блоков. Снизу — идеальный непрерывный цветовой переход для сравнения."));
      }
 
@@ -547,7 +547,7 @@ final class EditorWidgetBuilder {
                 x+6,331,w-12,19,host::sampleWorldBlock);
         if(!TerrainMorphScreen.SETTINGS.gradientStops.isEmpty()) {
             PerceptualPalette.Audit report=host.auditPalette();
-            host.helpTips.add(new host.HelpTip(x+6,356,w-12,24,"Качество перехода: "+report.verdict()
+            host.helpTips.add(new HelpTip(x+6,356,w-12,24,"Качество перехода: "+report.verdict()
                     +". Максимальное расстояние соседей ΔOK="+String.format(Locale.ROOT,"%.3f",report.largestJump())
                     +"; похожих пар: "+report.nearDuplicates()+". Это эвристика по текстурному цвету, а не гарантия результата в мире."));
         }
@@ -596,15 +596,15 @@ final class EditorWidgetBuilder {
                         .map(match -> blockLabel(match.id()))
                         .limit(8)
                         .collect(java.util.stream.Collectors.joining(", "));
-            host.helpTips.add(new host.HelpTip(swatchX,swatchY,swatchW,swatchH,names));
+            host.helpTips.add(new HelpTip(swatchX,swatchY,swatchW,swatchH,names));
         }
-        host.helpTips.add(new host.HelpTip(host.hsvX(),host.hsvY(),host.hsvSize(),host.hsvSize(),
+        host.helpTips.add(new HelpTip(host.hsvX(),host.hsvY(),host.hsvSize(),host.hsvSize(),
                 "HSV: насыщенность слева направо; яркость сверху вниз. Список найденных блоков расположен ниже ползунков."));
-        host.helpTips.add(new host.HelpTip(host.hsvX(),host.hueY(),host.hsvSize(),12,
+        host.helpTips.add(new HelpTip(host.hsvX(),host.hueY(),host.hsvSize(),12,
                 "Hue — оттенок 0–359°. Перемещай маркер по цветной полосе."));
-        for(int i=0;i<3;i++)host.helpTips.add(new host.HelpTip(host.hsvX(),HsvPanelLayout.rgbY(host.rgbY(),i)+10,host.pw()-22,11,
+        for(int i=0;i<3;i++)host.helpTips.add(new HelpTip(host.hsvX(),HsvPanelLayout.rgbY(host.rgbY(),i)+10,host.pw()-22,11,
                 "RGB-канал "+("RGB".charAt(i))+": числовое значение 0–255. RGB и HSV связаны."));
-        for(int i=0;i<2;i++)host.helpTips.add(new host.HelpTip(host.hsvX(),HsvPanelLayout.textureY(host.rgbY(),i)+11,host.pw()-22,11,
+        for(int i=0;i<2;i++)host.helpTips.add(new HelpTip(host.hsvX(),HsvPanelLayout.textureY(host.rgbY(),i)+11,host.pw()-22,11,
                 i==0?"Приоритет цвета: 100% — только цвет, 0% — только фактура."
                     :"Пестрота текстуры: 0% — почти однотонная; 100% — очень неоднородная. Подбирается характер текстуры, а не разброс мазка."));
         int headerY=HsvPanelLayout.matchesHeaderY(host.rgbY());
@@ -677,9 +677,9 @@ final class EditorWidgetBuilder {
                     TerrainMorphScreen.savePreferences();host.refresh();
                 });
         if(TerrainMorphScreen.SETTINGS.heightMaskEnabled) {
-            host.helpTips.add(new host.HelpTip(x+7,MaskPageLayout.LOWER_LABEL_Y,w-14,35,
+            host.helpTips.add(new HelpTip(x+7,MaskPageLayout.LOWER_LABEL_Y,w-14,35,
                     "Нижняя граница Y, включительно. Перетащи ползунок, чтобы изменить высоту."));
-            host.helpTips.add(new host.HelpTip(x+7,MaskPageLayout.UPPER_LABEL_Y,w-14,35,
+            host.helpTips.add(new HelpTip(x+7,MaskPageLayout.UPPER_LABEL_Y,w-14,35,
                     "Верхняя граница Y, включительно. Перетащи ползунок, чтобы изменить высоту."));
         }
     }
@@ -691,7 +691,7 @@ final class EditorWidgetBuilder {
         ButtonWidget biomeButton=host.addEditorWidget(ButtonWidget.builder(Text.empty(),b->
                 host.openOptionMenu("biome_select",x,y,w)).dimensions(x,y,w,24).build());
         host.compactLabels.add(new CompactLabel(biomeButton,"Биом: "+TerrainMorphScreen.biomeLabel(TerrainMorphScreen.SETTINGS.biome)+" ▾",false));
-        host.helpTips.add(new host.HelpTip(x,y,w,24,
+        host.helpTips.add(new HelpTip(x,y,w,24,
                 "Выбор биома для кисти. Список открывается в одной табличке и включает больше биомов, чем быстрые кнопки прежней версии."));
     }
 
