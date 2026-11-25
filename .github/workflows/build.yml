@@ -7,7 +7,21 @@ on:
 permissions:
   contents: read
 jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Core regression suite on Java 25
+        run: python tests/run_core_tests.py
   build:
+    needs: core
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -23,8 +37,6 @@ jobs:
           gradle-version: '9.2.1'
       - name: Compile and remap Fabric mod
         run: gradle clean build --no-daemon --stacktrace
-      - name: Core regression suite on Java 25
-        run: python tests/run_core_tests.py
       - name: Verify game JAR (Java 25 bytecode)
         shell: bash
         run: |
