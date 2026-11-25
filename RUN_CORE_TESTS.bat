@@ -363,4 +363,9 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GridScrol
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" GridScrollbarTest
 if errorlevel 1 exit /b 1
+rem Parallel indexed filters
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\ParallelSelectedFilterTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" ParallelSelectedFilterTest
+if errorlevel 1 exit /b 1
 exit /b 0

@@ -103,500 +103,23 @@ public final class TerrainMorphMod implements ModInitializer {
     private static final ColorCatalog CATALOG = new ColorCatalog();
     private static boolean catalogReady;
     private static final Map<UUID, Long> BIOME_FEEDBACK_TIMES = new HashMap<>();
-    private static final Map<UUID, PendingPaintStroke<
-            PaintStrokePayload.Stamp, net.minecraft.registry.RegistryKey<World>>> INCOMING_STROKES = new HashMap<>();
-    private static final Map<UUID, PaintJob> ACTIVE_PAINT_JOBS = new HashMap<>();
-    private static final Map<UUID,ru.gravityforest.terrainmorph.core.PaintStrokeProfile> PAINT_PROFILES = new HashMap<>();
-    private static long paintTickStartedNs;
-    private static final int MAX_LAYERS_PER_TICK = 8192;
-    // A single-block painter has a cheap direct path and can process more layers
-    // before yielding. Expensive color filters retain the conservative budget.
-    private static final int MAX_SINGLE_LAYERS_PER_TICK = 8192;
+    private static final PaintScheduler PAINT_SCHEDULER = new PaintScheduler(CATALOG);
 
-    private static final class PaintJob {
-        final UUID owner;
-        final net.minecraft.registry.RegistryKey<World> worldKey;
-        final List<PaintStrokePayload.Stamp> stamps;
-        final TerrainBrushSettings settings;
-        final BrushLayerStencil stencil;
-        final SurfaceSampler.LayerWorkspace layerWorkspace = new SurfaceSampler.LayerWorkspace();
-        final SnapshotScratch snapshotScratch = new SnapshotScratch();
-        final double[] gradientProgressByStamp;
-        // Candidate lists vary by visible block face, so memoization is face-local.
-        final java.util.EnumMap<Direction,ColorMatchMemo<Block,MaterialCandidate>> selectionMemoByFace =
-                new java.util.EnumMap<>(Direction.class);
-        final java.util.EnumMap<Direction,Map<String,MaterialCandidate>> candidateLookupByFace =
-                new java.util.EnumMap<>(Direction.class);
-        final java.util.EnumMap<Direction,Map<String,MaterialCandidateSelector.StepPalette>> stepPaletteByFace =
-                new java.util.EnumMap<>(Direction.class);
-        final java.util.EnumMap<Direction,List<MaterialCandidate>> candidatesByFace =
-                new java.util.EnumMap<>(Direction.class);
-        final Stroke stroke;
-        final PaintChunkWindow chunkWindow;
-        int preparedAnchor = -1;
-        final GradientMaterialCache gradientMaterials;
-        // Nature brushes never remove the terrain, so re-examining the same voxel
-        // in every overlapping stamp is wasted work. A primitive set avoids boxing.
-        final SectionVoxelVisitSet sampledNaturePositions;
-        // Tracks coordinates already checked by the simple brush. Each voxel
-        // is considered once per stroke even when stamps overlap heavily.
-        final SectionVoxelVisitSet sampledSinglePositions;
-        final ru.gravityforest.terrainmorph.core.SingleBrushLayerPlan singleLayerPlan =
-                new ru.gravityforest.terrainmorph.core.SingleBrushLayerPlan();
-        final ru.gravityforest.terrainmorph.core.ChunkSectionBatch<BlockState> singleSectionBatch =
-                new ru.gravityforest.terrainmorph.core.ChunkSectionBatch<>();
-        final BlockPos.Mutable singleCursor = new BlockPos.Mutable();
-        final BlockPos.Mutable singleNeighborCursor = new BlockPos.Mutable();
-        final BlockPos.Mutable frontCursor = new BlockPos.Mutable();
-        final LayerNeighborVisibilityCache singleNeighborVisibility;
-        final BlockPos.Mutable batchWriteCursor = new BlockPos.Mutable();
-        final LoadedWorldChunkCache singleLayerWorldChunks = new LoadedWorldChunkCache();
-        final SourceEligibilityMemo singleBrushEligibility = new SourceEligibilityMemo();
-        final ru.gravityforest.terrainmorph.core.IdentityDecisionMemo<Block> singleTargetMemo =
-                new ru.gravityforest.terrainmorph.core.IdentityDecisionMemo<>();
-        final long queuedAtNanos;
-        long workingNanos;
-        long captureNanos, applyNanos, directNanos;
-        int processingPasses;
-        final int totalLayers;
-        int index, normal, completedLayers, displayedPercent = -1;
-        TerrainProbe probe;
-        PaintJob(ServerPlayerEntity player, List<PaintStrokePayload.Stamp> stamps,
-                 TerrainBrushSettings settings, List<MaterialCandidate> available, long queuedAtNanos) {
-            this.queuedAtNanos=queuedAtNanos;
-            // A paint scheduler pass runs synchronously on the server thread.
-            // Retain already-loaded chunks across its dozens of neighboring
-            // 3D slices, but never beyond the current pass / server tick.
-            this.layerWorkspace.retainChunksForPass=true;
-            this.owner=player.getUuid();
-            this.worldKey=player.getEntityWorld().getRegistryKey();
-            this.chunkWindow=new PaintChunkWindow(player.getEntityWorld());
-            this.stamps=NatureBrush.isNatureTool(settings.studioTool)
-                    ? reduceNatureStamps(stamps,settings.radius)
-                    : settings.studioTool.equals("single_brush")
-                        ? uniqueSingleBrushAnchors(stamps)
-                        : List.copyOf(stamps);
-            this.settings=settings;
-            this.gradientMaterials=settings.studioTool.equals("gradient_brush")
-                    ? new GradientMaterialCache(player.getEntityWorld(),settings) : null;
-            this.stencil=BrushLayerStencil.cached(settings.brushShape,settings.radius,settings.brushHeight);
-            if(settings.studioTool.equals("gradient_brush") && settings.gradientContinue) {
-                List<GradientStrokeProgress.Point> points=new ArrayList<>(this.stamps.size());
-                for(PaintStrokePayload.Stamp stamp:this.stamps) {
-                    BlockPos pos=stamp.pos();
-                    points.add(new GradientStrokeProgress.Point(pos.getX(),pos.getY(),pos.getZ(),
-                            stamp.face().ordinal()));
-                }
-                this.gradientProgressByStamp=GradientStrokeProgress.of(points,settings.radius);
-            } else this.gradientProgressByStamp=null;
-            this.sampledNaturePositions=NatureBrush.isNatureTool(settings.studioTool)
-                    ? new SectionVoxelVisitSet() : null;
-            this.sampledSinglePositions=settings.studioTool.equals("single_brush")
-                    ? new SectionVoxelVisitSet() : null;
-            // Avoid a 4096-slot visibility memo allocation for RGB/nature jobs.
-            this.singleNeighborVisibility=this.sampledSinglePositions==null
-                    ? null : new LayerNeighborVisibilityCache();
-            this.candidatesByFace.put(stamps.get(0).face(),available);
-            this.stroke=new Stroke(worldKey, settings.affectOtherBlocks, settings.fastChunkWrites);
-            // applySnapshot already skips these positions, but skipping them
-            // while CAPTURING removes an entire expensive filter invocation
-            // when overlapping stamps have no new paint destinations.
-            // Gradient strokes must be exempt: they refine overlapping cells.
-            if (!settings.studioTool.equals("gradient_brush")
-                    && !settings.studioTool.equals("single_brush")
-                    && this.sampledNaturePositions == null)
-                this.layerWorkspace.alreadyPainted=this.stroke.changes::containsPacked;
-            this.normal=-settings.radius;
-            this.totalLayers=PaintJobProgress.totalLayers(this.stamps.size(),settings.radius);
-        }
-        void advanceAnchor() {
-            normal=-settings.radius;
-            index++;
-            if((index & 15)==0)probe=null;
-            if((index & 63)==0 && sampledNaturePositions!=null)sampledNaturePositions.clear();
-        }
-        void skipAnchor() {
-            completedLayers+=2*settings.radius+1;
-            advanceAnchor();
-        }
-        void advanceLayer() {
-            completedLayers++;
-            if(++normal>settings.radius)advanceAnchor();
-        }
-    }
-
-    /** Only the ordinary single-block brush is idempotent across identical
-     * anchor/face stamps.  Color filters, gradients and nature tools must keep
-     * their original stroke ordering and are deliberately NOT compacted. */
-    private static List<PaintStrokePayload.Stamp> uniqueSingleBrushAnchors(
-            List<PaintStrokePayload.Stamp> stamps) {
-        ru.gravityforest.terrainmorph.core.StrokeAnchorDeduper seen =
-                new ru.gravityforest.terrainmorph.core.StrokeAnchorDeduper(stamps.size());
-        ArrayList<PaintStrokePayload.Stamp> unique = new ArrayList<>(stamps.size());
-        for (PaintStrokePayload.Stamp stamp : stamps) {
-            if (seen.add(stamp.pos().asLong(), stamp.face().ordinal()))
-                unique.add(stamp);
-        }
-        return List.copyOf(unique);
-    }
-
-    private static List<PaintStrokePayload.Stamp> reduceNatureStamps(
-            List<PaintStrokePayload.Stamp> stamps,int radius) {
-        if(ru.gravityforest.terrainmorph.core.NatureStampSpacing.step(radius)==1)
-            return List.copyOf(stamps);
-        List<ru.gravityforest.terrainmorph.core.NatureStampSpacing.Point> samples =
-                new ArrayList<>(stamps.size());
-        for(PaintStrokePayload.Stamp stamp:stamps) {
-            BlockPos p=stamp.pos();
-            samples.add(new ru.gravityforest.terrainmorph.core.NatureStampSpacing.Point(
-                    p.getX(),p.getY(),p.getZ(),stamp.face().ordinal()));
-        }
-        List<Integer> indices=ru.gravityforest.terrainmorph.core.NatureStampSpacing.keepIndices(samples,radius);
-        List<PaintStrokePayload.Stamp> reduced=new ArrayList<>(indices.size());
-        for(int i:indices)reduced.add(stamps.get(i));
-        return List.copyOf(reduced);
-    }
-
-    private static Map<String,MaterialCandidate> materialLookup(List<MaterialCandidate> candidates) {
+    static Map<String,MaterialCandidate> materialLookup(List<MaterialCandidate> candidates) {
         Map<String,MaterialCandidate> result=new HashMap<>(Math.max(16,candidates.size()*2));
         for(MaterialCandidate candidate:candidates)result.put(candidate.id(),candidate);
         return result;
     }
 
-    static int paintProfile(ServerCommandSource source) {
-        if (!check(source)) return 0;
-        UUID id=source.getPlayer().getUuid();
-        PaintJob active=ACTIVE_PAINT_JOBS.get(id);
-        if(active!=null) {
-            info(source,"§8[TerraIDE:profile] §7Мазок в обработке; "+active.completedLayers+" / "+active.totalLayers+" слоёв, "+active.stroke.changes.size()+" блоков; полностью перекрытых слоёв "+active.layerWorkspace.skippedCoveredLayers+", ожиданий чанков "+active.chunkWindow.waitingPasses()+".");
-            return 1;
-        }
-        ru.gravityforest.terrainmorph.core.PaintStrokeProfile profile=PAINT_PROFILES.get(id);
-        if(profile==null) {
-            info(source,"§8[TerraIDE:profile] §7Замеров пока нет. Выполни мазок и повтори /terrainfx paint-profile.");
-            return 0;
-        }
-        info(source,"§8[TerraIDE:profile] §b"+profile.describe());
-        return 1;
-    }
-
-    private static void sendPaintProgress(ServerPlayerEntity player,int percent,boolean busy,int changed) {
-        ServerPlayNetworking.send(player,new PaintProgressPayload(percent,busy,changed));
-    }
-
-    private static void receivePaintChunk(MinecraftServer server,ServerPlayerEntity player,PaintStrokePayload payload) {
-        UUID id=player.getUuid();
-        // An empty non-final packet cancels a pre-uploaded, uncommitted stroke.
-        if (!payload.finalChunk() && payload.stamps().isEmpty()) {
-            INCOMING_STROKES.remove(id);
-            return;
-        }
-        // Keep invalid transfers invalid through the final packet: never
-        // interpret a suffix after a rejected prefix as a new stroke.
-        var transfer=INCOMING_STROKES.computeIfAbsent(id,key->
-                new PendingPaintStroke<>(player.getEntityWorld().getRegistryKey()));
-        if (!player.getCommandSource().hasPermissionLevel(2))
-            transfer.invalidate(PendingPaintStroke.Failure.PERMISSION);
-        else if (editorBusy(id))
-            transfer.invalidate(PendingPaintStroke.Failure.BUSY);
-        var world=player.getEntityWorld();
-        var eye=player.getEyePos();
-        int bottom=world.getBottomY(),top=world.getTopYInclusive();
-        transfer.append(world.getRegistryKey(),payload.stamps(),stamp->{
-            BlockPos pos=stamp.pos();
-            return pos.getY()>=bottom && pos.getY()<=top
-                    && PendingPaintStroke.withinReach(
-                            pos.getX(),pos.getY(),pos.getZ(),eye.x,eye.y,eye.z,MAX_REACH);
-        });
-        if(!payload.finalChunk())return;
-        long releasePacketAtNanos=System.nanoTime();
-        INCOMING_STROKES.remove(id);
-        if(transfer.failure()!=null) {
-            String reason=switch(transfer.failure()) {
-                case WORLD_CHANGED -> "сменилось измерение";
-                case LIMIT -> "превышен лимит траектории кисти";
-                case BUSY -> "предыдущая операция ещё не завершена";
-                case PERMISSION -> "нет прав на редактирование";
-            };
-            player.sendMessage(Text.literal("§cTerraIDE: мазок отменён — "+reason+"."),false);
-            if(!ACTIVE_PAINT_JOBS.containsKey(id))sendPaintProgress(player,100,false,0);
-            return;
-        }
-        List<PaintStrokePayload.Stamp> pending=transfer.accepted();
-        if(transfer.rejected()>0)
-            player.sendMessage(Text.literal("§eTerraIDE: пропущено точек вне дальности или высоты мира: "
-                    +transfer.rejected()+". Остальная траектория сохранена."),false);
-        if(pending.isEmpty()) {
-            sendPaintProgress(player,100,false,0);
-            return;
-        }
-        ServerCommandSource source=player.getCommandSource();
-        TerrainBrushSettings frozen=settings(source).snapshot();
-        // Direct painting uses a chosen BlockState, not the texture catalog.
-        boolean directSingle=frozen.studioTool.equals("single_brush");
-        if(!directSingle && !ensureCatalog(source)) {
-            sendPaintProgress(player,100,false,0);
-            return;
-        }
-        List<MaterialCandidate> available=directSingle ? List.of()
-                : candidates(CATALOG,player.getEntityWorld(),frozen,pending.get(0).face());
-        if(available.isEmpty() && !frozen.studioTool.equals("single_brush")
-                && !frozen.studioTool.equals("gradient_brush")) {
-            player.sendMessage(Text.literal("§cTerraIDE: палитра материалов пуста."),false);
-            sendPaintProgress(player,100,false,0);
-            return;
-        }
-        // Each batched stroke has its own full-length gradient; do not mix its
-        // palette position with cells cached by a previous stroke.
-        if(frozen.studioTool.equals("gradient_brush"))
-            TerrainEditingSessions.clearGradient(id);
-        PaintJob job;
-        try {
-            job=new PaintJob(player,pending,frozen,available,releasePacketAtNanos);
-        } catch (RuntimeException exception) {
-            player.sendMessage(Text.literal("§cTerraIDE: не удалось подготовить мазок: "
-                    +exception.getMessage()),false);
-            sendPaintProgress(player,100,false,0);
-            return;
-        }
-        ACTIVE_PAINT_JOBS.put(id,job);
-        sendPaintProgress(player,0,true,0);
-        // Final packet arrives on the server thread. Use a tiny bounded slice now
-        // instead of always waiting for the next server tick to begin painting.
-        long now=System.nanoTime();
-        long immediate=ru.gravityforest.terrainmorph.core.PaintTickBudget.immediateDeadline(paintTickStartedNs,now);
-        if(immediate>now)processPaintJobs(server,immediate);
-    }
-
-    /** Available shared tick budget after painting; history never increases tick load
-     * beyond the same ceiling used by the brush scheduler. */
-    static long remainingTickNanos(long now) {
-        if (paintTickStartedNs == 0L) return 0L;
-        return Math.max(0L,ru.gravityforest.terrainmorph.core.PaintTickBudget.MAX_TICK_NS
-                - Math.max(0L,now-paintTickStartedNs));
-    }
-
-    private static boolean editorBusy(UUID playerId) {
-        return ACTIVE_PAINT_JOBS.containsKey(playerId) || TerrainEditHistory.isBusy(playerId);
-    }
-
-    private static int paintStarvedTicks;
-
-    private static void tickPaintJobs(MinecraftServer server) {
-        if(ACTIVE_PAINT_JOBS.isEmpty()) { paintStarvedTicks=0; return; }
-        long now=System.nanoTime();
-        boolean oneDirect=ACTIVE_PAINT_JOBS.size()==1
-                && ACTIVE_PAINT_JOBS.values().iterator().next().sampledSinglePositions!=null;
-        long start=paintTickStartedNs==0?now:paintTickStartedNs;
-        long deadline=ru.gravityforest.terrainmorph.core.PaintTickBudget.paintDeadline(start,now,oneDirect);
-        if(ru.gravityforest.terrainmorph.core.PaintTickBudget.hasBudget(deadline,now)) {
-            paintStarvedTicks=0;
-            processPaintJobs(server,deadline);
-        } else if(ru.gravityforest.terrainmorph.core.PaintTickBudget.needsRescue(++paintStarvedTicks)) {
-            paintStarvedTicks=0;
-            // At most one indivisible layer (or one skipped anchor), once per
-            // eight fully starved ticks. Keep the normal budget unchanged.
-            processPaintJobs(server,System.nanoTime()
-                    +ru.gravityforest.terrainmorph.core.PaintTickBudget.RESCUE_PAINT_NS,true);
-        }
-    }
-
-    private static void processPaintJobs(MinecraftServer server,long deadline) {
-        processPaintJobs(server,deadline,false);
-    }
-
-    private static void processPaintJobs(MinecraftServer server,long deadline,boolean rescue) {
-        if(ACTIVE_PAINT_JOBS.isEmpty())return;
-        Iterator<Map.Entry<UUID,PaintJob>> jobs=ACTIVE_PAINT_JOBS.entrySet().iterator();
-        int jobsRemaining=ACTIVE_PAINT_JOBS.size();
-        while(jobs.hasNext()) {
-            // Each live job receives a fair portion of the *remaining* CPU
-            // budget; freed time passes to later jobs. With one active editor,
-            // the original deadline and throughput are unchanged.
-            long now=System.nanoTime();
-            if(!rescue && now>=deadline)break;
-            long fairDeadline=ru.gravityforest.terrainmorph.core.PaintTickBudget.fairJobDeadline(
-                    now,deadline,jobsRemaining--);
-            PaintJob job=jobs.next().getValue();
-            ServerPlayerEntity player=server.getPlayerManager().getPlayer(job.owner);
-            if(player==null) { job.chunkWindow.close();jobs.remove();continue; }
-            if(!player.getEntityWorld().getRegistryKey().equals(job.worldKey)) {
-                // Preserve the partial stroke in history if the player changes dimension.
-                finishPaintJob(player,job);
-                jobs.remove();continue;
-            }
-            ServerWorld world=player.getEntityWorld();
-            boolean directSingle=job.sampledSinglePositions!=null;
-            long jobDeadline=fairDeadline;
-            long workStarted=System.nanoTime();
-            job.processingPasses++;
-            int layerLimit=rescue?1:directSingle?MAX_SINGLE_LAYERS_PER_TICK:MAX_LAYERS_PER_TICK;
-            int iterations=0;
-            job.chunkWindow.beginPass();
-            try {
-                do {
-                    if(job.index>=job.stamps.size() || job.stroke.capped) break;
-                    PaintStrokePayload.Stamp stamp=job.stamps.get(job.index);
-                    BlockPos anchor=stamp.pos();
-                    Direction face=stamp.face();
-                    // Hold only the current coordinate window, independent of camera position.
-                    // Missing chunks are requested asynchronously by vanilla tickets.
-                    // Never consume a layer while its required terrain is unavailable.
-                    if(job.preparedAnchor!=job.index) {
-                        if(job.chunkWindow.prepareBrush(job.stamps,job.index,job.settings)) job.probe=null;
-                        job.preparedAnchor=job.index;
-                    }
-                    if(!job.chunkWindow.ready()) break;
-                    LoadedWorldChunkCache anchorChunks=directSingle
-                            ? job.singleLayerWorldChunks : job.layerWorkspace.worldChunks;
-                    if(anchor.getY()>=world.getBottomY() && anchor.getY()<=world.getTopYInclusive()
-                            && anchorChunks.get(world,anchor.getX()>>4,anchor.getZ()>>4)!=null) {
-                        if(job.normal==-job.settings.radius) {
-                            BlockPos ahead=job.frontCursor.set(
-                                    anchor.getX()+face.getOffsetX(),
-                                    anchor.getY()+face.getOffsetY(),
-                                    anchor.getZ()+face.getOffsetZ());
-                            BlockState base=anchorChunks.read(world,anchor);
-                            BlockState front=ahead.getY()<world.getBottomY()
-                                    || ahead.getY()>world.getTopYInclusive()
-                                    ? null : anchorChunks.read(world,ahead);
-                            if(base==null || front==null
-                                    || !SurfaceSampler.safeBrushAnchor(world,anchor,base)) {
-                                if(base==null || (front==null && ahead.getY()>=world.getBottomY()
-                                        && ahead.getY()<=world.getTopYInclusive()))
-                                    throw new IllegalStateException("Чанк стал недоступен после загрузки; мазок остановлен.");
-                                job.skipAnchor();
-                                iterations++;
-                                continue;
-                            }
-                            if (SurfaceSampler.brushSolid(world,ahead,front)) {
-                                job.skipAnchor();
-                                iterations++;
-                                continue;
-                            }
-                        }
-                        BrushLayerStencil.Layer brushLayer=job.stencil.layer(job.normal);
-                        // A brand-new stamp has no overlapping slice voxels.
-                        // Build sparse dependency halos only for subsequent stamps.
-                        job.layerWorkspace.optimizeOverlapSamples = job.index > 0;
-                        if(directSingle) {
-                            long stageStart = System.nanoTime();
-                            try {
-                                applySingleBrushLayerFast(world,anchor,face,job.normal,brushLayer,
-                                        job.settings,job.stroke,job.sampledSinglePositions,job.singleLayerPlan,
-                                        job.singleCursor,job.singleNeighborCursor,job.singleNeighborVisibility,
-                                        job.singleSectionBatch,job.batchWriteCursor,job.singleLayerWorldChunks,
-                                        job.singleBrushEligibility,job.singleTargetMemo);
-                            } finally {
-                                job.directNanos += System.nanoTime() - stageStart;
-                            }
-                        } else {
-                            if(job.probe==null && NatureBrush.isNatureTool(job.settings.studioTool))
-                                job.probe=new TerrainProbe(world,job.layerWorkspace.worldChunks);
-                            long captureStart = System.nanoTime();
-                            TerrainSnapshot snapshot;
-                            try {
-                                snapshot=SurfaceSampler.captureVolumeLayer(
-                                        CATALOG,world,anchor,face,job.normal,brushLayer,job.settings,
-                                        job.sampledNaturePositions,job.layerWorkspace);
-                            } finally {
-                                job.captureNanos += System.nanoTime() - captureStart;
-                            }
-                            if(snapshot!=null) {
-                                List<MaterialCandidate> candidates=job.candidatesByFace.computeIfAbsent(face,
-                                        f->candidates(CATALOG,world,job.settings,f));
-                                ColorMatchMemo<Block,MaterialCandidate> selectionMemo=job.selectionMemoByFace
-                                        .computeIfAbsent(face,f->new ColorMatchMemo<>());
-                                if(selectionMemo.size()>32768)selectionMemo.clear();
-                                Map<String,MaterialCandidate> lookup=job.candidateLookupByFace
-                                        .computeIfAbsent(face,f->materialLookup(candidates));
-                                Map<String,MaterialCandidateSelector.StepPalette> stepPalettes=
-                                        job.stepPaletteByFace.computeIfAbsent(face,f->new HashMap<>());
-                                // All 2*radius+1 slices of a stamp share the same progress.
-                                // Progress is based on the entire mouse path, not slice centers.
-                                job.settings.gradientStrokeProgress=job.gradientProgressByStamp==null
-                                        ? Double.NaN : job.gradientProgressByStamp[job.index];
-                                long applyStart = System.nanoTime();
-                                try {
-                                    applySnapshot(world,snapshot,job.settings,candidates,false,job.stroke,null,
-                                            job.probe,selectionMemo,lookup,stepPalettes,job.gradientMaterials,
-                                            job.snapshotScratch);
-                                } finally {
-                                    job.applyNanos += System.nanoTime() - applyStart;
-                                }
-                            }
-                        }
-                    } else {
-                        // A missing chunk must not turn into an apparently completed layer.
-                        throw new IllegalStateException("Чанк мазка недоступен после загрузки.");
-                    }
-                    job.advanceLayer();
-                    iterations++;
-                } while(iterations<layerLimit && System.nanoTime()<jobDeadline);
-            } catch (Exception exception) {
-                player.sendMessage(Text.literal("§cTerraIDE: ошибка применения мазка: "+exception.getMessage()),false);
-                finishPaintJob(player,job);
-                jobs.remove();
-                continue;
-            } finally {
-                job.workingNanos+=Math.max(0,System.nanoTime()-workStarted);
-                // Also executes on exceptions/early continue, so WorldChunk
-                // references cannot survive into a subsequent server tick.
-                job.layerWorkspace.worldChunks.clear();
-                job.singleLayerWorldChunks.clear();
-                job.stroke.otherToolChunks.clear();
-            }
-            if(job.index>=job.stamps.size() || job.stroke.capped) {
-                finishPaintJob(player,job);
-                jobs.remove();
-            } else {
-                int percent=PaintJobProgress.workingPercent(job.completedLayers,job.totalLayers);
-                if(percent!=job.displayedPercent) {
-                    sendPaintProgress(player,percent,true,job.stroke.changes.size());
-                    job.displayedPercent=percent;
-                }
-            }
-            if(rescue || System.nanoTime()>=deadline)break;
-        }
-    }
-
-    private static void finishPaintJob(ServerPlayerEntity player,PaintJob job) {
-        job.chunkWindow.close();
-        ServerCommandSource source=player.getCommandSource();
-        completeStroke(source,job.stroke,job.settings.studioTool);
-        if(job.stroke.capped)
-            player.sendMessage(Text.literal("§eTerraIDE: достигнут лимит изменений мазка (1 000 000 блоков). Записанная часть сохранена в Undo."),false);
-        // A no-op stroke is normal (masks, identical materials, overlapping
-        // targets). Finish silently; the history still records net changes.
-        long elapsed=Math.max(0,System.nanoTime()-job.queuedAtNanos);
-        PAINT_PROFILES.put(job.owner,new ru.gravityforest.terrainmorph.core.PaintStrokeProfile(
-                elapsed,job.workingNanos,job.processingPasses,job.stamps.size(),
-                job.completedLayers,job.stroke.changes.size(),
-                job.captureNanos,job.applyNanos,job.directNanos,
-                job.stroke.batchedCandidates,job.stroke.batchedSections,
-                job.stroke.batchedWrites,job.stroke.batchedConflicts,
-                job.stroke.directChunkWrites,job.stroke.directChunkFallbacks,
-                job.singleLayerWorldChunks.sampledWrites() + job.stroke.otherToolChunks.sampledWrites(),
-                job.singleLayerWorldChunks.estimatedChunkWriteNanos()
-                        + job.stroke.otherToolChunks.estimatedChunkWriteNanos(),
-                job.singleLayerWorldChunks.estimatedNotifyNanos()
-                        + job.stroke.otherToolChunks.estimatedNotifyNanos(),
-                job.stroke.vanillaWrites.samples(),
-                job.stroke.vanillaWrites.estimatedNanos(),
-                job.layerWorkspace.skippedCoveredLayers));
-        sendPaintProgress(player,100,false,job.stroke.changes.size());
-    }
-
-
-
+    static int paintProfile(ServerCommandSource source) { return PAINT_SCHEDULER.paintProfile(source); }
+    static long remainingTickNanos(long now) { return PAINT_SCHEDULER.remainingTickNanos(now); }
+    private static boolean editorBusy(UUID id) { return PAINT_SCHEDULER.editorBusy(id); }
 
     @Override
     public void onInitialize() {
         PaintChunkWindow.initialize();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-            for(PaintJob job:ACTIVE_PAINT_JOBS.values())job.chunkWindow.close();
-            ACTIVE_PAINT_JOBS.clear();
-            INCOMING_STROKES.clear();
+            PAINT_SCHEDULER.close();
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, access, environment) ->
                 dispatcher.register(TerrainCommandTree.commands()));
@@ -605,23 +128,20 @@ public final class TerrainMorphMod implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(EditorCameraPayload.ID,
                 (payload, context) -> EditorCameraSessions.accept(context.player(), payload));
         ServerTickEvents.END_SERVER_TICK.register(EditorCameraSessions::serverTick);
-        ServerTickEvents.START_SERVER_TICK.register(server -> paintTickStartedNs=System.nanoTime());
-        ServerTickEvents.END_SERVER_TICK.register(TerrainMorphMod::tickPaintJobs);
+        ServerTickEvents.START_SERVER_TICK.register(server -> PAINT_SCHEDULER.startTick());
+        ServerTickEvents.END_SERVER_TICK.register(PAINT_SCHEDULER::tickPaintJobs);
         ServerTickEvents.END_SERVER_TICK.register(TerrainEditHistory::serverTick);
         PayloadTypeRegistry.playC2S().register(PaintStrokePayload.ID,PaintStrokePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(PaintProgressPayload.ID,PaintProgressPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PaintStrokePayload.ID,
-                (payload,context)->context.server().execute(()->receivePaintChunk(context.server(),context.player(),payload)));
+                (payload,context)->context.server().execute(()->PAINT_SCHEDULER.receivePaintChunk(context.server(),context.player(),payload)));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             EditorCameraSessions.onDisconnect(handler.getPlayer());
             UUID id=handler.getPlayer().getUuid();
             TerrainEditHistory.clearPlayer(id);
             TerrainEditingSessions.clearPlayer(id);
             BIOME_FEEDBACK_TIMES.remove(id);
-            INCOMING_STROKES.remove(id);
-            PaintJob removed=ACTIVE_PAINT_JOBS.remove(id);
-            if(removed!=null)removed.chunkWindow.close();
-            PAINT_PROFILES.remove(id);
+            PAINT_SCHEDULER.disconnect(id);
         });
     }
 
@@ -877,7 +397,7 @@ public final class TerrainMorphMod implements ModInitializer {
         return true;
     }
 
-    private static boolean ensureCatalog(ServerCommandSource source) {
+    static boolean ensureCatalog(ServerCommandSource source) {
         if (!catalogReady) {
             try { CATALOG.reload(source.getWorld()); catalogReady = true; }
             catch (IOException e) { error(source, "Ошибка индекса цветов: " + e.getMessage()); return false; }
@@ -886,7 +406,7 @@ public final class TerrainMorphMod implements ModInitializer {
     }
 
     static int help(ServerCommandSource source) {
-        info(source, "§aTerraIDE 0.7.69§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
+        info(source, "§aTerraIDE 0.7.70§f: G — редактор; ЛКМ — камера, ПКМ — кисть, WASD — движение.");
         info(source, "§7/terrainfx operation median | erode | dilate | open | close | mean | gaussian | brighten | darken | contrast | saturate | desaturate");
         info(source, "§7/terrainfx radius 6; /terrainfx reach 128; /terrainfx kernel 1; /terrainfx strength 100");
         info(source, "§7/terrainfx palette mode safe|natural|all|custom; /terrainfx palette add minecraft:tuff");
@@ -1090,7 +610,7 @@ public final class TerrainMorphMod implements ModInitializer {
     private static int completeStroke(ServerCommandSource source,Stroke stroke) {
         return completeStroke(source,stroke,settings(source).studioTool);
     }
-    private static int completeStroke(ServerCommandSource source,Stroke stroke,String toolName) {
+    static int completeStroke(ServerCommandSource source,Stroke stroke,String toolName) {
         if (stroke == null) return 0;
         // History and its displayed count must represent real, distinct net
         // changes, not the preview volume or positions restored to their start state.
@@ -1237,7 +757,7 @@ public final class TerrainMorphMod implements ModInitializer {
      * snapshot for each 3D layer. Geometry, masks, support rules and Undo still
      * use the same checks as the original brush implementation.
      */
-    private static void applySingleBrushLayerFast(ServerWorld world,BlockPos anchor,Direction face,
+    static void applySingleBrushLayerFast(ServerWorld world,BlockPos anchor,Direction face,
             int normal,BrushLayerStencil.Layer layer,TerrainBrushSettings settings,Stroke stroke,
             SectionVoxelVisitSet visited,ru.gravityforest.terrainmorph.core.SingleBrushLayerPlan layerPlan,
             BlockPos.Mutable cursor,BlockPos.Mutable neighborCursor,
@@ -1517,7 +1037,7 @@ public final class TerrainMorphMod implements ModInitializer {
         return applySnapshot(world,snap,s,available,preview,stroke,proposed,sharedProbe,null,null,null,null,null);
     }
 
-    private static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
+    static int applySnapshot(ServerWorld world, TerrainSnapshot snap, TerrainBrushSettings s,
                                      List<MaterialCandidate> available, boolean preview, Stroke stroke,
                                      Map<BlockPos,BlockState> proposed,TerrainProbe sharedProbe,
                                      ColorMatchMemo<Block,MaterialCandidate> sharedSelectionMemo,
@@ -1932,7 +1452,7 @@ public final class TerrainMorphMod implements ModInitializer {
 
     
 
-    private static final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWallScan.Probe {
+    static final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWallScan.Probe {
         private record Column(int height, String family, boolean grass, boolean leaves) { }
         private record Observation(NatureBrush.Surface surface, NatureBrush.Context context,
                                    String nearbyRockId) { }
@@ -2012,7 +1532,7 @@ public final class TerrainMorphMod implements ModInitializer {
                 new ru.gravityforest.terrainmorph.core.ChunkReadCache();
         private final ru.gravityforest.terrainmorph.core.ChunkReadCache.Probe waterChunkLoader;
         private TerrainProbe(ServerWorld world) { this(world,null); }
-        private TerrainProbe(ServerWorld world, LoadedWorldChunkCache chunks) {
+        TerrainProbe(ServerWorld world, LoadedWorldChunkCache chunks) {
             this.world=world;
             this.chunks=chunks;
             this.waterChunkLoader=world::isChunkLoaded;

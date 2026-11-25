@@ -177,6 +177,20 @@ public final class RgbFilter {
         double alpha = strength / 100.0;
         int width = grid.width();
         int limit = offsets == null ? grid.height() * width : count;
+        // OPEN/CLOSE builds a shared dependency halo lazily; keep that path
+        // sequential. Other kernels write independent, unique destinations.
+        if (!twoStage && kernel!=null && FilterComputePool.trySelected(limit,
+                (long)kernel.size()*(op==Operation.MEDIAN?2:1),offsets,(from,to)->{
+            int[] r=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            int[] g=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            int[] b=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            for(int index=from;index<to;index++){
+                int offset=offsets==null?index:offsets[index];
+                int y=offset/width,x=offset%width;
+                if(y<0||y>=grid.height()||(offsets==null&&!targets[y][x])||input[y][x]<0)continue;
+                result[y][x]=blend(input[y][x],neighborhoodPixel(grid,input,x,y,maxSlope,op,kernel,r,g,b),alpha);
+            }
+        }))return;
         for (int index = 0; index < limit; index++) {
             int offset = offsets == null ? index : offsets[index];
             int y = offset / width, x = offset % width;

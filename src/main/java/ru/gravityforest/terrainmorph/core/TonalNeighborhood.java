@@ -292,6 +292,23 @@ public final class TonalNeighborhood {
                 : workspace.medianSamples;
         double alpha = Math.max(0, Math.min(100, strength)) / 100.0;
         int limit = targetOffsets == null ? height * width : targetCount;
+        // Lab memoization and the first-stage halo remain server-owned.
+        // Once the lightness matrix is ready, independent destinations may
+        // use stripe-local median scratch without sharing mutable state.
+        if(!twoStage && offsets!=null && FilterComputePool.trySelected(limit,
+                (long)offsets.dx.length*(mode==Mode.MEDIAN?2:1)+16,targetOffsets,(from,to)->{
+            double[] local=new double[offsets.dx.length];
+            for(int index=from;index<to;index++){
+                int offset=targetOffsets==null?index:targetOffsets[index];
+                int y=offset/width,x=offset%width;
+                if(y<0||y>=height)continue;
+                ColorScience.Lab base=selectedLabs[y][x];
+                if(base==null)continue;
+                double filtered=operationPixel(grid,families,lightness,x,y,mode,slope,offsets,local);
+                double value=base.l()+(filtered-base.l())*alpha;
+                output[y][x]=ColorScience.fromLab(new ColorScience.Lab(value,base.a(),base.b()));
+            }
+        }))return;
         for (int index = 0; index < limit; index++) {
             int offset = targetOffsets == null ? index : targetOffsets[index];
             int y = offset / width, x = offset % width;

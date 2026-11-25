@@ -4,6 +4,7 @@ import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
 import java.util.concurrent.RecursiveAction;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.Semaphore;
 
 /**
  * Pure CPU computation only. Tasks read a frozen primitive grid and write
@@ -21,8 +22,10 @@ public final class FilterComputePool {
     private static final int WORKERS = Math.clamp(
             Integer.getInteger("terraide.compute.workers", Math.max(1, Math.min(4, CPU-2))), 1, 8);
     private static final long MIN_WORK = 48000L;
+    private static final long SPARSE_WORK = 12000L;
+    private static final Semaphore ACTIVE_BATCH = new Semaphore(1);
     private static final AtomicInteger THREAD_IDS=new AtomicInteger();
-    private static final ForkJoinPool POOL = WORKERS == 1 ? null : new ForkJoinPool(WORKERS,
+    private static final ForkJoinPool POOL = WORKERS == 1 ? null : new ForkJoinPool(WORKERS-1,
             p -> {
                 ForkJoinWorkerThread worker=ForkJoinPool.defaultForkJoinWorkerThreadFactory.newThread(p);
                 worker.setName("TerraIDE-filter-"+THREAD_IDS.incrementAndGet());
@@ -35,19 +38,31 @@ public final class FilterComputePool {
     public static void rows(int height,long workPerRow,boolean parallel,Rows computation) {
         if(height<0 || workPerRow<0) throw new IllegalArgumentException("Invalid filter dimensions");
         if(height==0)return;
-        if(!parallel || POOL==null || height<8 || workPerRow< (MIN_WORK+height-1)/height) {
-            computation.compute(0,height);
-            return;
-        }
-        // The calling server thread computes its own stripe instead of
-        // blocking on an entirely external task. All borrowed input remains
-        // valid until the submitted stripes have joined, including failures.
-        int parts=Math.min(WORKERS,height);
-        int split=height/parts;
-        Stripe remainder=new Stripe(split,height,parts-1,computation);
-        POOL.execute(remainder);
-        try { computation.compute(0,split); }
-        finally { remainder.join(); }
+        if(!parallel || !tryRanges(height,workPerRow,MIN_WORK,8,computation))computation.compute(0,height);
+    }
+
+    /** Indexed output ranges; caller must guarantee disjoint destination cells. */
+    public static boolean trySelected(int count,long workPerItem,int[] offsets,Rows computation) {
+        if(count<64 || workPerItem<(SPARSE_WORK+count-1)/count || POOL==null)return false;
+        // Public indexed APIs may be called with duplicates or unsorted input.
+        // Preserve their sequential semantics rather than introduce a data race.
+        if(offsets!=null)for(int i=1;i<count;i++)if(offsets[i]<=offsets[i-1])return false;
+        return tryRanges(count,workPerItem,SPARSE_WORK,64,computation);
+    }
+
+    private static boolean tryRanges(int count,long work,long threshold,int minItems,Rows computation) {
+        if(POOL==null || count<minItems || work<(threshold+count-1)/count || !ACTIVE_BATCH.tryAcquire())return false;
+        try {
+            // Only one shared parallel batch at a time, including nested or
+            // concurrent callers. They fall back instead of oversubscribing.
+            int parts=Math.min(WORKERS,Math.max(2,count/minItems+1));
+            int split=count/parts;
+            Stripe remainder=new Stripe(split,count,parts-1,computation);
+            POOL.execute(remainder);
+            try { computation.compute(0,split); }
+            finally { remainder.join(); }
+            return true;
+        } finally { ACTIVE_BATCH.release(); }
     }
     private static final class Stripe extends RecursiveAction {
         private final int start,end,parts;
