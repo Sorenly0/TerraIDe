@@ -89,7 +89,6 @@ import static ru.gravityforest.terrainmorph.GradientPaletteCommands.validGradien
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 import static ru.gravityforest.terrainmorph.TerrainMorphMod.*;
-import static ru.gravityforest.terrainmorph.SingleBrushEngine.applySingleBrushLayerFast;
 import static ru.gravityforest.terrainmorph.SnapshotBrushEngine.applySnapshot;
 
 /** Owns network intake, active strokes, tick fairness and completion. Server thread only. */
@@ -241,7 +240,7 @@ final class PaintScheduler implements AutoCloseable {
         if(ACTIVE_PAINT_JOBS.isEmpty()) { paintStarvedTicks=0; return; }
         long now=System.nanoTime();
         boolean oneDirect=ACTIVE_PAINT_JOBS.size()==1
-                && ACTIVE_PAINT_JOBS.values().iterator().next().sampledSinglePositions!=null;
+                && ACTIVE_PAINT_JOBS.values().iterator().next().singleBrush!=null;
         long start=paintTickStartedNs==0?now:paintTickStartedNs;
         long deadline=ru.gravityforest.terrainmorph.core.PaintTickBudget.paintDeadline(start,now,oneDirect);
         if(ru.gravityforest.terrainmorph.core.PaintTickBudget.hasBudget(deadline,now)) {
