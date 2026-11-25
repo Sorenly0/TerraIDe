@@ -64,7 +64,8 @@ final class MaterialCandidateSelector {
             if (PaintMask.CUSTOM.equals(settings.targetMask)) {
                 if (!settings.targetBlocks.contains(entry.id())) continue;
             } else if (!MaskRules.source(settings.targetMask,entry.id())) continue;
-            list.add(new MaterialCandidate(block, catalog.color(block,face), ColorScience.toLab(catalog.color(block,face)),
+            int rgb=catalog.color(block,face);
+            list.add(new MaterialCandidate(block,rgb,ColorScience.toLab(rgb),
                     MaterialFamily.of(entry.id()),entry.id()));
         }
         return list;
@@ -137,8 +138,13 @@ final class MaterialCandidateSelector {
      * and face palette, instead of once for each target color evaluation. */
     static List<MaterialCandidate> eligibleCandidates(Block original, TerrainBrushSettings settings,
                                                       List<MaterialCandidate> list) {
-        String sourceId=Registries.BLOCK.getId(original).toString();
-        boolean naturalFilter=switch (settings.studioTool) {
+        return eligibleCandidates(original,settings,list,false);
+    }
+
+    static List<MaterialCandidate> eligibleCandidates(Block original,TerrainBrushSettings settings,
+                                                      List<MaterialCandidate> list,boolean terrainTransitions) {
+        String sourceId=BlockIdCache.id(original);
+        boolean naturalFilter=terrainTransitions || switch (settings.studioTool) {
             case "tone", "tonal_median", "tonal_erode", "tonal_dilate", "tonal_open", "tonal_close",
                     "rgb_gaussian", "rgb_mean", "rgb_median" -> true;
             default -> false;
@@ -167,10 +173,16 @@ final class MaterialCandidateSelector {
      * conversion shared by different source-block searches within a stroke. */
     static MaterialCandidate nearestEligible(int target, Block original,
                                              List<MaterialCandidate> eligible, RgbLabMemo labs) {
+        return nearestAllowed(target,original,eligible,null,labs);
+    }
+
+    static MaterialCandidate nearestAllowed(int target,Block original,List<MaterialCandidate> eligible,
+                                             java.util.Set<MaterialCandidate> allowed,RgbLabMemo labs) {
         ColorScience.Lab aim=labs == null ? ColorScience.toLab(target) : labs.get(target);
         MaterialCandidate chosen=null;
         double best=Double.POSITIVE_INFINITY;
         for(MaterialCandidate candidate:eligible) {
+            if(allowed!=null && !allowed.contains(candidate))continue;
             ColorScience.Lab lab=candidate.lab();
             double dl=lab.l()-aim.l(),da=lab.a()-aim.a(),db=lab.b()-aim.b();
             double squared=dl*dl+da*da+db*db;
@@ -191,36 +203,7 @@ final class MaterialCandidateSelector {
 
     static MaterialCandidate nearestCandidate(int target, Block original, TerrainBrushSettings settings,
                                               List<MaterialCandidate> list,boolean terrainTransitions) {
-        ColorScience.Lab aim = ColorScience.toLab(target);
-        MaterialCandidate chosen = null;
-        double best = Double.POSITIVE_INFINITY;
-        String sourceId = Registries.BLOCK.getId(original).toString();
-        // The policy and source block are constant throughout this search.
-        boolean naturalFilter = terrainTransitions || switch (settings.studioTool) {
-            case "tone", "tonal_median", "tonal_erode", "tonal_dilate", "tonal_open", "tonal_close",
-                    "rgb_gaussian", "rgb_mean", "rgb_median" -> true;
-            default -> false;
-        };
-        boolean automaticClay = settings.mode.equals("custom") || PaintMask.CUSTOM.equals(settings.targetMask);
-        boolean compatibleFamily = naturalFilter && PaintMask.SAME.equals(settings.targetMask);
-        for (MaterialCandidate candidate : list) {
-            String candidateId = candidate.id();
-            boolean allowed = compatibleFamily
-                    ? TerrainTransitionPolicy.automaticCompatible(sourceId,candidateId)
-                    : targetAllowed(settings,sourceId,candidateId);
-            if (!allowed || !TerrainTransitionPolicy.allowsAutomaticClay(sourceId,candidateId,automaticClay)) continue;
-            ColorScience.Lab lab = candidate.lab();
-            double dl = lab.l()-aim.l(), da = lab.a()-aim.a(), db = lab.b()-aim.b();
-            double squared = dl*dl + da*da + db*db;
-            boolean originalBlock = candidate.block().equals(original);
-            if (!ColorCandidateDistance.couldImprove(squared,best,originalBlock)) continue;
-            double distance = Math.sqrt(squared);
-            if (ColorCandidateDistance.better(distance,best,originalBlock)) {
-                best = distance;
-                chosen = candidate;
-            }
-        }
-        return chosen;
+        return nearestEligible(target,original,eligibleCandidates(original,settings,list,terrainTransitions));
     }
 
 }

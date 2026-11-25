@@ -89,7 +89,6 @@ import static ru.gravityforest.terrainmorph.GradientPaletteCommands.validGradien
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 import static ru.gravityforest.terrainmorph.TerrainMorphMod.*;
-import ru.gravityforest.terrainmorph.TerrainMorphMod.TerrainProbe;
 
 /** Owns network intake, active strokes, tick fairness and completion. Server thread only. */
 final class PaintScheduler implements AutoCloseable {

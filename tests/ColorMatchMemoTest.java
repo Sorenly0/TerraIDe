@@ -39,6 +39,21 @@ public final class ColorMatchMemoTest {
                 throw new AssertionError("Bad cache count");
         }
         memo.clear();
+        Map<Integer,String> signed=new HashMap<>();
+        for(int i=0;i<100000;i++){
+            int key=i%7==0?0:i%11==0?Integer.MIN_VALUE:random.nextInt();
+            String value=i%3==0?null:"v"+i;
+            memo.put("signed",key,value);signed.put(key,value);
+        }
+        if(memo.size()!=signed.size())throw new AssertionError("resize count");
+        for(var entry:signed.entrySet()) {
+            if(!memo.contains(new String("signed"),entry.getKey())
+                    || !java.util.Objects.equals(memo.get("signed",entry.getKey()),entry.getValue()))
+                throw new AssertionError("signed key / growth / equality");
+        }
+        memo.put(null,0,null);
+        if(!memo.contains(null,0)||memo.get(null,0)!=null)throw new AssertionError("null source");
+        memo.clear();
         if (memo.size()!=0 || memo.contains("stone",17))throw new AssertionError("Clear failed");
         System.out.println("ColorMatchMemoTest OK");
     }

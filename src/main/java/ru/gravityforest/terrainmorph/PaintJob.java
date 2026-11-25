@@ -88,7 +88,6 @@ import static ru.gravityforest.terrainmorph.SurfaceSampler.*;
 import static ru.gravityforest.terrainmorph.GradientPaletteCommands.validGradientBlock;
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
-import ru.gravityforest.terrainmorph.TerrainMorphMod.TerrainProbe;
 
 /** Server-thread-owned stroke state and workspace lifetime. */
 final class PaintJob implements AutoCloseable {
