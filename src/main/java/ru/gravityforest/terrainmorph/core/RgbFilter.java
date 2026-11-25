@@ -36,14 +36,22 @@ public final class RgbFilter {
         return apply(grid,op,kernelRadius,strength,maxSlope,false);
     }
     public static int[][] apply(Grid grid, Operation op, int kernelRadius, int strength, int maxSlope, boolean square) {
+        return applyInternal(grid,op,kernelRadius,strength,maxSlope,square,true);
+    }
+
+    public static int[][] applySequential(Grid grid, Operation op, int kernelRadius, int strength, int maxSlope, boolean square) {
+        return applyInternal(grid,op,kernelRadius,strength,maxSlope,square,false);
+    }
+
+    private static int[][] applyInternal(Grid grid, Operation op, int kernelRadius, int strength, int maxSlope, boolean square, boolean parallel) {
         if (kernelRadius < 1 || kernelRadius > 3) throw new IllegalArgumentException("Kernel must be 1..3");
         if (strength < 0 || strength > 100 || maxSlope < 0 || maxSlope > 8) throw new IllegalArgumentException("Bad settings");
         int[][] input = grid.rgb();
         int[][] computed = switch (op) {
-            case ERODE, DILATE -> morphology(grid, input, kernelRadius, maxSlope, op == Operation.DILATE, square);
-            case OPEN -> morphology(grid, morphology(grid, input, kernelRadius, maxSlope, false, square), kernelRadius, maxSlope, true, square);
-            case CLOSE -> morphology(grid, morphology(grid, input, kernelRadius, maxSlope, true, square), kernelRadius, maxSlope, false, square);
-            case MEDIAN, MEAN, GAUSSIAN -> neighborhood(grid, input, op, kernelRadius, maxSlope, square);
+            case ERODE, DILATE -> morphology(grid, input, kernelRadius, maxSlope, op == Operation.DILATE, square,parallel);
+            case OPEN -> morphology(grid, morphology(grid, input, kernelRadius, maxSlope, false, square,parallel), kernelRadius, maxSlope, true, square,parallel);
+            case CLOSE -> morphology(grid, morphology(grid, input, kernelRadius, maxSlope, true, square,parallel), kernelRadius, maxSlope, false, square,parallel);
+            case MEDIAN, MEAN, GAUSSIAN -> neighborhood(grid, input, op, kernelRadius, maxSlope, square,parallel);
             case BRIGHTEN, DARKEN, CONTRAST, SATURATE, DESATURATE -> pointFilter(input, op);
         };
         int[][] result = copy(input);
@@ -305,76 +313,26 @@ public final class RgbFilter {
         };
     }
 
-    private static int[][] morphology(Grid grid, int[][] src, int radius, int slope, boolean max, boolean square) {
-        int[][] result = copy(src);
-        for (int y = 0; y < grid.height(); y++) for (int x = 0; x < grid.width(); x++) {
-            if (grid.rgb()[y][x] < 0) continue;
-            int selected = src[y][x];
-            double lum = luma(selected);
-            for (int dy = -radius; dy <= radius; dy++) for (int dx = -radius; dx <= radius; dx++) {
-                if (!square && dx * dx + dy * dy > radius * radius) continue;
-                int py = y + dy, px = x + dx;
-                if (!neighborAllowed(grid, x, y, px, py, slope)) continue;
-                double candidateLum = luma(src[py][px]);
-                if (max ? candidateLum > lum : candidateLum < lum) {
-                    lum = candidateLum;
-                    selected = src[py][px];
-                }
-            }
-            result[y][x] = selected;
-        }
+    private static int[][] morphology(Grid grid,int[][] src,int radius,int slope,boolean max,boolean square,boolean parallel) {
+        int[][] result=copy(src);
+        FilterComputePool.rows(grid.height(),(long)grid.width()*(2*radius+1)*(2*radius+1),parallel,(from,to)->{
+            for(int y=from;y<to;y++)for(int x=0;x<grid.width();x++)
+                if(grid.rgb()[y][x]>=0)result[y][x]=morphologyPixel(grid,src,x,y,radius,slope,max,square);
+        });
         return result;
     }
 
-    private static int[][] neighborhood(Grid grid, int[][] src, Operation op, int radius, int slope, boolean square) {
-        int[][] result = copy(src);
-        boolean median = op == Operation.MEDIAN;
-        RgbNeighborhoodKernel kernel = RgbNeighborhoodKernel.of(radius, square, op == Operation.GAUSSIAN);
-        // One set of buffers per operation, rather than three arrays and a boxed
-        // ArrayList for every painted voxel. This method runs on the server thread.
-        int[] red = median ? new int[kernel.size()] : null;
-        int[] green = median ? new int[kernel.size()] : null;
-        int[] blue = median ? new int[kernel.size()] : null;
-        int height = grid.height(), width = grid.width();
-        int[][] sourceColors = grid.rgb(), elevations = grid.heights();
-        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
-            if (sourceColors[y][x] < 0) continue;
-            int baseHeight = elevations[y][x];
-            int count = 0;
-            int firstRgb = -1;
-            boolean uniform = true;
-            double r = 0, g = 0, b = 0, sum = 0;
-            for (int i = 0; i < kernel.size(); i++) {
-                int py = y + kernel.y(i), px = x + kernel.x(i);
-                if (py < 0 || px < 0 || py >= height || px >= width
-                        || sourceColors[py][px] < 0
-                        || Math.abs(elevations[py][px] - baseHeight) > slope) continue;
-                int rgb = src[py][px];
-                if (median) {
-                    if (count == 0) firstRgb = rgb;
-                    else if (firstRgb != rgb) uniform = false;
-                    red[count] = (rgb >> 16) & 255;
-                    green[count] = (rgb >> 8) & 255;
-                    blue[count] = rgb & 255;
-                } else {
-                    double weight = kernel.weight(i);
-                    r += ((rgb >> 16) & 255) * weight;
-                    g += ((rgb >> 8) & 255) * weight;
-                    b += (rgb & 255) * weight;
-                    sum += weight;
-                }
-                count++;
-            }
-            if (count == 0) continue;
-            if (median) {
-                result[y][x] = uniform ? firstRgb
-                        : pack(medianChannel(red,count), medianChannel(green,count),
-                                medianChannel(blue,count));
-            } else {
-                result[y][x] = pack((int) Math.round(r / sum),
-                        (int) Math.round(g / sum), (int) Math.round(b / sum));
-            }
-        }
+    private static int[][] neighborhood(Grid grid,int[][] src,Operation op,int radius,int slope,boolean square,boolean parallel) {
+        int[][] result=copy(src);
+        RgbNeighborhoodKernel kernel=RgbNeighborhoodKernel.of(radius,square,op==Operation.GAUSSIAN);
+        FilterComputePool.rows(grid.height(),(long)grid.width()*kernel.size()*(op==Operation.MEDIAN?2:1),parallel,(from,to)->{
+            // Median scratch belongs to this stripe, never to the shared input.
+            int[] red=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            int[] green=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            int[] blue=op==Operation.MEDIAN?new int[kernel.size()]:null;
+            for(int y=from;y<to;y++)for(int x=0;x<grid.width();x++)
+                if(grid.rgb()[y][x]>=0)result[y][x]=neighborhoodPixel(grid,src,x,y,slope,op,kernel,red,green,blue);
+        });
         return result;
     }
 
@@ -384,22 +342,10 @@ public final class RgbFilter {
                 && Math.abs(grid.heights()[py][px] - grid.heights()[y][x]) <= slope;
     }
 
-    private static int[][] pointFilter(int[][] src, Operation op) {
-        int[][] out = copy(src);
-        for (int y = 0; y < src.length; y++) for (int x = 0; x < src[y].length; x++) {
-            int rgb = src[y][x];
-            if (rgb < 0) continue;
-            int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
-            double lum = luma(rgb);
-            out[y][x] = switch (op) {
-                case BRIGHTEN -> pack(r + 30, g + 30, b + 30);
-                case DARKEN -> pack(r - 30, g - 30, b - 30);
-                case CONTRAST -> pack((int)((r - 128) * 1.3 + 128), (int)((g - 128) * 1.3 + 128), (int)((b - 128) * 1.3 + 128));
-                case DESATURATE -> pack((int)(lum + .5 * (r - lum)), (int)(lum + .5 * (g - lum)), (int)(lum + .5 * (b - lum)));
-                case SATURATE -> pack((int)(lum + 1.5 * (r - lum)), (int)(lum + 1.5 * (g - lum)), (int)(lum + 1.5 * (b - lum)));
-                default -> rgb;
-            };
-        }
+    private static int[][] pointFilter(int[][] src,Operation op) {
+        int[][] out=copy(src);
+        for(int y=0;y<src.length;y++)for(int x=0;x<src[y].length;x++)
+            if(src[y][x]>=0)out[y][x]=pointPixel(src[y][x],op);
         return out;
     }
 

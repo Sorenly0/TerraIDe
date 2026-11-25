@@ -53,6 +53,14 @@ public final class TonalNeighborhood {
 
     public static int[][] apply(RgbFilter.Grid grid, String[][] families, Mode mode,
                                 int radius, int slope, int strength, boolean square) {
+        return applyInternal(grid,families,mode,radius,slope,strength,square,true);
+    }
+    public static int[][] applySequential(RgbFilter.Grid grid,String[][] families,Mode mode,
+                                            int radius,int slope,int strength,boolean square) {
+        return applyInternal(grid,families,mode,radius,slope,strength,square,false);
+    }
+    private static int[][] applyInternal(RgbFilter.Grid grid,String[][] families,Mode mode,
+                                         int radius,int slope,int strength,boolean square,boolean parallel) {
         if (families.length != grid.height()) throw new IllegalArgumentException("Height mismatch");
         for (int i = 0; i < families.length; i++) {
             if (families[i].length != grid.width()) throw new IllegalArgumentException("Width mismatch");
@@ -61,7 +69,8 @@ public final class TonalNeighborhood {
         // sample. Preserve each conversion for both filtering and output blend.
         ColorScience.Lab[][] labs = new ColorScience.Lab[grid.height()][grid.width()];
         double[][] lightness = new double[grid.height()][grid.width()];
-        for (int y = 0; y < grid.height(); y++) for (int x = 0; x < grid.width(); x++) {
+        FilterComputePool.rows(grid.height(),(long)grid.width()*48,parallel,(from,to)->{
+        for (int y = from; y < to; y++) for (int x = 0; x < grid.width(); x++) {
             if (grid.rgb()[y][x] < 0) {
                 lightness[y][x] = Double.NaN;
             } else {
@@ -70,24 +79,27 @@ public final class TonalNeighborhood {
                 lightness[y][x] = lab.l();
             }
         }
+        });
         Kernel offsets = kernel(radius, square);
         double[][] filtered = switch (mode) {
             case OPEN -> operation(grid, families,
-                    operation(grid, families, lightness, Mode.ERODE, slope, offsets),
-                    Mode.DILATE, slope, offsets);
+                    operation(grid, families, lightness, Mode.ERODE, slope, offsets,parallel),
+                    Mode.DILATE, slope, offsets,parallel);
             case CLOSE -> operation(grid, families,
-                    operation(grid, families, lightness, Mode.DILATE, slope, offsets),
-                    Mode.ERODE, slope, offsets);
-            default -> operation(grid, families, lightness, mode, slope, offsets);
+                    operation(grid, families, lightness, Mode.DILATE, slope, offsets,parallel),
+                    Mode.ERODE, slope, offsets,parallel);
+            default -> operation(grid, families, lightness, mode, slope, offsets,parallel);
         };
         int[][] output = new int[grid.height()][grid.width()];
         double alpha = Math.max(0, Math.min(100, strength)) / 100.0;
-        for (int y = 0; y < grid.height(); y++) for (int x = 0; x < grid.width(); x++) {
+        FilterComputePool.rows(grid.height(),(long)grid.width()*48,parallel,(from,to)->{
+        for (int y = from; y < to; y++) for (int x = 0; x < grid.width(); x++) {
             ColorScience.Lab color = labs[y][x];
             if (color == null) { output[y][x] = -1; continue; }
             double value = color.l() + (filtered[y][x] - color.l()) * alpha;
             output[y][x] = ColorScience.fromLab(new ColorScience.Lab(value, color.a(), color.b()));
         }
+        });
         return output;
     }
 
@@ -351,55 +363,16 @@ public final class TonalNeighborhood {
         };
     }
 
-    private static double[][] operation(RgbFilter.Grid grid, String[][] family, double[][] source,
-                                        Mode mode, int slope, Kernel offsets) {
-        int height = grid.height(), width = grid.width();
-        double[][] result = new double[height][width];
-        // A single reusable primitive median scratch buffer replaces one boxed
-        // ArrayList<Double> per pixel and avoids sorting in erode/dilate/gaussian.
-        double[] samples = mode == Mode.MEDIAN && offsets != null
-                ? new double[offsets.dx.length] : null;
-        for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
-            double original = source[y][x];
-            if (Double.isNaN(original)) { result[y][x] = Double.NaN; continue; }
-            String baseFamily = family[y][x];
-            if (baseFamily == null || offsets == null) {
-                result[y][x] = original;
-                continue;
-            }
-            int count = 0;
-            double weighted = 0, weightSum = 0;
-            double min = Double.POSITIVE_INFINITY, max = Double.NEGATIVE_INFINITY;
-            int originalHeight = grid.heights()[y][x];
-            for (int i = 0; i < offsets.dx.length; i++) {
-                int px = x + offsets.dx[i], py = y + offsets.dy[i];
-                if (px < 0 || py < 0 || px >= width || py >= height) continue;
-                double value = source[py][px];
-                if (Double.isNaN(value) || !baseFamily.equals(family[py][px])
-                        || Math.abs(grid.heights()[py][px] - originalHeight) > slope) continue;
-                switch (mode) {
-                    case MEDIAN -> samples[count] = value;
-                    case ERODE, OPEN -> min = Math.min(min, value);
-                    case DILATE, CLOSE -> max = Math.max(max, value);
-                    default -> {
-                        double w = offsets.weights[i];
-                        weighted += w * value;
-                        weightSum += w;
-                    }
-                }
-                count++;
-            }
-            if (count == 0) { result[y][x] = original; continue; }
-            result[y][x] = switch (mode) {
-                case MEDIAN -> {
-                    Arrays.sort(samples, 0, count);
-                    yield samples[count / 2];
-                }
-                case ERODE, OPEN -> min;
-                case DILATE, CLOSE -> max;
-                default -> weighted / weightSum;
-            };
-        }
+    private static double[][] operation(RgbFilter.Grid grid,String[][] family,double[][] source,
+                                        Mode mode,int slope,Kernel offsets,boolean parallel) {
+        int height=grid.height(),width=grid.width();
+        double[][] result=new double[height][width];
+        FilterComputePool.rows(height,(long)width*(offsets==null?1:offsets.dx.length)*(mode==Mode.MEDIAN?2:1),
+                parallel,(from,to)->{
+            double[] samples=mode==Mode.MEDIAN&&offsets!=null?new double[offsets.dx.length]:null;
+            for(int y=from;y<to;y++)for(int x=0;x<width;x++)
+                result[y][x]=operationPixel(grid,family,source,x,y,mode,slope,offsets,samples);
+        });
         return result;
     }
 }

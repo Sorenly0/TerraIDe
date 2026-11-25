@@ -12,18 +12,18 @@ try {
     $java = Get-Command 'java.exe' -ErrorAction SilentlyContinue
     $javac = Get-Command 'javac.exe' -ErrorAction SilentlyContinue
     if ((-not $java) -or (-not $javac)) {
-        throw 'JDK 21 не найден. Установите JDK 21 и проверьте JAVA_HOME / PATH.'
+        throw 'JDK 25 не найден. Установите JDK 25 и проверьте JAVA_HOME / PATH.'
     }
     $versionText = (& java -version 2>&1 | Out-String)
-    if ($versionText -notmatch 'version\s+"21(?:[.\+"]|\s)') {
-        throw "Нужна Java 21, обнаружено: $versionText"
+    if ($versionText -notmatch 'version\s+"25(?:[.\+"]|\s)') {
+        throw "Нужна Java 25, обнаружено: $versionText"
     }
-    Write-Host 'Java 21 обнаружена.' -ForegroundColor Green
+    Write-Host 'Java 25 обнаружена.' -ForegroundColor Green
 
     $gradle = $null
     $wrapper = Join-Path $project 'gradlew.bat'
-    $localDistribution = Join-Path $project '.build-tools\gradle-8.14.6\bin\gradle.bat'
-    $appDataDistribution = Join-Path $env:LOCALAPPDATA 'Gradle\gradle-8.14.6\bin\gradle.bat'
+    $localDistribution = Join-Path $project '.build-tools\gradle-9.2.1\bin\gradle.bat'
+    $appDataDistribution = Join-Path $env:LOCALAPPDATA 'Gradle\gradle-9.2.1\bin\gradle.bat'
     if (Test-Path -LiteralPath $wrapper) {
         $gradle = $wrapper
     } elseif (Test-Path -LiteralPath $localDistribution) {
@@ -36,15 +36,15 @@ try {
     }
 
     if (-not $gradle) {
-        Write-Host 'Gradle не найден. Скачиваю официальный Gradle 8.14.6...' -ForegroundColor Yellow
+        Write-Host 'Gradle не найден. Скачиваю официальный Gradle 9.2.1...' -ForegroundColor Yellow
         $tools = Join-Path $project '.build-tools'
         New-Item -ItemType Directory -Force -Path $tools | Out-Null
-        $download = Join-Path $tools 'gradle-8.14.6-bin.zip'
-        Invoke-WebRequest -Uri 'https://services.gradle.org/distributions/gradle-8.14.6-bin.zip' `
+        $download = Join-Path $tools 'gradle-9.2.1-bin.zip'
+        Invoke-WebRequest -Uri 'https://services.gradle.org/distributions/gradle-9.2.1-bin.zip' `
             -OutFile $download -UseBasicParsing
         Expand-Archive -LiteralPath $download -DestinationPath $tools -Force
         if (-not (Test-Path -LiteralPath $localDistribution)) {
-            throw 'Не удалось распаковать Gradle 8.14.6.'
+            throw 'Не удалось распаковать Gradle 9.2.1.'
         }
         $gradle = $localDistribution
     }

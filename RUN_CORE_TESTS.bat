@@ -9,7 +9,7 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\GradientL
 if errorlevel 1 exit /b 1
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\ColorScience.java" "%SRC%\core\GradientHelp.java" "%SRC%\client\GradientCandidateCache.java" "tests\GradientCandidateCacheTest.java" "tests\GradientHelpTopKTest.java" "tests\GradientHelpPinnedTest.java"
 if errorlevel 1 exit /b 1
-javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\RgbNeighborhoodKernel.java" "%SRC%\core\RgbFilter.java" "%SRC%\core\ColorCandidateDistance.java" "%SRC%\core\LoadedChunkNeighbor.java" "tests\RgbFilterOptimizationTest.java" "tests\ColorCandidateDistanceTest.java" "tests\LoadedChunkNeighborTest.java"
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\RgbNeighborhoodKernel.java" "%SRC%\core\FilterComputePool.java" "%SRC%\core\RgbFilter.java" "%SRC%\core\ColorCandidateDistance.java" "%SRC%\core\LoadedChunkNeighbor.java" "tests\RgbFilterOptimizationTest.java" "tests\ColorCandidateDistanceTest.java" "tests\LoadedChunkNeighborTest.java"
 if errorlevel 1 exit /b 1
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\ColorMatchMemo.java" "tests\ColorMatchMemoTest.java"
 if errorlevel 1 exit /b 1
@@ -347,5 +347,10 @@ rem Coordinate-based chunk windows
 javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\CoordinateChunkWindow.java" "tests\CoordinateChunkWindowTest.java"
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" CoordinateChunkWindowTest
+if errorlevel 1 exit /b 1
+rem Java 25 parallel filter parity
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "tests\ParallelFilterParityTest.java"
+if errorlevel 1 exit /b 1
+java -ea -cp ".build-tests" ParallelFilterParityTest
 if errorlevel 1 exit /b 1
 exit /b 0

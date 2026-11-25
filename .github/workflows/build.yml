@@ -7,126 +7,48 @@ on:
 permissions:
   contents: read
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      ready: ${{ steps.prepare.outputs.ready }}
-      revision: ${{ steps.prepare.outputs.revision }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Prepare initial source tree
-        id: prepare
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ -f build.gradle && -d src/main ]]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            echo "::error::Source tree is missing; import the source on main first."
-            exit 1
-          fi
-          shopt -s nullglob
-          archives=(TerraIDE_v0.7.65_GitHub_Actions_SOURCE*.zip)
-          if [[ ${#archives[@]} -ne 1 ]]; then
-            echo "::error::Expected exactly one TerraIDE 0.7.65 source ZIP at the repository root."
-            exit 1
-          fi
-          archive="${archives[0]}"
-          echo "Importing $archive"
-          python - "$archive" <<'PYTHON'
-          import pathlib, sys, zipfile, stat
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              for info in z.infolist():
-                  p = pathlib.PurePosixPath(info.filename)
-                  if p.is_absolute() or '..' in p.parts or '\\' in info.filename or stat.S_ISLNK(info.external_attr >> 16):
-                      raise ValueError(f'Unsafe ZIP entry: {info.filename}')
-                  if not p.parts or info.is_dir() or p.parts[0] not in {'src', 'tests', 'build.gradle', 'gradle.properties', 'settings.gradle', 'BUILD_WINDOWS.bat', 'BUILD_WINDOWS.ps1', 'RUN_CORE_TESTS.bat', 'GITHUB_BUILD_RU.txt', 'gradle', 'gradlew', 'gradlew.bat'}:
-                      continue
-                  if pathlib.Path(info.filename).exists():
-                      raise ValueError(f'Refusing to overwrite {info.filename}')
-                  z.extract(info)
-          PYTHON
-          test -f build.gradle && test -d src/main
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- src build.gradle gradle.properties settings.gradle
-          for entry in tests BUILD_WINDOWS.bat BUILD_WINDOWS.ps1 RUN_CORE_TESTS.bat GITHUB_BUILD_RU.txt gradle gradlew gradlew.bat; do
-            if [[ -e "$entry" ]]; then git add -- "$entry"; fi
-          done
-          git commit -m "Import TerraIDE 0.7.65 source"
-          git push origin HEAD:main
-          echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
-    needs: prepare
-    if: needs.prepare.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.prepare.outputs.revision }}
-          persist-credentials: false
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14.6'
-      - name: Compile and remap Fabric mod
-        run: gradle clean build --no-daemon --stacktrace
-      - name: Verify coordinate window (Java 21)
-        run: |
-          mkdir -p build/window-test
-          javac -encoding UTF-8 -d build/window-test src/main/java/ru/gravityforest/terrainmorph/core/CoordinateChunkWindow.java tests/CoordinateChunkWindowTest.java
-          java -ea -cp build/window-test CoordinateChunkWindowTest
-      - name: Verify game JAR
-        shell: bash
-        run: |
-          set -euo pipefail
-          version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
-          base=$(sed -n 's/^archives_base_name=//p' gradle.properties | tr -d '\r')
-          archive="build/libs/${base:-terraide}-${version}.jar"
-          test -s "$archive"
-          unzip -t "$archive"
-          mkdir -p dist
-          cp "$archive" dist/
-          python - "$archive" "$version" <<'PYTHON'
-          import json, sys, zipfile
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              metadata = json.loads(z.read('fabric.mod.json'))
-              assert metadata['version'] == sys.argv[2], metadata
-              assert any(n.endswith('.class') for n in z.namelist())
-          PYTHON
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TerraIDE-Fabric-1.21.10-${{ github.run_id }}
-          path: dist/*.jar
-          if-no-files-found: error
-  java25-core:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: prepare
-    if: needs.prepare.outputs.ready == 'true'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.prepare.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
-      - name: Verify coordinate scheduler on Java 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Compile and remap Fabric mod
+        run: gradle clean build --no-daemon --stacktrace
+      - name: Core regression suite on Java 25
+        run: python tests/run_core_tests.py
+      - name: Verify game JAR (Java 25 bytecode)
+        shell: bash
         run: |
-          mkdir -p build/window-test
-          javac --release 21 -encoding UTF-8 -d build/window-test src/main/java/ru/gravityforest/terrainmorph/core/CoordinateChunkWindow.java tests/CoordinateChunkWindowTest.java
-          java -ea -cp build/window-test CoordinateChunkWindowTest
+          set -euo pipefail
+          version=$(sed -n 's/^mod_version=//p' gradle.properties | tr -d '\r')
+          archive="build/libs/terraide-${version}.jar"
+          test -s "$archive"
+          unzip -tq "$archive"
+          python - "$archive" "$version" <<'PYTHON'
+          import json,sys,zipfile,struct
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              metadata=json.loads(z.read('fabric.mod.json'))
+              assert metadata['version']==sys.argv[2],metadata
+              assert metadata['depends']['java']=='>=25',metadata
+              classes=[n for n in z.namelist() if n.startswith('ru/gravityforest/') and n.endswith('.class')]
+              assert classes
+              for name in classes:
+                  assert struct.unpack('>H',z.read(name)[6:8])[0]==69,name
+              print(f'Verified {len(classes)} Java 25 classes (major 69)')
+          PYTHON
+          mkdir -p dist
+          cp "$archive" dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TerraIDE-Fabric-1.21.10-Java25-${{ github.run_id }}
+          path: dist/*.jar
+          if-no-files-found: error
