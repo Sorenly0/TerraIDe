@@ -1,0 +1,112 @@
+name: Build four Blender labs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'model/generate_four.py'
+      - '.github/workflows/build-four-labs.yml'
+permissions:
+  contents: write
+concurrency:
+  group: four-blender-labs
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 4.3.2
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Build four standalone projects
+        run: |
+          for kind in lowpoly grass chain landscape; do
+            blender -b --python-exit-code 1 --python model/generate_four.py -- "$kind"
+          done
+      - name: Reopen and evaluate each project
+        run: |
+          cat > /tmp/validate_labs.py <<'PY'
+          import bpy,json,os
+          from pathlib import Path
+          name=Path(bpy.data.filepath).stem
+          s=bpy.context.scene
+          dg=bpy.context.evaluated_depsgraph_get()
+          report={'file':name+'.blend','version':bpy.app.version_string,'scene':s.name,'mesh_objects':len([o for o in s.objects if o.type=='MESH']),'notes':s.get('Assignment',''),'node_groups':{},'modifiers':{}}
+          for o in s.objects:
+              if o.modifiers:
+                  report['modifiers'][o.name]=[m.type for m in o.modifiers]
+              for m in o.modifiers:
+                  if m.type=='NODES':
+                      g=m.node_group
+                      report['node_groups'][g.name]=[n.bl_idname for n in g.nodes]
+                      ev=o.evaluated_get(dg)
+                      me=ev.to_mesh()
+                      report['evaluated_vertices']=len(me.vertices) if me else 0
+                      if me:
+                          report['evaluated_attributes']=[a.name for a in me.attributes]
+                          report['evaluated_z_range']=[min((v.co.z for v in me.vertices),default=0),max((v.co.z for v in me.vertices),default=0)]
+                          ev.to_mesh_clear()
+          assert s.camera and s.world and s.world.use_nodes
+          if name.startswith('01'):
+              o=next(o for o in s.objects if o.name.startswith('Terrain |'))
+              assert all(not p.use_smooth for p in o.data.polygons)
+              assert any(m.type=='DECIMATE' for m in o.modifiers)
+          elif name.startswith('02'):
+              o=next(o for o in s.objects if o.name.startswith('Grass_BasePlane'))
+              assert 'GrassMask' in o.vertex_groups
+              assert 'GeometryNodeDistributePointsOnFaces' in next(iter(report['node_groups'].values()))
+              assert len([x for x in s.objects if x.name.startswith('Variant ')])==3
+              # Count evaluated instances separately: the base mesh remains un-realized.
+              report['evaluated_instances']=sum(1 for x in dg.object_instances if x.is_instance)
+              assert report['evaluated_instances']>100,report
+          elif name.startswith('03'):
+              o=next(o for o in s.objects if o.name.startswith('Chain |'))
+              assert o.type=='CURVE' and o.data.splines[0].type=='BEZIER'
+              assert len(o.modifiers)==1 and o.modifiers[0].type=='NODES'
+              assert not any(x.type=='MESH' for x in s.objects)
+              assert report['evaluated_vertices']>1000,report
+          elif name.startswith('04'):
+              assert report['evaluated_vertices']>1000,report
+              assert 'terrain_height' in report['evaluated_attributes'],report
+              assert report['evaluated_z_range'][1]-report['evaluated_z_range'][0]>.5,report
+              assert any(n.bl_idname=='ShaderNodeAttribute' and n.attribute_name=='terrain_height' for m in bpy.data.materials if m.use_nodes for n in m.node_tree.nodes)
+          print(json.dumps(report,indent=2))
+          Path('model/'+name+'.validation.json').write_text(json.dumps(report,indent=2))
+          PY
+          for name in 01_LowPolyScene 02_Grass 03_Chain 04_Landscape; do
+            blender -b "model/$name.blend" --python-exit-code 1 --python /tmp/validate_labs.py
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Four-verified-Blender-labs
+          path: |
+            model/0[1-4]_*.blend
+            model/0[1-4]_*.validation.json
+      - name: Commit actual verified blend files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/0[1-4]_*.blend model/0[1-4]_*.validation.json
+          git diff --cached --quiet || git commit -m "Publish four verified Blender laboratory projects"
+          git push
+      - name: Render each project
+        run: |
+          mkdir -p model/renders_four
+          for name in 01_LowPolyScene 02_Grass 03_Chain 04_Landscape; do
+            blender -b "model/$name.blend" --python-exit-code 1 --python-expr "import bpy,os; s=bpy.context.scene; s.render.filepath=os.path.abspath('model/renders_four/$name.png'); bpy.ops.render.render(write_still=True)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Four-Blender-renders
+          path: model/renders_four/*.png
+      - name: Commit renders
+        run: |
+          git add model/renders_four
+          git diff --cached --quiet || git commit -m "Publish actual renders of four Blender projects"
+          git push
