@@ -1,0 +1,38 @@
+name: Restore Low Poly trees
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/restore_lowpoly_trees.py'
+      - '.github/workflows/restore-lowpoly-trees.yml'
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Restore trees
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/restore_lowpoly_trees.py
+      - name: Verify saved project
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy; t=bpy.data.objects['Low Poly']; assert len(t.children)==9; assert all(o.type=='MESH' and not o.children for o in t.children); assert all(i.name!='Высота' for i in t.modifiers[1].node_group.interface.items_tree); assert t.parent.name=='Стол'; print('OK')"
+      - name: Publish Models.blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Restore nine single-object Low Poly trees"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Models-with-trees
+          path: model/Models.blend
