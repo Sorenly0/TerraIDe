@@ -1,0 +1,70 @@
+name: Restore standard node titles
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-node-titles.yml'
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Restore default labels
+        run: |
+          cat > /tmp/restore_labels.py <<'PY'
+          import bpy,json
+          def trees():
+           seen=set()
+           for tree in list(bpy.data.node_groups)+[x.node_tree for seq in (bpy.data.materials,bpy.data.worlds,bpy.data.lights,bpy.data.scenes,bpy.data.textures) for x in seq if getattr(x,'node_tree',None)]:
+            if tree.as_pointer() not in seen:
+             seen.add(tree.as_pointer());yield tree
+          def signature():
+           return [(t.name,[(n.name,n.bl_idname,tuple(n.location)) for n in t.nodes],[(l.from_node.name,l.from_socket.identifier,l.to_node.name,l.to_socket.identifier) for l in t.links]) for t in trees()]
+          def geom(o):
+           e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=e.to_mesh()
+           try:return (tuple(tuple(v.co) for v in m.vertices),tuple((tuple(p.vertices),p.material_index,p.use_smooth) for p in m.polygons))
+           finally:e.to_mesh_clear()
+          s=bpy.context.scene
+          names=['Low Poly','Цепь','Участок травы','Ландшафт']
+          before=signature();geo={n:geom(s.objects[n]) for n in names}
+          def grass():
+           return sum(1 for i in bpy.context.evaluated_depsgraph_get().object_instances if i.is_instance and i.parent and i.parent.original==s.objects['Участок травы'])
+          count=grass()
+          changes=[]
+          for t in trees():
+           for n in t.nodes:
+            if n.label:
+             changes.append((t.name,n.bl_idname,n.label));n.label=''
+          bpy.context.view_layer.update()
+          assert signature()==before
+          assert all(geom(s.objects[n])==geo[n] for n in names)
+          assert grass()==count
+          assert all(not n.label for t in trees() for n in t.nodes)
+          assert len(s.objects['Low Poly'].children)==9
+          assert all(s.objects[a].parent==s.objects[b] for a,b in [('Low Poly','Стол'),('Цепь','Стол'),('Трава','Комод'),('Ландшафт','Комод')])
+          print('LABELS',json.dumps({'cleared':len(changes),'trees':len(list(trees())),'grass_instances':count,'geometry_and_links_unchanged':True,'changes':changes},ensure_ascii=False),flush=True)
+          bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath,compress=True)
+          PY
+          blender -b model/Models.blend --python-exit-code 1 --python /tmp/restore_labels.py
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy; trees=list(bpy.data.node_groups)+[x.node_tree for seq in (bpy.data.materials,bpy.data.worlds,bpy.data.lights,bpy.data.scenes,bpy.data.textures) for x in seq if getattr(x,'node_tree',None)]; assert all(not n.label for t in trees for n in t.nodes); print('VERIFIED')"
+      - name: Publish verified model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Restore original Blender node titles"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Models-standard-nodes
+          path: model/Models.blend
