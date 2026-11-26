@@ -1,5 +1,9 @@
 {
-  "verified": false,
-  "error": "Converting py args to operator properties: SCULPT_OT_brush_stroke.stroke error converting a member of a collection from a dicts into an RNA collection, failed with: TypeError: Converting a Python list to an RNA collection: keyword \"pen_flip\" missing\n",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/TerraIDe/TerraIDe/model/apply_brushes.py\", line 66, in run\n    for path in paths:stroke(path)\n                      ^^^^^^^^^^^^\n  File \"/home/runner/work/TerraIDe/TerraIDe/model/apply_brushes.py\", line 62, in stroke\n    result=op(**kw)\n           ^^^^^^^^\n  File \"/tmp/blender-4.3.2-linux-x64/4.3/scripts/modules/bpy/ops.py\", line 109, in __call__\n    ret = _op_call(self.idname_py(), kw)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: Converting py args to operator properties: SCULPT_OT_brush_stroke.stroke error converting a member of a collection from a dicts into an RNA collection, failed with: TypeError: Converting a Python list to an RNA collection: keyword \"pen_flip\" missing\n\n"
+  "file": "01_LowPolyScene.blend",
+  "mode": "SCULPT",
+  "brush": "Draw",
+  "strokes": 2,
+  "changed_vertices": 191,
+  "max_change": 0.573551599540301,
+  "verified": true
 }
