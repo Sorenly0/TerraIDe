@@ -1,0 +1,38 @@
+name: Remove Low Poly height control
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/remove_lowpoly_height.py'
+      - '.github/workflows/remove-lowpoly-height.yml'
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Remove height control
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/remove_lowpoly_height.py
+      - name: Verify saved project
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy; t=bpy.data.objects['Low Poly']; assert len(t.modifiers[1].node_group.nodes)==3; assert all(i.name!='Высота' for i in t.modifiers[1].node_group.interface.items_tree); assert t.parent.name=='Стол'; print('OK')"
+      - name: Publish Models.blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Remove Low Poly height control"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Models-fixed-lowpoly
+          path: model/Models.blend
