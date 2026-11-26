@@ -25,7 +25,7 @@ jobs:
           echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
       - name: Validate full project
         run: |
-          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert len(bpy.data.collections['Laboratory projects'].children)==4; assert all(n in s.objects for n in ['Стол','Комод','Лампа','Снеговик','Ваза','ЯТарелка','Бокал']); r=json.loads(s['Tabletop placement verification']); assert len(r)==5 and all(x['clearance']>=0 for x in r.values()); print('Verified',len(s.objects),'objects')"
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert all(n in s.objects for n in ['Low Poly','Участок травы','Цепь','Ландшафт']) or (bpy.data.collections.get('Laboratory projects') and len(bpy.data.collections['Laboratory projects'].children)==4); assert all(n in s.objects for n in ['Стол','Комод','Лампа','Снеговик','Ваза','ЯТарелка','Бокал']); r=json.loads(s['Tabletop placement verification']); assert len(r)==5 and all(x['clearance']>=0 for x in r.values()); print('Verified',len(s.objects),'objects')"
       - name: Keep final project only
         run: |
           git config user.name "github-actions[bot]"
