@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'model/Models.blend'
+      - '.github/scripts/final_models_hierarchy.py'
+      - '.github/workflows/append-original-blend.yml'
 permissions:
   contents: write
 concurrency:
@@ -23,9 +25,11 @@ jobs:
           curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
           tar -xf /tmp/blender.tar.xz -C /tmp
           echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Update actual Models.blend
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/final_models_hierarchy.py
       - name: Validate full project
         run: |
-          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert all(n in s.objects for n in ['Low Poly','Участок травы','Цепь','Ландшафт']) or (bpy.data.collections.get('Laboratory projects') and len(bpy.data.collections['Laboratory projects'].children)==4); assert all(n in s.objects for n in ['Стол','Комод','Лампа','Снеговик','Ваза','ЯТарелка','Бокал']); r=json.loads(s['Tabletop placement verification']); assert len(r)==5 and all(x['clearance']>=0 for x in r.values()); print('Verified',len(s.objects),'objects')"
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert all(n in s.objects for n in ['Low Poly','Участок травы','Цепь','Ландшафт']) or (bpy.data.collections.get('Laboratory projects') and len(bpy.data.collections['Laboratory projects'].children)==4); assert all(n in s.objects for n in ['Стол','Комод','Лампа','Снеговик','Ваза','ЯТарелка','Бокал']); r=json.loads(s['Tabletop placement verification']); assert len(r)==5 and all(x['clearance']>=0 for x in r.values()); assert s.get('Final hierarchy verification'); print('Verified',len(s.objects),'objects',s['Final hierarchy verification'])"
       - name: Keep final project only
         run: |
           git config user.name "github-actions[bot]"
@@ -36,5 +40,6 @@ jobs:
           extra=[p for p in paths if p and p!='model/Models.blend']
           if extra: subprocess.run(['git','rm','--',*extra],check=True)
           PY
-          git diff --cached --quiet || git commit -m "Retain only validated Models.blend"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Update Models.blend with final object hierarchy and grass samples"
           git push
