@@ -1,0 +1,57 @@
+{
+  "blender": "4.3.2",
+  "objects": 73,
+  "modifiers": {
+    "Rotunda columns": [
+      "ARRAY"
+    ],
+    "Petal": [
+      "SIMPLE_DEFORM"
+    ],
+    "Petal.001": [
+      "SIMPLE_DEFORM"
+    ],
+    "Petal.002": [
+      "SIMPLE_DEFORM"
+    ],
+    "Petal.003": [
+      "SIMPLE_DEFORM"
+    ],
+    "Petal.004": [
+      "SIMPLE_DEFORM"
+    ],
+    "Petal.005": [
+      "SIMPLE_DEFORM"
+    ],
+    "Low Poly terrain": [
+      "DECIMATE"
+    ],
+    "Leaf": [
+      "SIMPLE_DEFORM"
+    ],
+    "Leaf.001": [
+      "SIMPLE_DEFORM"
+    ],
+    "Candle sculptable wax": [
+      "SMOOTH"
+    ]
+  },
+  "materials": [
+    "Animated energy",
+    "Flame",
+    "Lake",
+    "Leaves",
+    "Lemon peel",
+    "Mountain snow",
+    "Petals",
+    "Stone",
+    "Studio floor",
+    "Tree bark",
+    "Wax",
+    "Wood"
+  ],
+  "camera": "Camera",
+  "frame_end": 120,
+  "run_id": "45854656744",
+  "source_commit": "ff403aa3f21623ff1d277c13f0ecd954ad78bd44"
+}
