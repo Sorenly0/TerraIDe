@@ -13,3 +13,7 @@ For FPS comparison use identical map, position, view, resolution and weather whe
 For Aquatica main-menu freezes use Start-ARK-Diagnostics.cmd separately. It records CPU, memory, I/O, responsiveness and manual F8 markers; it does not directly measure rendered FPS. Baseline first, then change one condition. No verified engine-level fix yet.
 
 References: https://ark.wiki.gg/wiki/Options and https://ark.wiki.gg/wiki/Cheat . Windows execution and performance testing not yet verified.
+
+
+## Experimental engine patch (0.7.0)
+Use Start-ARK-EnginePatch.cmd for quality-preserving streaming experiments instead of graphics profiles. See ENGINE-RESEARCH.md. No verified FPS or startup improvement yet.
