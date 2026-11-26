@@ -1,0 +1,58 @@
+name: Fix model hierarchy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-model-hierarchy.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Fix hierarchy and verify
+        run: |
+          cat > /tmp/fix_hierarchy.py <<'PY'
+          import bpy,json
+          s=bpy.context.scene
+          main=s.collection.children.get('Collection') or s.collection.children.get('Модели')
+          assert main is not None
+          def snap():
+           bpy.context.view_layer.update()
+           dg=bpy.context.evaluated_depsgraph_get()
+           def k(o):return tuple(round(v,7) for row in o.matrix_world for v in row)
+           objs={o.name:(o.parent.name if o.parent else None,k(o),o.hide_get(),o.hide_render) for o in s.objects}
+           inst=sorted((i.object.original.name,k(i)) for i in dg.object_instances if i.is_instance and i.parent and i.parent.original==s.objects['Участок травы'])
+           return objs,inst
+          before=snap();assert len(before[1])==4874
+          for o in list(s.collection.objects):
+           if o.name not in main.objects:main.objects.link(o)
+           s.collection.objects.unlink(o)
+          main.name='Модели'
+          bpy.context.view_layer.update()
+          assert snap()==before
+          assert not list(s.collection.objects)
+          assert all(o.name in main.objects for o in s.objects)
+          assert all(o.parent is None or o.parent.name in main.objects for o in main.objects)
+          assert all(s.objects[n].parent==s.objects[p] for n,p in [('Low Poly','Стол'),('Цепь','Стол'),('Трава','Комод'),('Ландшафт','Комод'),('ЯТарелка','Стол')])
+          assert len(s.objects['Low Poly'].children)==9
+          s['Hierarchy verification']=json.dumps({'collection':main.name,'objects':len(before[0]),'grass_instances':len(before[1]),'unchanged_transforms_parents_visibility':True},ensure_ascii=False)
+          bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath,compress=True)
+          print('HIERARCHY OK',s['Hierarchy verification'])
+          PY
+          blender -b model/Models.blend --python-exit-code 1 --python /tmp/fix_hierarchy.py
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; assert len(s.collection.objects)==0; assert len(s.collection.children)==1; c=s.collection.children[0]; assert c.name=='Модели'; assert sum(1 for i in bpy.context.evaluated_depsgraph_get().object_instances if i.is_instance and i.parent and i.parent.original==s.objects['Участок травы'])==4874; print('OK')"
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Fix Outliner hierarchy"
+          git push
