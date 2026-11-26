@@ -1,0 +1,67 @@
+name: Finish Sculpt and Weight Paint
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'model/apply_brushes.py'
+      - '.github/workflows/finish-brushes.yml'
+permissions:
+  contents: write
+concurrency:
+  group: finish-brush-labs
+  cancel-in-progress: true
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender and virtual desktop
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglu1-mesa xauth
+          curl -fL --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Run actual brush operators in Blender UI
+        run: |
+          rm -f model/01_LowPolyScene.brush.json model/02_Grass.brush.json
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 180 xvfb-run -a -s "-screen 0 1600x1000x24" blender model/01_LowPolyScene.blend --python model/apply_brushes.py -- lowpoly || true
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 180 xvfb-run -a -s "-screen 0 1600x1000x24" blender model/02_Grass.blend --python model/apply_brushes.py -- grass || true
+      - name: Check and publish each verified result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for name in 01_LowPolyScene 02_Grass; do
+            if [ -f "model/$name.brush.json" ]; then
+              cat "model/$name.brush.json"
+              git add "model/$name.brush.json"
+              if python -c "import json; assert json.load(open('model/$name.brush.json'))['verified']"; then
+                blender -b "model/$name.blend" --python-exit-code 1 --python-expr "import bpy,json; r=json.loads(bpy.context.scene['Brush verification']); assert r['verified'] and r['changed_vertices']>0; print(r)"
+                git add "model/$name.blend"
+              fi
+            fi
+          done
+          git diff --cached --quiet || git commit -m "Publish actual Blender brush operations and measured results"
+          git push
+      - name: Render final files
+        run: |
+          mkdir -p model/renders_four
+          for name in 01_LowPolyScene 02_Grass; do
+            if python -c "import json; assert json.load(open('model/$name.brush.json'))['verified']"; then
+              blender -b "model/$name.blend" --python-exit-code 1 --python-expr "import bpy,os; s=bpy.context.scene; s.render.filepath=os.path.abspath('model/renders_four/$name.png'); bpy.ops.render.render(write_still=True)"
+            fi
+          done
+          git add model/renders_four
+          git diff --cached --quiet || git commit -m "Refresh renders after verified brush strokes"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Finished-four-labs
+          path: |
+            model/0[1-4]_*.blend
+            model/*.brush.json
+            model/renders_four/*.png
