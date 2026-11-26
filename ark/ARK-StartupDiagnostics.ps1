@@ -1,43 +1,78 @@
 [CmdletBinding()]
 param(
-    [ValidateRange(30,1800)][int]$Seconds = 600,
-    [ValidateRange(30,1800)][int]$WaitSeconds = 300
+    [ValidateRange(30,1800)][int]$Seconds = 180,
+    [ValidateRange(30,1800)][int]$WaitSeconds = 300,
+    [string]$ArkRoot
 )
 $ErrorActionPreference = 'Stop'
-Set-StrictMode -Version Latest
-$root = $PSScriptRoot
-if (-not (Test-Path (Join-Path $root 'ShooterGame\Binaries\Win64\ShooterGame.exe'))) {
-    $root = Split-Path -Parent $root
+$version = '0.3.2'
+$stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + "-$PID"
+$fallback = Join-Path $env:LOCALAPPDATA 'ARK-Performance-Logs'
+New-Item -ItemType Directory -Path $fallback -Force | Out-Null
+$journal = Join-Path $fallback "startup-$stamp-status.txt"
+function Log([string]$Message) {
+    $line = "$(Get-Date -Format 'HH:mm:ss') $Message"
+    Add-Content -LiteralPath $journal -Value $line -Encoding UTF8
+    Write-Host $line
 }
-if (-not (Test-Path (Join-Path $root 'ShooterGame\Binaries\Win64\ShooterGame.exe'))) {
-    $root = (Read-Host 'ARK game root (contains ShooterGame)').Trim().Trim('"')
-}
-$exe = Join-Path $root 'ShooterGame\Binaries\Win64\ShooterGame.exe'
-if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'ARK executable not found.' }
-$exe = (Resolve-Path -LiteralPath $exe).Path
-$root = (Resolve-Path -LiteralPath $root).Path
-$logDir = Join-Path $root 'ARK-Performance-Logs'
-New-Item -ItemType Directory -Path $logDir -Force | Out-Null
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$csv = Join-Path $logDir "startup-$stamp.csv"
-$report = Join-Path $logDir "startup-$stamp-summary.txt"
-function Find-Ark {
-    Get-Process -Name ShooterGame -ErrorAction SilentlyContinue | Where-Object {
-        try { $_.Path -eq $exe } catch { $false }
-    } | Select-Object -First 1
-}
-$p = Find-Ark
-if (-not $p) {
-    Write-Host 'Start ARK manually in Steam now. This tool never launches the game.'
-    Write-Host "Waiting for ShooterGame.exe (up to $WaitSeconds seconds)..."
+Log "ARK Startup Diagnostics v$version"
+Log "Initial status log: $journal"
+try {
+    if (-not $ArkRoot) {
+        foreach ($candidate in @($PSScriptRoot, (Split-Path -Parent $PSScriptRoot))) {
+            if (Test-Path -LiteralPath (Join-Path $candidate 'ShooterGame\Binaries\Win64\ShooterGame.exe') -PathType Leaf) {
+                $ArkRoot = $candidate
+                break
+            }
+        }
+    }
+    if (-not $ArkRoot) { $ArkRoot = Read-Host 'ARK game root (contains ShooterGame)' }
+    $ArkRoot = $ArkRoot.Trim().Trim('"')
+    $exe = Join-Path $ArkRoot 'ShooterGame\Binaries\Win64\ShooterGame.exe'
+    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'ShooterGame.exe not found. Check the Steam game folder.' }
+    $exe = (Resolve-Path -LiteralPath $exe).Path
+    $ArkRoot = (Resolve-Path -LiteralPath $ArkRoot).Path
+    $logDir = Join-Path $ArkRoot 'ARK-Performance-Logs'
+    try {
+        New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+        $newJournal = Join-Path $logDir "startup-$stamp-status.txt"
+        Copy-Item -LiteralPath $journal -Destination $newJournal
+        $journal = $newJournal
+    } catch {
+        $logDir = $fallback
+        Log "Cannot write to game folder; using $fallback"
+    }
+    $csv = Join-Path $logDir "startup-$stamp.csv"
+    $report = Join-Path $logDir "startup-$stamp-summary.txt"
+    'Timestamp,ElapsedSec,PID,WindowState,CpuPercentOfTotal,WorkingSetMB,PrivateMemoryMB,ProcessReadMBps,ProcessWriteMBps,SampleError' | Set-Content -LiteralPath $csv -Encoding UTF8
+    Log "Results folder: $logDir"
+    Log "CSV: $csv"
+    function Find-Ark {
+        $unknown = @()
+        $all = @(Get-Process -Name ShooterGame -ErrorAction SilentlyContinue)
+        foreach ($candidate in $all) {
+            $candidatePath = $null
+            try { $candidatePath = $candidate.Path } catch {}
+            if ($candidatePath -eq $exe) { return $candidate }
+            if (-not $candidatePath) { $unknown += $candidate }
+        }
+        if ($all.Count -eq 1 -and $unknown.Count -eq 1) {
+            return $unknown[0]
+        }
+        return $null
+    }
+    Log 'Start ARK manually via Steam. This tool never launches the game.'
     $wait = [Diagnostics.Stopwatch]::StartNew()
+    $p = Find-Ark
     while (-not $p -and $wait.Elapsed.TotalSeconds -lt $WaitSeconds) {
         Start-Sleep -Milliseconds 500
         $p = Find-Ark
     }
-}
-if (-not $p) { throw 'ARK process not found. Run Steam normally or start ARK and rerun this tool.' }
-Add-Type -TypeDefinition @'
+    if (-not $p) { throw 'No matching ShooterGame process found within the wait period.' }
+    Log "Attached PID $($p.Id). Monitoring for $Seconds seconds."
+    $ioAvailable = $false
+    try {
+        Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 public static class ArkStartupIO {
@@ -51,96 +86,109 @@ public static class ArkStartupIO {
     public static extern bool GetProcessIoCounters(IntPtr handle, out Counters counters);
 }
 '@
-$clock = [Diagnostics.Stopwatch]::StartNew()
-$lastTime = 0.0
-$lastCpu = $null
-$lastRead = $null
-$lastWrite = $null
-$freezeStart = $null
-$episodes = New-Object 'System.Collections.Generic.List[double]'
-$peakRam = 0.0
-$windowSeen = $false
-$lastWindowTime = $null
-$endReason = 'Monitoring limit reached'
-Write-Host 'ARK startup diagnostics v0.3.1'
-Write-Host "Attached to existing game process (PID $($p.Id))."
-Write-Host 'For a clean comparison leave the game at the main menu during this run.'
-Write-Host 'The game will remain open. This tool does not change graphics, saves or game files.'
-Write-Host "Logging: $csv"
-try {
-    while ($clock.Elapsed.TotalSeconds -lt $Seconds) {
-        $p.Refresh()
-        if ($p.HasExited) { $endReason = 'Game exited'; break }
-        $t = $clock.Elapsed.TotalSeconds
-        $cpu = $p.TotalProcessorTime.TotalSeconds
-        $dt = $t - $lastTime
-        $cpuPct = if ($null -ne $lastCpu -and $dt -gt 0) { [math]::Round(100 * ($cpu-$lastCpu) / ($dt*[Environment]::ProcessorCount),1) } else { $null }
-        $io = New-Object 'ArkStartupIO+Counters'
-        $read = $null; $write = $null; $readRate = $null; $writeRate = $null
-        try {
-            if ([ArkStartupIO]::GetProcessIoCounters($p.Handle,[ref]$io)) {
-                $read = $io.ReadTransferCount; $write = $io.WriteTransferCount
-                if ($null -ne $lastRead -and $dt -gt 0) {
-                    $readRate = [math]::Round(($read-$lastRead)/1MB/$dt,2)
-                    $writeRate = [math]::Round(($write-$lastWrite)/1MB/$dt,2)
+        $ioAvailable = $true
+    } catch { Log "Optional I/O monitoring unavailable: $($_.Exception.Message)" }
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    $lastTime = 0.0
+    $lastCpu = $null
+    $lastRead = $null
+    $lastWrite = $null
+    $freezeStart = $null
+    $episodes = New-Object 'System.Collections.Generic.List[double]'
+    $peakRam = 0.0
+    $samples = 0
+    $errors = 0
+    $reason = 'Monitoring limit reached'
+    try {
+        while ($clock.Elapsed.TotalSeconds -lt $Seconds) {
+            $t = $clock.Elapsed.TotalSeconds
+            $dt = $t - $lastTime
+            $state = 'Unknown'
+            $cpu = $null; $cpuPct = $null; $ram = $null; $private = $null
+            $read = $null; $write = $null; $readRate = $null; $writeRate = $null
+            $sampleErrors = @()
+            try {
+                $p.Refresh()
+                if ($p.HasExited) { $reason = 'Game exited'; break }
+            } catch { $sampleErrors += $_.Exception.Message }
+            try {
+                $cpu = $p.TotalProcessorTime.TotalSeconds
+                if ($null -ne $lastCpu -and $dt -gt 0) {
+                    $cpuPct = [math]::Round(100 * ($cpu-$lastCpu) / ($dt*[Environment]::ProcessorCount),1)
                 }
+            } catch { $sampleErrors += "CPU: $($_.Exception.Message)" }
+            try {
+                $ram = [math]::Round($p.WorkingSet64/1MB,1)
+                $private = [math]::Round($p.PrivateMemorySize64/1MB,1)
+                $peakRam = [math]::Max($peakRam,$ram)
+            } catch { $sampleErrors += "RAM: $($_.Exception.Message)" }
+            if ($ioAvailable) {
+                try {
+                    $io = New-Object 'ArkStartupIO+Counters'
+                    if ([ArkStartupIO]::GetProcessIoCounters($p.Handle,[ref]$io)) {
+                        $read = $io.ReadTransferCount; $write = $io.WriteTransferCount
+                        if ($null -ne $lastRead -and $dt -gt 0) {
+                            $readRate = [math]::Round(([double]$read-[double]$lastRead)/1MB/$dt,2)
+                            $writeRate = [math]::Round(([double]$write-[double]$lastWrite)/1MB/$dt,2)
+                        }
+                    }
+                } catch { $sampleErrors += "IO: $($_.Exception.Message)" }
             }
-        } catch {}
-        $ram = [math]::Round($p.WorkingSet64/1MB,1)
-        $peakRam = [math]::Max($peakRam,$ram)
-        $state = 'NoWindow'
-        if ($p.MainWindowHandle -ne [IntPtr]::Zero) {
-            $windowSeen = $true
-            $lastWindowTime = $t
-            if ($p.Responding) {
-                $state = 'Responding'
-                if ($null -ne $freezeStart) {
-                    $duration = [math]::Round($t-$freezeStart,1)
-                    $episodes.Add($duration)
-                    Write-Host "Recovered after approximately $duration seconds."
-                    $freezeStart = $null
-                }
-            } else {
-                $state = 'NotResponding'
-                if ($null -eq $freezeStart) {
-                    $freezeStart = $t
-                    Write-Host "Window not responding at $([math]::Round($t,1)) seconds." -ForegroundColor Yellow
-                }
+            try {
+                if ($p.MainWindowHandle -eq [IntPtr]::Zero) { $state = 'NoWindow' }
+                elseif ($p.Responding) { $state = 'Responding' }
+                else { $state = 'NotResponding' }
+            } catch { $sampleErrors += "Window: $($_.Exception.Message)" }
+            if ($state -eq 'NotResponding' -and $null -eq $freezeStart) {
+                $freezeStart = $t
+                Log "Window not responding at $([math]::Round($t,1)) s"
+            } elseif ($state -eq 'Responding' -and $null -ne $freezeStart) {
+                $duration = [math]::Round($t-$freezeStart,1)
+                $episodes.Add($duration)
+                Log "Window recovered after approximately $duration s"
+                $freezeStart = $null
+            } elseif ($state -eq 'NoWindow' -or $state -eq 'Unknown') { $freezeStart = $null }
+            if ($sampleErrors.Count -gt 0) {
+                $errors++
+                if ($errors -eq 1) { Log "First sample error: $($sampleErrors -join '; ')" }
             }
-        } elseif ($null -ne $freezeStart) {
-            $freezeStart = $null
+            [pscustomobject]@{
+                Timestamp = (Get-Date).ToString('o')
+                ElapsedSec = [math]::Round($t,2)
+                PID = $p.Id
+                WindowState = $state
+                CpuPercentOfTotal = $cpuPct
+                WorkingSetMB = $ram
+                PrivateMemoryMB = $private
+                ProcessReadMBps = $readRate
+                ProcessWriteMBps = $writeRate
+                SampleError = $sampleErrors -join '; '
+            } | Export-Csv -LiteralPath $csv -Append -NoTypeInformation -Encoding UTF8
+            $samples++
+            $lastTime=$t; $lastCpu=$cpu; $lastRead=$read; $lastWrite=$write
+            if ($samples -eq 1 -or $samples % 15 -eq 0) { Log "Samples: $samples | Window: $state | RAM MB: $ram" }
+            Start-Sleep -Milliseconds 1000
         }
-        [pscustomobject]@{
-            Timestamp = (Get-Date).ToString('o')
-            ElapsedSec = [math]::Round($t,2)
-            WindowState = $state
-            CpuPercentOfTotal = $cpuPct
-            WorkingSetMB = $ram
-            PrivateMemoryMB = [math]::Round($p.PrivateMemorySize64/1MB,1)
-            ProcessReadMBps = $readRate
-            ProcessWriteMBps = $writeRate
-        } | Export-Csv -LiteralPath $csv -Append -NoTypeInformation -Encoding UTF8
-        $lastTime=$t; $lastCpu=$cpu; $lastRead=$read; $lastWrite=$write
-        Write-Progress -Activity 'Observing ARK startup' -Status "$state | RAM $ram MB" -PercentComplete ([math]::Min(100,100*$t/$Seconds))
-        Start-Sleep -Milliseconds 1000
+    } finally {
+        $longest = if ($episodes.Count) { ($episodes | Measure-Object -Maximum).Maximum } else { 0 }
+        @(
+            "ARK Startup Diagnostics v$version"
+            "Reason: $reason"
+            "Samples: $samples"
+            "Samples with errors: $errors"
+            "Completed unresponsive episodes: $($episodes.Count)"
+            "Longest completed episode (approx seconds): $longest"
+            "Peak working set MB: $peakRam"
+            'Windows responsiveness is not a direct measurement of rendering freezes.'
+            'Process I/O is not physical disk throughput.'
+            "CSV: $csv"
+            "Status: $journal"
+        ) | Set-Content -LiteralPath $report -Encoding UTF8
+        Log "Summary: $report"
+        Get-Content -LiteralPath $report
     }
-} finally {
-    Write-Progress -Activity 'Observing ARK startup' -Completed
-    $longest = if ($episodes.Count) { ($episodes | Measure-Object -Maximum).Maximum } else { 0 }
-    $unfinished = if ($null -ne $freezeStart -and $null -ne $lastWindowTime) { [math]::Round($lastWindowTime-$freezeStart,1) } else { 0 }
-    @(
-        'ARK startup diagnostics v0.3.1'
-        "Reason: $endReason"
-        "Window detected: $windowSeen"
-        "Completed unresponsive episodes: $($episodes.Count)"
-        "Longest completed episode (approx seconds): $longest"
-        "Unfinished episode observed seconds: $unfinished"
-        "Peak working set MB: $peakRam"
-        'Window response is a Windows responsiveness heuristic, not a frame-time measurement.'
-        'Process I/O includes cached and non-disk I/O; it is not physical SSD throughput.'
-        'No change to game configuration was made.'
-        "CSV: $csv"
-    ) | Set-Content -LiteralPath $report -Encoding UTF8
-    Get-Content -LiteralPath $report
-    Write-Host "Summary: $report"
+} catch {
+    Log "ERROR: $($_.Exception.Message)"
+    Log "$($_.ScriptStackTrace)"
+    exit 1
 }
