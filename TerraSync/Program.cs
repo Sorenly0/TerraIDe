@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -7,7 +8,7 @@ using System.Windows.Forms;
 using System.Drawing;
 
 namespace TerraSync;
-internal enum SyncMode { Confirm, Download, Manual }
+internal enum SyncMode { Confirm, Download, Manual, Automatic }
 internal sealed record Repo(string Folder, string Remote, string Branch, string Account, SyncMode Mode, int Interval);
 internal sealed record Config(List<Repo> Repos, bool Startup = false);
 internal static class Store
@@ -171,7 +172,7 @@ internal sealed class RepoDialog : Form
         browse.Click += (_,_) => { using var d = new FolderBrowserDialog(); if (d.ShowDialog(this) == DialogResult.OK) folder.Text = d.SelectedPath; };
         var f = new Panel { Dock = DockStyle.Fill }; f.Controls.Add(folder); f.Controls.Add(browse);
         Row("Локальная папка", f); Row("HTTPS URL (для клона)", remote); Row("Ветка (пусто = авто)", branch); Row("GitHub login", account);
-        mode.Items.AddRange(new object[] { "Двусторонняя с подтверждением", "Только скачивание", "Ручная отправка" }); mode.SelectedIndex = 0;
+        mode.Items.AddRange(new object[] { "Отправка кнопкой", "Только скачивание", "Ручная отправка", "Автоматическая двусторонняя" }); mode.SelectedIndex = 0;
         Row("Режим", mode); Row("Интервал, секунд", interval);
         if (old != null) { folder.Text = old.Folder; remote.Text = old.Remote; branch.Text = old.Branch; account.Text = old.Account; mode.SelectedIndex = (int)old.Mode; interval.Value = Math.Clamp(old.Interval, 15, 3600); }
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft };
@@ -188,6 +189,8 @@ internal sealed class RepoDialog : Form
                 if (cloning && url.Length == 0) throw new InvalidOperationException("Укажи URL для клонирования.");
                 var login = account.Text.Trim();
                 if (login.Length != 0 && !Regex.IsMatch(login, @"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")) throw new InvalidOperationException("Неверный GitHub login.");
+                if (mode.SelectedIndex == (int)SyncMode.Automatic && old?.Mode != SyncMode.Automatic &&
+                    MessageBox.Show(this, "Автоматический режим отправляет файлы и удаления без дополнительных вопросов после двух совпадающих проверок. Проверка секретов ограничена. Включить?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
                 Value = new(Path.GetFullPath(folder.Text.Trim()), url, branch.Text.Trim(), login, (SyncMode)mode.SelectedIndex, (int)interval.Value);
                 CloneRequested = cloning; DialogResult = DialogResult.OK; Close();
             } catch (Exception e) { MessageBox.Show(this, e.Message, Text); }
@@ -203,15 +206,18 @@ internal sealed class MainWindow : Form
     readonly CheckBox startup = new() { Text = "Автозапуск Windows", AutoSize = true };
     readonly FlowLayoutPanel buttons = new() { Dock = DockStyle.Top, Height = 84, Padding = new(7), AutoScroll = true };
     readonly System.Windows.Forms.Timer timer = new() { Interval = 1000 };
-    readonly NotifyIcon tray = new() { Icon = SystemIcons.Application, Text = "TerraSync 3.1", Visible = true };
+    readonly NotifyIcon tray = new() { Icon = SystemIcons.Application, Text = "TerraSync 3.2", Visible = true };
     readonly Dictionary<string, DateTime> due = new(StringComparer.OrdinalIgnoreCase);
-    readonly Dictionary<string, string> dismissed = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, string> observed = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, List<(string Source, string State, string Path)>> pending = new(StringComparer.OrdinalIgnoreCase);
+    readonly DataGridView changes = new() { Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false, RowHeadersVisible = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, SelectionMode = DataGridViewSelectionMode.FullRowSelect };
+    readonly Label changeTitle = new() { Dock = DockStyle.Top, Height = 28, Text = "Изменения до отправки", TextAlign = ContentAlignment.MiddleLeft };
     bool busy, paused, exiting;
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     internal MainWindow()
     {
         try { config = Store.Load(); } catch { config = new(new()); MessageBox.Show("Не удалось прочитать настройки. Старые файлы не удалены."); }
-        Text = "TerraSync 3.1"; Width = 1120; Height = 470; MinimumSize = new(760, 350);
+        Text = "TerraSync 3.2"; Width = 1120; Height = 650; MinimumSize = new(760, 500);
         foreach (var name in new[] { "Папка", "Репозиторий", "Ветка", "Аккаунт", "Режим", "Статус" }) list.Columns.Add(name, name);
         Button Add(string label, Func<Task> action)
         {
@@ -220,7 +226,7 @@ internal sealed class MainWindow : Form
             buttons.Controls.Add(b); return b;
         }
         Add("Добавить / клон", () => Edit(null)); Add("Изменить", () => Edit(Selected())); Add("Удалить из списка", Remove);
-        Add("Войти в GitHub", Login); Add("Проверить", () => Tick(true)); Add("Отправить…", Send);
+        Add("Войти в GitHub", Login); Add("Проверить", () => Tick(true)); Add("Применить и отправить", Send);
         Add("Пауза / продолжить", () => { paused = !paused; status.Text = paused ? "Пауза" : "Работает"; return Task.CompletedTask; });
         Add("Журнал", () => { if (File.Exists(Store.LogFile)) Process.Start(new ProcessStartInfo(Store.LogFile) { UseShellExecute = true }); return Task.CompletedTask; });
         Add("В трей", () => { Hide(); return Task.CompletedTask; });
@@ -230,7 +236,15 @@ internal sealed class MainWindow : Form
             catch (Exception e) { MessageBox.Show(e.Message); }
         };
         buttons.Controls.Add(startup);
-        Controls.Add(list); Controls.Add(status); Controls.Add(buttons);
+        changes.Columns.Add("Source", "Источник"); changes.Columns.Add("State", "Изменение"); changes.Columns.Add("Path", "Файл");
+        changes.Columns[0].FillWeight = 22; changes.Columns[1].FillWeight = 25; changes.Columns[2].FillWeight = 85;
+        var split = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Padding = new(8) };
+        split.RowStyles.Add(new RowStyle(SizeType.Percent, 38));
+        split.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
+        split.RowStyles.Add(new RowStyle(SizeType.Percent, 62));
+        split.Controls.Add(list,0,0); split.Controls.Add(changeTitle,0,1); split.Controls.Add(changes,0,2);
+        Controls.Add(split); Controls.Add(status); Controls.Add(buttons);
+        list.SelectionChanged += (_,_) => ShowChanges();
         var menu = new ContextMenuStrip();
         menu.Items.Add("Открыть", null, (_,_) => ShowWindow());
         menu.Items.Add("Пауза / продолжить", null, (_,_) => { paused = !paused; status.Text = paused ? "Пауза" : "Работает"; });
@@ -249,9 +263,55 @@ internal sealed class MainWindow : Form
         list.Rows.Clear();
         foreach (var r in config.Repos)
         {
-            var i = list.Rows.Add(r.Folder, r.Remote, r.Branch.Length == 0 ? "Авто" : r.Branch, r.Account.Length == 0 ? "Не указан" : r.Account, new[] { "С подтверждением", "Скачивание", "Ручная" }[(int)r.Mode], "Готов");
+            var i = list.Rows.Add(r.Folder, r.Remote, r.Branch.Length == 0 ? "Авто" : r.Branch, r.Account.Length == 0 ? "Не указан" : r.Account, new[] { "Кнопкой", "Скачивание", "Ручная", "Автоматическая" }[(int)r.Mode], "Готов");
             list.Rows[i].Tag = r;
         }
+        ShowChanges();
+    }
+    void ShowChanges()
+    {
+        changes.Rows.Clear();
+        var r = Selected();
+        if (r == null || !pending.TryGetValue(r.Folder, out var rows)) { changeTitle.Text = "Изменения — ожидается проверка"; return; }
+        changeTitle.Text = $"Изменения до синхронизации: {rows.Count}";
+        foreach (var item in rows)
+        {
+            var i = changes.Rows.Add(item.Source, item.State, item.Path);
+            changes.Rows[i].Cells[1].Style.ForeColor = item.State.Contains("Удал") ? Color.Firebrick : item.State.Contains("Добав") ? Color.SeaGreen : Color.DarkOrange;
+        }
+    }
+    static string Describe(string code) => code.Contains('?') || code.Contains('A') ? "Добавлен" : code.Contains('D') ? "Удалён" : code.Contains('M') ? "Изменён" : code;
+    async Task Capture(Repo r, string raw, bool fetched)
+    {
+        var rows = Git.Items(raw).Select(x => ("ПК", Describe(x[..2]), x[3..])).ToList();
+        if (fetched)
+        {
+            async Task AddDiff(string source, string range)
+            {
+                var fields = Git.Items(await Git.Run(r, "diff", "--name-status", "-z", "--no-renames", range));
+                for (int i=0; i+1<fields.Length; i+=2) rows.Add((source, Describe(fields[i]), fields[i+1]));
+            }
+            await AddDiff("GitHub", "HEAD..." + Git.Tracking(r));
+            await AddDiff("Коммит ПК", Git.Tracking(r) + "...HEAD");
+        }
+        bool changed = !pending.TryGetValue(r.Folder, out var old) || !old.SequenceEqual(rows);
+        pending[r.Folder] = rows;
+        if (changed && Selected()?.Folder == r.Folder) ShowChanges();
+        if (changed) foreach (var item in rows) Store.Log(r.Folder + " | " + item.Item1 + " | " + item.Item2 + " | " + item.Item3);
+    }
+    async Task<string> Fingerprint(Repo r, string raw)
+    {
+        var b = new StringBuilder((await Git.Run(r,"rev-parse","HEAD")).Trim()).Append('|').Append((await Git.Run(r,"write-tree")).Trim()).Append('|').Append((await Git.Run(r,"rev-parse",Git.Tracking(r))).Trim()).Append('|').Append(raw);
+        foreach (var entry in Git.Items(raw))
+        {
+            var path = Path.Combine(r.Folder, entry[3..]);
+            if (!File.Exists(path)) continue;
+            var info = new FileInfo(path);
+            if (info.Length > 90L * 1024 * 1024 || (info.Attributes & FileAttributes.ReparsePoint) != 0) throw new InvalidOperationException("Файл требует ручной проверки: " + entry[3..]);
+            using var stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            b.Append(Convert.ToHexString(await SHA256.HashDataAsync(stream)));
+        }
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.ToString())));
     }
     void Mark(Repo r, string text)
     {
@@ -297,7 +357,7 @@ internal sealed class MainWindow : Form
         var r = Selected() ?? throw new InvalidOperationException("Выбери репозиторий.");
         r = await Git.Inspect(r);
         if (r.Account.Length == 0) throw new InvalidOperationException("Укажи свой GitHub login в настройках.");
-        await Git.Run(r.Folder, r.Account, true, "credential-manager", "github", "login");
+        await Git.Run(r.Folder, r.Account, true, "credential-manager", "github", "login", "--username", r.Account);
         await Git.Run(r.Folder, r.Account, true, "ls-remote", Git.AccountUrl(r), "HEAD");
         Mark(r, "Проверка доступа завершена. Учетные данные хранит GCM.");
     }
@@ -312,27 +372,30 @@ internal sealed class MainWindow : Form
                 var r = await Git.Inspect(configured);
                 if (configured != r) { var i = config.Repos.IndexOf(configured); config.Repos[i] = r; Store.Save(config); RefreshRows(); }
                 if (r.Account.Length == 0 && r.Mode != SyncMode.Download) { Mark(r, "Укажи GitHub login"); continue; }
-                await Git.CheckState(r); await Git.Fetch(r);
-                var (ahead, behind) = await Git.Divergence(r);
+                await Git.CheckState(r);
                 var raw = await Git.Status(r);
+                await Capture(r, raw, false);
+                await Git.Fetch(r);
+                var (ahead, behind) = await Git.Divergence(r);
+                await Capture(r, raw, true);
                 if (raw.Length == 0 && ahead == 0)
                 {
                     if (behind > 0) { await Git.Run(r, "merge", "--ff-only", "--no-autostash", Git.Tracking(r)); Mark(r, "Обновлено"); }
                     else Mark(r, "Синхронизировано");
-                    dismissed.Remove(r.Folder); continue;
+                    observed.Remove(r.Folder); if (behind > 0) await Capture(r, await Git.Status(r), true); continue;
                 }
                 if (r.Mode == SyncMode.Download) { Mark(r, "Есть локальные изменения — скачивание приостановлено"); continue; }
                 if (behind > 0) { Mark(r, "Ветка отстала: разреши изменения вручную. Авто-merge отключён."); continue; }
-                Mark(r, "Ожидается подтверждение отправки");
-                var head = (await Git.Run(r, "rev-parse", "HEAD")).Trim();
-                var token = head + "\n" + raw;
-                if (r.Mode == SyncMode.Confirm && (!dismissed.TryGetValue(r.Folder, out var old) || old != token))
+                if (r.Mode != SyncMode.Automatic) { Mark(r, "Есть изменения — нажми «Применить и отправить»"); continue; }
+                var token = await Fingerprint(r, raw);
+                if (!observed.TryGetValue(r.Folder, out var prior) || prior != token)
                 {
-                    dismissed[r.Folder] = token;
-                    tray.ShowBalloonTip(3000, "TerraSync — изменения", "Выбери аккаунт и подтверди отправку в открывшемся окне.", ToolTipIcon.Info);
-                    ShowWindow();
-                    await Approve(r);
+                    observed[r.Folder] = token;
+                    Mark(r, "Авто: ожидается следующая стабильная проверка");
+                    continue;
                 }
+                await Approve(r, token);
+
             }
             catch (Exception e) { Mark(configured, "Пауза: " + e.Message); }
         }
@@ -343,7 +406,7 @@ internal sealed class MainWindow : Form
         if (r.Mode == SyncMode.Download) throw new InvalidOperationException("Режим только скачивания.");
         await Approve(r);
     }
-    async Task Approve(Repo r)
+    async Task Approve(Repo r, string? expected = null)
     {
         if (r.Account.Length == 0) throw new InvalidOperationException("Укажи GitHub login перед отправкой.");
         await Git.CheckState(r); await Git.Fetch(r);
@@ -351,6 +414,9 @@ internal sealed class MainWindow : Form
         if (behind > 0) throw new InvalidOperationException("Ветка отстала. Разреши изменения вручную.");
         var raw = await Git.Status(r);
         if (raw.Length == 0 && ahead == 0) { Mark(r, "Синхронизировано"); return; }
+        await Capture(r, raw, true);
+        var snapshot = await Fingerprint(r, raw);
+        if (expected != null && snapshot != expected) { observed.Remove(r.Folder); Mark(r, "Файлы изменились — новая проверка"); return; }
         var entries = Git.Items(raw);
         var paths = entries.Select(x => x[3..]).ToArray();
         Git.CheckPaths(paths, true);
@@ -360,10 +426,10 @@ internal sealed class MainWindow : Form
             var full = Path.Combine(r.Folder, path);
             if (File.Exists(full) && new FileInfo(full).Length > 90L * 1024 * 1024) throw new InvalidOperationException("Файл превышает 90 МБ: " + path);
         }
-        var author = (await Git.Run(r, "var", "GIT_AUTHOR_IDENT")).Trim();
         if (entries.Length > 0)
         {
-            if (MessageBox.Show(this, $"Подготовить все показанные локальные изменения?\n\n{r.Folder}\n\n" + string.Join("\n", entries.Take(25)) + (entries.Length > 25 ? $"\n… ещё {entries.Length - 25}" : ""), "Подготовка файлов (без отправки)", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            await Git.Run(r, "var", "GIT_AUTHOR_IDENT");
+            if (await Fingerprint(r, await Git.Status(r)) != snapshot) throw new InvalidOperationException("Файлы изменились. Повтори проверку.");
             await Git.Run(r, "add", "-A");
         }
         var staged = await Git.Run(r, "diff", "--cached", "--name-only", "-z");
@@ -376,26 +442,16 @@ internal sealed class MainWindow : Form
         await Git.CheckPatch(r, "log", "-p", "--no-ext-diff", "--no-textconv", "--unified=0", Git.Tracking(r) + "..HEAD");
         var tree = (await Git.Run(r, "write-tree")).Trim();
         var head = (await Git.Run(r, "rev-parse", "HEAD")).Trim();
-        var diff = await Git.Run(r, "diff", "--cached", "--stat");
-        var history = await Git.Run(r, "log", "--oneline", Git.Tracking(r) + "..HEAD");
-        using var review = new Form { Text = "Подтверждение аккаунта и отправки", Width = 740, Height = 500, StartPosition = FormStartPosition.CenterParent };
-        var body = new TextBox { Dock = DockStyle.Fill, Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Text = $"GitHub login: {r.Account}\r\nРепозиторий: {r.Remote}\r\nВетка: {r.Branch}\r\nАвтор Git: {author}\r\n\r\nПодготовленные изменения:\r\n{diff}\r\n{string.Join("\r\n", Git.Items(staged))}\r\n\r\nНеотправленные коммиты:\r\n{history}\r\n\r\nПроверка секретов ограничена. Проверь содержимое файлов." };
-        var controls = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 74, Padding = new(8) };
-        var confirm = new TextBox { Width = 180, PlaceholderText = "Повтори GitHub login" };
-        var yes = new Button { Text = "Подтвердить и отправить", AutoSize = true, Enabled = false };
-        var no = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
-        confirm.TextChanged += (_,_) => yes.Enabled = confirm.Text.Trim().Equals(r.Account, StringComparison.OrdinalIgnoreCase);
-        yes.Click += (_,_) => { review.DialogResult = DialogResult.OK; review.Close(); };
-        controls.Controls.Add(new Label { Text = "Подтверди аккаунт:", AutoSize = true }); controls.Controls.Add(confirm); controls.Controls.Add(yes); controls.Controls.Add(no);
-        review.Controls.Add(body); review.Controls.Add(controls);
-        if (review.ShowDialog(this) != DialogResult.OK) { Mark(r, "Отменено. Подготовленные файлы остались в индексе."); return; }
         await Git.Inspect(r); await Git.CheckState(r);
         if ((await Git.Run(r, "write-tree")).Trim() != tree || (await Git.Run(r, "rev-parse", "HEAD")).Trim() != head) throw new InvalidOperationException("Изменения поменялись после подтверждения. Повтори проверку.");
         if (staged.Length > 0) await Git.Run(r, "commit", "-m", "TerraSync: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         var toPush = (await Git.Run(r, "rev-parse", "HEAD")).Trim();
         await Git.Backup(r);
-        await Git.Run(r.Folder, r.Account, true, "push", "--no-follow-tags", "--porcelain", Git.AccountUrl(r), toPush + ":refs/heads/" + r.Branch);
-        Mark(r, "Отправлено"); dismissed.Remove(r.Folder);
+        await Git.Run(r, "push", "--no-follow-tags", "--porcelain", Git.AccountUrl(r), toPush + ":refs/heads/" + r.Branch);
+        await Git.Fetch(r);
+        observed.Remove(r.Folder);
+        await Capture(r, await Git.Status(r), true);
+        Mark(r, "Отправлено");
     }
 }
 internal static class Program
