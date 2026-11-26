@@ -198,6 +198,29 @@ def sculpt_prepare(o):
   if bpy.context.object and bpy.context.object.mode!='OBJECT':bpy.ops.object.mode_set(mode='OBJECT')
 try:sculpt_prepare(waxbody)
 except Exception as e:sculpt_log[waxbody.name]=str(e)
+# Try real sculpt-mode mesh filtering with an explicit 3D viewport context.
+def sculpt_filter(o, name, strength):
+ active(o)
+ key=o.name+' / sculpt '+name
+ try:
+  bpy.ops.object.mode_set(mode='SCULPT')
+  screen=bpy.context.screen
+  area=next((a for a in screen.areas if a.type=='VIEW_3D'),None) if screen else None
+  region=next((r for r in area.regions if r.type=='WINDOW'),None) if area else None
+  if area and region and region.width>1 and region.height>1:
+   with bpy.context.temp_override(area=area,region=region):
+    if bpy.ops.sculpt.mesh_filter.poll():
+     result=bpy.ops.sculpt.mesh_filter(type=name,strength=strength)
+     sculpt_log[key]=str(result)
+    else:sculpt_log[key]='operator poll unavailable'
+  else:sculpt_log[key]='no usable 3D viewport in background'
+ except Exception as e:sculpt_log[key]=str(e)
+ finally:
+  if bpy.context.object and bpy.context.object.mode!='OBJECT':bpy.ops.object.mode_set(mode='OBJECT')
+sculpt_filter(waxbody,'SMOOTH',.12)
+terrain_object=bpy.data.objects['Hills - editable triangulated terrain']
+sculpt_filter(terrain_object,'SMOOTH',.08)
+for f in terrain_object.data.polygons:f.use_smooth=False
 smooth(waxbody);d=waxbody.modifiers.new('Wax smoothing','SMOOTH');d.factor=.3;d.iterations=3
 wick=cyl('Wick',(X,Y,1.14),.025,.18,black,16);wick.rotation_euler.y=.15
 def glow(n,col,power):
@@ -259,7 +282,7 @@ def detail_scene(name,c,target,offset,ortho,background,night=False):
  s=bpy.data.scenes.new(name);s.collection.children.link(c);studio=bpy.data.collections.new(name+' studio');s.collection.children.link(studio)
  setup(s,(900,900));s.world.node_tree.nodes.get('Background').inputs[0].default_value=(*background,1);s.world.node_tree.nodes.get('Background').inputs[1].default_value=.12 if night else .5
  s.camera=camera(name+' camera',Vector(target)+Vector(offset),target,ortho,studio)
- me=bpy.data.meshes.new(name+' ground');z=-.008;me.from_pydata([(-100,-100,z),(100,-100,z),(100,100,z),(-100,100,z)],[],[(0,1,2,3)]);me.update();o=bpy.data.objects.new(name+' ground',me);studio.objects.link(o);me.materials.append(mat(name+' ground material',background,.7))
+ me=bpy.data.meshes.new(name+' ground');z=-.008;me.from_pydata([(-100,-100,z),(100,-100,z),(100,100,z),(-100,100,z)],[],[(0,1,2,3)]);me.update();o=bpy.data.objects.new(name+' ground',me);studio.objects.link(o);me.materials.append(wood if name=='12_Candle' else mat(name+' ground material',background,.7))
  for label,delta,power,col in [('Key',(-3,-4,6),40 if night else 520,(1,.88,.72)),('Fill',(3,3,5),18 if night else 430,(.69,.81,1))]:
   d=bpy.data.lights.new(label,'AREA');d.energy=power;d.color=col;d.shape='DISK';d.size=4;o=bpy.data.objects.new(label,d);studio.objects.link(o);o.location=Vector(target)+Vector(delta);o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
  return s
@@ -277,7 +300,7 @@ for screen in bpy.data.screens:
  for area in screen.areas:
   if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.shading.color_type='MATERIAL'
 root['Sculpt preparation']=json.dumps(sculpt_log)
-root['Requirements']='Six editable laboratory collections and independent detail scenes. Terrain faces flat. Candle sculpt preparation logged; manual sculpt strokes not claimed.'
+root['Requirements']='Six editable laboratory collections and independent detail scenes. Terrain faces flat. Sculpt operations attempted and recorded, manual brush strokes not claimed.'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,'Labs.blend'),compress=True)
 os.makedirs(os.path.join(out,'renders'),exist_ok=True)
 root.render.filepath='/tmp/labs-preview.png';bpy.ops.render.render(write_still=True,scene=root.name)
