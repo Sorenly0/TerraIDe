@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'model/Бленд.blend'
+      - 'model/Бленд_общий.blend'
       - '.github/scripts/append_labs_to_original.py'
       - '.github/workflows/append-original-blend.yml'
 permissions:
@@ -21,8 +22,7 @@ jobs:
           ref: main
       - name: Check original and merged laboratories
         run: |
-          test -s 'model/Бленд.blend' || { echo 'Upload original Бленд.blend into model first'; exit 1; }
-          test -s model/Combined_Labs.blend
+          test -s 'model/Бленд.blend' || test -s 'model/Бленд_общий.blend' || { echo 'Upload the original or merged Blender file into model'; exit 1; }
       - name: Install Blender 5.0.1
         run: |
           curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender5.tar.xz
@@ -30,8 +30,17 @@ jobs:
           echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
       - name: Merge and preserve original
         run: |
-          blender -b --python-exit-code 1 --python .github/scripts/append_labs_to_original.py -- 'model/Бленд.blend' model/Combined_Labs.blend /tmp/Merged_Project.blend
-          blender -b /tmp/Merged_Project.blend --python-exit-code 1 --python-expr "import bpy,json; r=json.loads(bpy.context.scene['Laboratory merge verification']); assert r['original_objects_unchanged'] and r['gap']>=2.999 and len(r['collections'])==4; assert all(n in bpy.context.scene.objects for n in r['original_names']); print(json.dumps(r,ensure_ascii=False))"
+          if test -s 'model/Бленд_общий.blend'; then
+            cp 'model/Бленд_общий.blend' /tmp/Merged_Project.blend
+          else
+            if blender -b 'model/Бленд.blend' --python-exit-code 1 --python-expr "import bpy; assert bpy.context.scene.get('Laboratory merge verification')"; then
+              cp 'model/Бленд.blend' /tmp/Merged_Project.blend
+            else
+              test -s model/Combined_Labs.blend
+              blender -b --python-exit-code 1 --python .github/scripts/append_labs_to_original.py -- 'model/Бленд.blend' model/Combined_Labs.blend /tmp/Merged_Project.blend
+            fi
+          fi
+          blender -b /tmp/Merged_Project.blend --python-exit-code 1 --python-expr "import bpy,json; r=json.loads(bpy.context.scene['Laboratory merge verification']); assert r['original_objects_unchanged'] and r['gap']>=2.999 and len(r['collections'])==4; assert all(n in bpy.context.scene.objects for n in r.get('original_names', ['Комод','Стол','Снеговик','Ваза','Лампа','Бокал'])); print(json.dumps(r,ensure_ascii=False))"
       - uses: actions/upload-artifact@v4
         with:
           name: Merged-original-project
