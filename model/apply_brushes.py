@@ -54,7 +54,7 @@ def run():
      world=o.matrix_world@v.co
      uv=location_3d_to_region_2d(region,rv,world)
      if uv is None:raise RuntimeError('Cannot project brush position')
-     seq.append({'name':'','location':tuple(world),'mouse':tuple(uv),'mouse_event':tuple(uv),'pressure':1.0,'size':55.0,'time':j*.02,'is_start':j==0,'x_tilt':0.0,'y_tilt':0.0})
+     seq.append({'name':'','location':tuple(world),'mouse':tuple(uv),'mouse_event':tuple(uv),'pressure':1.0,'size':55.0,'time':j*.02,'is_start':j==0,'pen_flip':False,'x_tilt':0.0,'y_tilt':0.0})
     op=bpy.ops.sculpt.brush_stroke if kind=='lowpoly' else bpy.ops.paint.weight_paint
     allowed={p.identifier for p in op.get_rna_type().properties}
     kw={'stroke':seq,'mode':'NORMAL'}
