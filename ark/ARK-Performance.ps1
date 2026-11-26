@@ -93,9 +93,7 @@ $settings = @{
         'bDisableLightShafts' = 'True'
     }
 }
-if ($Profile -eq 'FPS') {
-    $settings['ScalabilityGroups']['sg.GroundClutterQuality'] = '0'
-}
+$settings['ScalabilityGroups']['sg.GroundClutterQuality'] = $quality
 Write-Host "Profile: $Profile"
 $reader = [System.IO.StreamReader]::new($ini, [System.Text.UTF8Encoding]::new($false, $true), $true)
 try { $raw = $reader.ReadToEnd(); $encoding = $reader.CurrentEncoding }
