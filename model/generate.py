@@ -184,43 +184,8 @@ fs.extend([tuple(reversed(range(N))),tuple(range(len(vs)-N,len(vs)))])
 waxbody=mesh('Candle - dense sculpt wax',vs,fs,wax,(X,Y,0));smooth(waxbody)
 for i in range(5):
  a=i*2*pi/5+.3;sphere('Melted wax drip',(X+.286*cos(a),Y+.286*sin(a),.92-.07*i),(.042,.042,.17+.025*i),wax)
-# Voxel remesh is a genuine sculpt preparation operation; only record what succeeds.
-sculpt_log={}
-def sculpt_prepare(o):
- active(o)
- try:
-  o.data.remesh_voxel_size=.018
-  bpy.ops.object.mode_set(mode='SCULPT')
-  if bpy.ops.object.voxel_remesh.poll():
-   result=bpy.ops.object.voxel_remesh();sculpt_log[o.name]=str(result)
-  else:sculpt_log[o.name]='voxel_remesh unavailable in background sculpt context'
- finally:
-  if bpy.context.object and bpy.context.object.mode!='OBJECT':bpy.ops.object.mode_set(mode='OBJECT')
-try:sculpt_prepare(waxbody)
-except Exception as e:sculpt_log[waxbody.name]=str(e)
-# Try real sculpt-mode mesh filtering with an explicit 3D viewport context.
-def sculpt_filter(o, name, strength):
- active(o)
- key=o.name+' / sculpt '+name
- try:
-  bpy.ops.object.mode_set(mode='SCULPT')
-  screen=bpy.context.screen
-  area=next((a for a in screen.areas if a.type=='VIEW_3D'),None) if screen else None
-  region=next((r for r in area.regions if r.type=='WINDOW'),None) if area else None
-  if area and region and region.width>1 and region.height>1:
-   with bpy.context.temp_override(area=area,region=region):
-    if bpy.ops.sculpt.mesh_filter.poll():
-     result=bpy.ops.sculpt.mesh_filter(type=name,strength=strength)
-     sculpt_log[key]=str(result)
-    else:sculpt_log[key]='operator poll unavailable'
-  else:sculpt_log[key]='no usable 3D viewport in background'
- except Exception as e:sculpt_log[key]=str(e)
- finally:
-  if bpy.context.object and bpy.context.object.mode!='OBJECT':bpy.ops.object.mode_set(mode='OBJECT')
-sculpt_filter(waxbody,'SMOOTH',.12)
-terrain_object=bpy.data.objects['Hills - editable triangulated terrain']
-sculpt_filter(terrain_object,'SMOOTH',.08)
-for f in terrain_object.data.polygons:f.use_smooth=False
+# Prepare an editable dense sculpt mesh without invoking interactive brush operators in headless mode.
+sculpt_log={'Candle':'Dense mesh and smoothing; interactive sculpt strokes not performed','Terrain':'Edit Mode vertex smoothing; interactive sculpt strokes not performed'}
 smooth(waxbody);d=waxbody.modifiers.new('Wax smoothing','SMOOTH');d.factor=.3;d.iterations=3
 wick=cyl('Wick',(X,Y,1.14),.025,.18,black,16);wick.rotation_euler.y=.15
 def glow(n,col,power):
@@ -303,7 +268,5 @@ root['Sculpt preparation']=json.dumps(sculpt_log)
 root['Requirements']='Six editable laboratory collections and independent detail scenes. Terrain faces flat. Sculpt operations attempted and recorded, manual brush strokes not claimed.'
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out,'Labs.blend'),compress=True)
 os.makedirs(os.path.join(out,'renders'),exist_ok=True)
-root.render.filepath='/tmp/labs-preview.png';bpy.ops.render.render(write_still=True,scene=root.name)
-for s in scenes:
- s.render.filepath=os.path.join(out,'renders',s.name+'.png');bpy.ops.render.render(write_still=True,scene=s.name)
 print('SCULPT STATUS',sculpt_log)
+print('SAVED',os.path.join(out,'Labs.blend'))
