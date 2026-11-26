@@ -1,0 +1,41 @@
+name: Finalize lab requirements
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/strict_labs.py'
+      - '.github/workflows/strict-labs.yml'
+permissions:
+  contents: write
+concurrency:
+  group: strict-labs
+  cancel-in-progress: true
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Finalize existing project
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/strict_labs.py
+      - name: Reopen and verify
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; r=json.loads(s['Strict lab verification']); assert len(s.objects['Low Poly'].modifiers)==1 and s.objects['Low Poly'].modifiers[0].type=='DECIMATE'; assert r['low_poly']['open_edges']==0 and r['grass_instances']==4874 and r['chain_geometry_unchanged'] and r['landscape_geometry_and_attribute_unchanged']; print(json.dumps(r,ensure_ascii=False))"
+      - name: Publish verified Models.blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Finalize labs and close Low Poly base"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Final-Models
+          path: model/Models.blend
