@@ -1,0 +1,66 @@
+name: Clean four Blender projects
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/clean_lab_topology.py'
+      - '.github/workflows/clean-lab-topology.yml'
+permissions:
+  contents: write
+concurrency:
+  group: clean-four-lab-models
+  cancel-in-progress: true
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Edit existing files and inspect every mesh
+        run: |
+          for name in 01_LowPolyScene 02_Grass 03_Chain 04_Landscape; do
+            blender -b "model/$name.blend" --python-exit-code 1 --python .github/scripts/clean_lab_topology.py
+            blender -b "model/$name.blend" --python-exit-code 1 --python-expr "import bpy,json; assert bpy.context.scene.get('Topology cleanup'); print(bpy.context.scene['Topology cleanup'])"
+          done
+      - name: Publish only four corrected models
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python - <<'PY'
+          import subprocess
+          keep={'model/01_LowPolyScene.blend','model/02_Grass.blend','model/03_Chain.blend','model/04_Landscape.blend'}
+          tracked=subprocess.check_output(['git','ls-files','-z','--','model/']).decode().split('\0')
+          extra=[p for p in tracked if p and p not in keep]
+          if extra: subprocess.run(['git','rm','-f','--',*extra],check=True)
+          subprocess.run(['git','add','--',*sorted(keep)],check=True)
+          print('Removed:',extra)
+          PY
+          find model -name '*.blend1' -delete
+          git diff --cached --quiet || git commit -m "Clean topology and retain only four Blender projects in model"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clean-four-Blender-projects
+          path: model/*.blend
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Topology-analysis
+          path: /tmp/topology_reports/*.json
+      - name: Render updated projects
+        run: |
+          mkdir -p /tmp/clean_lab_renders
+          for name in 01_LowPolyScene 02_Grass 03_Chain 04_Landscape; do
+            blender -b "model/$name.blend" --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.filepath='/tmp/clean_lab_renders/$name.png'; bpy.ops.render.render(write_still=True)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clean-four-renders
+          path: /tmp/clean_lab_renders/*.png
