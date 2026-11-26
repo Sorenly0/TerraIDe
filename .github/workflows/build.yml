@@ -2,10 +2,19 @@ name: Build TerraIDE
 on:
   push:
     branches: [main]
+    paths:
+      - 'TerraIDeMinecraft/**'
+      - '.github/workflows/build.yml'
   pull_request:
+    paths:
+      - 'TerraIDeMinecraft/**'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: TerraIDeMinecraft
 jobs:
   core:
     runs-on: ubuntu-latest
@@ -66,5 +75,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: TerraIDE-Fabric-1.21.10-Java25-${{ github.run_id }}
-          path: dist/*.jar
+          path: TerraIDeMinecraft/dist/*.jar
           if-no-files-found: error
