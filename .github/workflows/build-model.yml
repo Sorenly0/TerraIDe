@@ -18,14 +18,23 @@ jobs:
           tar -xf /tmp/blender.tar.xz -C /tmp
       - name: Generate scene
         run: /tmp/blender-4.3.2-linux-x64/blender -b --python-exit-code 1 --python model/generate.py
+      - name: Reopen and inspect saved blend
+        run: |
+          /tmp/blender-4.3.2-linux-x64/blender -b model/Labs.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; mods={o.name:[m.type for m in o.modifiers] for o in s.objects if o.modifiers}; assert {'ARRAY','SIMPLE_DEFORM','DECIMATE','SMOOTH'} <= {m for v in mods.values() for m in v}; assert s.camera and s.world; report={'blender':bpy.app.version_string,'objects':len(s.objects),'modifiers':mods,'materials':[m.name for m in bpy.data.materials],'camera':s.camera.name,'frame_end':s.frame_end,'run_id':'${{ github.run_id }}','source_commit':'${{ github.sha }}'}; open('model/validation.json','w').write(json.dumps(report,indent=2)); print(json.dumps(report))"
+          test -s /tmp/labs-preview.png
+          cp /tmp/labs-preview.png model/Preview.png
+          python -c "from PIL import Image; im=Image.open('model/Preview.png').convert('RGB'); im.thumbnail((300,200)); im.save('/tmp/labs-preview-small.jpg',quality=55)" || true
       - uses: actions/upload-artifact@v4
         with:
           name: Labs
-          path: model/Labs.blend
+          path: |
+            model/Labs.blend
+            model/Preview.png
+            model/validation.json
       - name: Commit model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add model/Labs.blend
+          git add model/Labs.blend model/Preview.png model/validation.json
           git diff --cached --quiet || git commit -m "Generate Blender laboratory project"
           git push
