@@ -52,8 +52,12 @@ def gn(o,n,extra=None):
  return g,mod
 def node(g,t,n,x,y):
  o=g.nodes.new(t);o.label=n;o.name=n;o.location=(x,y);o.width=190;return o
-def link(g,a,output,b,inp):g.links.new(a.outputs[output],b.inputs[inp])
-def val(n,k,v):n.inputs[k].default_value=v
+def socket(s,k):
+ if isinstance(k,int):return s[k]
+ candidates=[x for x in s if x.name==k and x.enabled and not getattr(x,'is_unavailable',False)]
+ return candidates[0] if candidates else s[k]
+def link(g,a,output,b,inp):g.links.new(socket(a.outputs,output),socket(b.inputs,inp))
+def val(n,k,v):socket(n.inputs,k).default_value=v
 def label(o,requirements):o['Assignment']=requirements
 def mixmath(g,op,n,x,y,a=None,b=None):
  o=node(g,'ShaderNodeMath',n,x,y);o.operation=op
@@ -201,12 +205,12 @@ elif kind=='landscape':
  noise=node(g,'ShaderNodeTexNoise','Procedural terrain texture',-700,0);val(noise,'Scale',.37);val(noise,'Detail',4);val(noise,'Roughness',.58);link(g,pos,'Position',noise,'Vector')
  remap=node(g,'ShaderNodeMapRange','Noise to elevation 0-3.6',-430,0);val(remap,'From Min',.2);val(remap,'From Max',.8);val(remap,'To Min',0);val(remap,'To Max',3.6);link(g,noise,'Fac',remap,'Value')
  combine=node(g,'ShaderNodeCombineXYZ','Vertical offset only',-150,0);link(g,remap,'Result',combine,'Z')
- dis=node(g,'GeometryNodeSetPosition','Displace plane vertices',100,350);link(g,i,'Geometry',dis,'Geometry');link(g,combine,'Vector',dis,'Offset')
+ dis=node(g,'GeometryNodeSetPosition','Displace plane vertices',100,350);link(g,combine,'Vector',dis,'Offset')
  norm=node(g,'ShaderNodeMapRange','Elevation to color attribute',-150,-300);val(norm,'From Min',0);val(norm,'From Max',3.6);val(norm,'To Min',0);val(norm,'To Max',1);link(g,remap,'Result',norm,'Value')
- store=node(g,'GeometryNodeStoreNamedAttribute','Named height for shader',350,350);store.data_type='FLOAT';store.domain='POINT';val(store,'Name','terrain_height');link(g,dis,'Geometry',store,'Geometry');link(g,norm,'Result',store,'Value')
- sm=node(g,'GeometryNodeSetShadeSmooth','Smooth surface normals',590,350);link(g,store,'Geometry',sm,'Geometry')
+ store=node(g,'GeometryNodeStoreNamedAttribute','Named height for shader',350,350);store.data_type='FLOAT';store.domain='POINT';val(store,'Name','terrain_height');link(g,i,'Geometry',store,'Geometry');link(g,norm,'Result',store,'Value')
+ sm=node(g,'GeometryNodeSetShadeSmooth','Smooth surface normals',590,350);link(g,store,'Geometry',dis,'Geometry');link(g,dis,'Geometry',sm,'Geometry')
  setmat=node(g,'GeometryNodeSetMaterial','Material reads attribute',830,350);val(setmat,'Material',m);link(g,sm,'Geometry',setmat,'Geometry')
- outn=node(g,'NodeGroupOutput','Geometry + output height field',1080,350);link(g,setmat,'Geometry',outn,'Geometry');link(g,norm,'Result',outn,'Terrain Height')
+ outn=node(g,'NodeGroupOutput','Geometry + output height field',1080,350);link(g,setmat,'Geometry',outn,'Geometry');height_attr=node(g,'GeometryNodeInputNamedAttribute','Read stored original elevation',830,-100);height_attr.data_type='FLOAT';val(height_attr,'Name','terrain_height');link(g,height_attr,'Attribute',outn,'Terrain Height')
  for item in g.interface.items_tree:
   if item.item_type=='SOCKET' and item.in_out=='OUTPUT' and item.name=='Terrain Height':mod[item.identifier+'_attribute_name']='terrain_height'
  floor('Studio ground',-.03,mat('Neutral ground',(.12,.16,.19)))
