@@ -1,0 +1,13 @@
+{
+  "file": "01_LowPolyScene.blend",
+  "version": "4.3.2",
+  "scene": "01_LowPolyScene",
+  "mesh_objects": 178,
+  "notes": "Low Poly hills with flat materials, Edit Mode, Decimate, World and render. Entered Sculpt Mode; hills formed by procedural vertices and Edit Mode smoothing; no interactive brush strokes",
+  "node_groups": {},
+  "modifiers": {
+    "Terrain | editable hills": [
+      "DECIMATE"
+    ]
+  }
+}

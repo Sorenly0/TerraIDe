@@ -1,0 +1,45 @@
+{
+  "file": "02_Grass.blend",
+  "version": "4.3.2",
+  "scene": "02_Grass",
+  "mesh_objects": 5,
+  "notes": "Vertex weights authored programmatically; inspect GrassMask in Weight Paint; entered Weight Paint mode",
+  "node_groups": {
+    "GN | Weighted grass distribution": [
+      "NodeGroupInput",
+      "NodeGroupOutput",
+      "GeometryNodeInputNamedAttribute",
+      "ShaderNodeMath",
+      "GeometryNodeDistributePointsOnFaces",
+      "GeometryNodeCollectionInfo",
+      "FunctionNodeRandomValue",
+      "GeometryNodeInstanceOnPoints",
+      "FunctionNodeRandomValue",
+      "FunctionNodeRandomValue",
+      "ShaderNodeCombineXYZ",
+      "GeometryNodeRotateInstances",
+      "GeometryNodeJoinGeometry"
+    ]
+  },
+  "modifiers": {
+    "Grass_BasePlane | painted density": [
+      "NODES"
+    ]
+  },
+  "evaluated_vertices": 4225,
+  "evaluated_attributes": [
+    "position",
+    ".select_vert",
+    ".edge_verts",
+    ".select_edge",
+    ".select_poly",
+    "sharp_face",
+    ".corner_vert",
+    ".corner_edge"
+  ],
+  "evaluated_z_range": [
+    -0.08982490003108978,
+    0.08982490003108978
+  ],
+  "evaluated_instances": 5097
+}

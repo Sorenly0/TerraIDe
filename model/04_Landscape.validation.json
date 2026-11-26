@@ -1,0 +1,44 @@
+{
+  "file": "04_Landscape.blend",
+  "version": "4.3.2",
+  "scene": "04_Landscape",
+  "mesh_objects": 2,
+  "notes": "Procedural geometry displacement and transfer of height to shader through output attribute.",
+  "node_groups": {
+    "GN | Texture displacement and height output": [
+      "NodeGroupInput",
+      "GeometryNodeInputPosition",
+      "ShaderNodeTexNoise",
+      "ShaderNodeMapRange",
+      "ShaderNodeCombineXYZ",
+      "GeometryNodeSetPosition",
+      "ShaderNodeMapRange",
+      "GeometryNodeStoreNamedAttribute",
+      "GeometryNodeSetShadeSmooth",
+      "GeometryNodeSetMaterial",
+      "NodeGroupOutput",
+      "GeometryNodeInputNamedAttribute"
+    ]
+  },
+  "modifiers": {
+    "Landscape_BasePlane": [
+      "NODES"
+    ]
+  },
+  "evaluated_vertices": 14641,
+  "evaluated_attributes": [
+    "terrain_height",
+    "position",
+    ".select_vert",
+    ".edge_verts",
+    ".select_edge",
+    "material_index",
+    ".select_poly",
+    ".corner_vert",
+    ".corner_edge"
+  ],
+  "evaluated_z_range": [
+    0.7286927700042725,
+    3.223745107650757
+  ]
+}
