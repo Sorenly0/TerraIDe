@@ -1,0 +1,31 @@
+name: Build Blender model
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'model/generate.py'
+      - '.github/workflows/build-model.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          curl -fL https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+      - name: Generate scene
+        run: /tmp/blender-4.3.2-linux-x64/blender -b --python-exit-code 1 --python model/generate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Labs
+          path: model/Labs.blend
+      - name: Commit model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Labs.blend
+          git diff --cached --quiet || git commit -m "Generate Blender laboratory project"
+          git push
