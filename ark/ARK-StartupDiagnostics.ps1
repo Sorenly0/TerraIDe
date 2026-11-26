@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateRange(30,1800)][int]$Seconds = 600,
-    [switch]$ObserveOnly
+    [ValidateRange(30,1800)][int]$WaitSeconds = 300
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -27,14 +27,11 @@ function Find-Ark {
     } | Select-Object -First 1
 }
 $p = Find-Ark
-if (-not $p -and -not $ObserveOnly) {
-    Write-Host 'Starting ARK through Steam. Choose the usual launch option.'
-    Start-Process 'steam://run/346110'
-}
 if (-not $p) {
-    Write-Host 'Waiting for ShooterGame.exe (up to 180 seconds)...'
+    Write-Host 'Start ARK manually in Steam now. This tool never launches the game.'
+    Write-Host "Waiting for ShooterGame.exe (up to $WaitSeconds seconds)..."
     $wait = [Diagnostics.Stopwatch]::StartNew()
-    while (-not $p -and $wait.Elapsed.TotalSeconds -lt 180) {
+    while (-not $p -and $wait.Elapsed.TotalSeconds -lt $WaitSeconds) {
         Start-Sleep -Milliseconds 500
         $p = Find-Ark
     }
@@ -65,7 +62,8 @@ $peakRam = 0.0
 $windowSeen = $false
 $lastWindowTime = $null
 $endReason = 'Monitoring limit reached'
-Write-Host 'ARK startup diagnostics v0.3.0'
+Write-Host 'ARK startup diagnostics v0.3.1'
+Write-Host "Attached to existing game process (PID $($p.Id))."
 Write-Host 'For a clean comparison leave the game at the main menu during this run.'
 Write-Host 'The game will remain open. This tool does not change graphics, saves or game files.'
 Write-Host "Logging: $csv"
@@ -131,7 +129,7 @@ try {
     $longest = if ($episodes.Count) { ($episodes | Measure-Object -Maximum).Maximum } else { 0 }
     $unfinished = if ($null -ne $freezeStart -and $null -ne $lastWindowTime) { [math]::Round($lastWindowTime-$freezeStart,1) } else { 0 }
     @(
-        'ARK startup diagnostics v0.3.0'
+        'ARK startup diagnostics v0.3.1'
         "Reason: $endReason"
         "Window detected: $windowSeen"
         "Completed unresponsive episodes: $($episodes.Count)"
