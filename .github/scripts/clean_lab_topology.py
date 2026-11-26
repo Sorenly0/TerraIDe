@@ -111,10 +111,12 @@ elif name.startswith('04'):
  o=next(o for o in s.objects if o.name.startswith('Landscape_BasePlane'))
  report['actions'].append('Preserved regular quad grid and procedural height attribute; no triangulation added')
 # Cleanup actual loose edges/isolated vertices without merging intentional separate surfaces.
+target=o if not name.startswith('01') else t
 for o in s.objects:
  if o.type=='MESH':
   st=mesh_stats(o.data)
-  if st['loose_edges'] or any(not any(v.index in e.vertices for e in o.data.edges) for v in []):clean(o)
+  connected={i for e in o.data.edges for i in e.vertices}
+  if st['loose_edges'] or len(connected)!=len(o.data.vertices):clean(o)
   o.show_wire=False;o.show_all_edges=False
 # Turn off visual helper/relationship lines, not geometry. Open in Object Mode
 # with nothing selected and clean material-colored viewport.
@@ -125,14 +127,14 @@ for screen in bpy.data.screens:
   if a.type=='VIEW_3D':
    sp=a.spaces.active;sp.overlay.show_relationship_lines=False;sp.overlay.show_extras=False
    sp.overlay.show_floor=False;sp.overlay.show_axis_x=False;sp.overlay.show_axis_y=False
-   sp.overlay.show_cursor=False;sp.overlay.show_overlays=False
+   sp.overlay.show_cursor=False;sp.overlay.show_overlays=True
    sp.shading.type='SOLID';sp.shading.color_type='MATERIAL';sp.region_3d.view_perspective='CAMERA'
 bpy.context.view_layer.update()
 report['after']=stats()
 dg=bpy.context.evaluated_depsgraph_get()
 if name.startswith('01'):assert all(len(p.vertices)==4 for p in t.data.polygons);assert all(x['normal_alignment']>.999 for x in report['rock_alignment']);assert len(report['rock_alignment'])==len(rocks)
 if name.startswith(('02','03','04')):
- ev=o.evaluated_get(dg);me=ev.to_mesh();report['evaluated']=mesh_stats(me);report['evaluated_attributes']=[a.name for a in me.attributes];ev.to_mesh_clear()
+ ev=target.evaluated_get(dg);me=ev.to_mesh();report['evaluated']=mesh_stats(me);report['evaluated_attributes']=[a.name for a in me.attributes];ev.to_mesh_clear()
  if name.startswith('02'):
   report['instances']=sum(1 for x in dg.object_instances if x.is_instance);assert report['instances']>100
  if name.startswith('03'):assert report['evaluated']['triangles']==0 and report['evaluated']['faces']>1000
