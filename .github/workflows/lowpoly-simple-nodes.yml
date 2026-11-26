@@ -1,0 +1,41 @@
+name: Add simple Low Poly nodes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/lowpoly_simple_nodes.py'
+      - '.github/workflows/lowpoly-simple-nodes.yml'
+permissions:
+  contents: write
+concurrency:
+  group: lowpoly-simple-nodes
+  cancel-in-progress: true
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Add simple working graph
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/lowpoly_simple_nodes.py
+      - name: Reopen and verify
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; r=json.loads(bpy.context.scene['All lab nodes verification']); assert r['height_parameter_tested'] and r['geometry_unchanged']; assert len(r['four_geometry_node_objects'])==4; assert [m.type for m in bpy.data.objects['Low Poly'].modifiers]==['DECIMATE','NODES']; print(json.dumps(r,ensure_ascii=False))"
+      - name: Publish Models.blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Add simple Low Poly height control nodes"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Models-all-nodes
+          path: model/Models.blend
