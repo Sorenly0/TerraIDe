@@ -1,57 +1,136 @@
 {
   "blender": "4.3.2",
-  "objects": 73,
+  "objects": 103,
+  "scenes": [
+    "00 - All laboratories",
+    "05_Rotunda",
+    "07_Flower",
+    "11_LowPoly",
+    "12_Candle",
+    "14_Lemon",
+    "15_Energy"
+  ],
   "modifiers": {
-    "Rotunda columns": [
+    "Tabletop": [
+      "BEVEL"
+    ],
+    "Table leg": [
+      "BEVEL"
+    ],
+    "Table leg.001": [
+      "BEVEL"
+    ],
+    "Table leg.002": [
+      "BEVEL"
+    ],
+    "Table leg.003": [
+      "BEVEL"
+    ],
+    "Circular stone step": [
+      "BEVEL"
+    ],
+    "Circular stone step.001": [
+      "BEVEL"
+    ],
+    "Circular stone step.002": [
+      "BEVEL"
+    ],
+    "Pavilion floor": [
+      "BEVEL"
+    ],
+    "One Doric column - radial Array": [
       "ARRAY"
     ],
-    "Petal": [
+    "Square column plinth - Array": [
+      "BEVEL",
+      "ARRAY"
+    ],
+    "Outer petal 00": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Petal.001": [
+    "Outer petal 01": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Petal.002": [
+    "Outer petal 02": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Petal.003": [
+    "Outer petal 03": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Petal.004": [
+    "Outer petal 04": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Petal.005": [
+    "Outer petal 05": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
       "SIMPLE_DEFORM"
     ],
-    "Low Poly terrain": [
+    "Outer petal 06": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Outer petal 07": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Inner petal 00": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Inner petal 01": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Inner petal 02": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Inner petal 03": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Inner petal 04": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Leaf with Simple Deform": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Leaf with Simple Deform.001": [
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM",
+      "SIMPLE_DEFORM"
+    ],
+    "Hills - editable triangulated terrain": [
       "DECIMATE"
     ],
-    "Leaf": [
-      "SIMPLE_DEFORM"
+    "Terrain base": [
+      "BEVEL"
     ],
-    "Leaf.001": [
-      "SIMPLE_DEFORM"
-    ],
-    "Candle sculptable wax": [
+    "Candle - dense sculpt wax": [
       "SMOOTH"
     ]
   },
-  "materials": [
-    "Animated energy",
-    "Flame",
-    "Lake",
-    "Leaves",
-    "Lemon peel",
-    "Mountain snow",
-    "Petals",
-    "Stone",
-    "Studio floor",
-    "Tree bark",
-    "Wax",
-    "Wood"
-  ],
-  "camera": "Camera",
-  "frame_end": 120,
-  "run_id": "45854656744",
-  "source_commit": "ff403aa3f21623ff1d277c13f0ecd954ad78bd44"
+  "sculpt": "{\"Candle\": \"Dense mesh and smoothing; interactive sculpt strokes not performed\", \"Terrain\": \"Edit Mode vertex smoothing; interactive sculpt strokes not performed\"}",
+  "run_id": "45861864012",
+  "source_commit": "58fed57ab984acdd399cd0970fee7e862da0f1ca"
 }
