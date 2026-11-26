@@ -5,7 +5,7 @@ param(
     [string]$ArkRoot
 )
 $ErrorActionPreference = 'Stop'
-$version = '0.3.2'
+$version = '0.3.3'
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + "-$PID"
 $fallback = Join-Path $env:LOCALAPPDATA 'ARK-Performance-Logs'
 New-Item -ItemType Directory -Path $fallback -Force | Out-Null
@@ -24,6 +24,66 @@ try {
                 $ArkRoot = $candidate
                 break
             }
+        }
+    }
+    if (-not $ArkRoot) {
+        foreach ($running in @(Get-Process -Name ShooterGame -ErrorAction SilentlyContinue)) {
+            try {
+                if ($running.Path -and (Split-Path -Leaf $running.Path) -eq 'ShooterGame.exe') {
+                    $candidate = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $running.Path)))
+                    if (Test-Path -LiteralPath (Join-Path $candidate 'ShooterGame\Binaries\Win64\ShooterGame.exe') -PathType Leaf) {
+                        $ArkRoot = $candidate
+                        Log "Detected game folder from running process: $ArkRoot"
+                        break
+                    }
+                }
+            } catch {}
+        }
+    }
+    if (-not $ArkRoot) {
+        $steamRoots = @()
+        foreach ($key in @('HKCU:\Software\Valve\Steam','HKLM:\SOFTWARE\WOW6432Node\Valve\Steam','HKLM:\SOFTWARE\Valve\Steam')) {
+            $entry = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
+            if ($entry) {
+                foreach ($value in @($entry.SteamPath, $entry.InstallPath)) {
+                    if ($value -and (Test-Path -LiteralPath $value -PathType Container)) { $steamRoots += $value }
+                }
+            }
+        }
+        $libraries = @($steamRoots)
+        foreach ($steam in @($steamRoots | Select-Object -Unique)) {
+            $vdf = Join-Path $steam 'steamapps\libraryfolders.vdf'
+            if (Test-Path -LiteralPath $vdf -PathType Leaf) {
+                try {
+                    $raw = Get-Content -LiteralPath $vdf -Raw
+                    foreach ($match in [regex]::Matches($raw, '(?m)^\s*"path"\s+"([^"]+)"')) {
+                        $libraries += $match.Groups[1].Value.Replace('\\','\')
+                    }
+                } catch { Log "Could not read Steam library list: $($_.Exception.Message)" }
+            }
+        }
+        $found = @()
+        foreach ($library in @($libraries | Select-Object -Unique)) {
+            try {
+                $apps = Join-Path $library 'steamapps'
+                $manifest = Join-Path $apps 'appmanifest_346110.acf'
+                if (-not (Test-Path -LiteralPath $manifest -PathType Leaf)) { continue }
+                $raw = Get-Content -LiteralPath $manifest -Raw
+                if ($raw -match '(?m)^\s*"installdir"\s+"([^"]+)"') {
+                    $candidate = Join-Path (Join-Path $apps 'common') $Matches[1]
+                    if (Test-Path -LiteralPath (Join-Path $candidate 'ShooterGame\Binaries\Win64\ShooterGame.exe') -PathType Leaf) {
+                        $found += (Resolve-Path -LiteralPath $candidate).Path
+                    }
+                }
+            } catch { Log "Could not inspect Steam library: $($_.Exception.Message)" }
+        }
+        $found = @($found | Select-Object -Unique)
+        if ($found.Count -eq 1) {
+            $ArkRoot = $found[0]
+            Log "Detected game folder from Steam: $ArkRoot"
+        } elseif ($found.Count -gt 1) {
+            Log 'Multiple ARK installations detected. Select the correct folder manually.'
+            foreach ($candidate in $found) { Log $candidate }
         }
     }
     if (-not $ArkRoot) { $ArkRoot = Read-Host 'ARK game root (contains ShooterGame)' }
