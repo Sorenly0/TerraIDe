@@ -1,0 +1,70 @@
+name: Keep only required lab geometry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/minimal_labs.py'
+      - '.github/workflows/minimal-labs.yml'
+permissions:
+  contents: write
+concurrency:
+  group: minimal-labs
+  cancel-in-progress: true
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Simplify Models.blend
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/minimal_labs.py
+      - name: Reopen and verify
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; r=json.loads(s['Minimal lab verification']); assert r['terrain']['faces']==441 and r['terrain']['flat']; assert r['grass_instances']>100 and r['grass_weights_unchanged']; assert len(s.objects['Low Poly'].children)==0; assert all(n in s.objects for n in ['Стол','Комод','Low Poly','Участок травы','Цепь','Ландшафт']); print(json.dumps(r,ensure_ascii=False))"
+      - name: Publish only Models.blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Remove optional scenery and refine grass material"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Minimal-Models
+          path: model/Models.blend
+      - name: Render Low Poly without extra scenery
+        run: |
+          cat > /tmp/render_lowpoly.py <<'PY'
+          import bpy
+          from mathutils import Vector
+          t=bpy.data.objects['Low Poly']
+          scene=bpy.data.scenes.new('Low Poly render')
+          scene.collection.objects.link(t)
+          dg=bpy.context.evaluated_depsgraph_get();ev=t.evaluated_get(dg)
+          points=[ev.matrix_world@Vector(p) for p in ev.bound_box]
+          lo=Vector(tuple(min(p[i] for p in points) for i in range(3)))
+          hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
+          center=(lo+hi)/2;span=max(hi.x-lo.x,hi.y-lo.y,1)
+          world=bpy.data.worlds.new('Low Poly background');world.use_nodes=True
+          world.node_tree.nodes.get('Background').inputs[0].default_value=(.24,.31,.38,1)
+          world.node_tree.nodes.get('Background').inputs[1].default_value=.5;scene.world=world
+          d=bpy.data.cameras.new('Camera');o=bpy.data.objects.new('Camera',d);scene.collection.objects.link(o)
+          o.location=center+Vector((1,-1.4,1.2))*span;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler();d.type='ORTHO';d.ortho_scale=span*1.55;scene.camera=o
+          d=bpy.data.lights.new('Light','AREA');d.energy=1800*(span/9)**2;d.shape='DISK';d.size=span
+          o=bpy.data.objects.new('Light',d);scene.collection.objects.link(o);o.location=center+Vector((-0.4,-.6,1.2))*span;o.rotation_euler=(center-o.location).to_track_quat('-Z','Y').to_euler()
+          scene.render.engine='CYCLES';scene.cycles.samples=24;scene.cycles.use_denoising=True;scene.render.resolution_x=1200;scene.render.resolution_y=900;scene.render.resolution_percentage=100
+          scene.render.filepath='/tmp/LowPoly.png'
+          bpy.ops.render.render(write_still=True,scene=scene.name)
+          PY
+          blender -b model/Models.blend --python-exit-code 1 --python /tmp/render_lowpoly.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LowPoly-render
+          path: /tmp/LowPoly.png
