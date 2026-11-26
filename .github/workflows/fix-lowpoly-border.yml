@@ -1,0 +1,41 @@
+name: Fix Low Poly perimeter
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/fix_lowpoly_border.py'
+      - '.github/workflows/fix-lowpoly-border.yml'
+permissions:
+  contents: write
+concurrency:
+  group: fix-lowpoly-border
+  cancel-in-progress: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Fix actual project
+        run: blender -b model/Models.blend --python-exit-code 1 --python .github/scripts/fix_lowpoly_border.py
+      - name: Reopen and validate quadrilateral perimeter
+        run: |
+          blender -b model/Models.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; r=json.loads(s['Low Poly border verification']); assert r['quads']==r['evaluated_faces']==441 and r['border_segments']==84; assert any(m.type=='DECIMATE' for m in s.objects['Low Poly'].modifiers); assert all(n in s.objects for n in ['Стол','Комод','Участок травы','Цепь','Ландшафт']); print(json.dumps(r))"
+      - name: Publish corrected model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model/Models.blend
+          git diff --cached --quiet || git commit -m "Fix irregular perimeter of Low Poly terrain"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Models-fixed-perimeter
+          path: model/Models.blend
