@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui">
+  <dataSource>
+    <name>База</name>
+    <dataSourceType>Local</dataSourceType>
+  </dataSource>
+  <dataSet xsi:type="DataSetQuery">
+    <name>Данные</name>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Занятие</dataPath>
+      <field>Занятие</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Занятие</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Тренер</dataPath>
+      <field>Тренер</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Тренер</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>ДеньНедели</dataPath>
+      <field>ДеньНедели</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>День недели (1–7)</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Час</dataPath>
+      <field>Час</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Час</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Клиент</dataPath>
+      <field>Клиент</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Клиент</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Документ</dataPath>
+      <field>Документ</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Документ</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>ДатаВизита</dataPath>
+      <field>ДатаВизита</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Дата визита</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Количество</dataPath>
+      <field>Количество</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Визиты</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <dataSource>База</dataSource>
+    <query>ВЫБРАТЬ
+ П.Занятие КАК Занятие, П.Тренер КАК Тренер,
+ ДЕНЬНЕДЕЛИ(П.Период) КАК ДеньНедели, ЧАС(П.Период) КАК Час,
+ П.Клиент КАК Клиент, П.Регистратор КАК Документ, П.Период КАК ДатаВизита,
+ П.Количество КАК Количество
+ИЗ РегистрНакопления.Посещаемость КАК П
+ГДЕ П.Период МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода И П.Активность И НЕ П.Персональная</query>
+  </dataSet>
+  <totalField>
+    <dataPath>Количество</dataPath>
+    <expression>Сумма(Количество)</expression>
+  </totalField>
+  <parameter>
+    <name>НачалоПериода</name>
+    <title xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Начало периода</v8:content>
+      </v8:item>
+    </title>
+    <valueType>
+      <v8:Type>xs:dateTime</v8:Type>
+      <v8:DateQualifiers>
+        <v8:DateFractions>DateTime</v8:DateFractions>
+      </v8:DateQualifiers>
+    </valueType>
+    <value xsi:type="xs:dateTime">2026-10-01T00:00:00</value>
+    <useRestriction>false</useRestriction>
+    <availableAsField>false</availableAsField>
+    <use>Always</use>
+  </parameter>
+  <parameter>
+    <name>КонецПериода</name>
+    <title xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Конец периода</v8:content>
+      </v8:item>
+    </title>
+    <valueType>
+      <v8:Type>xs:dateTime</v8:Type>
+      <v8:DateQualifiers>
+        <v8:DateFractions>DateTime</v8:DateFractions>
+      </v8:DateQualifiers>
+    </valueType>
+    <value xsi:type="xs:dateTime">2026-11-30T23:59:59</value>
+    <useRestriction>false</useRestriction>
+    <availableAsField>false</availableAsField>
+    <use>Always</use>
+  </parameter>
+  <settingsVariant>
+    <dcsset:name>Основной</dcsset:name>
+    <dcsset:presentation xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Посещаемость по занятиям и времени</v8:content>
+      </v8:item>
+    </dcsset:presentation>
+    <dcsset:settings>
+      <dcsset:selection>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Занятие</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Тренер</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>ДеньНедели</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Час</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Клиент</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Документ</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>ДатаВизита</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Количество</dcsset:field>
+        </dcsset:item>
+      </dcsset:selection>
+      <dcsset:dataParameters>
+        <dcscor:item xsi:type="dcsset:SettingsParameterValue">
+          <dcscor:use>true</dcscor:use>
+          <dcscor:parameter>НачалоПериода</dcscor:parameter>
+          <dcscor:value xsi:type="xs:dateTime">2026-10-01T00:00:00</dcscor:value>
+          <dcsset:viewMode>QuickAccess</dcsset:viewMode>
+          <dcsset:userSettingID>646bcc04-9102-5a71-87f1-b21d9d30f65e</dcsset:userSettingID>
+        </dcscor:item>
+        <dcscor:item xsi:type="dcsset:SettingsParameterValue">
+          <dcscor:use>true</dcscor:use>
+          <dcscor:parameter>КонецПериода</dcscor:parameter>
+          <dcscor:value xsi:type="xs:dateTime">2026-11-30T23:59:59</dcscor:value>
+          <dcsset:viewMode>QuickAccess</dcsset:viewMode>
+          <dcsset:userSettingID>2fbe3fb2-2959-5c73-8df7-6003ba0d0215</dcsset:userSettingID>
+        </dcscor:item>
+      </dcsset:dataParameters>
+      <dcsset:item xsi:type="dcsset:StructureItemGroup">
+        <dcsset:groupItems>
+          <dcsset:item xsi:type="dcsset:GroupItemField">
+            <dcsset:field>Занятие</dcsset:field>
+            <dcsset:groupType>Items</dcsset:groupType>
+            <dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+          </dcsset:item>
+        </dcsset:groupItems>
+        <dcsset:order>
+          <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+        </dcsset:order>
+        <dcsset:selection>
+          <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+        </dcsset:selection>
+        <dcsset:item xsi:type="dcsset:StructureItemGroup">
+          <dcsset:groupItems>
+            <dcsset:item xsi:type="dcsset:GroupItemField">
+              <dcsset:field>ДеньНедели</dcsset:field>
+              <dcsset:groupType>Items</dcsset:groupType>
+              <dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+            </dcsset:item>
+          </dcsset:groupItems>
+          <dcsset:order>
+            <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+          </dcsset:order>
+          <dcsset:selection>
+            <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+          </dcsset:selection>
+          <dcsset:item xsi:type="dcsset:StructureItemGroup">
+            <dcsset:groupItems>
+              <dcsset:item xsi:type="dcsset:GroupItemField">
+                <dcsset:field>Час</dcsset:field>
+                <dcsset:groupType>Items</dcsset:groupType>
+                <dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+              </dcsset:item>
+            </dcsset:groupItems>
+            <dcsset:order>
+              <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+            </dcsset:order>
+            <dcsset:selection>
+              <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+            </dcsset:selection>
+            <dcsset:item xsi:type="dcsset:StructureItemGroup">
+              <dcsset:order>
+                <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+              </dcsset:order>
+              <dcsset:selection>
+                <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+              </dcsset:selection>
+            </dcsset:item>
+          </dcsset:item>
+        </dcsset:item>
+      </dcsset:item>
+    </dcsset:settings>
+  </settingsVariant>
+</DataCompositionSchema>

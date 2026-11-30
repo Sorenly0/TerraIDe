@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui">
+  <dataSource>
+    <name>База</name>
+    <dataSourceType>Local</dataSourceType>
+  </dataSource>
+  <dataSet xsi:type="DataSetQuery">
+    <name>Данные</name>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Тренер</dataPath>
+      <field>Тренер</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Тренер</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Занятие</dataPath>
+      <field>Занятие</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Занятие</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Персональная</dataPath>
+      <field>Персональная</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Персональная тренировка</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>ВремяЗанятия</dataPath>
+      <field>ВремяЗанятия</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Время занятия</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Визиты</dataPath>
+      <field>Визиты</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Визиты</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Занятий</dataPath>
+      <field>Занятий</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Занятий</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <field xsi:type="DataSetFieldField">
+      <dataPath>Доплата</dataPath>
+      <field>Доплата</field>
+      <title xsi:type="v8:LocalStringType">
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Доплата</v8:content>
+        </v8:item>
+      </title>
+    </field>
+    <dataSource>База</dataSource>
+    <query>ВЫБРАТЬ
+ П.Тренер КАК Тренер, П.Занятие КАК Занятие, П.Персональная КАК Персональная,
+ П.Период КАК ВремяЗанятия,
+ СУММА(П.Количество) КАК Визиты, ВЫБОР КОГДА П.Персональная ТОГДА СУММА(П.Количество) ИНАЧЕ 1 КОНЕЦ КАК Занятий,
+ СУММА(П.Доплата) КАК Доплата
+ИЗ РегистрНакопления.Посещаемость КАК П
+ГДЕ П.Период МЕЖДУ &amp;НачалоПериода И &amp;КонецПериода И П.Активность
+СГРУППИРОВАТЬ ПО П.Тренер, П.Занятие, П.Персональная, П.Период</query>
+  </dataSet>
+  <totalField>
+    <dataPath>Визиты</dataPath>
+    <expression>Сумма(Визиты)</expression>
+  </totalField>
+  <totalField>
+    <dataPath>Занятий</dataPath>
+    <expression>Сумма(Занятий)</expression>
+  </totalField>
+  <totalField>
+    <dataPath>Доплата</dataPath>
+    <expression>Сумма(Доплата)</expression>
+  </totalField>
+  <parameter>
+    <name>НачалоПериода</name>
+    <title xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Начало периода</v8:content>
+      </v8:item>
+    </title>
+    <valueType>
+      <v8:Type>xs:dateTime</v8:Type>
+      <v8:DateQualifiers>
+        <v8:DateFractions>DateTime</v8:DateFractions>
+      </v8:DateQualifiers>
+    </valueType>
+    <value xsi:type="xs:dateTime">2026-10-01T00:00:00</value>
+    <useRestriction>false</useRestriction>
+    <availableAsField>false</availableAsField>
+    <use>Always</use>
+  </parameter>
+  <parameter>
+    <name>КонецПериода</name>
+    <title xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Конец периода</v8:content>
+      </v8:item>
+    </title>
+    <valueType>
+      <v8:Type>xs:dateTime</v8:Type>
+      <v8:DateQualifiers>
+        <v8:DateFractions>DateTime</v8:DateFractions>
+      </v8:DateQualifiers>
+    </valueType>
+    <value xsi:type="xs:dateTime">2026-11-30T23:59:59</value>
+    <useRestriction>false</useRestriction>
+    <availableAsField>false</availableAsField>
+    <use>Always</use>
+  </parameter>
+  <settingsVariant>
+    <dcsset:name>Основной</dcsset:name>
+    <dcsset:presentation xsi:type="v8:LocalStringType">
+      <v8:item>
+        <v8:lang>ru</v8:lang>
+        <v8:content>Загрузка тренеров</v8:content>
+      </v8:item>
+    </dcsset:presentation>
+    <dcsset:settings>
+      <dcsset:selection>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Тренер</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Занятие</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Персональная</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>ВремяЗанятия</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Визиты</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Занятий</dcsset:field>
+        </dcsset:item>
+        <dcsset:item xsi:type="dcsset:SelectedItemField">
+          <dcsset:field>Доплата</dcsset:field>
+        </dcsset:item>
+      </dcsset:selection>
+      <dcsset:dataParameters>
+        <dcscor:item xsi:type="dcsset:SettingsParameterValue">
+          <dcscor:use>true</dcscor:use>
+          <dcscor:parameter>НачалоПериода</dcscor:parameter>
+          <dcscor:value xsi:type="xs:dateTime">2026-10-01T00:00:00</dcscor:value>
+          <dcsset:viewMode>QuickAccess</dcsset:viewMode>
+          <dcsset:userSettingID>4115a05b-8182-53a6-8759-e1b93fbe2996</dcsset:userSettingID>
+        </dcscor:item>
+        <dcscor:item xsi:type="dcsset:SettingsParameterValue">
+          <dcscor:use>true</dcscor:use>
+          <dcscor:parameter>КонецПериода</dcscor:parameter>
+          <dcscor:value xsi:type="xs:dateTime">2026-11-30T23:59:59</dcscor:value>
+          <dcsset:viewMode>QuickAccess</dcsset:viewMode>
+          <dcsset:userSettingID>3d79b8ff-ae79-5530-92fa-199da07fae6b</dcsset:userSettingID>
+        </dcscor:item>
+      </dcsset:dataParameters>
+      <dcsset:item xsi:type="dcsset:StructureItemGroup">
+        <dcsset:groupItems>
+          <dcsset:item xsi:type="dcsset:GroupItemField">
+            <dcsset:field>Тренер</dcsset:field>
+            <dcsset:groupType>Items</dcsset:groupType>
+            <dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+          </dcsset:item>
+        </dcsset:groupItems>
+        <dcsset:order>
+          <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+        </dcsset:order>
+        <dcsset:selection>
+          <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+        </dcsset:selection>
+        <dcsset:item xsi:type="dcsset:StructureItemGroup">
+          <dcsset:order>
+            <dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+          </dcsset:order>
+          <dcsset:selection>
+            <dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+          </dcsset:selection>
+        </dcsset:item>
+      </dcsset:item>
+    </dcsset:settings>
+  </settingsVariant>
+</DataCompositionSchema>

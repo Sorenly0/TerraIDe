@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <Document uuid="3487b082-346a-5532-9d6d-3d1ed79ccec3">
+    <InternalInfo>
+      <xr:GeneratedType name="DocumentObject.ПродажаАбонемента" category="Object">
+        <xr:TypeId>331ca3fa-cac8-5e42-86dc-cb92cd531f27</xr:TypeId>
+        <xr:ValueId>cb78c844-3602-5f76-a450-e4e3d6174e12</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentRef.ПродажаАбонемента" category="Ref">
+        <xr:TypeId>17bf5af6-0375-5b12-a654-d09b83d6f2e3</xr:TypeId>
+        <xr:ValueId>7746ba9f-de5b-5339-b85b-5816c10c500a</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentSelection.ПродажаАбонемента" category="Selection">
+        <xr:TypeId>6ae824ca-3187-573a-af32-205930fbe0af</xr:TypeId>
+        <xr:ValueId>b39881b7-edfc-5270-9b98-02a89c65a5d4</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentList.ПродажаАбонемента" category="List">
+        <xr:TypeId>6854d442-17d7-5369-9a04-921813511291</xr:TypeId>
+        <xr:ValueId>7d7d5749-7aa5-5645-910a-75cea7b57501</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentManager.ПродажаАбонемента" category="Manager">
+        <xr:TypeId>d4eb4d41-c566-54e0-ba66-22a56bda430c</xr:TypeId>
+        <xr:ValueId>cd8501de-faed-581c-8c3f-f70f4b1defc9</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>ПродажаАбонемента</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Продажа абонемента</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <UseStandardCommands>true</UseStandardCommands>
+      <NumberType>String</NumberType>
+      <NumberLength>9</NumberLength>
+      <NumberAllowedLength>Variable</NumberAllowedLength>
+      <NumberPeriodicity>Nonperiodical</NumberPeriodicity>
+      <CheckUnique>true</CheckUnique>
+      <Autonumbering>true</Autonumbering>
+      <Posting>Allow</Posting>
+      <RealTimePosting>Deny</RealTimePosting>
+      <RegisterRecordsDeletion>AutoDeleteOnUnpost</RegisterRecordsDeletion>
+      <RegisterRecordsWritingOnPost>WriteSelected</RegisterRecordsWritingOnPost>
+      <RegisterRecords>
+        <xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ДействующиеАбонементы</xr:Item>
+      </RegisterRecords>
+    </Properties>
+    <ChildObjects>
+      <Attribute uuid="2ba51e25-5d17-5764-a3e7-f0a215d8a719">
+        <Properties>
+          <Name>Клиент</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Клиент</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Клиенты</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="fb78980f-eb0e-5144-8ae0-f4dedb865897">
+        <Properties>
+          <Name>ВидАбонемента</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Вид абонемента</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.ВидыАбонементов</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="e3262128-47c6-5dd9-b300-c1fc5cf78f21">
+        <Properties>
+          <Name>ДатаНачала</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Дата начала</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:dateTime</v8:Type>
+            <v8:DateQualifiers>
+              <v8:DateFractions>Date</v8:DateFractions>
+            </v8:DateQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="131ef3ae-a3a6-5c1d-8b4e-b33d0990cc56">
+        <Properties>
+          <Name>ДатаОкончания</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Дата окончания (не включительно)</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:dateTime</v8:Type>
+            <v8:DateQualifiers>
+              <v8:DateFractions>Date</v8:DateFractions>
+            </v8:DateQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="9bb4d57f-3cfb-5c0d-a0d4-68529f8a8c74">
+        <Properties>
+          <Name>Сумма</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Сумма</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:decimal</v8:Type>
+            <v8:NumberQualifiers>
+              <v8:Digits>12</v8:Digits>
+              <v8:FractionDigits>2</v8:FractionDigits>
+              <v8:AllowedSign>Nonnegative</v8:AllowedSign>
+            </v8:NumberQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="2c49081b-862e-5256-a7c4-94e89f38863f">
+        <Properties>
+          <Name>Лимит</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Лимит посещений</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:decimal</v8:Type>
+            <v8:NumberQualifiers>
+              <v8:Digits>5</v8:Digits>
+              <v8:FractionDigits>0</v8:FractionDigits>
+              <v8:AllowedSign>Nonnegative</v8:AllowedSign>
+            </v8:NumberQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="0394850e-4e5d-597f-91f5-b46b6791a5cf">
+        <Properties>
+          <Name>Безлимит</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Безлимит</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:boolean</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+    </ChildObjects>
+  </Document>
+</MetaDataObject>

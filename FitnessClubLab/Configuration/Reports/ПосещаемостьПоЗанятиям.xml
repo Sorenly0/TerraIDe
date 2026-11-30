@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <Report uuid="501423a4-b421-5a03-b4bb-ab024aa45974">
+    <InternalInfo>
+      <xr:GeneratedType name="ReportObject.ПосещаемостьПоЗанятиям" category="Object">
+        <xr:TypeId>99929135-b7f9-52f3-9f11-91fb5a03ec4a</xr:TypeId>
+        <xr:ValueId>b5be5a10-18ec-5f7c-b0a8-84a98e44ac47</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="ReportManager.ПосещаемостьПоЗанятиям" category="Manager">
+        <xr:TypeId>9793b8bd-67aa-584e-b4bf-0a90fe73e46b</xr:TypeId>
+        <xr:ValueId>e8e15026-430c-535d-b3a3-e03ba6d53771</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>ПосещаемостьПоЗанятиям</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Посещаемость по занятиям и времени</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <UseStandardCommands>true</UseStandardCommands>
+      <MainDataCompositionSchema>Report.ПосещаемостьПоЗанятиям.Template.ОсновнаяСхемаКомпоновкиДанных</MainDataCompositionSchema>
+    </Properties>
+    <ChildObjects>
+      <Template>ОсновнаяСхемаКомпоновкиДанных</Template>
+    </ChildObjects>
+  </Report>
+</MetaDataObject>

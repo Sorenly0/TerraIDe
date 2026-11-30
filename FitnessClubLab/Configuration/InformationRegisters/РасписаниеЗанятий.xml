@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <InformationRegister uuid="a86d6269-a3e5-50f1-ab7b-2484c9dd7203">
+    <InternalInfo>
+      <xr:GeneratedType name="InformationRegisterRecord.РасписаниеЗанятий" category="Record">
+        <xr:TypeId>c7aa190f-6fa7-5117-a1e3-aaf28a125498</xr:TypeId>
+        <xr:ValueId>8f4e6342-7151-5f4e-a117-4991986b4386</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterManager.РасписаниеЗанятий" category="Manager">
+        <xr:TypeId>380d29b4-4946-5f7f-85a6-2fb3874d4fe5</xr:TypeId>
+        <xr:ValueId>16c6e368-2cbe-540f-8921-86f5facdcf07</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterSelection.РасписаниеЗанятий" category="Selection">
+        <xr:TypeId>27a334b6-6c4a-5bcb-8bac-0fdf66c66772</xr:TypeId>
+        <xr:ValueId>b2460dcc-e007-587d-b849-9dbddbc84597</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterList.РасписаниеЗанятий" category="List">
+        <xr:TypeId>b4c7bf59-b0ca-537d-8357-23e0c12728bb</xr:TypeId>
+        <xr:ValueId>b595584d-d417-5e4e-a962-526226fe57b4</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterRecordSet.РасписаниеЗанятий" category="RecordSet">
+        <xr:TypeId>2abdcf02-4288-543d-bc01-bb6e4440cfc3</xr:TypeId>
+        <xr:ValueId>96bebb4c-8b5e-5da1-9e61-8034a2b87de7</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterRecordKey.РасписаниеЗанятий" category="RecordKey">
+        <xr:TypeId>60ed7fdc-c074-5bcf-a925-ca0825cd63b3</xr:TypeId>
+        <xr:ValueId>06da39fe-9975-510c-b23e-0dfc1753282a</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="InformationRegisterRecordManager.РасписаниеЗанятий" category="RecordManager">
+        <xr:TypeId>404e5a2a-2ead-58f7-89ff-1c1200735087</xr:TypeId>
+        <xr:ValueId>db6ab13d-5bf4-558b-8e2e-d46c9e4aef67</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>РасписаниеЗанятий</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Расписание занятий</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <UseStandardCommands>true</UseStandardCommands>
+      <InformationRegisterPeriodicity>Nonperiodical</InformationRegisterPeriodicity>
+      <WriteMode>Independent</WriteMode>
+    </Properties>
+    <ChildObjects>
+      <Dimension uuid="c67ba002-e38e-5371-8290-4dc44d0366e1">
+        <Properties>
+          <Name>Занятие</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Занятие</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Занятия</v8:Type>
+          </Type>
+          <Master>false</Master>
+          <MainFilter>true</MainFilter>
+          <DenyIncompleteValues>false</DenyIncompleteValues>
+        </Properties>
+      </Dimension>
+      <Dimension uuid="45092837-40b5-5785-a633-4d10bf8515e5">
+        <Properties>
+          <Name>ДеньНедели</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>День недели (1–7)</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:decimal</v8:Type>
+            <v8:NumberQualifiers>
+              <v8:Digits>1</v8:Digits>
+              <v8:FractionDigits>0</v8:FractionDigits>
+              <v8:AllowedSign>Nonnegative</v8:AllowedSign>
+            </v8:NumberQualifiers>
+          </Type>
+          <Master>false</Master>
+          <MainFilter>true</MainFilter>
+          <DenyIncompleteValues>false</DenyIncompleteValues>
+        </Properties>
+      </Dimension>
+      <Resource uuid="3fcd0c89-6788-5094-af0b-cfcc8b143ed4">
+        <Properties>
+          <Name>ВремяНачала</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Время начала</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:dateTime</v8:Type>
+            <v8:DateQualifiers>
+              <v8:DateFractions>Time</v8:DateFractions>
+            </v8:DateQualifiers>
+          </Type>
+        </Properties>
+      </Resource>
+      <Resource uuid="8e77e4d3-ebb5-530c-9eb9-3436dac265aa">
+        <Properties>
+          <Name>Тренер</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Тренер</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Тренеры</v8:Type>
+          </Type>
+        </Properties>
+      </Resource>
+    </ChildObjects>
+  </InformationRegister>
+</MetaDataObject>

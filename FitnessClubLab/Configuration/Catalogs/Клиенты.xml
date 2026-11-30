@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <Catalog uuid="f0bbdaeb-83c4-57c2-807b-99c171d30656">
+    <InternalInfo>
+      <xr:GeneratedType name="CatalogObject.Клиенты" category="Object">
+        <xr:TypeId>789e9fa4-70dd-55cd-8362-a7713bac6bb8</xr:TypeId>
+        <xr:ValueId>2f159d5d-450e-502c-9ceb-327557b3bb35</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogRef.Клиенты" category="Ref">
+        <xr:TypeId>7c98811b-1da1-5d33-a559-ffb098391d3e</xr:TypeId>
+        <xr:ValueId>ad9de4ef-5f21-5538-844c-b579b8cce264</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogSelection.Клиенты" category="Selection">
+        <xr:TypeId>2112c4c1-5a38-5464-9102-e812a0e4666d</xr:TypeId>
+        <xr:ValueId>c754379e-ce4d-5e0e-ba94-34a264396e87</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogList.Клиенты" category="List">
+        <xr:TypeId>aeb47526-74be-59ca-befc-9705de958198</xr:TypeId>
+        <xr:ValueId>1e82a82a-9761-56bb-9525-850a6094d982</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogManager.Клиенты" category="Manager">
+        <xr:TypeId>bcdd4bc2-1256-5f5d-bcd8-22508cc4cee2</xr:TypeId>
+        <xr:ValueId>bbb45498-5746-544b-8518-9ce4724c6681</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>Клиенты</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Клиенты</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <Hierarchical>false</Hierarchical>
+      <CodeLength>9</CodeLength>
+      <CodeType>String</CodeType>
+      <CodeAllowedLength>Variable</CodeAllowedLength>
+      <DescriptionLength>120</DescriptionLength>
+      <CheckUnique>true</CheckUnique>
+      <Autonumbering>true</Autonumbering>
+      <DefaultPresentation>AsDescription</DefaultPresentation>
+      <UseStandardCommands>true</UseStandardCommands>
+      <EditType>InDialog</EditType>
+    </Properties>
+    <ChildObjects>
+      <Attribute uuid="c90d82b4-50a8-551c-a880-2a180bf2a0cd">
+        <Properties>
+          <Name>Телефон</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Телефон</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:string</v8:Type>
+            <v8:StringQualifiers>
+              <v8:Length>25</v8:Length>
+              <v8:AllowedLength>Variable</v8:AllowedLength>
+            </v8:StringQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="7cec52cd-9a04-57cb-b51a-04449841c6ca">
+        <Properties>
+          <Name>ДатаРождения</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Дата рождения</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:dateTime</v8:Type>
+            <v8:DateQualifiers>
+              <v8:DateFractions>Date</v8:DateFractions>
+            </v8:DateQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+    </ChildObjects>
+  </Catalog>
+</MetaDataObject>

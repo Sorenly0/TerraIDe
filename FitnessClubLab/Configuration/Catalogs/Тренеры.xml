@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <Catalog uuid="72be5e09-ac09-521b-bc99-807741376a74">
+    <InternalInfo>
+      <xr:GeneratedType name="CatalogObject.Тренеры" category="Object">
+        <xr:TypeId>2671a5af-720f-5135-9dcb-17c25b959c65</xr:TypeId>
+        <xr:ValueId>e6dd4a09-32e5-585a-ba4d-c1ea2066f765</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogRef.Тренеры" category="Ref">
+        <xr:TypeId>6d1149e5-948b-5db7-b16d-21612e4be9d6</xr:TypeId>
+        <xr:ValueId>b83797d7-89d8-5522-9034-2984fdde686e</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogSelection.Тренеры" category="Selection">
+        <xr:TypeId>5f35eab9-6c4c-571e-bb64-4de888eb8c2c</xr:TypeId>
+        <xr:ValueId>c884ae92-c5b8-5d43-9ac5-bb3dd053430e</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogList.Тренеры" category="List">
+        <xr:TypeId>a8e77427-bb21-5c0d-b299-dc3a66969968</xr:TypeId>
+        <xr:ValueId>97866774-4daf-5bf4-9bf5-77e83985b433</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="CatalogManager.Тренеры" category="Manager">
+        <xr:TypeId>b1a1b44f-1dfe-5127-a108-8a537db69d84</xr:TypeId>
+        <xr:ValueId>c15cf79e-dcf5-5faa-8eb3-40f1274fb770</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>Тренеры</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Тренеры</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <Hierarchical>false</Hierarchical>
+      <CodeLength>9</CodeLength>
+      <CodeType>String</CodeType>
+      <CodeAllowedLength>Variable</CodeAllowedLength>
+      <DescriptionLength>120</DescriptionLength>
+      <CheckUnique>true</CheckUnique>
+      <Autonumbering>true</Autonumbering>
+      <DefaultPresentation>AsDescription</DefaultPresentation>
+      <UseStandardCommands>true</UseStandardCommands>
+      <EditType>InDialog</EditType>
+    </Properties>
+    <ChildObjects>
+      <Attribute uuid="14cd3aa1-5999-5e6b-baa2-105c708aa40b">
+        <Properties>
+          <Name>Специализация</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Специализация</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:string</v8:Type>
+            <v8:StringQualifiers>
+              <v8:Length>80</v8:Length>
+              <v8:AllowedLength>Variable</v8:AllowedLength>
+            </v8:StringQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="852f5965-52bc-5aea-8000-30a2aa53032f">
+        <Properties>
+          <Name>Стаж</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Стаж, лет</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>xs:decimal</v8:Type>
+            <v8:NumberQualifiers>
+              <v8:Digits>2</v8:Digits>
+              <v8:FractionDigits>0</v8:FractionDigits>
+              <v8:AllowedSign>Nonnegative</v8:AllowedSign>
+            </v8:NumberQualifiers>
+          </Type>
+        </Properties>
+      </Attribute>
+    </ChildObjects>
+  </Catalog>
+</MetaDataObject>

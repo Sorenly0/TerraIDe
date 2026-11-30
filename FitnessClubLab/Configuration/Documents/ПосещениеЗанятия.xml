@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" version="2.17">
+  <Document uuid="549e0727-347a-5f41-b6c8-da8dcad11a62">
+    <InternalInfo>
+      <xr:GeneratedType name="DocumentObject.ПосещениеЗанятия" category="Object">
+        <xr:TypeId>e66cf3bd-9c59-5155-8d90-90cd3df5348f</xr:TypeId>
+        <xr:ValueId>872c6edd-c4a3-546e-bf35-3acb690d8a84</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentRef.ПосещениеЗанятия" category="Ref">
+        <xr:TypeId>394597b8-c92d-51a9-94c8-41e0efb72722</xr:TypeId>
+        <xr:ValueId>11b25fbd-ac70-50b6-8a5b-5acbc4e5bece</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentSelection.ПосещениеЗанятия" category="Selection">
+        <xr:TypeId>ba8504e2-6a78-5c9f-b8df-c8d1058c5ce9</xr:TypeId>
+        <xr:ValueId>10bbeaa0-6fab-5085-af27-4d6813733ed3</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentList.ПосещениеЗанятия" category="List">
+        <xr:TypeId>ca209d6f-2916-5978-8353-899703c1cd59</xr:TypeId>
+        <xr:ValueId>5d16a419-bb03-51d0-aa34-5433f49b6d57</xr:ValueId>
+      </xr:GeneratedType>
+      <xr:GeneratedType name="DocumentManager.ПосещениеЗанятия" category="Manager">
+        <xr:TypeId>e14a7ad8-3769-5522-9870-2c8a082e41e8</xr:TypeId>
+        <xr:ValueId>f6afe35f-c9a0-545a-b26c-83ecc4df3209</xr:ValueId>
+      </xr:GeneratedType>
+    </InternalInfo>
+    <Properties>
+      <Name>ПосещениеЗанятия</Name>
+      <Synonym>
+        <v8:item>
+          <v8:lang>ru</v8:lang>
+          <v8:content>Посещение занятия</v8:content>
+        </v8:item>
+      </Synonym>
+      <Comment/>
+      <UseStandardCommands>true</UseStandardCommands>
+      <NumberType>String</NumberType>
+      <NumberLength>9</NumberLength>
+      <NumberAllowedLength>Variable</NumberAllowedLength>
+      <NumberPeriodicity>Nonperiodical</NumberPeriodicity>
+      <CheckUnique>true</CheckUnique>
+      <Autonumbering>true</Autonumbering>
+      <Posting>Allow</Posting>
+      <RealTimePosting>Deny</RealTimePosting>
+      <RegisterRecordsDeletion>AutoDeleteOnUnpost</RegisterRecordsDeletion>
+      <RegisterRecordsWritingOnPost>WriteSelected</RegisterRecordsWritingOnPost>
+      <RegisterRecords>
+        <xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ДействующиеАбонементы</xr:Item>
+        <xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.Посещаемость</xr:Item>
+      </RegisterRecords>
+    </Properties>
+    <ChildObjects>
+      <Attribute uuid="32abe346-6cc2-5d93-be91-7b07fdf24630">
+        <Properties>
+          <Name>Клиент</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Клиент</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Клиенты</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="82e758b6-8337-57c7-a195-c45e8bf44e29">
+        <Properties>
+          <Name>Занятие</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Занятие</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Занятия</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="5fcee92b-6053-5488-990c-021b50feae6a">
+        <Properties>
+          <Name>Тренер</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Тренер</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:CatalogRef.Тренеры</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+      <Attribute uuid="7c17946d-a123-5917-bdf4-416ff58cfd81">
+        <Properties>
+          <Name>Абонемент</Name>
+          <Synonym>
+            <v8:item>
+              <v8:lang>ru</v8:lang>
+              <v8:content>Абонемент (автоматически)</v8:content>
+            </v8:item>
+          </Synonym>
+          <Comment/>
+          <Type>
+            <v8:Type>cfg:DocumentRef.ПродажаАбонемента</v8:Type>
+          </Type>
+        </Properties>
+      </Attribute>
+    </ChildObjects>
+  </Document>
+</MetaDataObject>
