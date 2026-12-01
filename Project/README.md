@@ -4,7 +4,7 @@
 
 ## Запуск
 
-В каталоге `DbmsExpertSystem` с установленным .NET 10 SDK выполните:
+В каталоге `Project` с установленным .NET 10 SDK выполните:
 
 ```sh
 dotnet build -c Release
@@ -25,6 +25,6 @@ curl --fail-with-body -sS http://127.0.0.1:5056/api/evaluate \
 
 ## Материалы
 
-- [Отчёт по курсовой работе (DOCX)](docs/Выбор_СУБД.docx)
+- [Отчёт по курсовой работе (DOCX)](../Word/Выбор_СУБД.docx)
 - [База знаний и сценарии](Data/knowledge.json)
 - [Механизм логического вывода](DecisionTree.cs)
