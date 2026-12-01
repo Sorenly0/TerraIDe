@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Выбор СУБД</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <span class="mark" aria-hidden="true">▤</span>
+      <div><p class="brand">Выбор СУБД</p><p class="subtitle">Экспертная система</p></div>
+    </div>
+  </header>
+  <main class="page">
+    <h1>Какая СУБД подходит вашему проекту?</h1>
+    <p class="intro">Ответьте на вопросы об архитектуре и эксплуатации. Система предложит профиль СУБД и покажет, какие ответы повлияли на выбор.</p>
+    <div class="layout">
+      <section class="panel consultation" aria-labelledby="prompt">
+        <p id="stage" class="stage">Консультация</p>
+        <h2 id="prompt" tabindex="-1">Загрузка вопросов</h2>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="choices" class="choices"></div>
+        <div id="result" hidden></div>
+        <div class="actions">
+          <button id="back" type="button" disabled>Назад</button>
+          <button id="reset" type="button" disabled>Начать заново</button>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Сценарии и ход консультации">
+        <section class="panel side-panel">
+          <h2>Готовый сценарий</h2>
+          <label for="scenario">Выберите пример проекта</label>
+          <select id="scenario" disabled><option value="">Сценарий…</option></select>
+          <button id="run" class="primary" type="button" disabled>Показать результат</button>
+        </section>
+        <section class="panel side-panel">
+          <h2>Ваши ответы</h2>
+          <p id="empty" class="muted">Здесь появится ход консультации.</p>
+          <ol id="trace"></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
