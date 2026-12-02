@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>Полный граф — Выбор СУБД</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="graph.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <span class="mark" aria-hidden="true">▤</span>
+      <div><p class="brand">Выбор СУБД</p><p class="subtitle">Экспертная система</p></div>
+      <a class="nav-button" href="/">К консультации</a>
+    </div>
+  </header>
+  <main class="page">
+    <h1>Полный граф</h1>
+    <div class="graph-tabs" role="group" aria-label="Вид графа">
+      <button type="button" data-mode="tree" aria-pressed="true">Дерево решений</button>
+      <button type="button" data-mode="weighted" aria-pressed="false">И/ИЛИ-граф</button>
+    </div>
+    <p id="graph-status" role="status">Загрузка графа…</p>
+    <div id="graph-content" hidden>
+      <div class="graph-layout">
+        <section class="panel graph-panel" aria-label="Схема графа">
+          <div class="graph-toolbar">
+            <div class="graph-zoom" role="group" aria-label="Масштаб">
+              <button id="zoom-out" type="button" aria-label="Уменьшить">−</button>
+              <button id="zoom-in" type="button" aria-label="Увеличить">+</button>
+              <button id="zoom-fit" type="button">Уместить</button>
+              <span id="zoom-label" class="muted" aria-live="polite"></span>
+            </div>
+            <label id="scenario-field" hidden>Сценарий
+              <select id="graph-scenario"></select>
+            </label>
+          </div>
+          <div id="graph-viewport" class="graph-viewport" tabindex="0" role="region" aria-label="Прокручиваемая схема"></div>
+        </section>
+        <section class="panel side-panel" aria-labelledby="node-title">
+          <h2 id="node-title">Узел графа</h2>
+          <p id="node-help" class="muted">Выберите узел, чтобы увидеть его сведения и связи.</p>
+          <div id="node-detail"></div>
+        </section>
+      </div>
+      <section id="ranking" class="panel graph-extra" hidden aria-labelledby="ranking-title">
+        <h2 id="ranking-title">Поддержка решений</h2>
+        <p id="ranking-summary"></p>
+        <p id="ranking-expectation" class="muted"></p>
+        <ol id="ranking-list"></ol>
+      </section>
+      <details id="edge-reference" class="panel graph-extra" hidden>
+        <summary>Таблица связей и коэффициентов</summary>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Откуда</th><th scope="col">Куда</th><th scope="col">Операция</th><th scope="col">Коэффициент</th><th scope="col">Основание</th></tr></thead>
+            <tbody id="edge-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

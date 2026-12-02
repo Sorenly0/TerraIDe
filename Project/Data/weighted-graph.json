@@ -1,0 +1,575 @@
+{
+  "title": "И/ИЛИ-граф выбора профиля применения СУБД",
+  "model": "Степень поддержки q принадлежит [0,1]; коэффициенты — модельные экспертные оценки, не вероятности",
+  "inputs": [
+    {
+      "id": "e01",
+      "title": "Требуется встраиваемая архитектура",
+      "meaning": "V1: предпочтение встраиваемой СУБД",
+      "source": "K-07,K-08"
+    },
+    {
+      "id": "e02",
+      "title": "Требуется клиент-серверная архитектура",
+      "meaning": "V1: потребность в серверной архитектуре",
+      "source": "K-01,K-03,K-05,K-11"
+    },
+    {
+      "id": "e03",
+      "title": "Низкая нагрузка пользователей",
+      "meaning": "V2: невысокая ожидаемая нагрузка",
+      "source": "K-07"
+    },
+    {
+      "id": "e04",
+      "title": "Высокая нагрузка пользователей",
+      "meaning": "V2: высокая ожидаемая нагрузка",
+      "source": "K-01,K-03,K-09"
+    },
+    {
+      "id": "e05",
+      "title": "Транзакции обязательны",
+      "meaning": "V3: необходимость транзакций",
+      "source": "K-01,K-03"
+    },
+    {
+      "id": "e06",
+      "title": "Внешние ключи обязательны",
+      "meaning": "V4: необходимость внешних ключей",
+      "source": "K-01,K-03"
+    },
+    {
+      "id": "e07",
+      "title": "Высокая масштабируемость",
+      "meaning": "V5: потребность в масштабировании",
+      "source": "K-01,K-09"
+    },
+    {
+      "id": "e08",
+      "title": "Повышенная безопасность",
+      "meaning": "V6: строгие требования к доступу",
+      "source": "K-06,K-10"
+    },
+    {
+      "id": "e09",
+      "title": "Экосистема Microsoft",
+      "meaning": "V10: важна совместимость с Microsoft",
+      "source": "K-05,K-06"
+    },
+    {
+      "id": "e10",
+      "title": "Предпочтение открытого ПО",
+      "meaning": "V9: приоритет открытого ПО",
+      "source": "K-02,K-04"
+    },
+    {
+      "id": "e11",
+      "title": "Отсутствует бюджет на лицензии",
+      "meaning": "V8: ограничение лицензирования",
+      "source": "K-02,K-04"
+    },
+    {
+      "id": "e12",
+      "title": "Разрабатывается веб-приложение",
+      "meaning": "V11: веб-приложение",
+      "source": "K-03"
+    },
+    {
+      "id": "e13",
+      "title": "Разрабатывается корпоративная ИС",
+      "meaning": "V11: корпоративная система",
+      "source": "K-09,K-10"
+    },
+    {
+      "id": "e14",
+      "title": "Разрабатывается локальное приложение",
+      "meaning": "V11: локальная система",
+      "source": "K-07,K-08"
+    },
+    {
+      "id": "e15",
+      "title": "Команда знакома с MySQL",
+      "meaning": "V12: опыт команды с MySQL",
+      "source": "K-12"
+    },
+    {
+      "id": "e16",
+      "title": "Требуется высокая доступность",
+      "meaning": "Потребность в высокой доступности",
+      "source": "K-09"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "g01",
+      "title": "Транзакционный сервер со связями",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.95,
+      "links": [
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e05",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e06",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Сервер, транзакции и внешние ключи",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g02",
+      "title": "Высоконагруженная серверная ИС",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.92,
+      "links": [
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e04",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e07",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Сервер, высокая нагрузка и масштабируемость",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g03",
+      "title": "Бюджет или предпочтение открытости",
+      "operation": "or",
+      "category": "intermediate",
+      "groupCoefficient": 1,
+      "links": [
+        {
+          "from": "e11",
+          "coefficient": 0.78,
+          "reason": "Вес альтернативного признака (модельная оценка)"
+        },
+        {
+          "from": "e10",
+          "coefficient": 0.68,
+          "reason": "Вес альтернативного признака (модельная оценка)"
+        }
+      ],
+      "meaning": "Альтернативные мотивы выбора открытого стека",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g04",
+      "title": "Веб-проект с опытом MySQL",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.94,
+      "links": [
+        {
+          "from": "e12",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e15",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Веб-проект и опыт команды",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g05",
+      "title": "Веб-приложение со связными транзакциями",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.94,
+      "links": [
+        {
+          "from": "e12",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e05",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e06",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Транзакции и внешние ключи для веб-приложения",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g06",
+      "title": "Корпоративная экосистема Microsoft",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.95,
+      "links": [
+        {
+          "from": "e09",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e13",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Корпоративная ИС и Microsoft",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g07",
+      "title": "Корпоративная безопасность",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.92,
+      "links": [
+        {
+          "from": "e13",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e08",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Корпоративный контекст и защита",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g08",
+      "title": "Крупная масштабируемая корпоративная ИС",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.92,
+      "links": [
+        {
+          "from": "e13",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e07",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e04",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Корпоративный контекст, высокая нагрузка, масштабирование",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g09",
+      "title": "Приоритет надёжности",
+      "operation": "or",
+      "category": "intermediate",
+      "groupCoefficient": 1,
+      "links": [
+        {
+          "from": "e16",
+          "coefficient": 0.87,
+          "reason": "Вес альтернативного признака (модельная оценка)"
+        },
+        {
+          "from": "e08",
+          "coefficient": 0.62,
+          "reason": "Вес альтернативного признака (модельная оценка)"
+        }
+      ],
+      "meaning": "Высокая доступность или строгая безопасность",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g10",
+      "title": "Автономный локальный вариант",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.97,
+      "links": [
+        {
+          "from": "e01",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e14",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Встраиваемый движок для локальной ИС",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "g11",
+      "title": "Простой локальный вариант",
+      "operation": "and",
+      "category": "intermediate",
+      "groupCoefficient": 0.95,
+      "links": [
+        {
+          "from": "e14",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e03",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Локальное приложение с малой нагрузкой",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r01",
+      "title": "PostgreSQL: транзакционная серверная ИС",
+      "operation": "single",
+      "category": "output",
+      "groupCoefficient": 1.0,
+      "links": [
+        {
+          "from": "g01",
+          "coefficient": 0.85,
+          "reason": "Вес единственной связи (модельная оценка)"
+        }
+      ],
+      "meaning": "Серверная архитектура, транзакции и внешние ключи",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r02",
+      "title": "PostgreSQL: открытая масштабируемая ИС",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.94,
+      "links": [
+        {
+          "from": "g02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "g03",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Масштабируемый сервер с акцентом на открытость или бюджет",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r03",
+      "title": "MySQL: бюджетное веб-приложение",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.94,
+      "links": [
+        {
+          "from": "g04",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "g03",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Веб-система, опыт MySQL, бюджет/открытость и сервер",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r04",
+      "title": "MySQL: транзакционное веб-приложение",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.96,
+      "links": [
+        {
+          "from": "g05",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Серверный веб-проект с транзакциями и внешними ключами",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r05",
+      "title": "SQL Server: корпоративная среда Microsoft",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.96,
+      "links": [
+        {
+          "from": "g06",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Серверная корпоративная ИС на стеке Microsoft",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r06",
+      "title": "SQL Server: защищённая корпоративная ИС",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.92,
+      "links": [
+        {
+          "from": "g07",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e09",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Защищённая серверная корпоративная система с Microsoft",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r07",
+      "title": "Oracle: корпоративное масштабирование",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.95,
+      "links": [
+        {
+          "from": "g08",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Крупная корпоративная серверная система",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r08",
+      "title": "Oracle: корпоративная надёжность",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.91,
+      "links": [
+        {
+          "from": "g09",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e13",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e02",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Корпоративная серверная ИС с требованиями надежности",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r09",
+      "title": "SQLite: автономная локальная база",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.98,
+      "links": [
+        {
+          "from": "g10",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e03",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Встраиваемое локальное приложение с невысокой нагрузкой",
+      "coefficientSource": "MODEL: экспертные допущения"
+    },
+    {
+      "id": "r10",
+      "title": "SQLite: лёгкое локальное приложение",
+      "operation": "and",
+      "category": "output",
+      "groupCoefficient": 0.97,
+      "links": [
+        {
+          "from": "g11",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        },
+        {
+          "from": "e01",
+          "coefficient": 1,
+          "reason": "Участник совместного условия И"
+        }
+      ],
+      "meaning": "Локальное применение с простой встроенной БД",
+      "coefficientSource": "MODEL: экспертные допущения"
+    }
+  ]
+}
