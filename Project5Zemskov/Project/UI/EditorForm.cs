@@ -88,8 +88,9 @@ internal sealed class EditorForm : Form
         toolbar.Controls.AddRange([openVideo, playPause, seekBack, seekForward]);
 
         results.Columns.Add("Лицо", 58);
-        results.Columns.Add("Результат", 325);
-        results.Columns.Add("Сходство", 110);
+        results.Columns.Add("Результат", 224);
+        results.Columns.Add("Ближайший профиль", 175);
+        results.Columns.Add("Сходство", 104);
 
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, Margin = new Padding(0) };
         left.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
@@ -500,6 +501,7 @@ internal sealed class EditorForm : Form
                         FaceMatch match = faces[i].Match;
                         var item = results.Items.Add((i + 1).ToString(CultureInfo.CurrentCulture));
                         item.SubItems.Add(match.Label);
+                        item.SubItems.Add(match.ClosestProfile ?? "—");
                         item.SubItems.Add(match.Similarity?.ToString("F3", CultureInfo.GetCultureInfo("ru-RU")) ?? "—");
                         item.ForeColor = match.Recognized ? Color.DarkGreen : Color.SaddleBrown;
                     }

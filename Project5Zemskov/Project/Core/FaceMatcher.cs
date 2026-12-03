@@ -1,6 +1,6 @@
 namespace Project5Zemskov.Core;
 
-internal sealed record FaceMatch(string Label, double? Similarity, bool Recognized);
+internal sealed record FaceMatch(string Label, string? ClosestProfile, double? Similarity, bool Recognized);
 
 internal static class FaceMatcher
 {
@@ -10,7 +10,7 @@ internal static class FaceMatcher
     public static FaceMatch Match(float[] query, IReadOnlyList<FaceProfile> profiles)
     {
         if (profiles.Count == 0)
-            return new FaceMatch("База пуста", null, false);
+            return new FaceMatch("База пуста", null, null, false);
 
         FaceProfile? bestProfile = null;
         double best = double.NegativeInfinity;
@@ -30,12 +30,13 @@ internal static class FaceMatcher
             }
         }
 
+        string closestProfile = bestProfile!.Name;
         if (best < MatchThreshold)
-            return new FaceMatch("Неизвестное лицо", best, false);
+            return new FaceMatch("Неизвестное лицо", closestProfile, best, false);
         if (best - second < MinMargin)
-            return new FaceMatch("Неоднозначное совпадение", best, false);
+            return new FaceMatch("Неоднозначное совпадение", closestProfile, best, false);
 
-        return new FaceMatch(bestProfile!.Name, best, true);
+        return new FaceMatch(closestProfile, closestProfile, best, true);
     }
 
     private static double Cosine(float[] first, float[] second)
