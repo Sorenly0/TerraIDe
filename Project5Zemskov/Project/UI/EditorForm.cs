@@ -25,9 +25,9 @@ internal sealed class EditorForm : Form
     private readonly Label status = CreateLabel("Добавьте профиль или выберите источник для распознавания.", StatusColor);
     private readonly Button openVideo;
     private readonly Button openDemo;
-    private readonly Button pause;
-    private readonly Button restart;
-    private readonly Button stop;
+    private readonly Button playPause;
+    private readonly Button seekBack;
+    private readonly Button seekForward;
     private readonly Button createProfile;
     private readonly Button addSamples;
     private readonly Button renameProfile;
@@ -36,9 +36,15 @@ internal sealed class EditorForm : Form
     private readonly FaceProcessor processor;
     private CancellationTokenSource? runningJob;
     private string? videoPath;
-    private VideoPause? videoPause;
-    private bool restartRequested;
+    private VideoPosition position = new(-1, 0, VideoRecognition.DefaultFramesPerSecond);
+    private long? requestedFrame;
+    private PlaybackRequest? pendingPlayback;
+    private bool readingVideo;
+    private bool playing;
+    private bool reachedEnd;
     private bool closing;
+
+    private readonly record struct PlaybackRequest(string Path, long Frame, bool Play);
 
     public EditorForm()
     {
@@ -57,9 +63,9 @@ internal sealed class EditorForm : Form
         openVideo = CreateButton("Открыть видео", 144, OpenVideo);
         openDemo = CreateButton("Демо-видео", 120, () =>
             StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4")));
-        pause = CreateButton("Пауза", 120, TogglePause);
-        restart = CreateButton("Сначала", 100, RestartVideo);
-        stop = CreateButton("Остановить", 116, Stop);
+        playPause = CreateButton("Старт", 120, TogglePlayback);
+        seekBack = CreateButton("Назад 5 с", 111, () => Seek(-5));
+        seekForward = CreateButton("Вперёд 5 с", 111, () => Seek(5));
         createProfile = CreateButton("Создать профиль", 148, () => RegisterPhotos(null));
         addSamples = CreateButton("Добавить образцы", 151, () =>
             SelectedProfile is { } profile ? RegisterPhotos(profile.Id) : Task.CompletedTask);
@@ -82,7 +88,7 @@ internal sealed class EditorForm : Form
             Padding = new Padding(7, 6, 5, 0),
             Margin = new Padding(0)
         };
-        toolbar.Controls.AddRange([openVideo, openDemo, pause, restart, stop]);
+        toolbar.Controls.AddRange([openVideo, openDemo, playPause, seekBack, seekForward]);
 
         results.Columns.Add("Лицо", 58);
         results.Columns.Add("Результат", 325);
@@ -188,14 +194,14 @@ internal sealed class EditorForm : Form
 
     private void UpdateControls()
     {
-        bool idle = runningJob is null && videoPause is null;
-        bool active = runningJob is { IsCancellationRequested: false };
-        openVideo.Enabled = openDemo.Enabled = createProfile.Enabled = idle;
-        addSamples.Enabled = renameProfile.Enabled = deleteProfile.Enabled = idle && SelectedProfile is not null;
-        pause.Enabled = active && videoPause is not null;
-        pause.Text = videoPause?.IsPaused == true ? "Продолжить" : "Пауза";
-        restart.Enabled = videoPath is not null && !restartRequested && (idle || videoPause is not null);
-        stop.Enabled = active;
+        bool registering = runningJob is not null && !readingVideo;
+        bool canEditProfiles = runningJob is null && !readingVideo;
+        openVideo.Enabled = openDemo.Enabled = !registering;
+        createProfile.Enabled = canEditProfiles;
+        addSamples.Enabled = renameProfile.Enabled = deleteProfile.Enabled = canEditProfiles && SelectedProfile is not null;
+        playPause.Enabled = !registering && videoPath is not null;
+        playPause.Text = playing ? "Пауза" : "Старт";
+        seekBack.Enabled = seekForward.Enabled = playPause.Enabled && position.Index >= 0;
     }
 
     private void RefreshProfiles(Guid? selectedId = null)
@@ -358,81 +364,114 @@ internal sealed class EditorForm : Form
             : Task.CompletedTask;
     }
 
-    private async Task StartVideo(string path)
+    private Task StartVideo(string path)
     {
         videoPath = path;
-        string title = Path.GetFileName(path);
-        do
-        {
-            restartRequested = false;
-            var currentPause = new VideoPause();
-            videoPause = currentPause;
-            source.Text = title;
-            SetPreview(null);
-            results.Items.Clear();
-            status.Text = "Открытие видео…";
-            try
-            {
-                await RunJob(async token =>
-                {
-                    await Task.Run(async () =>
-                    {
-                        using var capture = new VideoCapture(path, VideoCaptureAPIs.FFMPEG);
-                        if (!capture.IsOpened())
-                            throw new IOException("Не удалось открыть видеофайл. Проверьте формат и доступ к файлу.");
-
-                        await VideoRecognition.Run(capture, currentPause, processor, database.Profiles,
-                            (frame, faces, number) => PublishFrame(frame, faces, title, number, currentPause, token), token);
-                    }, token);
-                    if (!token.IsCancellationRequested)
-                        status.Text = "Видео обработано до конца.";
-                });
-            }
-            finally
-            {
-                videoPause = null;
-                if (!closing)
-                    UpdateControls();
-            }
-        }
-        while (restartRequested && !closing);
+        position = new VideoPosition(-1, 0, VideoRecognition.DefaultFramesPerSecond);
+        source.Text = Path.GetFileName(path);
+        SetPreview(null);
+        results.Items.Clear();
+        status.Text = "Открытие видео…";
+        return RequestPlayback(path, 0, play: true);
     }
 
-    private Task TogglePause()
+    private Task TogglePlayback()
     {
-        if (videoPause is not { } currentPause)
+        if (videoPath is not { } path)
             return Task.CompletedTask;
 
-        if (currentPause.IsPaused)
+        if (!playing)
         {
-            currentPause.Resume();
+            bool atLastFrame = position.FrameCount > 0 && position.Index >= position.FrameCount - 1;
+            long frame = requestedFrame ?? (reachedEnd || atLastFrame ? 0 : position.Index + 1);
             status.Text = "Воспроизведение…";
-        }
-        else
-        {
-            currentPause.Pause();
-            status.Text = "Пауза.";
+            return RequestPlayback(path, frame, play: true);
         }
 
+        status.Text = "Пауза.";
+        if (requestedFrame is long target)
+            return RequestPlayback(path, target, play: false);
+
+        playing = false;
+        pendingPlayback = null;
+        runningJob?.Cancel();
         UpdateControls();
         return Task.CompletedTask;
     }
 
-    private Task RestartVideo()
+    private Task Seek(int seconds)
     {
         if (videoPath is not { } path)
             return Task.CompletedTask;
-        if (videoPause is null)
-            return StartVideo(path);
 
-        restartRequested = true;
-        CancelJob("Перезапуск видео…");
+        long origin = requestedFrame ?? Math.Max(0, position.Index);
+        long shift = (long)Math.Round(seconds * position.FramesPerSecond);
+        long lastFrame = position.FrameCount > 0 ? position.FrameCount - 1 : long.MaxValue;
+        long frame = Math.Clamp(origin + shift, 0, lastFrame);
+        status.Text = "Переход к кадру…";
+        return RequestPlayback(path, frame, playing);
+    }
+
+    private Task RequestPlayback(string path, long frame, bool play)
+    {
+        requestedFrame = frame;
+        pendingPlayback = new PlaybackRequest(path, frame, play);
+        playing = play;
+        reachedEnd = false;
+        if (!readingVideo)
+            return ProcessPlayback();
+
+        runningJob?.Cancel();
+        UpdateControls();
         return Task.CompletedTask;
     }
 
+    private async Task ProcessPlayback()
+    {
+        readingVideo = true;
+        try
+        {
+            while (!closing && pendingPlayback is { } request)
+            {
+                pendingPlayback = null;
+                await RunJob(async token =>
+                {
+                    string title = Path.GetFileName(request.Path);
+                    await Task.Run(async () =>
+                    {
+                        using var capture = new VideoCapture(request.Path, VideoCaptureAPIs.FFMPEG);
+                        if (!capture.IsOpened())
+                            throw new IOException("Не удалось открыть видеофайл. Проверьте формат и доступ к файлу.");
+
+                        await VideoRecognition.Run(capture, request.Frame, request.Play, processor, database.Profiles,
+                            (frame, faces, nextPosition) => PublishFrame(frame, faces, title, nextPosition, token), token);
+                    }, token);
+
+                    if (request.Play && !token.IsCancellationRequested)
+                    {
+                        playing = false;
+                        reachedEnd = true;
+                        status.Text = "Видео обработано до конца.";
+                    }
+                });
+            }
+        }
+        catch
+        {
+            playing = false;
+            requestedFrame = null;
+            throw;
+        }
+        finally
+        {
+            readingVideo = false;
+            if (!closing)
+                UpdateControls();
+        }
+    }
+
     private async Task PublishFrame(
-        Mat image, IReadOnlyList<RecognizedFace> faces, string title, long number,
-        VideoPause currentPause, CancellationToken token)
+        Mat image, IReadOnlyList<RecognizedFace> faces, string title, VideoPosition nextPosition, CancellationToken token)
     {
         bool showNumbers = faces.Count > 1;
         var overlays = faces.Select((face, index) =>
@@ -442,45 +481,42 @@ internal sealed class EditorForm : Form
         Bitmap? bitmap = PreviewRenderer.Render(image, overlays);
         try
         {
-            while (!token.IsCancellationRequested)
+            await InvokeAsync(() =>
             {
-                await currentPause.WaitAsync(token).ConfigureAwait(false);
-                bool finished = await InvokeAsync(() =>
-                {
-                    if (token.IsCancellationRequested)
-                        return true;
-                    if (currentPause.IsPaused)
-                        return false;
-
-                    SetPreview(bitmap);
-                    bitmap = null;
-                    source.Text = $"{title} — кадр {number}";
-                    results.BeginUpdate();
-                    try
-                    {
-                        results.Items.Clear();
-                        for (int i = 0; i < faces.Count; i++)
-                        {
-                            FaceMatch match = faces[i].Match;
-                            var item = results.Items.Add((i + 1).ToString(CultureInfo.CurrentCulture));
-                            item.SubItems.Add(match.Label);
-                            item.SubItems.Add(match.Similarity?.ToString("F3", CultureInfo.GetCultureInfo("ru-RU")) ?? "—");
-                            item.ForeColor = match.Recognized ? Color.DarkGreen : Color.SaddleBrown;
-                        }
-                    }
-                    finally
-                    {
-                        results.EndUpdate();
-                    }
-
-                    status.Text = faces.Count == 0
-                        ? "Лица не обнаружены."
-                        : $"Найдено лиц: {faces.Count}   |   Распознано: {faces.Count(face => face.Match.Recognized)}";
-                    return true;
-                }).ConfigureAwait(false);
-                if (finished)
+                if (token.IsCancellationRequested)
                     return;
-            }
+
+                SetPreview(bitmap);
+                bitmap = null;
+                bool firstFrame = position.Index < 0;
+                position = nextPosition;
+                requestedFrame = null;
+                if (firstFrame)
+                    UpdateControls();
+                source.Text = $"{title} — кадр {position.Index + 1}";
+                results.BeginUpdate();
+                try
+                {
+                    results.Items.Clear();
+                    for (int i = 0; i < faces.Count; i++)
+                    {
+                        FaceMatch match = faces[i].Match;
+                        var item = results.Items.Add((i + 1).ToString(CultureInfo.CurrentCulture));
+                        item.SubItems.Add(match.Label);
+                        item.SubItems.Add(match.Similarity?.ToString("F3", CultureInfo.GetCultureInfo("ru-RU")) ?? "—");
+                        item.ForeColor = match.Recognized ? Color.DarkGreen : Color.SaddleBrown;
+                    }
+                }
+                finally
+                {
+                    results.EndUpdate();
+                }
+
+                string summary = faces.Count == 0
+                    ? "Лица не обнаружены."
+                    : $"Найдено лиц: {faces.Count}   |   Распознано: {faces.Count(face => face.Match.Recognized)}";
+                status.Text = playing ? summary : $"Пауза. {summary}";
+            }).ConfigureAwait(false);
         }
         finally
         {
@@ -509,26 +545,11 @@ internal sealed class EditorForm : Form
         }
         finally
         {
-            if (cancellation.IsCancellationRequested && !restartRequested && !closing)
-                status.Text = "Обработка остановлена.";
             runningJob = null;
             UpdateControls();
             if (closing)
                 Close();
         }
-    }
-
-    private Task Stop()
-    {
-        CancelJob("Остановка обработки…");
-        return Task.CompletedTask;
-    }
-
-    private void CancelJob(string message)
-    {
-        status.Text = message;
-        runningJob?.Cancel();
-        UpdateControls();
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
