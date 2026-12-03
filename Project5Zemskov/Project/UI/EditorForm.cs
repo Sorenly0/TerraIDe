@@ -194,7 +194,7 @@ internal sealed class EditorForm : Form
         addSamples.Enabled = renameProfile.Enabled = deleteProfile.Enabled = idle && SelectedProfile is not null;
         pause.Enabled = active && videoPause is not null;
         pause.Text = videoPause?.IsPaused == true ? "Продолжить" : "Пауза";
-        restart.Enabled = videoPath is not null && (idle || pause.Enabled);
+        restart.Enabled = videoPath is not null && !restartRequested && (idle || videoPause is not null);
         stop.Enabled = active;
     }
 
@@ -384,7 +384,8 @@ internal sealed class EditorForm : Form
                         await VideoRecognition.Run(capture, currentPause, processor, database.Profiles,
                             (frame, faces, number) => PublishFrame(frame, faces, title, number, currentPause, token), token);
                     }, token);
-                    status.Text = token.IsCancellationRequested ? "Обработка остановлена." : "Видео обработано до конца.";
+                    if (!token.IsCancellationRequested)
+                        status.Text = "Видео обработано до конца.";
                 });
             }
             finally
@@ -425,7 +426,8 @@ internal sealed class EditorForm : Form
             return StartVideo(path);
 
         restartRequested = true;
-        return Stop();
+        CancelJob("Перезапуск видео…");
+        return Task.CompletedTask;
     }
 
     private async Task PublishFrame(
@@ -440,37 +442,45 @@ internal sealed class EditorForm : Form
         Bitmap? bitmap = PreviewRenderer.Render(image, overlays);
         try
         {
-            await InvokeAsync(async _ =>
+            while (!token.IsCancellationRequested)
             {
-                while (currentPause.IsPaused)
-                    await currentPause.WaitAsync(token);
-                token.ThrowIfCancellationRequested();
-
-                SetPreview(bitmap);
-                bitmap = null;
-                source.Text = $"{title} — кадр {number}";
-                results.BeginUpdate();
-                try
+                await currentPause.WaitAsync(token).ConfigureAwait(false);
+                bool finished = await InvokeAsync(() =>
                 {
-                    results.Items.Clear();
-                    for (int i = 0; i < faces.Count; i++)
+                    if (token.IsCancellationRequested)
+                        return true;
+                    if (currentPause.IsPaused)
+                        return false;
+
+                    SetPreview(bitmap);
+                    bitmap = null;
+                    source.Text = $"{title} — кадр {number}";
+                    results.BeginUpdate();
+                    try
                     {
-                        FaceMatch match = faces[i].Match;
-                        var item = results.Items.Add((i + 1).ToString(CultureInfo.CurrentCulture));
-                        item.SubItems.Add(match.Label);
-                        item.SubItems.Add(match.Similarity?.ToString("F3", CultureInfo.GetCultureInfo("ru-RU")) ?? "—");
-                        item.ForeColor = match.Recognized ? Color.DarkGreen : Color.SaddleBrown;
+                        results.Items.Clear();
+                        for (int i = 0; i < faces.Count; i++)
+                        {
+                            FaceMatch match = faces[i].Match;
+                            var item = results.Items.Add((i + 1).ToString(CultureInfo.CurrentCulture));
+                            item.SubItems.Add(match.Label);
+                            item.SubItems.Add(match.Similarity?.ToString("F3", CultureInfo.GetCultureInfo("ru-RU")) ?? "—");
+                            item.ForeColor = match.Recognized ? Color.DarkGreen : Color.SaddleBrown;
+                        }
                     }
-                }
-                finally
-                {
-                    results.EndUpdate();
-                }
+                    finally
+                    {
+                        results.EndUpdate();
+                    }
 
-                status.Text = faces.Count == 0
-                    ? "Лица не обнаружены."
-                    : $"Найдено лиц: {faces.Count}   |   Распознано: {faces.Count(face => face.Match.Recognized)}";
-            });
+                    status.Text = faces.Count == 0
+                        ? "Лица не обнаружены."
+                        : $"Найдено лиц: {faces.Count}   |   Распознано: {faces.Count(face => face.Match.Recognized)}";
+                    return true;
+                }).ConfigureAwait(false);
+                if (finished)
+                    return;
+            }
         }
         finally
         {
@@ -494,15 +504,13 @@ internal sealed class EditorForm : Form
         {
             await work(cancellation.Token);
         }
-        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-        {
-            status.Text = "Обработка остановлена.";
-        }
-        catch (Exception) when (closing)
+        catch (Exception) when (cancellation.IsCancellationRequested)
         {
         }
         finally
         {
+            if (cancellation.IsCancellationRequested && !restartRequested && !closing)
+                status.Text = "Обработка остановлена.";
             runningJob = null;
             UpdateControls();
             if (closing)
@@ -512,10 +520,15 @@ internal sealed class EditorForm : Form
 
     private Task Stop()
     {
-        runningJob?.Cancel();
-        status.Text = "Остановка обработки…";
-        UpdateControls();
+        CancelJob("Остановка обработки…");
         return Task.CompletedTask;
+    }
+
+    private void CancelJob(string message)
+    {
+        status.Text = message;
+        runningJob?.Cancel();
+        UpdateControls();
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
