@@ -5,27 +5,47 @@ namespace Project5Zemskov.Core;
 
 internal sealed record RecognizedFace(FaceSample Face, FaceMatch Match);
 
+internal sealed class VideoPause
+{
+    private TaskCompletionSource? release;
+
+    public bool IsPaused => Volatile.Read(ref release) is not null;
+
+    public void Pause() => Interlocked.CompareExchange(
+        ref release, new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously), null);
+
+    public void Resume() => Interlocked.Exchange(ref release, null)?.TrySetResult();
+
+    public async Task WaitAsync(CancellationToken cancellation)
+    {
+        while (Volatile.Read(ref release) is { } paused)
+            await paused.Task.WaitAsync(cancellation).ConfigureAwait(false);
+    }
+}
+
 internal static class VideoRecognition
 {
     public static async Task Run(
         VideoCapture capture,
-        bool isFile,
+        VideoPause pause,
         FaceProcessor processor,
         IReadOnlyList<FaceProfile> profiles,
         Func<Mat, IReadOnlyList<RecognizedFace>, long, Task> showFrame,
         CancellationToken cancellation)
     {
         double fps = capture.Fps;
-        double frameInterval = isFile ? 1d / (fps is >= 1 and <= 240 ? fps : 25) : 0d;
+        double frameInterval = 1d / (fps is >= 1 and <= 240 ? fps : 25);
         using var frame = new Mat();
         long number = 0;
 
         while (!cancellation.IsCancellationRequested)
         {
+            await pause.WaitAsync(cancellation).ConfigureAwait(false);
+            cancellation.ThrowIfCancellationRequested();
             long startedAt = Stopwatch.GetTimestamp();
             if (!capture.Read(frame) || frame.Empty())
             {
-                if (!isFile || number == 0)
+                if (number == 0)
                     throw new IOException("Не удалось прочитать кадр из выбранного источника.");
                 break;
             }

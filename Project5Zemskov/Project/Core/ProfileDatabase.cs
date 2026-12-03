@@ -72,10 +72,33 @@ internal sealed class ProfileDatabase
     public FaceProfile AddSamples(Guid id, IReadOnlyCollection<float[]> embeddings)
     {
         ValidateEmbeddings(embeddings);
-        var existing = profiles.FirstOrDefault(profile => profile.Id == id)
-            ?? throw new InvalidDataException("Выбранный профиль отсутствует в базе.");
-        var updated = existing with { Embeddings = [.. existing.Embeddings, .. embeddings] };
-        Save(profiles.Select(profile => profile.Id == id ? updated : profile).ToArray());
+        var existing = FindProfile(id);
+        return ReplaceProfile(existing with { Embeddings = [.. existing.Embeddings, .. embeddings] });
+    }
+
+    public FaceProfile Rename(Guid id, string name)
+    {
+        name = name.Trim();
+        if (!IsNameValid(name))
+            throw new InvalidDataException("Введите название длиной от 1 до 60 символов.");
+
+        var existing = FindProfile(id);
+        if (existing.Name == name)
+            return existing;
+
+        if (profiles.Any(profile => profile.Id != id &&
+            string.Equals(profile.Name, name, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidDataException("Профиль с таким названием уже есть.");
+
+        return ReplaceProfile(existing with { Name = name });
+    }
+
+    private FaceProfile FindProfile(Guid id) => profiles.FirstOrDefault(profile => profile.Id == id)
+        ?? throw new InvalidDataException("Выбранный профиль отсутствует в базе.");
+
+    private FaceProfile ReplaceProfile(FaceProfile updated)
+    {
+        Save(profiles.Select(profile => profile.Id == updated.Id ? updated : profile).ToArray());
         return updated;
     }
 

@@ -21,19 +21,23 @@ internal sealed class EditorForm : Form
     };
     private readonly ListView results = CreateList();
     private readonly ListView profiles = CreateList();
-    private readonly NumericUpDown cameraNumber = new() { Width = 51, Maximum = 99, Margin = new Padding(4, 7, 8, 0) };
     private readonly Label source = CreateLabel("Изображение или видео", PanelColor);
     private readonly Label status = CreateLabel("Добавьте профиль или выберите источник для распознавания.", StatusColor);
     private readonly Button openVideo;
     private readonly Button openDemo;
-    private readonly Button openCamera;
+    private readonly Button pause;
+    private readonly Button restart;
     private readonly Button stop;
     private readonly Button createProfile;
     private readonly Button addSamples;
+    private readonly Button renameProfile;
     private readonly Button deleteProfile;
     private readonly ProfileDatabase database;
     private readonly FaceProcessor processor;
     private CancellationTokenSource? runningJob;
+    private string? videoPath;
+    private VideoPause? videoPause;
+    private bool restartRequested;
     private bool closing;
 
     public EditorForm()
@@ -52,12 +56,14 @@ internal sealed class EditorForm : Form
 
         openVideo = CreateButton("Открыть видео", 144, OpenVideo);
         openDemo = CreateButton("Демо-видео", 120, () =>
-            StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4"), 0));
-        openCamera = CreateButton("Веб-камера", 122, () => StartVideo(null, (int)cameraNumber.Value));
+            StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4")));
+        pause = CreateButton("Пауза", 120, TogglePause);
+        restart = CreateButton("Сначала", 100, RestartVideo);
         stop = CreateButton("Остановить", 116, Stop);
         createProfile = CreateButton("Создать профиль", 148, () => RegisterPhotos(null));
         addSamples = CreateButton("Добавить образцы", 151, () =>
             SelectedProfile is { } profile ? RegisterPhotos(profile.Id) : Task.CompletedTask);
+        renameProfile = CreateButton("Переименовать", 152, RenameProfile);
         deleteProfile = CreateButton("Удалить профиль", 148, DeleteProfile);
 
         Controls.Add(BuildLayout(databasePath));
@@ -76,9 +82,7 @@ internal sealed class EditorForm : Form
             Padding = new Padding(7, 6, 5, 0),
             Margin = new Padding(0)
         };
-        toolbar.Controls.AddRange([openVideo, openDemo, openCamera,
-            new Label { Text = "№", AutoSize = true, Margin = new Padding(5, 10, 0, 0) },
-            cameraNumber, stop]);
+        toolbar.Controls.AddRange([openVideo, openDemo, pause, restart, stop]);
 
         results.Columns.Add("Лицо", 58);
         results.Columns.Add("Результат", 325);
@@ -113,7 +117,15 @@ internal sealed class EditorForm : Form
         right.Controls.Add(CreateLabel("База лиц", PanelColor), 0, 0);
         right.Controls.Add(profileActions, 0, 1);
         right.Controls.Add(profiles, 0, 2);
-        right.Controls.Add(deleteProfile, 0, 3);
+        var editActions = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            WrapContents = false,
+            Margin = new Padding(0),
+            Padding = new Padding(3, 3, 0, 0)
+        };
+        editActions.Controls.AddRange([renameProfile, deleteProfile]);
+        right.Controls.Add(editActions, 0, 3);
         var location = CreateLabel(@"База в %LOCALAPPDATA%\Project5Zemskov", PanelColor);
         var tip = new ToolTip();
         tip.SetToolTip(location, databasePath);
@@ -176,11 +188,14 @@ internal sealed class EditorForm : Form
 
     private void UpdateControls()
     {
-        bool idle = runningJob is null;
-        openVideo.Enabled = openDemo.Enabled = openCamera.Enabled = idle;
-        cameraNumber.Enabled = createProfile.Enabled = idle;
-        addSamples.Enabled = deleteProfile.Enabled = idle && SelectedProfile is not null;
-        stop.Enabled = runningJob is { IsCancellationRequested: false };
+        bool idle = runningJob is null && videoPause is null;
+        bool active = runningJob is { IsCancellationRequested: false };
+        openVideo.Enabled = openDemo.Enabled = createProfile.Enabled = idle;
+        addSamples.Enabled = renameProfile.Enabled = deleteProfile.Enabled = idle && SelectedProfile is not null;
+        pause.Enabled = active && videoPause is not null;
+        pause.Text = videoPause?.IsPaused == true ? "Продолжить" : "Пауза";
+        restart.Enabled = videoPath is not null && (idle || pause.Enabled);
+        stop.Enabled = active;
     }
 
     private void RefreshProfiles(Guid? selectedId = null)
@@ -262,6 +277,61 @@ internal sealed class EditorForm : Form
         });
     }
 
+    private Task RenameProfile()
+    {
+        if (SelectedProfile is not { } profile)
+            return Task.CompletedTask;
+
+        using var dialog = new Form
+        {
+            Text = "Переименование профиля",
+            ClientSize = new System.Drawing.Size(420, 130),
+            StartPosition = FormStartPosition.CenterParent,
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            ShowInTaskbar = false,
+            Font = Font
+        };
+        var prompt = new Label { Text = "Название профиля", AutoSize = true, Left = 12, Top = 10 };
+        var name = new TextBox { Text = profile.Name, MaxLength = 60, Left = 12, Top = 33, Width = 396 };
+        var validation = new Label { AutoEllipsis = true, ForeColor = Color.Firebrick, Left = 12, Top = 62, Width = 396 };
+        var save = new Button { Text = "Сохранить", Left = 198, Top = 89, Width = 102, Height = 29 };
+        var cancel = new Button { Text = "Отмена", Left = 306, Top = 89, Width = 102, Height = 29, DialogResult = DialogResult.Cancel };
+        dialog.Controls.AddRange([prompt, name, validation, save, cancel]);
+        dialog.AcceptButton = save;
+        dialog.CancelButton = cancel;
+        dialog.Shown += (_, _) => { name.Focus(); name.SelectAll(); };
+        FaceProfile? updated = null;
+        save.Click += (_, _) =>
+        {
+            try
+            {
+                updated = database.Rename(profile.Id, name.Text);
+                dialog.DialogResult = DialogResult.OK;
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                validation.Text = ex.Message;
+                name.Focus();
+            }
+        };
+
+        if (dialog.ShowDialog(this) == DialogResult.OK && updated is not null)
+        {
+            RefreshProfiles(updated.Id);
+            if (updated.Name != profile.Name)
+            {
+                results.Items.Clear();
+                SetPreview(null);
+                source.Text = "Изображение или видео";
+                status.Text = $"Профиль переименован в «{updated.Name}».";
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
     private Task DeleteProfile()
     {
         if (SelectedProfile is not { } profile)
@@ -284,43 +354,83 @@ internal sealed class EditorForm : Form
     {
         using var dialog = new OpenFileDialog { Title = "Выберите видео для распознавания", Filter = VideoFilter };
         return dialog.ShowDialog(this) == DialogResult.OK
-            ? StartVideo(dialog.FileName, 0)
+            ? StartVideo(dialog.FileName)
             : Task.CompletedTask;
     }
 
-    private Task StartVideo(string? path, int cameraIndex)
+    private async Task StartVideo(string path)
     {
-        string title = path is null ? $"Веб-камера №{cameraIndex}" : Path.GetFileName(path);
-        status.Text = "Открытие источника…";
-        return RunJob(async token =>
+        videoPath = path;
+        string title = Path.GetFileName(path);
+        do
         {
-            await Task.Run(async () =>
+            restartRequested = false;
+            var currentPause = new VideoPause();
+            videoPause = currentPause;
+            source.Text = title;
+            SetPreview(null);
+            results.Items.Clear();
+            status.Text = "Открытие видео…";
+            try
             {
-                using var capture = new VideoCapture();
-                bool opened = path is null
-                    ? capture.Open(cameraIndex, VideoCaptureAPIs.DSHOW)
-                    : capture.Open(path, VideoCaptureAPIs.FFMPEG);
-                if (!opened)
+                await RunJob(async token =>
                 {
-                    throw new IOException(path is null
-                        ? "Не удалось открыть веб-камеру. Проверьте её номер и разрешение на доступ или откройте видеофайл."
-                        : "Не удалось открыть видеофайл. Проверьте формат и доступ к файлу.");
-                }
+                    await Task.Run(async () =>
+                    {
+                        using var capture = new VideoCapture(path, VideoCaptureAPIs.FFMPEG);
+                        if (!capture.IsOpened())
+                            throw new IOException("Не удалось открыть видеофайл. Проверьте формат и доступ к файлу.");
 
-                if (path is null)
-                {
-                    capture.Set(VideoCaptureProperties.FrameWidth, 640);
-                    capture.Set(VideoCaptureProperties.FrameHeight, 480);
-                }
-
-                await VideoRecognition.Run(capture, path is not null, processor, database.Profiles,
-                    (frame, faces, number) => PublishFrame(frame, faces, title, number, token), token);
-            }, token);
-            status.Text = token.IsCancellationRequested ? "Обработка остановлена." : "Видео обработано до конца.";
-        });
+                        await VideoRecognition.Run(capture, currentPause, processor, database.Profiles,
+                            (frame, faces, number) => PublishFrame(frame, faces, title, number, currentPause, token), token);
+                    }, token);
+                    status.Text = token.IsCancellationRequested ? "Обработка остановлена." : "Видео обработано до конца.";
+                });
+            }
+            finally
+            {
+                videoPause = null;
+                if (!closing)
+                    UpdateControls();
+            }
+        }
+        while (restartRequested && !closing);
     }
 
-    private async Task PublishFrame(Mat image, IReadOnlyList<RecognizedFace> faces, string title, long number, CancellationToken token)
+    private Task TogglePause()
+    {
+        if (videoPause is not { } currentPause)
+            return Task.CompletedTask;
+
+        if (currentPause.IsPaused)
+        {
+            currentPause.Resume();
+            status.Text = "Воспроизведение…";
+        }
+        else
+        {
+            currentPause.Pause();
+            status.Text = "Пауза.";
+        }
+
+        UpdateControls();
+        return Task.CompletedTask;
+    }
+
+    private Task RestartVideo()
+    {
+        if (videoPath is not { } path)
+            return Task.CompletedTask;
+        if (videoPause is null)
+            return StartVideo(path);
+
+        restartRequested = true;
+        return Stop();
+    }
+
+    private async Task PublishFrame(
+        Mat image, IReadOnlyList<RecognizedFace> faces, string title, long number,
+        VideoPause currentPause, CancellationToken token)
     {
         bool showNumbers = faces.Count > 1;
         var overlays = faces.Select((face, index) =>
@@ -330,10 +440,11 @@ internal sealed class EditorForm : Form
         Bitmap? bitmap = PreviewRenderer.Render(image, overlays);
         try
         {
-            await InvokeAsync(() =>
+            await InvokeAsync(async _ =>
             {
-                if (token.IsCancellationRequested)
-                    return;
+                while (currentPause.IsPaused)
+                    await currentPause.WaitAsync(token);
+                token.ThrowIfCancellationRequested();
 
                 SetPreview(bitmap);
                 bitmap = null;
