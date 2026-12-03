@@ -48,14 +48,6 @@ internal sealed class ProfileDatabase
 
     public IReadOnlyList<FaceProfile> Profiles => profiles;
 
-    public static string ValidateName(string text)
-    {
-        string name = text.Trim();
-        if (!IsNameValid(name))
-            throw new InvalidDataException("Введите имя профиля длиной от 1 до 60 символов.");
-        return name;
-    }
-
     private static bool IsNameValid(string? name) =>
         name is { Length: >= 1 and <= 60 } && name == name.Trim() && !name.Any(char.IsControl);
 
@@ -64,21 +56,33 @@ internal sealed class ProfileDatabase
         embedding.All(float.IsFinite) &&
         embedding.Any(value => value != 0);
 
-    public FaceProfile AddSamples(string name, IReadOnlyCollection<float[]> embeddings)
+    public FaceProfile CreateProfile(IReadOnlyCollection<float[]> embeddings)
     {
-        name = ValidateName(name);
+        ValidateEmbeddings(embeddings);
+        var labels = profiles.Select(profile => profile.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        int number = 1;
+        while (labels.Contains($"Профиль {number}"))
+            number++;
+
+        var profile = new FaceProfile(Guid.NewGuid(), $"Профиль {number}", embeddings.ToArray());
+        Save([.. profiles, profile]);
+        return profile;
+    }
+
+    public FaceProfile AddSamples(Guid id, IReadOnlyCollection<float[]> embeddings)
+    {
+        ValidateEmbeddings(embeddings);
+        var existing = profiles.FirstOrDefault(profile => profile.Id == id)
+            ?? throw new InvalidDataException("Выбранный профиль отсутствует в базе.");
+        var updated = existing with { Embeddings = [.. existing.Embeddings, .. embeddings] };
+        Save(profiles.Select(profile => profile.Id == id ? updated : profile).ToArray());
+        return updated;
+    }
+
+    private static void ValidateEmbeddings(IReadOnlyCollection<float[]> embeddings)
+    {
         if (embeddings.Count == 0 || embeddings.Any(embedding => !IsEmbeddingValid(embedding)))
             throw new InvalidDataException("Для профиля требуется хотя бы один корректный вектор признаков.");
-
-        FaceProfile? existing = profiles.FirstOrDefault(profile =>
-            string.Equals(profile.Name, name, StringComparison.OrdinalIgnoreCase));
-        FaceProfile updated = existing is null
-            ? new FaceProfile(Guid.NewGuid(), name, embeddings.ToArray())
-            : existing with { Embeddings = [.. existing.Embeddings, .. embeddings] };
-
-        FaceProfile[] next = [.. profiles.Where(profile => profile.Id != updated.Id), updated];
-        Save(next);
-        return updated;
     }
 
     public void Delete(Guid id) => Save(profiles.Where(profile => profile.Id != id).ToArray());

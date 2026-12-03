@@ -21,16 +21,15 @@ internal sealed class EditorForm : Form
     };
     private readonly ListView results = CreateList();
     private readonly ListView profiles = CreateList();
-    private readonly TextBox profileName = new() { Dock = DockStyle.Fill, MaxLength = 60, PlaceholderText = "Имя профиля" };
     private readonly NumericUpDown cameraNumber = new() { Width = 51, Maximum = 99, Margin = new Padding(4, 7, 8, 0) };
     private readonly Label source = CreateLabel("Изображение или видео", PanelColor);
     private readonly Label status = CreateLabel("Добавьте профиль или выберите источник для распознавания.", StatusColor);
-    private readonly Button openPhoto;
     private readonly Button openVideo;
     private readonly Button openDemo;
     private readonly Button openCamera;
     private readonly Button stop;
-    private readonly Button addProfile;
+    private readonly Button createProfile;
+    private readonly Button addSamples;
     private readonly Button deleteProfile;
     private readonly ProfileDatabase database;
     private readonly FaceProcessor processor;
@@ -51,22 +50,18 @@ internal sealed class EditorForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Segoe UI", 10);
 
-        openPhoto = CreateButton("Открыть фото", 136, OpenPhoto);
         openVideo = CreateButton("Открыть видео", 144, OpenVideo);
         openDemo = CreateButton("Демо-видео", 120, () =>
             StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4"), 0));
         openCamera = CreateButton("Веб-камера", 122, () => StartVideo(null, (int)cameraNumber.Value));
         stop = CreateButton("Остановить", 116, Stop);
-        addProfile = CreateButton("Добавить фото", 136, AddProfile);
-        deleteProfile = CreateButton("Удалить профиль", 151, DeleteProfile);
+        createProfile = CreateButton("Создать профиль", 148, () => RegisterPhotos(null));
+        addSamples = CreateButton("Добавить образцы", 151, () =>
+            SelectedProfile is { } profile ? RegisterPhotos(profile.Id) : Task.CompletedTask);
+        deleteProfile = CreateButton("Удалить профиль", 148, DeleteProfile);
 
         Controls.Add(BuildLayout(databasePath));
         profiles.SelectedIndexChanged += (_, _) => UpdateControls();
-        profiles.ItemActivate += (_, _) =>
-        {
-            if (profiles.SelectedItems.Count == 1)
-                profileName.Text = profiles.SelectedItems[0].Text;
-        };
         RefreshProfiles();
         processor = new FaceProcessor(Path.Combine(AppContext.BaseDirectory, "Models"));
     }
@@ -81,7 +76,7 @@ internal sealed class EditorForm : Form
             Padding = new Padding(7, 6, 5, 0),
             Margin = new Padding(0)
         };
-        toolbar.Controls.AddRange([openPhoto, openVideo, openDemo, openCamera,
+        toolbar.Controls.AddRange([openVideo, openDemo, openCamera,
             new Label { Text = "№", AutoSize = true, Margin = new Padding(5, 10, 0, 0) },
             cameraNumber, stop]);
 
@@ -97,22 +92,28 @@ internal sealed class EditorForm : Form
         left.Controls.Add(preview, 0, 1);
         left.Controls.Add(results, 0, 2);
 
-        profiles.Columns.Add("Имя", 228);
+        profiles.Columns.Add("Профиль", 228);
         profiles.Columns.Add("Образцы", 74);
 
-        var profileActions = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = new Padding(0), Padding = new Padding(3, 4, 0, 0) };
-        profileActions.Controls.AddRange([addProfile, deleteProfile]);
+        var profileActions = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            WrapContents = false,
+            Margin = new Padding(0),
+            Padding = new Padding(3, 4, 0, 0)
+        };
+        profileActions.Controls.AddRange([createProfile, addSamples]);
 
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5, BackColor = PanelColor, Padding = new Padding(6, 0, 6, 0), Margin = new Padding(0) };
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 37));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 49));
         right.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 45));
         right.Controls.Add(CreateLabel("База лиц", PanelColor), 0, 0);
-        right.Controls.Add(profileName, 0, 1);
-        right.Controls.Add(profileActions, 0, 2);
-        right.Controls.Add(profiles, 0, 3);
+        right.Controls.Add(profileActions, 0, 1);
+        right.Controls.Add(profiles, 0, 2);
+        right.Controls.Add(deleteProfile, 0, 3);
         var location = CreateLabel(@"База в %LOCALAPPDATA%\Project5Zemskov", PanelColor);
         var tip = new ToolTip();
         tip.SetToolTip(location, databasePath);
@@ -170,12 +171,15 @@ internal sealed class EditorForm : Form
         return button;
     }
 
+    private FaceProfile? SelectedProfile =>
+        profiles.SelectedItems.Count == 1 ? (FaceProfile)profiles.SelectedItems[0].Tag! : null;
+
     private void UpdateControls()
     {
         bool idle = runningJob is null;
-        openPhoto.Enabled = openVideo.Enabled = openDemo.Enabled = openCamera.Enabled = idle;
-        cameraNumber.Enabled = profileName.Enabled = addProfile.Enabled = idle;
-        deleteProfile.Enabled = idle && profiles.SelectedItems.Count == 1;
+        openVideo.Enabled = openDemo.Enabled = openCamera.Enabled = idle;
+        cameraNumber.Enabled = createProfile.Enabled = idle;
+        addSamples.Enabled = deleteProfile.Enabled = idle && SelectedProfile is not null;
         stop.Enabled = runningJob is { IsCancellationRequested: false };
     }
 
@@ -185,7 +189,7 @@ internal sealed class EditorForm : Form
         try
         {
             profiles.Items.Clear();
-            foreach (var profile in database.Profiles.OrderBy(value => value.Name, StringComparer.CurrentCultureIgnoreCase))
+            foreach (var profile in database.Profiles)
             {
                 var item = profiles.Items.Add(profile.Name);
                 item.SubItems.Add(profile.Embeddings.Length.ToString(CultureInfo.CurrentCulture));
@@ -202,9 +206,8 @@ internal sealed class EditorForm : Form
         UpdateControls();
     }
 
-    private Task AddProfile()
+    private Task RegisterPhotos(Guid? profileId)
     {
-        string name = ProfileDatabase.ValidateName(profileName.Text);
         using var dialog = new OpenFileDialog { Title = "Выберите фото с одним лицом на каждом снимке", Filter = PhotoFilter, Multiselect = true };
         if (dialog.ShowDialog(this) != DialogResult.OK)
             return Task.CompletedTask;
@@ -235,12 +238,14 @@ internal sealed class EditorForm : Form
 
                         embeddings.Add(face.Embedding);
                         if (bitmap is null)
-                            bitmap = PreviewRenderer.Render(image, [new(face.Bounds, name, true, face.Landmarks)]);
+                            bitmap = PreviewRenderer.Render(image, [new(face.Bounds, "Образец", true, face.Landmarks)]);
                     }
 
                     token.ThrowIfCancellationRequested();
-                    var profile = database.AddSamples(name, embeddings);
-                    return (profile, bitmap!);
+                    var profile = profileId is Guid id
+                        ? database.AddSamples(id, embeddings)
+                        : database.CreateProfile(embeddings);
+                    return (Profile: profile, Preview: bitmap!);
                 }
                 catch
                 {
@@ -249,50 +254,30 @@ internal sealed class EditorForm : Form
                 }
             }, token);
 
-            SetPreview(data.Item2);
-            source.Text = "Профиль — " + Path.GetFileName(paths[0]);
+            SetPreview(data.Preview);
+            source.Text = "Образец профиля — " + Path.GetFileName(paths[0]);
             results.Items.Clear();
-            RefreshProfiles(data.profile.Id);
-            profileName.Text = data.profile.Name;
-            status.Text = $"Профиль «{data.profile.Name}» сохранён. Образцов: {data.profile.Embeddings.Length}.";
+            RefreshProfiles(data.Profile.Id);
+            status.Text = $"Сохранён профиль «{data.Profile.Name}». Образцов: {data.Profile.Embeddings.Length}.";
         });
     }
 
     private Task DeleteProfile()
     {
-        if (profiles.SelectedItems.Count != 1)
+        if (SelectedProfile is not { } profile)
             return Task.CompletedTask;
 
-        var profile = (FaceProfile)profiles.SelectedItems[0].Tag!;
         if (MessageBox.Show(this, $"Удалить профиль «{profile.Name}» и все его образцы?",
                 "Удаление профиля", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             return Task.CompletedTask;
 
         database.Delete(profile.Id);
         RefreshProfiles();
-        profileName.Clear();
         results.Items.Clear();
         SetPreview(null);
         source.Text = "Изображение или видео";
         status.Text = $"Профиль «{profile.Name}» удалён.";
         return Task.CompletedTask;
-    }
-
-    private Task OpenPhoto()
-    {
-        using var dialog = new OpenFileDialog { Title = "Выберите фотографию для распознавания", Filter = PhotoFilter };
-        if (dialog.ShowDialog(this) != DialogResult.OK)
-            return Task.CompletedTask;
-
-        string path = dialog.FileName;
-        status.Text = "Анализ фотографии…";
-        return RunJob(token => Task.Run(async () =>
-        {
-            token.ThrowIfCancellationRequested();
-            using var image = FaceProcessor.LoadPhoto(path);
-            var faces = VideoRecognition.Recognize(image, processor, database.Profiles);
-            await PublishFrame(image, faces, Path.GetFileName(path), null, token);
-        }, token));
     }
 
     private Task OpenVideo()
@@ -335,7 +320,7 @@ internal sealed class EditorForm : Form
         });
     }
 
-    private async Task PublishFrame(Mat image, IReadOnlyList<RecognizedFace> faces, string title, long? number, CancellationToken token)
+    private async Task PublishFrame(Mat image, IReadOnlyList<RecognizedFace> faces, string title, long number, CancellationToken token)
     {
         bool showNumbers = faces.Count > 1;
         var overlays = faces.Select((face, index) =>
@@ -352,7 +337,7 @@ internal sealed class EditorForm : Form
 
                 SetPreview(bitmap);
                 bitmap = null;
-                source.Text = number.HasValue ? $"{title} — кадр {number}" : title;
+                source.Text = $"{title} — кадр {number}";
                 results.BeginUpdate();
                 try
                 {
