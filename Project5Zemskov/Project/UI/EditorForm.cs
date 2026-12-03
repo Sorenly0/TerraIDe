@@ -27,6 +27,7 @@ internal sealed class EditorForm : Form
     private readonly Label status = CreateLabel("Добавьте профиль или выберите источник для распознавания.", StatusColor);
     private readonly Button openPhoto;
     private readonly Button openVideo;
+    private readonly Button openDemo;
     private readonly Button openCamera;
     private readonly Button stop;
     private readonly Button addProfile;
@@ -52,6 +53,8 @@ internal sealed class EditorForm : Form
 
         openPhoto = CreateButton("Открыть фото", 136, OpenPhoto);
         openVideo = CreateButton("Открыть видео", 144, OpenVideo);
+        openDemo = CreateButton("Демо-видео", 120, () =>
+            StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4"), 0));
         openCamera = CreateButton("Веб-камера", 122, () => StartVideo(null, (int)cameraNumber.Value));
         stop = CreateButton("Остановить", 116, Stop);
         addProfile = CreateButton("Добавить фото", 136, AddProfile);
@@ -78,7 +81,7 @@ internal sealed class EditorForm : Form
             Padding = new Padding(7, 6, 5, 0),
             Margin = new Padding(0)
         };
-        toolbar.Controls.AddRange([openPhoto, openVideo, openCamera,
+        toolbar.Controls.AddRange([openPhoto, openVideo, openDemo, openCamera,
             new Label { Text = "№", AutoSize = true, Margin = new Padding(5, 10, 0, 0) },
             cameraNumber, stop]);
 
@@ -170,7 +173,7 @@ internal sealed class EditorForm : Form
     private void UpdateControls()
     {
         bool idle = runningJob is null;
-        openPhoto.Enabled = openVideo.Enabled = openCamera.Enabled = idle;
+        openPhoto.Enabled = openVideo.Enabled = openDemo.Enabled = openCamera.Enabled = idle;
         cameraNumber.Enabled = profileName.Enabled = addProfile.Enabled = idle;
         deleteProfile.Enabled = idle && profiles.SelectedItems.Count == 1;
         stop.Enabled = runningJob is { IsCancellationRequested: false };
@@ -334,8 +337,11 @@ internal sealed class EditorForm : Form
 
     private async Task PublishFrame(Mat image, IReadOnlyList<RecognizedFace> faces, string title, long? number, CancellationToken token)
     {
-        var overlays = faces.Select(face =>
-            new PreviewFace(face.Face.Bounds, face.Match.Label, face.Match.Recognized)).ToArray();
+        bool showNumbers = faces.Count > 1;
+        var overlays = faces.Select((face, index) =>
+            new PreviewFace(face.Face.Bounds,
+                showNumbers ? (index + 1).ToString(CultureInfo.CurrentCulture) : face.Match.Label,
+                face.Match.Recognized)).ToArray();
         Bitmap? bitmap = PreviewRenderer.Render(image, overlays);
         try
         {
