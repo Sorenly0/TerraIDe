@@ -24,7 +24,6 @@ internal sealed class EditorForm : Form
     private readonly Label source = CreateLabel("Изображение или видео", PanelColor);
     private readonly Label status = CreateLabel("Добавьте профиль или выберите источник для распознавания.", StatusColor);
     private readonly Button openVideo;
-    private readonly Button openDemo;
     private readonly Button playPause;
     private readonly Button seekBack;
     private readonly Button seekForward;
@@ -61,8 +60,6 @@ internal sealed class EditorForm : Form
         Font = new Font("Segoe UI", 10);
 
         openVideo = CreateButton("Открыть видео", 144, OpenVideo);
-        openDemo = CreateButton("Демо-видео", 120, () =>
-            StartVideo(Path.Combine(AppContext.BaseDirectory, "Demo", "6582-193379355.mp4")));
         playPause = CreateButton("Старт", 120, TogglePlayback);
         seekBack = CreateButton("Назад 5 с", 111, () => Seek(-5));
         seekForward = CreateButton("Вперёд 5 с", 111, () => Seek(5));
@@ -88,7 +85,7 @@ internal sealed class EditorForm : Form
             Padding = new Padding(7, 6, 5, 0),
             Margin = new Padding(0)
         };
-        toolbar.Controls.AddRange([openVideo, openDemo, playPause, seekBack, seekForward]);
+        toolbar.Controls.AddRange([openVideo, playPause, seekBack, seekForward]);
 
         results.Columns.Add("Лицо", 58);
         results.Columns.Add("Результат", 325);
@@ -196,7 +193,7 @@ internal sealed class EditorForm : Form
     {
         bool registering = runningJob is not null && !readingVideo;
         bool canEditProfiles = runningJob is null && !readingVideo;
-        openVideo.Enabled = openDemo.Enabled = !registering;
+        openVideo.Enabled = !registering;
         createProfile.Enabled = canEditProfiles;
         addSamples.Enabled = renameProfile.Enabled = deleteProfile.Enabled = canEditProfiles && SelectedProfile is not null;
         playPause.Enabled = !registering && videoPath is not null;
