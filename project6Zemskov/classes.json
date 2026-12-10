@@ -1,0 +1,242 @@
+[
+  {
+    "id": "baton",
+    "name": "Батон",
+    "group": "Хлеб",
+    "description": "Продолговатый пшеничный хлеб с округлыми концами, гладкой коркой и несколькими косыми надрезами. Обычно короче и толще багета.",
+    "prompts": [
+      "a Russian nareznoy baton, a plump oval white bread loaf with four diagonal slashes",
+      "a golden oblong sliced Russian white loaf of wheat bread with rounded ends"
+    ]
+  },
+  {
+    "id": "baguette",
+    "name": "Багет",
+    "group": "Хлеб",
+    "description": "Длинный узкий хлеб с хрустящей коркой и цепочкой продольных надрезов. В разрезе заметны крупные поры.",
+    "prompts": [
+      "a long thin crusty French baguette with diagonal scoring",
+      "slender French baguette loaves with a crisp golden crust"
+    ]
+  },
+  {
+    "id": "ciabatta",
+    "name": "Чиабатта",
+    "group": "Хлеб",
+    "description": "Приплюснутая буханка неправильной прямоугольной формы. Матовая мучнистая корка, крупные неравномерные пустоты на срезе.",
+    "prompts": [
+      "ciabatta, a rustic flat rectangular flour-dusted Italian loaf",
+      "Italian ciabatta bread with an irregular airy open crumb"
+    ]
+  },
+  {
+    "id": "saika",
+    "name": "Сайка",
+    "group": "Хлеб",
+    "description": "Мягкая продолговатая пшеничная булка с округлой верхушкой. У саек, испечённых вплотную, бока светлые и мягкие.",
+    "prompts": [
+      "a Russian saika bread roll, plain elongated golden bun with pale soft sides",
+      "small plain oblong wheat rolls baked touching in a row, Russian sayka"
+    ]
+  },
+  {
+    "id": "brioche",
+    "name": "Бриошь",
+    "group": "Сдоба",
+    "description": "Сдобная булка с глянцевой золотистой корочкой и жёлтым мелкопористым мякишем. У формы à tête сверху есть маленький шарик теста.",
+    "prompts": [
+      "a French butter brioche, glossy fluted bun with a small ball of dough on top",
+      "golden French brioche buns with a shiny domed crust and rich yellow crumb"
+    ]
+  },
+  {
+    "id": "kalach",
+    "name": "Калач",
+    "group": "Хлеб",
+    "description": "Для этого класса выбран русский калач с «ручкой». У него толстое тело, надрезанная «губа» и тонкая дужка над отверстием.",
+    "prompts": [
+      "a traditional Russian kalach, a white bread loaf shaped like a padlock with a narrow handle",
+      "a flour dusted Murom kalach bread with a thick belly and a thin arched handle"
+    ]
+  },
+  {
+    "id": "borodinsky",
+    "name": "Бородинский хлеб",
+    "group": "Хлеб",
+    "description": "Тёмный ржаной заварной хлеб. На корке часто видны зёрна кориандра, мякиш на срезе тёмно-коричневый.",
+    "prompts": [
+      "a loaf of Russian Borodinsky black rye bread topped with coriander seeds",
+      "slices of very dark brown Borodino rye bread with coriander on the crust"
+    ]
+  },
+  {
+    "id": "darnitsky",
+    "name": "Дарницкий хлеб",
+    "group": "Хлеб",
+    "description": "Ржано-пшеничный хлеб с коричневой коркой и серо-коричневым мякишем. Часто имеет форму кирпичика с выпуклой верхушкой.",
+    "prompts": [
+      "Darnitsky bread, a plain rectangular Russian rye and wheat loaf with a brown rounded crust",
+      "Darnitskiy gray rye wheat pan bread sliced to reveal a grey brown crumb and unseeded crust"
+    ]
+  },
+  {
+    "id": "toast",
+    "name": "Тостовый хлеб",
+    "group": "Хлеб",
+    "description": "Формовой хлеб с мягкой тонкой коркой и равномерным мякишем. Ломтики почти квадратные, одной толщины и без крупных пустот.",
+    "prompts": [
+      "a square sliced white sandwich loaf of bread, pain de mie",
+      "a stack of soft rectangular slices of white toast bread with thin brown crusts"
+    ]
+  },
+  {
+    "id": "karavay",
+    "name": "Пшеничный каравай",
+    "group": "Хлеб",
+    "description": "Круглый праздничный хлеб с выпуклым верхом. Украшения из теста часто изображают косы, колосья, цветы или листья.",
+    "prompts": [
+      "a Slavic wedding korovai, a large round loaf decorated with sculpted dough flowers and braids",
+      "a traditional Russian ceremonial karavai bread decorated with dough leaves on top"
+    ]
+  },
+  {
+    "id": "croissant",
+    "name": "Круассан",
+    "group": "Сдоба",
+    "description": "Слоёное изделие из свёрнутого треугольника теста. Снаружи заметны поперечные витки и два сужающихся конца.",
+    "prompts": [
+      "a buttery flaky French croissant with crescent shaped tapered ends",
+      "a golden laminated croissant pastry with visible rolled layers"
+    ]
+  },
+  {
+    "id": "plushka",
+    "name": "Плюшка",
+    "group": "Сдоба",
+    "description": "В проекте это московская сахарная плюшка. Её раскрытые слои образуют сердце или две симметричные лопасти, сверху заметен сахар.",
+    "prompts": [
+      "a Russian plushka, a heart-shaped sugar bun with two symmetrical curled lobes",
+      "Moscow plyushka, a heart shaped layered sweet bread roll sprinkled with sugar"
+    ]
+  },
+  {
+    "id": "vatrushka",
+    "name": "Ватрушка",
+    "group": "Сдоба",
+    "description": "Открытая круглая булочка с углублением. В середине видна светлая творожная начинка, окружённая высоким ободком теста.",
+    "prompts": [
+      "a Russian vatrushka bun, round yeast pastry with a visible white cottage cheese center",
+      "vatrushki, round open sweet cheese buns with a broad golden bread rim"
+    ]
+  },
+  {
+    "id": "pirozhok",
+    "name": "Пирожок",
+    "group": "Сдоба",
+    "description": "Небольшое закрытое изделие с начинкой. Часто имеет овальную или лодочкообразную форму и защип вдоль шва.",
+    "prompts": [
+      "a Russian pirozhok, a small oval baked stuffed hand pie with a pinched seam",
+      "pirozhki, individual golden Russian buns with a closed savory filling"
+    ]
+  },
+  {
+    "id": "poppy",
+    "name": "Булочка с маком",
+    "group": "Сдоба",
+    "description": "Сдобная булочка с густой тёмной маковой начинкой или заметным слоем семян мака. Витки часто видны на срезе.",
+    "prompts": [
+      "a sweet bread bun filled with black poppy seeds, a poppy seed swirl pastry",
+      "a Russian poppy seed bun covered in tiny black poppy seeds or filled with dark poppy seed paste"
+    ]
+  },
+  {
+    "id": "cinnamon",
+    "name": "Булочка с корицей",
+    "group": "Сдоба",
+    "description": "Булочка из свёрнутой полосы теста. На торце видна спираль коричневой начинки с корицей, иногда покрытая глазурью.",
+    "prompts": [
+      "a cinnamon roll with a spiral of brown cinnamon filling",
+      "a Swedish kanelbulle cinnamon bun or iced cinnamon swirl roll"
+    ]
+  },
+  {
+    "id": "bublik",
+    "name": "Бублик",
+    "group": "Кольцевые изделия",
+    "description": "Толстое кольцо из плотного теста с гладкой блестящей коркой. Обычно крупнее сушки, ободок массивнее.",
+    "prompts": [
+      "a bublik, a thick Eastern European round bagel with a hole in the middle",
+      "a large chewy bread ring bagel, plump glossy golden crust"
+    ]
+  },
+  {
+    "id": "sushka",
+    "name": "Сушка",
+    "group": "Кольцевые изделия",
+    "description": "Маленькое твёрдое сухое колечко с тонким ободком. На фотографиях сушки часто лежат россыпью или связкой.",
+    "prompts": [
+      "a pile of sushki, tiny crunchy Russian dry bread rings with thin rims",
+      "small hard Russian sushka ring-shaped crackers on a string"
+    ]
+  },
+  {
+    "id": "pretzel",
+    "name": "Брецель",
+    "group": "Кольцевые изделия",
+    "description": "Жгут теста свёрнут узлом с перекрещёнными концами. На глянцевой коричневой корке часто видна крупная соль.",
+    "prompts": [
+      "a German soft pretzel twisted into a knot with three openings and coarse salt",
+      "a Bavarian brezel, glossy dark pretzel bread with crossed arms"
+    ]
+  },
+  {
+    "id": "donut",
+    "name": "Пончик",
+    "group": "Кольцевые изделия",
+    "description": "Жареное изделие из теста, кольцевое или круглое. Поверхность часто покрыта глазурью, сахарной пудрой или цветной посыпкой.",
+    "prompts": [
+      "a fried sweet doughnut with glaze, sugar or sprinkles",
+      "a ring donut or round sugar coated fried doughnut"
+    ]
+  },
+  {
+    "id": "lavash",
+    "name": "Лаваш",
+    "group": "Лепёшки",
+    "description": "Для класса выбран тонкий армянский лаваш. Широкий гибкий лист с подпалинами легко складывается, слои тонкие по краям.",
+    "prompts": [
+      "thin Armenian lavash flatbread in large folded sheets with toasted brown blisters",
+      "large paper-thin sheets of soft lavash bread stacked and folded"
+    ]
+  },
+  {
+    "id": "pita",
+    "name": "Пита",
+    "group": "Лепёшки",
+    "description": "Небольшая круглая лепёшка. При выпечке она вздувается, на разрезе часто виден внутренний карман.",
+    "prompts": [
+      "pita pocket bread, small round flatbreads with a hollow pocket",
+      "a stack of round puffed pita breads with a pita cut open"
+    ]
+  },
+  {
+    "id": "focaccia",
+    "name": "Фокачча",
+    "group": "Лепёшки",
+    "description": "Плоский дрожжевой хлеб заметной толщины. Сверху остаются углубления от пальцев, масло, соль, иногда розмарин или томаты.",
+    "prompts": [
+      "Italian focaccia bread with olive oil, dimples and rosemary",
+      "a thick dimpled flat sheet of focaccia bread topped with herbs"
+    ]
+  },
+  {
+    "id": "kulich",
+    "name": "Кулич",
+    "group": "Сдоба",
+    "description": "Высокая цилиндрическая пасхальная выпечка. Верхушка округлая, часто с белой глазурью и посыпкой.",
+    "prompts": [
+      "kulich, tall cylindrical Russian Easter bread topped with white icing and colorful sprinkles",
+      "a tall iced Orthodox Easter loaf with raisins"
+    ]
+  }
+]

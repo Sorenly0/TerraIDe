@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f6ee"><title>Мякиш · Определитель выпечки</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="#recognize" aria-label="Мякиш, на главную"><span class="bun" aria-hidden="true"><i></i><i></i><i></i></span>Мякиш</a><nav aria-label="Основное меню"><a href="#recognize">Распознавание</a><a href="#atlas">Атлас изделий</a><a href="#model">О модели</a></nav></div></header>
+<main class="wrap">
+<section id="recognize"><div class="heading"><div><p class="eyebrow">Компьютерное зрение</p><h1>Определитель выпечки</h1></div><label class="picker">Чекпоинт<select id="checkpoint"><option value="trained">Дообученная модель</option><option value="adapted">По описаниям и фотографиям</option><option value="text">По описаниям</option></select></label></div>
+<div class="workbench"><div id="dropbox" class="upload"><div id="empty"><div class="upload-mark" aria-hidden="true">↑</div><h2>Добавьте фотографию</h2><p>Перетащите файл сюда или вставьте<br>скопированное изображение из браузера.</p><button class="primary" data-pick>Выбрать файл <i class="arrow" aria-hidden="true"></i></button><small>JPG, PNG, WebP, GIF, BMP, TIFF и другие · до 20 МБ</small></div>
+<div id="loaded" hidden><img id="user-photo" alt="Загруженное изображение"><div class="filebar"><div><b id="filename"></b><small id="fileinfo"></small></div><button class="subtle" data-pick>Заменить</button></div></div></div>
+<div id="feature" class="feature"><img id="feature-photo" alt="Багеты"><div class="feature-bottom"><div><p class="eyebrow">Из атласа</p><h2 id="feature-name">Багет</h2></div><button id="try-feature" aria-label="Распознать фотографию из атласа"><i class="arrow" aria-hidden="true"></i></button></div></div>
+<div id="result" class="result" hidden aria-live="polite"></div></div>
+<input type="file" id="file" hidden accept="image/*,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff,.avif,.ico"><p id="feedback" role="status"></p>
+<div class="subhead"><h2>Попробуйте на примерах</h2><a href="#atlas">Весь атлас <i class="arrow" aria-hidden="true"></i></a></div><div id="examples" class="examples"></div></section>
+<section id="atlas" hidden><div class="heading"><div><p class="eyebrow">Справочник</p><h1>Атлас изделий</h1></div><span class="count">24 класса</span></div><div id="filters" class="filters" aria-label="Группы изделий"></div><div id="atlas-grid" class="atlas-grid"></div></section>
+<section id="model" hidden><div class="heading"><div><p class="eyebrow">Паспорт классификатора</p><h1>О модели</h1></div></div><div id="model-body"></div></section>
+</main><footer><div class="wrap"><b>Мякиш</b><span>Практическая работа № 6 · СГТУ</span></div></footer></body></html>
