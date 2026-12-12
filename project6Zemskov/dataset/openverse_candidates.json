@@ -1,0 +1,48 @@
+{
+  "source": "Openverse API",
+  "license_filter": "license_type=commercial (commercial-use compatible CC / public-domain results)",
+  "policy": "Candidates only; no image is imported until title/tags, license and actual image are reviewed.",
+  "queries": {
+    "saika:сайка хлеб": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "saika:сайка булочка": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "saika:saika bread": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "saika:sajka bread": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "kalach:калач хлеб": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "kalach:kalach bread": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "kalach:murom kalach": {
+      "result_count": 0,
+      "returned": 0
+    },
+    "kalach:russian kalach": {
+      "result_count": 0,
+      "returned": 0
+    }
+  },
+  "candidates": {
+    "saika": [],
+    "kalach": []
+  },
+  "rejected": {
+    "saika": [],
+    "kalach": []
+  },
+  "errors": []
+}\n
