@@ -2,10 +2,10 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 424,
+    "image_rows": 442,
     "train_photos": 120,
-    "train_extra_photos": 239,
-    "training_photos": 359,
+    "train_extra_photos": 257,
+    "training_photos": 377,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
@@ -117,12 +117,12 @@
       "id": "toast",
       "name": "Тостовый хлеб",
       "train": 3,
-      "train_extra": 67,
-      "training_total": 70,
+      "train_extra": 85,
+      "training_total": 88,
       "test": 1,
       "new_test": 1,
       "outside_test": 0,
-      "training_groups": 54,
+      "training_groups": 65,
       "below_minimum": false
     },
     {
@@ -322,14 +322,14 @@
   ],
   "sources": {
     "Wikimedia Commons": 281,
-    "Other/legacy": 143
+    "Other/legacy": 161
   },
   "licenses": {
     "CC BY-SA 4.0": 94,
     "CC0": 45,
     "CC BY 2.0": 36,
     "CC BY 4.0": 15,
-    "CC BY-SA 3.0": 199,
+    "CC BY-SA 3.0": 217,
     "Public domain": 12,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,
