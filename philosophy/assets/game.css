@@ -268,3 +268,27 @@ summary {cursor:pointer;font-size:13px}
   .lamp-model i {top:29px;height:23px;}
   .lamp-plaque {font-size:10px;padding:4px;}
 }
+
+.journal-heading {margin:20px 0 6px;font-size:25px;color:#f0ca98;}
+.journal-intro {color:#d7cadc;font-size:13px;margin:0 0 10px;}
+.idea-card {margin:9px 0;border:1px solid #78647e;border-radius:5px;background:#1d1a2a;overflow:hidden;}
+.idea-card>summary {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;list-style:none;}
+.idea-card>summary::-webkit-details-marker {display:none;}
+.idea-heading {display:grid;gap:2px;}
+.idea-heading strong {color:#f4dfc3;font:18px var(--serif);}
+.idea-heading small {color:#c6b1ca;font-size:11px;}
+.idea-status {flex:none;color:#d6b782;font-size:10px;text-transform:uppercase;letter-spacing:.06em;}
+.idea-body {padding:2px 14px 14px;border-top:1px solid var(--edge);}
+.idea-body p {margin:10px 0;color:#e0d5e4;font-size:13px;line-height:1.55;}
+.idea-body .reflection-question {padding:9px 11px;border-left:2px solid #d5a978;background:#302638;color:#ffe5bd;}
+.idea-body label {display:block;margin:12px 0 5px;color:#f1d4a8;font-size:12px;}
+.reflection-input {display:block;width:100%;min-height:76px;resize:vertical;border:1px solid #75647d;border-radius:4px;background:#171522;color:#fff0dc;padding:9px;font:13px/1.5 Arial,sans-serif;}
+.reflection-input:focus {outline:2px solid #d9b47f;outline-offset:1px;}
+.debate {margin-top:17px;padding:12px 14px;border:1px solid #8e765e;border-radius:5px;background:#2a2230;}
+.debate h3 {font-size:22px;color:#f0ca98;margin-bottom:8px;}
+.debate p {font-size:13px;color:#e0d5e4;margin:8px 0;line-height:1.55;}
+@media(max-width:520px) {
+  .idea-card>summary {align-items:flex-start;}
+  .idea-status {max-width:92px;text-align:right;white-space:normal;}
+  .idea-heading strong {font-size:16px;}
+}
