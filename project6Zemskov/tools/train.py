@@ -12,7 +12,8 @@ from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, ROOT, decode_image, n
 
 
 def evaluate(rows, vectors, bank, checkpoint, split="test"):
-    known = [row for row in rows if row["split"] == split]
+    split_set = {split} if isinstance(split, str) else set(split)
+    known = [row for row in rows if row["split"] in split_set]
     outside = [row for row in rows if row["split"] == "outside_test"]
     counts = Counter()
     details = {}
