@@ -1,13 +1,14 @@
-"""Построить прототипы на train и оценить два чекпоинта на фиксированном test."""
+"""Build and evaluate a candidate with the original MobileCLIP-S2 training path."""
 from collections import Counter
+import argparse
 import json
 from pathlib import Path
 import sys
-from linear_head import train_linear
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from linear_head import train_linear
 from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, ROOT, decode_image, normalized, score
 
 
@@ -41,44 +42,107 @@ def evaluate(rows, vectors, bank, checkpoint, split="test"):
                 outside_rejected=counts["outside_rejected"], by_class=details, predictions=predictions)
 
 
+def load_bank(path):
+    with np.load(path, allow_pickle=False) as saved:
+        if list(saved["ids"]) != KEYS:
+            raise ValueError(f"Class order in {path.name} does not match classes.json")
+        return {
+            key: saved[key]
+            for key in ("labels", "centers", "other", "linear_w", "linear_b", "linear_centers")
+        }
+
+
+def evaluate_all(rows, vectors, bank):
+    return {
+        "checkpoints": {key: evaluate(rows, vectors, bank, key) for key in CHECKPOINTS},
+        "fresh": {key: evaluate(rows, vectors, bank, key, "new_test") for key in CHECKPOINTS},
+    }
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--candidate",
+        action="store_true",
+        help="Save a separate candidate and evaluate it against the active model on the same data.",
+    )
+    args = parser.parse_args()
+
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
     encoder = Encoder()
     with np.load(ROOT / "dataset/recipe_features.npz", allow_pickle=False) as entries:
         vectors = dict(zip(entries["ids"], entries["vectors"]))
-    for row in rows:
+    for index, row in enumerate(rows, start=1):
         if row["image"]:
             image, _ = decode_image((ROOT / row["image"]).read_bytes())
             vectors[row["id"]] = encoder.encode(image)
+        if index % 50 == 0 or index == len(rows):
+            print(f"Признаки: {index}/{len(rows)}")
+
+    baseline_bank = load_bank(MODELS / "heads.npz")
+    baseline = evaluate_all(rows, vectors, baseline_bank)
+
     centers = []
     for key in KEYS:
-        examples = [vectors[r["id"]] for r in rows if r["category"] == key and r["split"] == "train"]
+        examples = [
+            vectors[row["id"]]
+            for row in rows
+            if row["category"] == key and row["split"] == "train"
+        ]
         if not examples:
             raise ValueError(f"В train нет класса {key}")
         centers.append(normalized(np.mean(examples, axis=0)))
+
     with np.load(MODELS / "text.npz", allow_pickle=False) as saved:
         if list(saved["ids"]) != KEYS:
             raise ValueError("Классы текстового чекпоинта изменились.")
         bank = dict(labels=saved["labels"], centers=np.asarray(centers), other=saved["other"])
+
     linear, fit_info = train_linear(rows, vectors, KEYS, bank["labels"])
     bank.update(linear)
-    results = {key: evaluate(rows, vectors, bank, key) for key in CHECKPOINTS}
-    fresh = {key: evaluate(rows, vectors, bank, key, "new_test") for key in CHECKPOINTS}
-    info = dict(encoder="MobileCLIP-S2", image_size=256, features=512, train=sum(r["split"] == "train" for r in rows),
-                total=len(rows), recipe_features=sum(not r["image"] for r in rows),
-                groups={k:dict(Counter(r["split"] for r in rows if r["category"] == k)) for k in KEYS},
-                checkpoints=results, fresh=fresh, fit=fit_info)
-    # Запись во временный файл препятствует чтению незавершённого архива.
-    temp = MODELS / "heads.tmp.npz"
-    np.savez_compressed(temp, ids=np.array(KEYS), **bank)
-    temp.replace(MODELS / "heads.npz")
-    temp = MODELS / "evaluation.tmp.json"
-    temp.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(MODELS / "evaluation.json")
-    for key, r in results.items():
-        print(f"{key}: top-1 {r['top1']}/{r['test']}, top-3 {r['top3']}/{r['test']}, "
-              f"верно с учётом отказа {r['accepted_correct']}/{r['test']}, "
-              f"отказ для посторонних {r['outside_rejected']}/{r['outside_test']}")
+    candidate = evaluate_all(rows, vectors, bank)
+
+    info = {
+        "encoder": "MobileCLIP-S2",
+        "method": "Original frozen encoder + original linear-head training; no architecture change",
+        "image_size": 256,
+        "features": 512,
+        "total_rows": len(rows),
+        "training_rows": sum(row["split"] in ("train", "train_extra") for row in rows),
+        "image_rows": sum(bool(row["image"]) for row in rows),
+        "recipe_features": sum(not row["image"] for row in rows),
+        "groups": {
+            key: dict(Counter(row["split"] for row in rows if row["category"] == key))
+            for key in KEYS
+        },
+        "baseline": baseline,
+        "candidate": candidate,
+        "fit": fit_info,
+    }
+
+    if args.candidate:
+        output_model = MODELS / "heads_candidate.npz"
+        output_report = MODELS / "evaluation_candidate.json"
+    else:
+        output_model = MODELS / "heads.npz"
+        output_report = MODELS / "evaluation.json"
+
+    temp_model = MODELS / (output_model.stem + ".tmp.npz")
+    np.savez_compressed(temp_model, ids=np.array(KEYS), **bank)
+    temp_model.replace(output_model)
+    temp_report = MODELS / (output_report.stem + ".tmp.json")
+    temp_report.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temp_report.replace(output_report)
+
+    for label, result in (("baseline", baseline), ("candidate", candidate)):
+        trained = result["checkpoints"]["trained"]
+        fresh = result["fresh"]["trained"]
+        print(
+            f"{label}: test top-1 {trained['top1']}/{trained['test']}, "
+            f"top-3 {trained['top3']}/{trained['test']}, "
+            f"accepted-correct {trained['accepted_correct']}/{trained['test']}; "
+            f"new-test top-1 {fresh['top1']}/{fresh['test']}"
+        )
 
 
 if __name__ == "__main__":
