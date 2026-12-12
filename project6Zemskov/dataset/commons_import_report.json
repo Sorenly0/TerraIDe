@@ -1,0 +1,946 @@
+{
+  "source": "Wikimedia Commons",
+  "target_training_photos_per_class": 10,
+  "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
+  "classes": {
+    "baton": {
+      "added": [
+        {
+          "title": "Baton volgograd.jpg",
+          "id": "commons_546937b7b023705c",
+          "license": "Public domain",
+          "author": "Lobotomy",
+          "image": "dataset/photos/baton/commons_546937b7b023705c.jpg"
+        },
+        {
+          "title": "Batonas.jpg",
+          "id": "commons_b0392f422683672e",
+          "license": "CC BY 3.0",
+          "author": "Bearas",
+          "image": "dataset/photos/baton/commons_b0392f422683672e.jpg"
+        },
+        {
+          "title": "Breads of Moskovskaya Oblast. img 008.jpg",
+          "id": "commons_f9d5fb7b8987ad9e",
+          "license": "CC BY-SA 4.0",
+          "author": "Dmitry Makeev",
+          "image": "dataset/photos/baton/commons_f9d5fb7b8987ad9e.jpg"
+        },
+        {
+          "title": "Breads of Moskovskaya Oblast. img 009.jpg",
+          "id": "commons_31380523f7391379",
+          "license": "CC BY-SA 4.0",
+          "author": "Dmitry Makeev",
+          "image": "dataset/photos/baton/commons_31380523f7391379.jpg"
+        },
+        {
+          "title": "Breads of Moskovskaya Oblast. img 010.jpg",
+          "id": "commons_91a6f5c60526b46e",
+          "license": "CC BY-SA 4.0",
+          "author": "Dmitry Makeev",
+          "image": "dataset/photos/baton/commons_91a6f5c60526b46e.jpg"
+        },
+        {
+          "title": "Breads of Moskovskaya Oblast. img 011.jpg",
+          "id": "commons_55c92b59e1944f12",
+          "license": "CC BY-SA 4.0",
+          "author": "Dmitry Makeev",
+          "image": "dataset/photos/baton/commons_55c92b59e1944f12.jpg"
+        },
+        {
+          "title": "Breads of Moskovskaya Oblast. img 026.jpg",
+          "id": "commons_2ca4d70e90631ed8",
+          "license": "CC BY-SA 4.0",
+          "author": "Dmitry Makeev",
+          "image": "dataset/photos/baton/commons_2ca4d70e90631ed8.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Батон Слобожанский Харьков.JPG",
+          "reason": "already in manifest"
+        }
+      ]
+    },
+    "baguette": {
+      "added": [
+        {
+          "title": "Baguette 001.jpg",
+          "id": "commons_48ec243aeb1c1e4d",
+          "license": "CC BY 2.0",
+          "author": "N i c o l a",
+          "image": "dataset/photos/baguette/commons_48ec243aeb1c1e4d.jpg"
+        },
+        {
+          "title": "Bagietki-02.jpg",
+          "id": "commons_241628ffbcf23bdb",
+          "license": "CC BY-SA 2.0",
+          "author": "Jim Champion",
+          "image": "dataset/photos/baguette/commons_241628ffbcf23bdb.jpg"
+        },
+        {
+          "title": "Baguettes.jpg",
+          "id": "commons_bbcd79184a88fe9f",
+          "license": "CC BY-SA 2.0",
+          "author": "Kathryn Cartwright, edycja: niedzielny leń",
+          "image": "dataset/photos/baguette/commons_bbcd79184a88fe9f.jpg"
+        },
+        {
+          "title": "Frenchbread3000ppx.jpg",
+          "id": "commons_5cf406b85ecfe0cf",
+          "license": "CC BY-SA 3.0",
+          "author": "F ASTILY (T ALK )",
+          "image": "dataset/photos/baguette/commons_5cf406b85ecfe0cf.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "ciabatta": {
+      "added": [
+        {
+          "title": "Ciabatta Bread - 50882797221.jpg",
+          "id": "commons_c6c96613536fa8d2",
+          "license": "CC BY 2.0",
+          "author": "Key West Wedding Photography",
+          "image": "dataset/photos/ciabatta/commons_c6c96613536fa8d2.jpg"
+        },
+        {
+          "title": "CiabattaLT.jpg",
+          "id": "commons_9952855a79a54c31",
+          "license": "CC BY-SA 4.0",
+          "author": "Bearas",
+          "image": "dataset/photos/ciabatta/commons_9952855a79a54c31.jpg"
+        },
+        {
+          "title": "Pane Ciabatta Fatto In Casa.jpg",
+          "id": "commons_865ed453cee595a6",
+          "license": "CC BY-SA 4.0",
+          "author": "DinaBenedettoFerrandina",
+          "image": "dataset/photos/ciabatta/commons_865ed453cee595a6.jpg"
+        },
+        {
+          "title": "Домашен чијабата леб.webp",
+          "id": "commons_1737ef3e32a83afe",
+          "license": "CC0",
+          "author": "Gordana Adzieva",
+          "image": "dataset/photos/ciabatta/commons_1737ef3e32a83afe.jpg"
+        },
+        {
+          "title": "Леб Чиабата.jpg",
+          "id": "commons_bcc83719b2e732c2",
+          "license": "CC BY-SA 4.0",
+          "author": "Sentimentalna",
+          "image": "dataset/photos/ciabatta/commons_bcc83719b2e732c2.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "brioche": {
+      "added": [
+        {
+          "title": "29012008-Brioche Cl J Weber04-2.jpg",
+          "id": "commons_9bffd9d72476304d",
+          "license": "CC BY 2.0",
+          "author": "Jean Weber",
+          "image": "dataset/photos/brioche/commons_9bffd9d72476304d.jpg"
+        },
+        {
+          "title": "Brioche Nanterre (mars 2021).jpg",
+          "id": "commons_f8b10803e3294425",
+          "license": "CC0",
+          "author": "Benoît Prieur",
+          "image": "dataset/photos/brioche/commons_f8b10803e3294425.jpg"
+        },
+        {
+          "title": "Brioche en Bourgogne.jpg",
+          "id": "commons_fabb38a9bdd8cf81",
+          "license": "CC BY-SA 4.0",
+          "author": "Thomon",
+          "image": "dataset/photos/brioche/commons_fabb38a9bdd8cf81.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Brioche de la Saint-Vincent,.jpg",
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
+        },
+        {
+          "title": "Brioche Con Ricotta E Uvetta.jpg",
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
+        }
+      ]
+    },
+    "borodinsky": {
+      "added": [
+        {
+          "title": "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 01.jpg",
+          "id": "commons_85abf99a7079fce2",
+          "license": "CC0",
+          "author": "Retired electrician",
+          "image": "dataset/photos/borodinsky/commons_85abf99a7079fce2.jpg"
+        },
+        {
+          "title": "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 03.jpg",
+          "id": "commons_6f7a89a48f648c34",
+          "license": "CC0",
+          "author": "Retired electrician",
+          "image": "dataset/photos/borodinsky/commons_6f7a89a48f648c34.jpg"
+        },
+        {
+          "title": "Borodinoer Brot, borordinsky bread, бородинский хлеб III.jpg",
+          "id": "commons_227588a0d35c73fa",
+          "license": "CC BY-SA 3.0",
+          "author": "Saboteur",
+          "image": "dataset/photos/borodinsky/commons_227588a0d35c73fa.jpg"
+        },
+        {
+          "title": "Borodinoer Brot, borordinsky bread, бородинский хлеб.jpg",
+          "id": "commons_e5036a8ea85b5a63",
+          "license": "CC BY-SA 3.0",
+          "author": "Saboteur",
+          "image": "dataset/photos/borodinsky/commons_e5036a8ea85b5a63.jpg"
+        },
+        {
+          "title": "Bread (buhanka).jpg",
+          "id": "commons_c766ac762cfdf8a6",
+          "license": "CC BY-SA 3.0",
+          "author": "Al Silonov",
+          "image": "dataset/photos/borodinsky/commons_c766ac762cfdf8a6.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "toast": {
+      "added": [
+        {
+          "title": "White sandwich bread.jpg",
+          "id": "commons_b93bb985125a6b0e",
+          "license": "Public domain",
+          "author": "Wiki Farazi",
+          "image": "dataset/photos/toast/commons_b93bb985125a6b0e.jpg"
+        },
+        {
+          "title": "Sandwich bread (Bakers Choice).JPG",
+          "id": "commons_a9ac30a0ed0ae282",
+          "license": "CC BY-SA 3.0",
+          "author": "Mk2010",
+          "image": "dataset/photos/toast/commons_a9ac30a0ed0ae282.jpg"
+        },
+        {
+          "title": "Sliced sandwich breads 2021-8-28.jpg",
+          "id": "commons_34b2d49113c965df",
+          "license": "CC BY-SA 4.0",
+          "author": "Baoothersks",
+          "image": "dataset/photos/toast/commons_34b2d49113c965df.jpg"
+        },
+        {
+          "title": "140414 pan bread.jpg",
+          "id": "commons_fefae164de74c5a7",
+          "license": "CC BY-SA 3.0",
+          "author": "Luisfi",
+          "image": "dataset/photos/toast/commons_fefae164de74c5a7.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Pullman loaf.jpg",
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
+        },
+        {
+          "title": "Shokupan.jpg",
+          "reason": "near-duplicate image"
+        }
+      ]
+    },
+    "karavay": {
+      "added": [
+        {
+          "title": "Коровай на Вінниччині.jpg",
+          "id": "commons_0679f11e45a3b6f4",
+          "license": "CC BY-SA 4.0",
+          "author": "Качуровська",
+          "image": "dataset/photos/karavay/commons_0679f11e45a3b6f4.jpg"
+        },
+        {
+          "title": "Коровай, подарований Дмитрові Гнатюку на 90-річчя.jpg",
+          "id": "commons_37ed2160d0f85187",
+          "license": "CC BY-SA 4.0",
+          "author": "Altanir",
+          "image": "dataset/photos/karavay/commons_37ed2160d0f85187.jpg"
+        },
+        {
+          "title": "Опішнянський коровай.jpg",
+          "id": "commons_64ad7f2e86330118",
+          "license": "CC BY-SA 4.0",
+          "author": "Мандрівниця",
+          "image": "dataset/photos/karavay/commons_64ad7f2e86330118.jpg"
+        },
+        {
+          "title": "Святковий коровай 2016.jpg",
+          "id": "commons_6113cb046e926030",
+          "license": "CC BY-SA 4.0",
+          "author": "Fyzik1973",
+          "image": "dataset/photos/karavay/commons_6113cb046e926030.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Коровай прикрашений 01.jpg",
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
+        },
+        {
+          "title": "Коровай1.jpg",
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
+        }
+      ]
+    },
+    "croissant": {
+      "added": [
+        {
+          "title": "00 Croissant. Yum.jpg",
+          "id": "commons_002887487dc604f6",
+          "license": "CC BY 2.0",
+          "author": "Mark Mitchell",
+          "image": "dataset/photos/croissant/commons_002887487dc604f6.jpg"
+        },
+        {
+          "title": "APileOfCroissants.jpg",
+          "id": "commons_9ba8eb1c1f624a77",
+          "license": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "image": "dataset/photos/croissant/commons_9ba8eb1c1f624a77.jpg"
+        },
+        {
+          "title": "Butter Croissant (54408180656).jpg",
+          "id": "commons_b82465f9e6c2a614",
+          "license": "CC BY 2.0",
+          "author": "The Marmot",
+          "image": "dataset/photos/croissant/commons_b82465f9e6c2a614.jpg"
+        },
+        {
+          "title": "500px photo (188685533).jpeg",
+          "id": "commons_f4f0828ea9593fec",
+          "license": "CC BY 3.0",
+          "author": "Chi King",
+          "image": "dataset/photos/croissant/commons_f4f0828ea9593fec.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "vatrushka": {
+      "added": [
+        {
+          "title": "Vatrushka cropped.jpeg",
+          "id": "commons_6a9665d8a9f6b243",
+          "license": "CC BY-SA 3.0",
+          "author": "Kagor at Ukrainian Wikipedia ; cropping and color processing by Off-shell",
+          "image": "dataset/photos/vatrushka/commons_6a9665d8a9f6b243.jpg"
+        },
+        {
+          "title": "Vatrushka2.jpg",
+          "id": "commons_40de7c5c3d2f1219",
+          "license": "Public domain",
+          "author": "Andysoft",
+          "image": "dataset/photos/vatrushka/commons_40de7c5c3d2f1219.jpg"
+        },
+        {
+          "title": "Vatrushki Traditional Slavic Eastern European Сheesecakes Made of Sweet Yeast Bread Dough.jpg",
+          "id": "commons_1ca0bd272f070eb9",
+          "license": "CC BY-SA 4.0",
+          "author": "EgorovaSvetlana",
+          "image": "dataset/photos/vatrushka/commons_1ca0bd272f070eb9.jpg"
+        },
+        {
+          "title": "Dobryanka, Novosibirsk 1.jpg",
+          "id": "commons_9b89b58aa76c10da",
+          "license": "CC BY-SA 4.0",
+          "author": "К.Артём.1",
+          "image": "dataset/photos/vatrushka/commons_9b89b58aa76c10da.jpg"
+        },
+        {
+          "title": "Vatruska (Ilomantsi style).jpg",
+          "id": "commons_3827345c1fdf27a4",
+          "license": "CC BY-SA 4.0",
+          "author": "Tero Koistinen",
+          "image": "dataset/photos/vatrushka/commons_3827345c1fdf27a4.jpg"
+        },
+        {
+          "title": "Ce soir c'est vatrouchka avec @batmanuel & @alexmi (8444938871).jpg",
+          "id": "commons_237f14f38bec77f5",
+          "license": "CC BY-SA 2.0",
+          "author": "Guillaume Capron from Issy les Moulineaux, France",
+          "image": "dataset/photos/vatrushka/commons_237f14f38bec77f5.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "pirozhok": {
+      "added": [
+        {
+          "title": "Pirozhki in the shape of flowers.jpg",
+          "id": "commons_0a5272239aa02c52",
+          "license": "CC0",
+          "author": "Roozitaa",
+          "image": "dataset/photos/pirozhok/commons_0a5272239aa02c52.jpg"
+        },
+        {
+          "title": "Pirozshki 030.jpg",
+          "id": "commons_9ede581810956ed7",
+          "license": "CC BY-SA 3.0",
+          "author": "Kagor",
+          "image": "dataset/photos/pirozhok/commons_9ede581810956ed7.jpg"
+        },
+        {
+          "title": "Pizoshki vendor in Baku.jpg",
+          "id": "commons_5947eb52bd8270c9",
+          "license": "CC BY 4.0",
+          "author": "Aykhan Zayedzadeh",
+          "image": "dataset/photos/pirozhok/commons_5947eb52bd8270c9.jpg"
+        },
+        {
+          "title": "Piroshky Piroshky, Seattle (4533566587).jpg",
+          "id": "commons_f506239f7e900ffb",
+          "license": "CC BY 2.0",
+          "author": "GoToVan",
+          "image": "dataset/photos/pirozhok/commons_f506239f7e900ffb.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Pirozhki made by Rocket in Sonoma - Sarah Stierch.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        }
+      ]
+    },
+    "poppy": {
+      "added": [
+        {
+          "title": "Mohnzopf.jpg",
+          "id": "commons_82eb85c6e59c1d9b",
+          "license": "CC BY-SA 3.0",
+          "author": "Author not stated; uploaded by unknown uploader",
+          "image": "dataset/photos/poppy/commons_82eb85c6e59c1d9b.jpg"
+        },
+        {
+          "title": "Poppy seed roll.jpg",
+          "id": "commons_b4949a3ef27278b2",
+          "license": "CC BY-SA 4.0",
+          "author": "Maksym Kozlenko",
+          "image": "dataset/photos/poppy/commons_b4949a3ef27278b2.jpg"
+        },
+        {
+          "title": "Mohnschneck.jpg",
+          "id": "commons_485268cdc2b97d5a",
+          "license": "CC BY-SA 3.0",
+          "author": "Cornischong at lb.wikipedia",
+          "image": "dataset/photos/poppy/commons_485268cdc2b97d5a.jpg"
+        },
+        {
+          "title": "Poppy seed bread (4187980412).jpg",
+          "id": "commons_8ed53310d591551c",
+          "license": "CC BY 2.0",
+          "author": "Karen and Brad Emerson",
+          "image": "dataset/photos/poppy/commons_8ed53310d591551c.jpg"
+        },
+        {
+          "title": "Poppy seed bread (8129340222).jpg",
+          "id": "commons_0e1fe9b1314aa867",
+          "license": "CC BY 2.0",
+          "author": "Karen and Brad Emerson",
+          "image": "dataset/photos/poppy/commons_0e1fe9b1314aa867.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "345Булки з маком, Україна, грудень2015.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        },
+        {
+          "title": "Strucla sweet bread.jpg",
+          "reason": "license not in allowlist",
+          "license": "GFDL 1.2"
+        }
+      ]
+    },
+    "cinnamon": {
+      "added": [
+        {
+          "title": "2009 Cinnabon clone.jpg",
+          "id": "commons_8f72f297b7c10413",
+          "license": "CC BY 2.0",
+          "author": "mbaylor",
+          "image": "dataset/photos/cinnamon/commons_8f72f297b7c10413.jpg"
+        },
+        {
+          "title": "Ann Sathers cinnamon rolls - Yum!.jpg",
+          "id": "commons_6a0d5194cab24785",
+          "license": "CC BY 2.0",
+          "author": "Terren",
+          "image": "dataset/photos/cinnamon/commons_6a0d5194cab24785.jpg"
+        },
+        {
+          "title": "Cinnamon buns at Masstown Market.jpg",
+          "id": "commons_e5c7e0f08e9aef78",
+          "license": "CC BY-SA 4.0",
+          "author": "Masstown Market",
+          "image": "dataset/photos/cinnamon/commons_e5c7e0f08e9aef78.jpg"
+        },
+        {
+          "title": "Cinnamon buns at the Chic Pea (46869236345).jpg",
+          "id": "commons_09f7fcb3ab00aa10",
+          "license": "CC BY 2.0",
+          "author": "Ruth Hartnup from Vancouver, Canada",
+          "image": "dataset/photos/cinnamon/commons_09f7fcb3ab00aa10.jpg"
+        },
+        {
+          "title": "Bakedcinnamonroll.JPG",
+          "id": "commons_def4ea1c222c7db5",
+          "license": "CC BY-SA 3.0",
+          "author": "Crucible Guardian",
+          "image": "dataset/photos/cinnamon/commons_def4ea1c222c7db5.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Cinnamon rolls.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        },
+        {
+          "title": "Cinnamon Rolls!.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        }
+      ]
+    },
+    "bublik": {
+      "added": [
+        {
+          "title": "Bublik (3).jpg",
+          "id": "commons_5a95509c0f5c930a",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/bublik/commons_5a95509c0f5c930a.jpg"
+        },
+        {
+          "title": "Bublik in Kiev 2.jpg",
+          "id": "commons_8a333e089de432a3",
+          "license": "CC BY-SA 3.0",
+          "author": "Off-shell",
+          "image": "dataset/photos/bublik/commons_8a333e089de432a3.jpg"
+        },
+        {
+          "title": "Bublik, baranka (1).jpg",
+          "id": "commons_ecb7fe5dbb790f4b",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/bublik/commons_ecb7fe5dbb790f4b.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "sushka": {
+      "added": [
+        {
+          "title": "Sushki (2).jpg",
+          "id": "commons_6e2c692bf8002ff7",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/sushka/commons_6e2c692bf8002ff7.jpg"
+        },
+        {
+          "title": "Sushki (3).jpg",
+          "id": "commons_8d03bdb72b9ac481",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/sushka/commons_8d03bdb72b9ac481.jpg"
+        },
+        {
+          "title": "Sushki (4).jpg",
+          "id": "commons_ed8558a59f086a37",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/sushka/commons_ed8558a59f086a37.jpg"
+        },
+        {
+          "title": "Sushki (5).jpg",
+          "id": "commons_c674dc02424ce4d3",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/sushka/commons_c674dc02424ce4d3.jpg"
+        },
+        {
+          "title": "Сушки с маком.JPG",
+          "id": "commons_f392558c20fff0b8",
+          "license": "Public domain",
+          "author": "Shliphmash",
+          "image": "dataset/photos/sushka/commons_f392558c20fff0b8.jpg"
+        },
+        {
+          "title": "Сушки в германском супермаркете.jpeg",
+          "id": "commons_3dae09de528aec73",
+          "license": "CC0",
+          "author": "Spacekid",
+          "image": "dataset/photos/sushka/commons_3dae09de528aec73.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "pretzel": {
+      "added": [
+        {
+          "title": "BrezelnSalz02.JPG",
+          "id": "commons_2207cec56b591bb9",
+          "license": "CC BY-SA 3.0",
+          "author": "Sundar1",
+          "image": "dataset/photos/pretzel/commons_2207cec56b591bb9.jpg"
+        },
+        {
+          "title": "2011-365-180 This Trip is Powered By Pretzels (5886767136).jpg",
+          "id": "commons_fd27c189ffc1b554",
+          "license": "CC BY 2.0",
+          "author": "cogdogblog",
+          "image": "dataset/photos/pretzel/commons_fd27c189ffc1b554.jpg"
+        },
+        {
+          "title": "2024-09-28 ORM Offenburg 013.jpg",
+          "id": "commons_e61a9066a04b66ec",
+          "license": "CC BY-SA 4.0",
+          "author": "Ahmet Düz, Dreiländer- & Oberrheinfotograf",
+          "image": "dataset/photos/pretzel/commons_e61a9066a04b66ec.jpg"
+        },
+        {
+          "title": "2025-04-26 Brauereifest Rheinfelden AG 065.jpg",
+          "id": "commons_7437bc5e17221742",
+          "license": "CC BY-SA 4.0",
+          "author": "Ahmet Düz, Dreiländer- & Oberrheinfotograf",
+          "image": "dataset/photos/pretzel/commons_7437bc5e17221742.jpg"
+        },
+        {
+          "title": "2025-01-29 Wahlkampf Rheinfelden DE 013.jpg",
+          "id": "commons_7ce8c832d61e4948",
+          "license": "CC BY-SA 4.0",
+          "author": "Ahmet Düz, Dreiländer- & Oberrheinfotograf",
+          "image": "dataset/photos/pretzel/commons_7ce8c832d61e4948.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "lavash": {
+      "added": [
+        {
+          "title": "Azərbaycan Lavaşı.jpg",
+          "id": "commons_a63840205c51bbd2",
+          "license": "CC BY-SA 4.0",
+          "author": "ElxanQəniyev",
+          "image": "dataset/photos/lavash/commons_a63840205c51bbd2.jpg"
+        },
+        {
+          "title": "Iğdır Lavaş.jpg",
+          "id": "commons_593feb399e596ea9",
+          "license": "CC BY-SA 4.0",
+          "author": "Ozlmktv",
+          "image": "dataset/photos/lavash/commons_593feb399e596ea9.jpg"
+        },
+        {
+          "title": "Lavash stacked at GUM market in Yerevan, Armenia.jpg",
+          "id": "commons_e7e8168927de0792",
+          "license": "CC BY-SA 4.0",
+          "author": "Poshotenk",
+          "image": "dataset/photos/lavash/commons_e7e8168927de0792.jpg"
+        },
+        {
+          "title": "Lavash, Temple Fortune, London (4444266714).jpg",
+          "id": "commons_26832cc00fc2b13a",
+          "license": "CC BY-SA 2.0",
+          "author": "Ewan Munro from London, UK",
+          "image": "dataset/photos/lavash/commons_26832cc00fc2b13a.jpg"
+        },
+        {
+          "title": "Lavash preparation.jpg",
+          "id": "commons_29ab5f39208b2c8f",
+          "license": "CC BY 4.0",
+          "author": "Alessandro Bezzi",
+          "image": "dataset/photos/lavash/commons_29ab5f39208b2c8f.jpg"
+        },
+        {
+          "title": "Lavash cooking.jpg",
+          "id": "commons_7fb6063e8b1c9952",
+          "license": "CC BY-SA 4.0",
+          "author": "G.Fargana",
+          "image": "dataset/photos/lavash/commons_7fb6063e8b1c9952.jpg"
+        },
+        {
+          "title": "Paine lavash.jpg",
+          "id": "commons_32aad170a330e9d3",
+          "license": "CC BY-SA 4.0",
+          "author": "Yas Irani",
+          "image": "dataset/photos/lavash/commons_32aad170a330e9d3.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
+          "reason": "file not found on Commons"
+        }
+      ]
+    },
+    "pita": {
+      "added": [
+        {
+          "title": "Arabic Bread Pita.jpg",
+          "id": "commons_00349fd86193b608",
+          "license": "CC0",
+          "author": "Ajale",
+          "image": "dataset/photos/pita/commons_00349fd86193b608.jpg"
+        },
+        {
+          "title": "Pita From Greece.jpg",
+          "id": "commons_d0ccf43567e73ce5",
+          "license": "CC BY 2.0",
+          "author": "Author not stated; uploaded by unknown uploader",
+          "image": "dataset/photos/pita/commons_d0ccf43567e73ce5.jpg"
+        },
+        {
+          "title": "Pita bread in Bethlehem, Palestine in 2018.jpg",
+          "id": "commons_c28fc0ab476cf1e7",
+          "license": "CC BY-SA 4.0",
+          "author": "Satdeep Gill",
+          "image": "dataset/photos/pita/commons_c28fc0ab476cf1e7.jpg"
+        },
+        {
+          "title": "Pita Bread, Khan el-Khalili El Cairo - panoramio.jpg",
+          "id": "commons_5e189a74564def17",
+          "license": "CC BY-SA 3.0",
+          "author": "Daniel Nussbaum",
+          "image": "dataset/photos/pita/commons_5e189a74564def17.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "focaccia": {
+      "added": [
+        {
+          "title": "A homemade rosemary focaccia baked in the United States.jpg",
+          "id": "commons_409c0757cb09a601",
+          "license": "CC BY-SA 4.0",
+          "author": "Gatorfan252525",
+          "image": "dataset/photos/focaccia/commons_409c0757cb09a601.jpg"
+        },
+        {
+          "title": "A square of focaccia.jpg",
+          "id": "commons_9e39cbb567aae29a",
+          "license": "CC BY-SA 4.0",
+          "author": "PilotChicago",
+          "image": "dataset/photos/focaccia/commons_9e39cbb567aae29a.jpg"
+        },
+        {
+          "title": "02024 1724 Focaccia.jpg",
+          "id": "commons_54ea35658c6a3ff1",
+          "license": "CC BY-SA 4.0",
+          "author": "Silar",
+          "image": "dataset/photos/focaccia/commons_54ea35658c6a3ff1.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "kulich": {
+      "added": [
+        {
+          "title": "2015-04-12-0157 (16949639749).jpg",
+          "id": "commons_00853c67d2b3125c",
+          "license": "CC BY 2.0",
+          "author": "teteria sonnna from Obukhiv, Ukraine",
+          "image": "dataset/photos/kulich/commons_00853c67d2b3125c.jpg"
+        },
+        {
+          "title": "Kulich pies.JPG",
+          "id": "commons_d822fa8de7ebc317",
+          "license": "CC BY-SA 3.0",
+          "author": "Tamara Ustinova",
+          "image": "dataset/photos/kulich/commons_d822fa8de7ebc317.jpg"
+        },
+        {
+          "title": "Kulich top.jpeg",
+          "id": "commons_b04505dc95f17267",
+          "license": "CC BY-SA 4.0",
+          "author": "Exlex",
+          "image": "dataset/photos/kulich/commons_b04505dc95f17267.jpg"
+        },
+        {
+          "title": "Kulich with Rushnyk.jpg",
+          "id": "commons_0da6f69e879c60f6",
+          "license": "CC BY-SA 4.0",
+          "author": "Oleg Yunakov",
+          "image": "dataset/photos/kulich/commons_0da6f69e879c60f6.jpg"
+        },
+        {
+          "title": "Kulich20100404 07.jpg",
+          "id": "commons_1853dba9f80c754a",
+          "license": "CC BY-SA 3.0",
+          "author": "Bff",
+          "image": "dataset/photos/kulich/commons_1853dba9f80c754a.jpg"
+        },
+        {
+          "title": "Kulich3.jpg",
+          "id": "commons_5f959ad23d56c871",
+          "license": "CC BY-SA 4.0",
+          "author": "Loyna",
+          "image": "dataset/photos/kulich/commons_5f959ad23d56c871.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Easter cake Moscow2006.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        }
+      ]
+    },
+    "kalach": {
+      "added": [
+        {
+          "title": "20240107 093353 Kalach.jpg",
+          "id": "commons_22099e1cfc544c8f",
+          "license": "CC0",
+          "author": "Rakoon",
+          "image": "dataset/photos/kalach/commons_22099e1cfc544c8f.jpg"
+        },
+        {
+          "title": "Kalach (2).jpg",
+          "id": "commons_19f8bb62d34b5f2d",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/kalach/commons_19f8bb62d34b5f2d.jpg"
+        },
+        {
+          "title": "Kalach (3).jpg",
+          "id": "commons_8021bbb641af16eb",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/kalach/commons_8021bbb641af16eb.jpg"
+        },
+        {
+          "title": "Kalach 01.jpg",
+          "id": "commons_efbc120a71c039a2",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/kalach/commons_efbc120a71c039a2.jpg"
+        },
+        {
+          "title": "Kalach (4).jpg",
+          "id": "commons_4c15d162b19bdd11",
+          "license": "CC0",
+          "author": "Ural-66",
+          "image": "dataset/photos/kalach/commons_4c15d162b19bdd11.jpg"
+        },
+        {
+          "title": "Kolacz-muromski.png",
+          "id": "commons_4184f958c700d99e",
+          "license": "CC BY-SA 4.0",
+          "author": "Joanna Kośmider",
+          "image": "dataset/photos/kalach/commons_4184f958c700d99e.jpg"
+        },
+        {
+          "title": "Калачи, кафе.jpg",
+          "id": "commons_614a200852d30075",
+          "license": "CC BY-SA 4.0",
+          "author": "К.Артём.1",
+          "image": "dataset/photos/kalach/commons_614a200852d30075.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "saika": {
+      "added": [],
+      "skipped": [
+        {
+          "title": "345 Сайка Здоров'я з висівками 2016.jpg",
+          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        }
+      ]
+    }
+  },
+  "not_added": {
+    "saika": "В Commons найдены две точно подписанные фотографии сайки; остальные похожие булочки не переименовываются в сайку.",
+    "darnitsky": "В Commons уже есть одна точно подписанная фотография дарницкого хлеба; другие ржано-пшеничные буханки не переименовывать в дарницкие.",
+    "plushka": "Три фотографии из категории Plyushki уже присутствуют в датасете; кафе с названием «Плюшка» не является фотографией изделия."
+  },
+  "totals": {
+    "downloaded": 97,
+    "rejected": 1,
+    "duplicates": 1,
+    "errors": 12,
+    "new_test_holdout": 5
+  },
+  "training_counts_before": {
+    "baton": 4,
+    "baguette": 6,
+    "ciabatta": 6,
+    "saika": 1,
+    "brioche": 7,
+    "borodinsky": 3,
+    "darnitsky": 8,
+    "toast": 3,
+    "karavay": 8,
+    "croissant": 6,
+    "vatrushka": 3,
+    "pirozhok": 3,
+    "poppy": 4,
+    "cinnamon": 8,
+    "bublik": 7,
+    "sushka": 4,
+    "pretzel": 6,
+    "donut": 11,
+    "lavash": 2,
+    "pita": 4,
+    "focaccia": 8,
+    "kulich": 3,
+    "kalach": 2,
+    "plushka": 3
+  },
+  "training_counts_after": {
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
+    "saika": 1,
+    "brioche": 10,
+    "borodinsky": 8,
+    "darnitsky": 8,
+    "toast": 7,
+    "karavay": 11,
+    "croissant": 10,
+    "vatrushka": 9,
+    "pirozhok": 7,
+    "poppy": 9,
+    "cinnamon": 12,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
+    "donut": 11,
+    "lavash": 9,
+    "pita": 8,
+    "focaccia": 11,
+    "kulich": 9,
+    "kalach": 9,
+    "plushka": 3
+  },
+  "new_test_counts_after": {
+    "baton": 1,
+    "ciabatta": 1,
+    "karavay": 1,
+    "cinnamon": 1,
+    "pretzel": 1
+  },
+  "below_target_after_import": {
+    "borodinsky": 2,
+    "darnitsky": 2,
+    "kalach": 1,
+    "kulich": 1,
+    "lavash": 1,
+    "pirozhok": 3,
+    "pita": 2,
+    "plushka": 7,
+    "poppy": 1,
+    "saika": 9,
+    "toast": 3,
+    "vatrushka": 1
+  }
+}
