@@ -52,7 +52,8 @@
         "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 03.jpg",
         "Borodinoer Brot, borordinsky bread, бородинский хлеб III.jpg",
         "Borodinoer Brot, borordinsky bread, бородинский хлеб.jpg",
-        "Bread (buhanka).jpg"
+        "Bread (buhanka).jpg",
+        "Borodinoer Brot, brordinsky bread, бородинский хлеб.jpg"
       ]
     },
     "toast": {
@@ -63,7 +64,10 @@
         "White sandwich bread.jpg",
         "Sandwich bread (Bakers Choice).JPG",
         "Sliced sandwich breads 2021-8-28.jpg",
-        "140414 pan bread.jpg"
+        "140414 pan bread.jpg",
+        "Pullman loaf (1).jpg",
+        "Tin Loaf - one slash in the crust.jpg",
+        "White bread (1).jpg"
       ]
     },
     "karavay": {
@@ -104,7 +108,10 @@
         "Pirozhki made by Rocket in Sonoma - Sarah Stierch.jpg",
         "Pirozshki 030.jpg",
         "Pizoshki vendor in Baku.jpg",
-        "Piroshky Piroshky, Seattle (4533566587).jpg"
+        "Piroshky Piroshky, Seattle (4533566587).jpg",
+        "Piroshki.JPG",
+        "Krestsy Pirojki.jpg",
+        "Пирошки.jpg"
       ]
     },
     "poppy": {
@@ -170,7 +177,9 @@
         "Lavash, Temple Fortune, London (4444266714).jpg",
         "Lavash preparation.jpg",
         "Lavash cooking.jpg",
-        "Paine lavash.jpg"
+        "Paine lavash.jpg",
+        "Лавашик .jpg",
+        "Traditional lavash bread making.jpg"
       ]
     },
     "pita": {
@@ -179,7 +188,10 @@
         "Arabic Bread Pita.jpg",
         "Pita From Greece.jpg",
         "Pita bread in Bethlehem, Palestine in 2018.jpg",
-        "Pita Bread, Khan el-Khalili El Cairo - panoramio.jpg"
+        "Pita Bread, Khan el-Khalili El Cairo - panoramio.jpg",
+        "Greek pitas.jpg",
+        "Pita.jpg",
+        "GreekPittaKhartoum RomanDeckert24042018.jpg"
       ]
     },
     "focaccia": {
@@ -199,7 +211,9 @@
         "Kulich top.jpeg",
         "Kulich with Rushnyk.jpg",
         "Kulich20100404 07.jpg",
-        "Kulich3.jpg"
+        "Kulich3.jpg",
+        "Kulichi.jpg",
+        "Куличи обычные и шоколадные.jpg"
       ]
     },
     "kalach": {
@@ -223,7 +237,7 @@
   },
   "not_added": {
     "saika": "В Commons найдены две точно подписанные фотографии сайки; остальные похожие булочки не переименовываются в сайку.",
-    "darnitsky": "В Commons уже есть одна точно подписанная фотография дарницкого хлеба; другие ржано-пшеничные буханки не переименовывать в дарницкие.",
-    "plushka": "Три фотографии из категории Plyushki уже присутствуют в датасете; кафе с названием «Плюшка» не является фотографией изделия."
+    "darnitsky": "В Commons не нашлось дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не добавляются в этот класс.",
+    "plushka": "В Commons все три найденные фотографии плюшек уже присутствуют в датасете. Кадры кафе и похожих сладких булочек не используются как плюшки."
   }
 }
