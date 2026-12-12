@@ -53,6 +53,7 @@ jobs:
           git push
 
       - name: Download pinned MobileCLIP-S2 text encoder
+        if: github.event_name == 'workflow_dispatch'
         run: |
           REVISION=0c311c620b36a2270b851db7bef9135f3eaae5d7
           curl -L --fail --retry 3 -o "$RUNNER_TEMP/text_model_int8.onnx" \
@@ -61,6 +62,7 @@ jobs:
             "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/tokenizer.json"
 
       - name: Rebuild text prototypes from class descriptions
+        if: github.event_name == 'workflow_dispatch'
         working-directory: project6Zemskov
         run: python tools/build_text.py "$RUNNER_TEMP/text_model_int8.onnx" "$RUNNER_TEMP/tokenizer.json"
 
