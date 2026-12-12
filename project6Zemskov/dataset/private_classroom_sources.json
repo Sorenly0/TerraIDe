@@ -239,29 +239,159 @@
         999
       ],
       "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_gastronom_moscow_32997",
+      "title": "Московский калач — готовый хлеб",
+      "url": "https://images.gastronom.ru/pJRoFjC2-3IVFVEF3cJCBnsFOVR9gkW5DBsvjdNd1SQ/pr%3Arecipe-cover-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzIxMTE3MWIxLTU3YjYtNDBkZi04NjI4LTFmMWY3M2ZiYmVlMy5qcGc.webp",
+      "page": "https://www.gastronom.ru/recipe/32997/kalach-moskovskij",
+      "author": "ООО «Издательский дом «Гастроном» / Е. и С. Моргуновы",
+      "group": "gastronom-moscow-kalach-32997",
+      "note": "Recipe page explicitly identifies Moscow kalach; photo shows ring loaves and open crumb.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_gastronom_moscow_32997.jpg",
+      "original_dimensions": [
+        870,
+        480
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_hlebopechka_150387",
+      "title": "Калач московский по старинному рецепту",
+      "url": "https://hlebopechka.ru/forum/result-photo/150387.webp",
+      "page": "https://hlebopechka.ru/a/index.php?topic=150387.0",
+      "author": "Omela",
+      "group": "hlebopechka-omela-moscow-kalach",
+      "note": "Finished Moscow kalach with its characteristic ring and handle from a named recipe.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_hlebopechka_150387.jpg",
+      "original_dimensions": [
+        550,
+        412
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_tvc",
+      "title": "Калач — готовая выпечка",
+      "url": "https://cdn.tvc.ru/pictures/mood/bw/113/481.jpg",
+      "page": "https://nastroenie.tv/episode/276320",
+      "author": "ТВ Центр",
+      "group": "tvc-kalach-feature",
+      "note": "Editorial page labels the product as Калач; photo shows several ring-shaped kalachi.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_tvc.jpg",
+      "original_dimensions": [
+        900,
+        506
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_es911_basket",
+      "title": "Русский калач с ручкой — корзина",
+      "url": "https://d1nizz91i54auc.cloudfront.net/_service/54321/display/img_version/7888137/t/1674860781/img_name/8321_54321_190ab60578.jpg",
+      "page": "https://www.es911.ru/katalogi/fan-catering/eda/article/1657021",
+      "author": "Источник страницы ES911; индивидуальный фотограф не указан",
+      "group": "es911-kalach-catering",
+      "note": "Page identifies Russian kalach with handle; image shows a basket of traditional ring-shaped loaves.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": null,
+      "status": "download failed",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "web_kalach_moscowtimes",
+      "title": "Калач — традиционный русский хлеб",
+      "url": "https://static.themoscowtimes.com/image/article_1360/b2/top.jpeg",
+      "page": "https://www.themoscowtimes.com/2023/10/14/russian-fast-food-circa-1382-a82767",
+      "author": "The Moscow Times / author credit on article page",
+      "group": "moscowtimes-russian-fast-food-kalach",
+      "note": "Article about historical Russian street food; photo depicts the traditional kalach with handle.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_moscowtimes.jpg",
+      "original_dimensions": [
+        1280,
+        720
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_dabudetxleb",
+      "title": "Московские калачи — готовая выпечка",
+      "url": "https://dabudetxleb.ru/uploads/s/l/e/q/leqchexqpaxs/img/full_8uwWgyTE.jpg",
+      "page": "https://dabudetxleb.ru/moscow_kalach",
+      "author": "Dabudetxleb.ru (author listed on source page)",
+      "group": "dabudetxleb-moscow-kalach",
+      "note": "Recipe page explicitly titled Московский калач; photo shows several finished ring-shaped loaves and crumb.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_dabudetxleb.jpg",
+      "original_dimensions": [
+        1366,
+        768
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_pikabu",
+      "title": "Калач — традиционные хлебные кольца",
+      "url": "https://cs13.pikabu.ru/post_img/big/2023/07/20/6/1689842427163760805.png",
+      "page": "https://pikabu.ru/story/a_vyi_kogdanibud_eli_kalach_10481961",
+      "author": "Автор публикации на Pikabu",
+      "group": "pikabu-kalach-10481961",
+      "note": "User post about kalach; image shows several finished ring-shaped loaves.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_pikabu.jpg",
+      "original_dimensions": [
+        1412,
+        794
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_kalach_rambler_eda",
+      "title": "Калачи — традиционная русская выпечка",
+      "url": "https://s1.eda.ru/StaticContent/Photos/4/8e/48ec6d736fe9426386e42d9a295a4056.jpg",
+      "page": "https://eda.rambler.ru/media/vsjudu-zhizn/ot-kalacha-k-toponimu-istoriya-kalashnogo-pereulka",
+      "author": "Фото: источник указан в публикации Rambler/Еда",
+      "group": "rambler-eda-kalach-feature",
+      "note": "Editorial page about kalach; image depicts traditional ring-shaped kalachi with handles.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/kalach/web_kalach_rambler_eda.jpg",
+      "original_dimensions": [
+        2157,
+        1440
+      ],
+      "status": "downloaded and visually pre-reviewed"
     }
   ],
   "summary": {
-    "attempted": 14,
-    "added": 14,
-    "failed": 0,
-    "saika_training_photos_including_existing": 16,
-    "added_ids": [
-      "web_saika_golosilovskaya_main",
-      "web_saika_golosilovskaya_close",
-      "web_saika_golosilovskaya_cut",
-      "web_saika_milk_sesame_main",
-      "web_saika_milk_sesame_slice1",
-      "web_saika_milk_sesame_slice2",
-      "web_saika_moscow_baked",
-      "web_saika_moscow_cut",
-      "web_saika_povar_galina",
-      "web_saika_danilov_factory",
-      "web_saika_novkolos",
-      "web_saika_100foto",
-      "web_saika_perekrestok_cut",
-      "web_saika_zelenodolsk"
+    "saika_training_photos": 16,
+    "kalach_training_photos": 17,
+    "kalach_added_this_run": 7,
+    "kalach_added_ids": [
+      "web_kalach_gastronom_moscow_32997",
+      "web_kalach_hlebopechka_150387",
+      "web_kalach_tvc",
+      "web_kalach_moscowtimes",
+      "web_kalach_dabudetxleb",
+      "web_kalach_pikabu",
+      "web_kalach_rambler_eda"
     ],
-    "failures": []
+    "kalach_download_failures": [
+      {
+        "id": "web_kalach_es911_basket",
+        "error": "HTTP Error 404: Not Found"
+      }
+    ]
   }
 }

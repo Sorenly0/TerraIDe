@@ -2,10 +2,10 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 459,
+    "image_rows": 466,
     "train_photos": 120,
-    "train_extra_photos": 274,
-    "training_photos": 394,
+    "train_extra_photos": 281,
+    "training_photos": 401,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
@@ -81,12 +81,12 @@
       "id": "kalach",
       "name": "Калач",
       "train": 2,
-      "train_extra": 8,
-      "training_total": 10,
+      "train_extra": 15,
+      "training_total": 17,
       "test": 0,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 5,
+      "training_groups": 12,
       "below_minimum": false
     },
     {
@@ -309,7 +309,7 @@
   "below_minimum": [],
   "sources": {
     "Wikimedia Commons": 283,
-    "Other/legacy": 176
+    "Other/legacy": 183
   },
   "licenses": {
     "CC BY-SA 4.0": 96,
@@ -322,7 +322,7 @@
     "CC BY-SA 2.0": 16,
     "CC BY 3.0": 5,
     "CC BY-SA 2.5": 1,
-    "Rights not verified; private non-commercial classroom demo only": 14
+    "Rights not verified; private non-commercial classroom demo only": 21
   },
   "missing_files": [],
   "duplicate_ids": [],
