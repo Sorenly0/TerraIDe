@@ -22,79 +22,23 @@
         }
       ]
     },
-    "cinnamon": {
-      "added": [
-        {
-          "title": "Cinnamon rolls.jpg",
-          "id": "commons_609fe1ff3524fdc6",
-          "license": "CC BY-SA 4.0",
-          "author": "Transendola",
-          "image": "dataset/photos/cinnamon/commons_609fe1ff3524fdc6.jpg"
-        }
-      ],
-      "skipped": []
-    },
     "lavash": {
-      "added": [
-        {
-          "title": "Лавашик .jpg",
-          "id": "commons_4b4a149cca1db8ec",
-          "license": "CC BY-SA 4.0",
-          "author": "Valentin66658",
-          "image": "dataset/photos/lavash/commons_4b4a149cca1db8ec.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
           "reason": "file not found on Commons"
         }
       ]
-    },
-    "pita": {
-      "added": [
-        {
-          "title": "Pita.jpg",
-          "id": "commons_ed6918ec48f59759",
-          "license": "CC BY-SA 3.0",
-          "author": "No machine-readable author provided. Pharos assumed (based on copyright claims).",
-          "image": "dataset/photos/pita/commons_ed6918ec48f59759.jpg"
-        }
-      ],
-      "skipped": []
-    },
-    "kulich": {
-      "added": [
-        {
-          "title": "Easter cake Moscow2006.jpg",
-          "id": "commons_52c1e9af8430acf8",
-          "license": "CC BY-SA 3.0",
-          "author": "Bff",
-          "image": "dataset/photos/kulich/commons_52c1e9af8430acf8.jpg"
-        }
-      ],
-      "skipped": []
-    },
-    "saika": {
-      "added": [
-        {
-          "title": "345 Сайка Здоров'я з висівками 2016.jpg",
-          "id": "commons_d67550611e235f33",
-          "license": "CC BY-SA 3.0",
-          "author": "композиція Lorry",
-          "image": "dataset/photos/saika/commons_d67550611e235f33.jpg"
-        }
-      ],
-      "skipped": []
     }
   },
   "not_added": {
-    "saika": "В Commons найдены две точно подписанные фотографии сайки; остальные похожие булочки не переименовываются в сайку.",
-    "darnitsky": "В Commons не нашлось дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не добавляются в этот класс.",
-    "plushka": "В Commons все три найденные фотографии плюшек уже присутствуют в датасете. Кадры кафе и похожих сладких булочек не используются как плюшки."
+    "saika": "В Commons найдены две точно подписанные фотографии сайки. Остальные найденные фото пекарен перечислены в external_image_sources.json, но лицензия на повторное использование не указана.",
+    "darnitsky": "В Commons нет дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не переименовываются в этот класс.",
+    "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 5,
+    "downloaded": 0,
     "rejected": 1,
     "duplicates": 0,
     "errors": 2,
@@ -104,39 +48,14 @@
     "baton": 10,
     "baguette": 10,
     "ciabatta": 10,
-    "saika": 1,
-    "brioche": 12,
-    "borodinsky": 9,
-    "darnitsky": 8,
-    "toast": 10,
-    "karavay": 13,
-    "croissant": 10,
-    "vatrushka": 9,
-    "pirozhok": 10,
-    "poppy": 10,
-    "cinnamon": 13,
-    "bublik": 10,
-    "sushka": 10,
-    "pretzel": 10,
-    "donut": 11,
-    "lavash": 10,
-    "pita": 10,
-    "focaccia": 11,
-    "kulich": 11,
-    "kalach": 9,
-    "plushka": 3
-  },
-  "training_counts_after": {
-    "baton": 10,
-    "baguette": 10,
-    "ciabatta": 10,
     "saika": 2,
-    "brioche": 12,
-    "borodinsky": 9,
-    "darnitsky": 8,
+    "brioche": 14,
+    "borodinsky": 26,
+    "darnitsky": 16,
     "toast": 10,
     "karavay": 13,
     "croissant": 10,
+    "plushka": 6,
     "vatrushka": 9,
     "pirozhok": 10,
     "poppy": 10,
@@ -149,8 +68,33 @@
     "pita": 11,
     "focaccia": 11,
     "kulich": 12,
-    "kalach": 9,
-    "plushka": 3
+    "kalach": 9
+  },
+  "training_counts_after": {
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
+    "saika": 2,
+    "brioche": 14,
+    "borodinsky": 26,
+    "darnitsky": 16,
+    "toast": 10,
+    "karavay": 13,
+    "croissant": 10,
+    "plushka": 6,
+    "vatrushka": 9,
+    "pirozhok": 10,
+    "poppy": 10,
+    "cinnamon": 14,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
+    "donut": 11,
+    "lavash": 11,
+    "pita": 11,
+    "focaccia": 11,
+    "kulich": 12,
+    "kalach": 9
   },
   "new_test_counts_after": {
     "baton": 1,
@@ -162,10 +106,8 @@
     "pirozhok": 1
   },
   "below_target_after_import": {
-    "borodinsky": 1,
-    "darnitsky": 2,
     "kalach": 1,
-    "plushka": 7,
+    "plushka": 4,
     "saika": 8,
     "vatrushka": 1
   }

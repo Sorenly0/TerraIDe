@@ -4,70 +4,28 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "classes": {
     "saika": {
-      "query": "сайка",
+      "queries": {
+        "сайка": 2,
+        "saika": 0,
+        "sajka": 0
+      },
       "found": 2,
       "added": [],
       "skipped": []
     },
     "darnitsky": {
-      "query": "дарницкий",
-      "found": 25,
+      "queries": {
+        "дарницкий": 25,
+        "darnitsky": 3
+      },
+      "found": 27,
       "added": [
         {
-          "code": "4601347010316",
-          "name": "Хлеб Дарницкий формовой упакованный",
-          "brand": "Коломенский",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/darnitsky/off4601347010316.jpg"
-        },
-        {
-          "code": "4601388003735",
-          "name": "Хлеб Дарницкий",
-          "brand": "ЩелковоХлеб",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/darnitsky/off4601388003735.jpg"
-        },
-        {
-          "code": "4607177745619",
-          "name": "Хлеб Дарницкий (половина)",
-          "brand": "Пекарня Марии",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/darnitsky/off4607177745619.jpg"
-        },
-        {
-          "code": "4640010204515",
-          "name": "Хлеб Дарницкий нарезанный половинка",
-          "brand": "Д",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/darnitsky/off4640010204515.jpg"
-        },
-        {
-          "code": "4602391001183",
-          "name": "Хлеб Дарницкий",
-          "brand": "Риат",
-          "author": "Open Food Facts contributors • anonymous-nblpgzo5da",
-          "image": "dataset/photos/darnitsky/off4602391001183.jpg"
-        },
-        {
-          "code": "4607164998653",
-          "name": "Хлеб дарницкий формовой в упаковке",
-          "brand": "Моя цена",
-          "author": "Open Food Facts contributors • anonymous-nblpgzo5da",
-          "image": "dataset/photos/darnitsky/off4607164998653.jpg"
-        },
-        {
-          "code": "4610053930115",
-          "name": "Хлеб Дарницкий Нарезанный",
-          "brand": "Фурманов Хлеб",
-          "author": "Open Food Facts contributors • food-facts-hound",
-          "image": "dataset/photos/darnitsky/off4610053930115.jpg"
-        },
-        {
-          "code": "4606038078552",
-          "name": "Хлеб в нарезке Дарницкий",
-          "brand": "Щедрый год",
-          "author": "Open Food Facts contributors • food-facts-hound",
-          "image": "dataset/photos/darnitsky/off4606038078552.jpg"
+          "code": "4601347011351",
+          "name": "Darnitsky rye bread",
+          "brand": "",
+          "author": "Open Food Facts contributors • smmaxim",
+          "image": "dataset/photos/darnitsky/off4601347011351.jpg"
         }
       ],
       "skipped": [
@@ -75,205 +33,539 @@
           "code": "4612734740396",
           "name": "хлеб дарницкий (нарезка)",
           "reason": "image is too small for training"
-        },
-        {
-          "code": "4607030201283",
-          "name": "Балык Дарницкий сервировочная нарезка",
-          "reason": "Removed by manual label audit: Мясной продукт из свинины, не хлеб."
         }
       ]
     },
     "borodinsky": {
-      "query": "бородинский",
+      "queries": {
+        "бородинский": 31,
+        "borodinsky": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
+      },
       "found": 31,
-      "added": [
-        {
-          "code": "4601347004179",
-          "name": "Хлеб бородинский заварной с кориандром",
-          "brand": "Коломенский",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/borodinsky/off4601347004179.jpg"
-        },
-        {
-          "code": "4607136442559",
-          "name": "Хлеб «Бородинский новый» формовой в упаковке",
-          "brand": "",
-          "author": "Open Food Facts contributors • iyereed",
-          "image": "dataset/photos/borodinsky/off4607136442559.jpg"
-        },
-        {
-          "code": "4610082800571",
-          "name": "Хлеб Бородинский для гренок",
-          "brand": "Семь печей",
-          "author": "Open Food Facts contributors • toxapro",
-          "image": "dataset/photos/borodinsky/off4610082800571.jpg"
-        },
-        {
-          "code": "4601347011016",
-          "name": "Хлеб Бородинский нарезанный",
-          "brand": "Маркет Перекрёсток",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/borodinsky/off4601347011016.jpg"
-        },
-        {
-          "code": "4607177745602",
-          "name": "Хлеб Бородинский (половина)",
-          "brand": "Пекарня Марии",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/borodinsky/off4607177745602.jpg"
-        },
-        {
-          "code": "2821067800017",
-          "name": "Хлеб бородинский обеденный",
-          "brand": "Перекресток",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/borodinsky/off2821067800017.jpg"
-        },
-        {
-          "code": "2000000133959",
-          "name": "Хлеб бородинский",
-          "brand": "50",
-          "author": "Open Food Facts contributors • nkuskov",
-          "image": "dataset/photos/borodinsky/off2000000133959.jpg"
-        },
-        {
-          "code": "2100100066116",
-          "name": "Хлеб Бородинский Классический",
-          "brand": "ВкусВилл",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/borodinsky/off2100100066116.jpg"
-        },
-        {
-          "code": "4660017813459",
-          "name": "Хлеб Бородинский заварной",
-          "brand": "Царь Хлеб",
-          "author": "Open Food Facts contributors • viktor84",
-          "image": "dataset/photos/borodinsky/off4660017813459.jpg"
-        },
-        {
-          "code": "4601712019807",
-          "name": "Хлеб Бородинский",
-          "brand": "Зеленоград хлеб",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/borodinsky/off4601712019807.jpg"
-        },
-        {
-          "code": "4601388000192",
-          "name": "Хлеб Бородинский новый",
-          "brand": "ЩелковоХлеб",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/borodinsky/off4601388000192.jpg"
-        },
-        {
-          "code": "4601787006665",
-          "name": "Хлеб Бородинский",
-          "brand": "Черёмушки",
-          "author": "Open Food Facts contributors • bleakpatch",
-          "image": "dataset/photos/borodinsky/off4601787006665.jpg"
-        },
-        {
-          "code": "4850009060033",
-          "name": "Хлеб Бородинский",
-          "brand": "ООО &quot;ИМЭКС&quot;",
-          "author": "Open Food Facts contributors • shananton",
-          "image": "dataset/photos/borodinsky/off4850009060033.jpg"
-        },
-        {
-          "code": "4620021165937",
-          "name": "Хлеб Бородинский Новый",
-          "brand": "Селяночка",
-          "author": "Open Food Facts contributors • food-facts-hound",
-          "image": "dataset/photos/borodinsky/off4620021165937.jpg"
-        },
-        {
-          "code": "4630112950458",
-          "name": "Хлеб в нарезке Бородинский",
-          "brand": "Щедрый год",
-          "author": "Open Food Facts contributors • food-facts-hound",
-          "image": "dataset/photos/borodinsky/off4630112950458.jpg"
-        },
-        {
-          "code": "0835856007534",
-          "name": "Бородинский Хлеб",
-          "brand": "Zip International Group LLC",
-          "author": "Open Food Facts contributors • macrofactor",
-          "image": "dataset/photos/borodinsky/off0835856007534.jpg"
-        },
-        {
-          "code": "4870001373122",
-          "name": "Бородинский",
-          "brand": "Vitalnan",
-          "author": "Open Food Facts contributors • macrofactor",
-          "image": "dataset/photos/borodinsky/off4870001373122.jpg"
-        }
-      ],
-      "skipped": [
-        {
-          "code": "4610009438627",
-          "name": "Сервелат Бородинский",
-          "reason": "Removed by manual label audit: Мясное колбасное изделие, не хлеб."
-        }
-      ]
+      "added": [],
+      "skipped": []
     },
     "toast": {
-      "query": "тостовый хлеб",
-      "found": 0,
-      "added": [],
+      "queries": {
+        "тостовый хлеб": 38,
+        "toast bread": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
+      },
+      "found": 38,
+      "added": [
+        {
+          "code": "4612755220303",
+          "name": "Хлеб тостовый",
+          "brand": "Галичский хлеб",
+          "author": "Open Food Facts contributors • fedorcop",
+          "image": "dataset/photos/toast/off4612755220303.jpg"
+        },
+        {
+          "code": "4601347013348",
+          "name": "Хлеб пшеничный тостовый",
+          "brand": "Вкусно и просто",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/toast/off4601347013348.jpg"
+        },
+        {
+          "code": "4607042005664",
+          "name": "Хлеб тостовый «Классический»",
+          "brand": "Хлебная семейка",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/toast/off4607042005664.jpg"
+        },
+        {
+          "code": "4811007007659",
+          "name": "Хлеб тостовый зерновой XXL нарезанный",
+          "brand": "Brown's Bakery",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/toast/off4811007007659.jpg"
+        },
+        {
+          "code": "4600631009913",
+          "name": "Хлеб тостовый классический",
+          "brand": "Каравай",
+          "author": "Open Food Facts contributors • m22aaa",
+          "image": "dataset/photos/toast/off4600631009913.jpg"
+        },
+        {
+          "code": "4606038093418",
+          "name": "Хлеб тостовый пшеничный в упаковке",
+          "brand": "ООО &quot;Хлебный дом&quot;",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/toast/off4606038093418.jpg"
+        },
+        {
+          "code": "2412431000005",
+          "name": "Хлеб тостовый к завтраку",
+          "brand": "Spar",
+          "author": "Open Food Facts contributors • janpu",
+          "image": "dataset/photos/toast/off2412431000005.jpg"
+        },
+        {
+          "code": "02153121",
+          "name": "Хлеб Тостовый",
+          "brand": "Соседи",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/toast/off02153121.jpg"
+        },
+        {
+          "code": "00051122",
+          "name": "Хлеб Тостовый Отрубной Нарезанный XXL",
+          "brand": "Baker Street",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/toast/off00051122.jpg"
+        },
+        {
+          "code": "00051123",
+          "name": "Хлеб Тостовый Классический XXL",
+          "brand": "Baker Street",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/toast/off00051123.jpg"
+        },
+        {
+          "code": "4640021070239",
+          "name": "Хлеб «Тостовый»",
+          "brand": "Сурский каравай",
+          "author": "Open Food Facts contributors • dwon",
+          "image": "dataset/photos/toast/off4640021070239.jpg"
+        },
+        {
+          "code": "4811007007611",
+          "name": "Хлеб Тостовый XXL Светлый Нарезанный",
+          "brand": "Brown's Bakery",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/toast/off4811007007611.jpg"
+        },
+        {
+          "code": "4607060343175",
+          "name": "Хлеб тостовый",
+          "brand": "Авангард",
+          "author": "Open Food Facts contributors • dmitry10",
+          "image": "dataset/photos/toast/off4607060343175.jpg"
+        },
+        {
+          "code": "4601347011924",
+          "name": "Хлеб Тостовый злаковый",
+          "brand": "Коломенский",
+          "author": "Open Food Facts contributors • pavelru",
+          "image": "dataset/photos/toast/off4601347011924.jpg"
+        },
+        {
+          "code": "4816413223839",
+          "name": "Хлеб тостовый Шпинатный",
+          "brand": "Green Kitchen",
+          "author": "Open Food Facts contributors • falci15",
+          "image": "dataset/photos/toast/off4816413223839.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "brioche": {
+      "queries": {
+        "бриошь": 6,
+        "brioche": 100
+      },
+      "found": 106,
+      "added": [
+        {
+          "code": "3228857001378",
+          "name": "Brioche moins de sucre",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • barilla",
+          "image": "dataset/photos/brioche/off3228857001378.jpg"
+        },
+        {
+          "code": "3587222521508",
+          "name": "Brioche tranchée à la crème fraîche",
+          "brand": "La Fournée Dorée",
+          "author": "Open Food Facts contributors • date-limite-app",
+          "image": "dataset/photos/brioche/off3587222521508.jpg"
+        },
+        {
+          "code": "3017760771894",
+          "name": "Biscotte gout brioche heudebert",
+          "brand": "Heudebert",
+          "author": "Open Food Facts contributors • sebleouf",
+          "image": "dataset/photos/brioche/off3017760771894.jpg"
+        },
+        {
+          "code": "3228857001323",
+          "name": "Brioche tranchée nature ss additif",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3228857001323.jpg"
+        },
+        {
+          "code": "3256549999870",
+          "name": "Briochettes",
+          "brand": "Pasquier",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3256549999870.jpg"
+        },
+        {
+          "code": "3256540001794",
+          "name": "Brioche tressée pépites de chocolat",
+          "brand": "Pasquier",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/brioche/off3256540001794.jpg"
+        },
+        {
+          "code": "20840273",
+          "name": "Brioche tranchée",
+          "brand": "Maître Jean Pierre",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off20840273.jpg"
+        },
+        {
+          "code": "3270190207924",
+          "name": "Brioche Tranchée",
+          "brand": "Carrefour",
+          "author": "Open Food Facts contributors • chandon",
+          "image": "dataset/photos/brioche/off3270190207924.jpg"
+        },
+        {
+          "code": "3256549999405",
+          "name": "Brioche Chocolat",
+          "brand": "PITCH",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3256549999405.jpg"
+        },
+        {
+          "code": "3256540035119",
+          "name": "Brioche tressée tranchée",
+          "brand": "Pasquier",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/brioche/off3256540035119.jpg"
+        },
+        {
+          "code": "3279840003091",
+          "name": "Brioche tranchée bio",
+          "brand": "Brioche Fonteneau",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/brioche/off3279840003091.jpg"
+        },
+        {
+          "code": "3228857001613",
+          "name": "HARRYS PAIN BURGER BRIOCHÉ AUX GRAINES X4 Burger Beau & Bon Brioche met Granen",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • foodvisor",
+          "image": "dataset/photos/brioche/off3228857001613.jpg"
+        },
+        {
+          "code": "3228857000661",
+          "name": "Mini brioches tressées",
+          "brand": "Harris",
+          "author": "Open Food Facts contributors • julie-yuka",
+          "image": "dataset/photos/brioche/off3228857000661.jpg"
+        },
+        {
+          "code": "4056489040552",
+          "name": "Brioche Tressée aux perles de sucre",
+          "brand": "Maître Jean Pierre",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off4056489040552.jpg"
+        },
+        {
+          "code": "3279840001882",
+          "name": "Brioche vendéenne pur beurre",
+          "brand": "Brioches Fonteneau",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/brioche/off3279840001882.jpg"
+        },
+        {
+          "code": "3560071266806",
+          "name": "Brioche vendéenne tranchée IGP",
+          "brand": "Reflets de France",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3560071266806.jpg"
+        },
+        {
+          "code": "3700679600347",
+          "name": "Briochettes aux pépites de chocolat au lait x6 - 240g",
+          "brand": "Bien",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3700679600347.jpg"
+        },
+        {
+          "code": "3228857001606",
+          "name": "HARRYS PAIN BURGER BRIOCHE NATURE X 4 Burger Beau & Bon Brioche Natuur",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • foodvisor",
+          "image": "dataset/photos/brioche/off3228857001606.jpg"
+        },
+        {
+          "code": "3760049799392",
+          "name": "Brioche tranchee sans sucres ajoutes 450g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/brioche/off3760049799392.jpg"
+        }
+      ],
       "skipped": [
         {
-          "reason": "search failed: HTTP Error 503: Service Temporarily Unavailable"
+          "code": "3284230006408",
+          "name": "Brioche Tranchée Bio 400g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857001231",
+          "name": "Harrys brioche tressee nature au sucre perle sans additifs 500g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857001316",
+          "name": "Brioche Tranchée Recette Classique",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857001347",
+          "name": "Harrys brioche tranchee pepites de chocolat 485g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256540001787",
+          "name": "brioche tressée à la main",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857002313",
+          "name": "Brioche tressée nature allegée en sucres sans additifs 450g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256549997296",
+          "name": "Brioche Tranchée -30% De Sucres",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256549999337",
+          "name": "Brioches barre chocolat au lait",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3760049798937",
+          "name": "Brioche Muffin x 5 250g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3760049799248",
+          "name": "Brioche tranchée skyr",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256549999368",
+          "name": "Brioche Pépites de Chocolat",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3245390068682",
+          "name": "Brioche vendéenne Igp",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3760049790955",
+          "name": "Brioche Muffin",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857001330",
+          "name": "Harrys brioche tranchée farine complète",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256540035126",
+          "name": "Brioche Tressée Tranchée Pépites",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "4056489915683",
+          "name": "Brioche tressée",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3250390148999",
+          "name": "Brioche tranchée",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3284230001991",
+          "name": "Brioche tressée pur beurre 800g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3564700019313",
+          "name": "Brioche tranchée nature",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3700679606035",
+          "name": "Brioche tranchee bio* nature 400g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3587220003822",
+          "name": "La brioche tressée tranchée",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3564709015408",
+          "name": "Brioche vendéenne IGP",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3256549998170",
+          "name": "Brioches aux pépites de chocolat",
+          "reason": "image is too small for training"
         }
       ]
     },
-    "brioche": {
-      "query": "бриошь",
-      "found": 6,
+    "plushka": {
+      "queries": {
+        "плюшка": 17,
+        "plyushka": 0
+      },
+      "found": 17,
       "added": [
         {
-          "code": "4601388005630",
-          "name": "парижская бриошь",
-          "brand": "щелковоХлеб",
-          "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/brioche/off4601388005630.jpg"
+          "code": "4680320012240",
+          "name": "Плюшка московская особая",
+          "brand": "Любимые традиции",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/plushka/off4680320012240.jpg"
         },
         {
-          "code": "4680163462721",
-          "name": "Изделие хлебобулочное из пшеничной муки: Бриошь",
-          "brand": "ХЛЕБНЫЙ АЛЬЯНС",
-          "author": "Open Food Facts contributors • pavelru",
-          "image": "dataset/photos/brioche/off4680163462721.jpg"
+          "code": "4606038078514",
+          "name": "Плюшка Московская",
+          "brand": "Карусели сладкий сказ",
+          "author": "Open Food Facts contributors • fedorcop",
+          "image": "dataset/photos/plushka/off4606038078514.jpg"
+        },
+        {
+          "code": "4820174300203",
+          "name": "Плюшка с сахаром",
+          "brand": "Кулиничи",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/plushka/off4820174300203.jpg"
+        },
+        {
+          "code": "4605538003590",
+          "name": "Плюшка Московская",
+          "brand": "Вкусный Хлеб",
+          "author": "Open Food Facts contributors • food-facts-hound",
+          "image": "dataset/photos/plushka/off4605538003590.jpg"
+        },
+        {
+          "code": "4601347011818",
+          "name": "Плюшка Московская",
+          "brand": "Коломенский",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/plushka/off4601347011818.jpg"
+        },
+        {
+          "code": "2100100641351",
+          "name": "Плюшка Сдобная С Посыпкой",
+          "brand": "ВкусВилл",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/plushka/off2100100641351.jpg"
         }
       ],
+      "skipped": []
+    },
+    "vatrushka": {
+      "queries": {
+        "ватрушка": 13,
+        "vatrushka": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
+      },
+      "found": 13,
+      "added": [
+        {
+          "code": "4601712004988",
+          "name": "Ватрушка с творогом",
+          "brand": "Хлебозавод 28",
+          "author": "Open Food Facts contributors • leologik",
+          "image": "dataset/photos/vatrushka/off4601712004988.jpg"
+        },
+        {
+          "code": "2801973100012",
+          "name": "СПп Ватрушка с творогом",
+          "brand": "Перекресток",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/vatrushka/off2801973100012.jpg"
+        },
+        {
+          "code": "2310000044354",
+          "name": "Ватрушка с повидлом",
+          "brand": "ООО &quot;Лира&quot;",
+          "author": "Open Food Facts contributors • anonymous-nblpgzo5da",
+          "image": "dataset/photos/vatrushka/off2310000044354.jpg"
+        },
+        {
+          "code": "4607019821037",
+          "name": "Ватрушка Творожное наслаждение",
+          "brand": "Каравай",
+          "author": "Open Food Facts contributors • smoothie-app",
+          "image": "dataset/photos/vatrushka/off4607019821037.jpg"
+        },
+        {
+          "code": "4601347005831",
+          "name": "Ватрушка с творогом",
+          "brand": "Коломенский",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/vatrushka/off4601347005831.jpg"
+        },
+        {
+          "code": "4606038110849",
+          "name": "«Ватрушка» с творогом",
+          "brand": "Карусели",
+          "author": "Open Food Facts contributors • kirillmukhin",
+          "image": "dataset/photos/vatrushka/off4606038110849.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "kalach": {
+      "queries": {
+        "муромский калач": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        },
+        "murom kalach": 0
+      },
+      "found": 0,
+      "added": [],
       "skipped": []
     }
   },
   "totals": {
-    "downloaded": 29,
+    "downloaded": 47,
     "duplicates": 0,
-    "skipped": 24,
-    "errors": 2,
-    "training_photos_after": 265,
+    "skipped": 122,
+    "errors": 28,
+    "queries": 13,
+    "training_photos_after": 312,
     "classes_below_10": {
       "saika": 8,
-      "plushka": 4,
-      "vatrushka": 1,
       "kalach": 1
-    },
-    "excluded_after_audit": 2
+    }
   },
   "training_counts_after": {
     "baton": 10,
     "baguette": 10,
     "ciabatta": 10,
     "saika": 2,
-    "brioche": 14,
+    "brioche": 33,
     "borodinsky": 26,
-    "darnitsky": 16,
-    "toast": 10,
+    "darnitsky": 17,
+    "toast": 25,
     "karavay": 13,
     "croissant": 10,
-    "plushka": 6,
-    "vatrushka": 9,
+    "plushka": 12,
+    "vatrushka": 15,
     "pirozhok": 10,
     "poppy": 10,
     "cinnamon": 14,
@@ -286,24 +578,5 @@
     "focaccia": 11,
     "kulich": 12,
     "kalach": 9
-  },
-  "manual_label_audit": {
-    "excluded_after_import": [
-      {
-        "id": "off4607030201283",
-        "category": "darnitsky",
-        "title": "Балык Дарницкий сервировочная нарезка",
-        "reason": "Мясной продукт из свинины, не хлеб.",
-        "evidence": "https://nutrifoodindex.com/product/balyk-darnickij-servirovocnaa-narezka"
-      },
-      {
-        "id": "off4610009438627",
-        "category": "borodinsky",
-        "title": "Сервелат Бородинский",
-        "reason": "Мясное колбасное изделие, не хлеб.",
-        "evidence": "https://rozumovich.kz/product/servelat-borodinskij/"
-      }
-    ],
-    "reason": "Product names containing a bread variety are not enough: the product itself must be a bakery item."
   }
 }

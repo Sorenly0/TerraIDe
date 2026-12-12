@@ -2,18 +2,18 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 332,
+    "image_rows": 377,
     "train_photos": 120,
-    "train_extra_photos": 144,
-    "training_photos": 264,
-    "test_photos": 39,
+    "train_extra_photos": 192,
+    "training_photos": 312,
+    "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
     "commons_photos": 282,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
-    "classes_below_minimum": 4,
+    "classes_below_minimum": 2,
     "minimum_training_photos_per_class": 10
   },
   "classes": [
@@ -69,12 +69,12 @@
       "id": "brioche",
       "name": "Бриошь",
       "train": 7,
-      "train_extra": 7,
-      "training_total": 14,
+      "train_extra": 26,
+      "training_total": 33,
       "test": 2,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 12,
+      "training_groups": 25,
       "below_minimum": false
     },
     {
@@ -93,12 +93,12 @@
       "id": "borodinsky",
       "name": "Бородинский хлеб",
       "train": 3,
-      "train_extra": 24,
-      "training_total": 27,
+      "train_extra": 23,
+      "training_total": 26,
       "test": 1,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 23,
+      "training_groups": 22,
       "below_minimum": false
     },
     {
@@ -117,12 +117,12 @@
       "id": "toast",
       "name": "Тостовый хлеб",
       "train": 3,
-      "train_extra": 7,
-      "training_total": 10,
+      "train_extra": 22,
+      "training_total": 25,
       "test": 1,
       "new_test": 1,
       "outside_test": 0,
-      "training_groups": 10,
+      "training_groups": 23,
       "below_minimum": false
     },
     {
@@ -153,25 +153,25 @@
       "id": "plushka",
       "name": "Плюшка",
       "train": 3,
-      "train_extra": 0,
-      "training_total": 3,
-      "test": 3,
+      "train_extra": 9,
+      "training_total": 12,
+      "test": 0,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 2,
-      "below_minimum": true
+      "training_groups": 9,
+      "below_minimum": false
     },
     {
       "id": "vatrushka",
       "name": "Ватрушка",
       "train": 3,
-      "train_extra": 6,
-      "training_total": 9,
+      "train_extra": 12,
+      "training_total": 15,
       "test": 1,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 9,
-      "below_minimum": true
+      "training_groups": 15,
+      "below_minimum": false
     },
     {
       "id": "pirozhok",
@@ -318,30 +318,18 @@
       "name": "Калач",
       "training_photos": 9,
       "needed": 1
-    },
-    {
-      "id": "plushka",
-      "name": "Плюшка",
-      "training_photos": 3,
-      "needed": 7
-    },
-    {
-      "id": "vatrushka",
-      "name": "Ватрушка",
-      "training_photos": 9,
-      "needed": 1
     }
   ],
   "sources": {
     "Wikimedia Commons": 282,
-    "Other/legacy": 50
+    "Other/legacy": 95
   },
   "licenses": {
     "CC BY-SA 4.0": 95,
     "CC0": 45,
     "CC BY 2.0": 36,
     "CC BY 4.0": 15,
-    "CC BY-SA 3.0": 106,
+    "CC BY-SA 3.0": 151,
     "Public domain": 12,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,
