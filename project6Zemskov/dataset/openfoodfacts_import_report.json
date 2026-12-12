@@ -1,0 +1,289 @@
+{
+  "source": "Open Food Facts",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "classes": {
+    "saika": {
+      "query": "сайка",
+      "found": 2,
+      "added": [],
+      "skipped": []
+    },
+    "darnitsky": {
+      "query": "дарницкий",
+      "found": 25,
+      "added": [
+        {
+          "code": "4601347010316",
+          "name": "Хлеб Дарницкий формовой упакованный",
+          "brand": "Коломенский",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/darnitsky/off4601347010316.jpg"
+        },
+        {
+          "code": "4601388003735",
+          "name": "Хлеб Дарницкий",
+          "brand": "ЩелковоХлеб",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/darnitsky/off4601388003735.jpg"
+        },
+        {
+          "code": "4607177745619",
+          "name": "Хлеб Дарницкий (половина)",
+          "brand": "Пекарня Марии",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/darnitsky/off4607177745619.jpg"
+        },
+        {
+          "code": "4640010204515",
+          "name": "Хлеб Дарницкий нарезанный половинка",
+          "brand": "Д",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/darnitsky/off4640010204515.jpg"
+        },
+        {
+          "code": "4607030201283",
+          "name": "Балык Дарницкий сервировочная нарезка",
+          "brand": "ремит",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/darnitsky/off4607030201283.jpg"
+        },
+        {
+          "code": "4602391001183",
+          "name": "Хлеб Дарницкий",
+          "brand": "Риат",
+          "author": "Open Food Facts contributors • anonymous-nblpgzo5da",
+          "image": "dataset/photos/darnitsky/off4602391001183.jpg"
+        },
+        {
+          "code": "4607164998653",
+          "name": "Хлеб дарницкий формовой в упаковке",
+          "brand": "Моя цена",
+          "author": "Open Food Facts contributors • anonymous-nblpgzo5da",
+          "image": "dataset/photos/darnitsky/off4607164998653.jpg"
+        },
+        {
+          "code": "4610053930115",
+          "name": "Хлеб Дарницкий Нарезанный",
+          "brand": "Фурманов Хлеб",
+          "author": "Open Food Facts contributors • food-facts-hound",
+          "image": "dataset/photos/darnitsky/off4610053930115.jpg"
+        },
+        {
+          "code": "4606038078552",
+          "name": "Хлеб в нарезке Дарницкий",
+          "brand": "Щедрый год",
+          "author": "Open Food Facts contributors • food-facts-hound",
+          "image": "dataset/photos/darnitsky/off4606038078552.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "code": "4612734740396",
+          "name": "хлеб дарницкий (нарезка)",
+          "reason": "image is too small for training"
+        }
+      ]
+    },
+    "borodinsky": {
+      "query": "бородинский",
+      "found": 31,
+      "added": [
+        {
+          "code": "4601347004179",
+          "name": "Хлеб бородинский заварной с кориандром",
+          "brand": "Коломенский",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/borodinsky/off4601347004179.jpg"
+        },
+        {
+          "code": "4607136442559",
+          "name": "Хлеб «Бородинский новый» формовой в упаковке",
+          "brand": "",
+          "author": "Open Food Facts contributors • iyereed",
+          "image": "dataset/photos/borodinsky/off4607136442559.jpg"
+        },
+        {
+          "code": "4610082800571",
+          "name": "Хлеб Бородинский для гренок",
+          "brand": "Семь печей",
+          "author": "Open Food Facts contributors • toxapro",
+          "image": "dataset/photos/borodinsky/off4610082800571.jpg"
+        },
+        {
+          "code": "4601347011016",
+          "name": "Хлеб Бородинский нарезанный",
+          "brand": "Маркет Перекрёсток",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/borodinsky/off4601347011016.jpg"
+        },
+        {
+          "code": "4607177745602",
+          "name": "Хлеб Бородинский (половина)",
+          "brand": "Пекарня Марии",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/borodinsky/off4607177745602.jpg"
+        },
+        {
+          "code": "2821067800017",
+          "name": "Хлеб бородинский обеденный",
+          "brand": "Перекресток",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/borodinsky/off2821067800017.jpg"
+        },
+        {
+          "code": "2000000133959",
+          "name": "Хлеб бородинский",
+          "brand": "50",
+          "author": "Open Food Facts contributors • nkuskov",
+          "image": "dataset/photos/borodinsky/off2000000133959.jpg"
+        },
+        {
+          "code": "2100100066116",
+          "name": "Хлеб Бородинский Классический",
+          "brand": "ВкусВилл",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/borodinsky/off2100100066116.jpg"
+        },
+        {
+          "code": "4660017813459",
+          "name": "Хлеб Бородинский заварной",
+          "brand": "Царь Хлеб",
+          "author": "Open Food Facts contributors • viktor84",
+          "image": "dataset/photos/borodinsky/off4660017813459.jpg"
+        },
+        {
+          "code": "4601712019807",
+          "name": "Хлеб Бородинский",
+          "brand": "Зеленоград хлеб",
+          "author": "Open Food Facts contributors • waistline-app",
+          "image": "dataset/photos/borodinsky/off4601712019807.jpg"
+        },
+        {
+          "code": "4601388000192",
+          "name": "Хлеб Бородинский новый",
+          "brand": "ЩелковоХлеб",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/borodinsky/off4601388000192.jpg"
+        },
+        {
+          "code": "4601787006665",
+          "name": "Хлеб Бородинский",
+          "brand": "Черёмушки",
+          "author": "Open Food Facts contributors • bleakpatch",
+          "image": "dataset/photos/borodinsky/off4601787006665.jpg"
+        },
+        {
+          "code": "4850009060033",
+          "name": "Хлеб Бородинский",
+          "brand": "ООО &quot;ИМЭКС&quot;",
+          "author": "Open Food Facts contributors • shananton",
+          "image": "dataset/photos/borodinsky/off4850009060033.jpg"
+        },
+        {
+          "code": "4610009438627",
+          "name": "сервелат Бородинский",
+          "brand": "",
+          "author": "Open Food Facts contributors • foodless",
+          "image": "dataset/photos/borodinsky/off4610009438627.jpg"
+        },
+        {
+          "code": "4620021165937",
+          "name": "Хлеб Бородинский Новый",
+          "brand": "Селяночка",
+          "author": "Open Food Facts contributors • food-facts-hound",
+          "image": "dataset/photos/borodinsky/off4620021165937.jpg"
+        },
+        {
+          "code": "4630112950458",
+          "name": "Хлеб в нарезке Бородинский",
+          "brand": "Щедрый год",
+          "author": "Open Food Facts contributors • food-facts-hound",
+          "image": "dataset/photos/borodinsky/off4630112950458.jpg"
+        },
+        {
+          "code": "0835856007534",
+          "name": "Бородинский Хлеб",
+          "brand": "Zip International Group LLC",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/borodinsky/off0835856007534.jpg"
+        },
+        {
+          "code": "4870001373122",
+          "name": "Бородинский",
+          "brand": "Vitalnan",
+          "author": "Open Food Facts contributors • macrofactor",
+          "image": "dataset/photos/borodinsky/off4870001373122.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "toast": {
+      "query": "тостовый хлеб",
+      "found": 0,
+      "added": [],
+      "skipped": [
+        {
+          "reason": "search failed: HTTP Error 503: Service Temporarily Unavailable"
+        }
+      ]
+    },
+    "brioche": {
+      "query": "бриошь",
+      "found": 6,
+      "added": [
+        {
+          "code": "4601388005630",
+          "name": "парижская бриошь",
+          "brand": "щелковоХлеб",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/brioche/off4601388005630.jpg"
+        },
+        {
+          "code": "4680163462721",
+          "name": "Изделие хлебобулочное из пшеничной муки: Бриошь",
+          "brand": "ХЛЕБНЫЙ АЛЬЯНС",
+          "author": "Open Food Facts contributors • pavelru",
+          "image": "dataset/photos/brioche/off4680163462721.jpg"
+        }
+      ],
+      "skipped": []
+    }
+  },
+  "totals": {
+    "downloaded": 29,
+    "duplicates": 0,
+    "skipped": 24,
+    "errors": 2,
+    "training_photos_after": 264,
+    "classes_below_10": {
+      "saika": 8
+    }
+  },
+  "training_counts_after": {
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
+    "saika": 2,
+    "brioche": 14,
+    "borodinsky": 27,
+    "darnitsky": 17,
+    "toast": 10,
+    "karavay": 13,
+    "croissant": 10,
+    "vatrushka": 9,
+    "pirozhok": 10,
+    "poppy": 10,
+    "cinnamon": 14,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
+    "donut": 11,
+    "lavash": 11,
+    "pita": 11,
+    "focaccia": 11,
+    "kulich": 12,
+    "kalach": 9,
+    "plushka": 3
+  }
+}

@@ -8,20 +8,12 @@
       "skipped": [
         {
           "title": "Shokupan.jpg",
-          "reason": "near-duplicate image"
+          "reason": "image is too small for training"
         }
       ]
     },
     "poppy": {
-      "added": [
-        {
-          "title": "345Булки з маком, Україна, грудень2015.jpg",
-          "id": "commons_55e7bb2cca4e61a3",
-          "license": "CC BY-SA 3.0",
-          "author": "композиція Lorry",
-          "image": "dataset/photos/poppy/commons_55e7bb2cca4e61a3.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Strucla sweet bread.jpg",
@@ -33,59 +25,67 @@
     "cinnamon": {
       "added": [
         {
-          "title": "Cinnamon Rolls!.jpg",
-          "id": "commons_8c76add2372d73be",
-          "license": "CC BY 2.0",
-          "author": "Anna from Eagle, WI, USA",
-          "image": "dataset/photos/cinnamon/commons_8c76add2372d73be.jpg"
+          "title": "Cinnamon rolls.jpg",
+          "id": "commons_609fe1ff3524fdc6",
+          "license": "CC BY-SA 4.0",
+          "author": "Transendola",
+          "image": "dataset/photos/cinnamon/commons_609fe1ff3524fdc6.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "lavash": {
+      "added": [
+        {
+          "title": "Лавашик .jpg",
+          "id": "commons_4b4a149cca1db8ec",
+          "license": "CC BY-SA 4.0",
+          "author": "Valentin66658",
+          "image": "dataset/photos/lavash/commons_4b4a149cca1db8ec.jpg"
         }
       ],
       "skipped": [
         {
-          "title": "Cinnamon rolls.jpg",
-          "reason": "HTTP Error 429: Too many requests (f061ab2)"
-        }
-      ]
-    },
-    "lavash": {
-      "added": [],
-      "skipped": [
-        {
           "title": "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
           "reason": "file not found on Commons"
-        },
-        {
-          "title": "Лавашик .jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
         }
       ]
     },
     "pita": {
-      "added": [],
-      "skipped": [
+      "added": [
         {
           "title": "Pita.jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+          "id": "commons_ed6918ec48f59759",
+          "license": "CC BY-SA 3.0",
+          "author": "No machine-readable author provided. Pharos assumed (based on copyright claims).",
+          "image": "dataset/photos/pita/commons_ed6918ec48f59759.jpg"
         }
-      ]
+      ],
+      "skipped": []
     },
     "kulich": {
-      "added": [],
-      "skipped": [
+      "added": [
         {
           "title": "Easter cake Moscow2006.jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+          "id": "commons_52c1e9af8430acf8",
+          "license": "CC BY-SA 3.0",
+          "author": "Bff",
+          "image": "dataset/photos/kulich/commons_52c1e9af8430acf8.jpg"
         }
-      ]
+      ],
+      "skipped": []
     },
     "saika": {
-      "added": [],
-      "skipped": [
+      "added": [
         {
           "title": "345 Сайка Здоров'я з висівками 2016.jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+          "id": "commons_d67550611e235f33",
+          "license": "CC BY-SA 3.0",
+          "author": "композиція Lorry",
+          "image": "dataset/photos/saika/commons_d67550611e235f33.jpg"
         }
-      ]
+      ],
+      "skipped": []
     }
   },
   "not_added": {
@@ -94,39 +94,13 @@
     "plushka": "В Commons все три найденные фотографии плюшек уже присутствуют в датасете. Кадры кафе и похожих сладких булочек не используются как плюшки."
   },
   "totals": {
-    "downloaded": 2,
+    "downloaded": 5,
     "rejected": 1,
-    "duplicates": 1,
-    "errors": 6,
+    "duplicates": 0,
+    "errors": 2,
     "new_test_holdout": 0
   },
   "training_counts_before": {
-    "baton": 10,
-    "baguette": 10,
-    "ciabatta": 10,
-    "saika": 1,
-    "brioche": 12,
-    "borodinsky": 9,
-    "darnitsky": 8,
-    "toast": 10,
-    "karavay": 13,
-    "croissant": 10,
-    "vatrushka": 9,
-    "pirozhok": 10,
-    "poppy": 9,
-    "cinnamon": 12,
-    "bublik": 10,
-    "sushka": 10,
-    "pretzel": 10,
-    "donut": 11,
-    "lavash": 10,
-    "pita": 10,
-    "focaccia": 11,
-    "kulich": 11,
-    "kalach": 9,
-    "plushka": 3
-  },
-  "training_counts_after": {
     "baton": 10,
     "baguette": 10,
     "ciabatta": 10,
@@ -152,6 +126,32 @@
     "kalach": 9,
     "plushka": 3
   },
+  "training_counts_after": {
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
+    "saika": 2,
+    "brioche": 12,
+    "borodinsky": 9,
+    "darnitsky": 8,
+    "toast": 10,
+    "karavay": 13,
+    "croissant": 10,
+    "vatrushka": 9,
+    "pirozhok": 10,
+    "poppy": 10,
+    "cinnamon": 14,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
+    "donut": 11,
+    "lavash": 11,
+    "pita": 11,
+    "focaccia": 11,
+    "kulich": 12,
+    "kalach": 9,
+    "plushka": 3
+  },
   "new_test_counts_after": {
     "baton": 1,
     "ciabatta": 1,
@@ -166,7 +166,7 @@
     "darnitsky": 2,
     "kalach": 1,
     "plushka": 7,
-    "saika": 9,
+    "saika": 8,
     "vatrushka": 1
   }
 }
