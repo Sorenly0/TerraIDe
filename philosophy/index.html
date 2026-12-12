@@ -39,21 +39,22 @@
 </section>
 <section id="corridor" class="interior corridor" aria-label="Коридор Дома философии" hidden>
 <div class="room-top"><button data-action="plan" class="back">⌑ План дома</button><div id="hall-zone" class="eyebrow">Центральная галерея</div></div>
-<div class="hall-screen"><canvas id="hall-world" width="620" height="270" tabindex="0" aria-label="Коридор. Стрелки или A и D перемещают героя. Enter осматривает предмет или открывает дверь рядом. Также можно нажать на дверь или предмет."></canvas></div>
+<div class="hall-screen"><canvas id="hall-world" width="620" height="270" tabindex="0" aria-label="Коридор. Стрелки или WASD перемещают героя. Enter осматривает предмет или открывает дверь рядом. Также можно нажать на дверь или предмет."></canvas></div>
 <div class="room-dock hall-dock">
 <div><div class="eyebrow">Дом философии</div><h2 id="hall-title">Коридор</h2><p id="hall-hint">Исследуй дом. Двери открыты.</p></div>
-<div class="room-actions"><button class="outline" data-action="hall-step" data-id="-1" aria-label="Идти к двери слева">←</button><button class="outline" data-action="hall-step" data-id="1" aria-label="Идти к двери справа">→</button><button class="gold" id="hall-use" data-action="hall-use" disabled>Осмотреть</button></div>
+<div class="room-actions"><div class="hall-pad" aria-label="Движение"><button class="outline" data-action="hall-step" data-id="0" aria-label="Идти влево">←</button><button class="outline" data-action="hall-step" data-id="1" aria-label="Идти вверх">↑</button><button class="outline" data-action="hall-step" data-id="2" aria-label="Идти вниз">↓</button><button class="outline" data-action="hall-step" data-id="3" aria-label="Идти вправо">→</button></div><button class="gold" id="hall-use" data-action="hall-use" disabled>Осмотреть</button></div>
 </div>
 </section>
 <section id="interior" class="interior" aria-label="Комната философа" hidden>
 <div class="room-top"><button data-action="hall" class="back">← В коридор</button><div id="room-tag" class="eyebrow"></div></div>
 <div class="room-viewport" id="map">
 <canvas id="world" width="544" height="284" tabindex="0" aria-label="Игровой зал. Передвигайтесь стрелками или щелчком по полу. Enter осматривает ближайший объект. Можно пользоваться кнопками под залом."></canvas>
-<div id="markers"></div>
+
 </div>
 <div class="room-dock">
 <div><div class="eyebrow" id="method"></div><h2 id="room-name"></h2><p id="room-line"></p></div>
 <div class="room-actions">
+<div class="hall-pad room-pad" aria-label="Движение"><button class="outline" data-action="room-step" data-id="0" aria-label="Идти влево">←</button><button class="outline" data-action="room-step" data-id="1" aria-label="Идти вверх">↑</button><button class="outline" data-action="room-step" data-id="2" aria-label="Идти вниз">↓</button><button class="outline" data-action="room-step" data-id="3" aria-label="Идти вправо">→</button></div>
 <button class="outline" data-action="observe">Осмотреть комнату</button>
 <button class="gold" data-action="talk" id="meet">Поговорить</button>
 </div>

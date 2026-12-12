@@ -135,10 +135,6 @@ function enter(index) {
   $("room-name").textContent=r.room;
   $("room-line").textContent=state.path.includes(index)?"Искра уже собрана. Здесь можно перечитать запись.":"Осмотри предметы или подойди к философу.";
   $("meet").textContent=state.path.includes(index)?"Посмотреть запись":"Поговорить с "+["Декартом","Спинозой","Лейбницем","Кантом","Поппером"][index];
-  $("markers").innerHTML=[0,2,3].map((s,i)=>{
-    const marker=room.stations[s];
-    return button("move",["Предметы",r.short,"Дверь"][i],"marker",'data-id="'+s+'" style="left:'+marker.x/544*100+'%;top:'+marker.marker/284*100+'%"');
-  }).join("");
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function walkHall(destination) {
@@ -146,15 +142,18 @@ function walkHall(destination) {
   const fromRoom=hallDoors.find(door=>door.room===active);
   room.stop();active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
-  corridor.start(fromRoom?.x);
-  if(destination)corridor.go(destination.x,destination);
+  corridor.start(fromRoom);
+  if(destination)corridor.go(destination);
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
+let lastHallZone, lastHallItem;
 function hallReport(zone,item) {
+  if(lastHallZone===zone&&lastHallItem===item)return;
+  lastHallZone=zone;lastHallItem=item;
   $("hall-zone").textContent=zone;
   $("hall-title").textContent=item?.name??"Коридор";
   $("hall-hint").textContent=item?.room!==undefined?"Нажми Enter, чтобы открыть дверь.":
-    item?"Нажми Enter, чтобы осмотреть.":"Стрелки или A и D · идти. Можно нажать на дверь или предмет.";
+    item?"Нажми Enter, чтобы осмотреть.":"Стрелки или WASD · идти. Можно нажать на дверь или предмет.";
   const use=$("hall-use");
   use.disabled=!item;
   use.textContent=item?.room!==undefined?"Войти":"Осмотреть";
@@ -163,7 +162,7 @@ function hallInteract(item) {
   if(item.room!==undefined){enter(item.room);return;}
   if(item===hallLight){
     if(state.path.length===rooms.length)ending();
-    else show("lantern","Верхнее крыло",item.name,'<p>В фонаре пять гнёзд. Свет появится, когда герой соберёт все искры.</p>');
+    else show("lantern","Северный переход",item.name,'<p>В фонаре пять гнёзд. Свет появится, когда герой соберёт все искры.</p>');
     return;
   }
   const index=hallFinds.indexOf(item);
@@ -171,19 +170,13 @@ function hallInteract(item) {
   show("find","Находки в доме",item.name,'<div class="paper"><p>'+item.description+'</p></div><div class="actions">'+button("close","Продолжить прогулку","gold")+'</div>');
 }
 function plan() {
-  const sections=["Западное крыло","Центральная галерея","Верхнее крыло"];
-  const cards=sections.map((label,i)=>{
-    const doors=hallDoors.filter(d=>i===0?d.x<827:i===1?d.x>=827&&d.x<1430:d.x>=1430);
-    return '<section class="plan-wing"><h3>'+label+'</h3>'+doors.map(d=>button("seek",'<strong>'+d.name+'</strong><span>'+rooms[d.room].name+(state.path.includes(d.room)?" · ✓":"")+'</span>',"plan-door",'data-id="'+d.room+'" style="--accent:'+d.color+'"')).join("")+
-      (i===2?button("seek-light","Световой фонарь","plan-door"):"")+'</section>';
-  }).join("");
-  show("plan","Дом философии","План дома",'<p>Выбери дверь. Герой пройдёт к ней по коридору и войдёт в комнату.</p><div class="plan-grid">'+cards+'</div>');
-}
-function stepHall(direction) {
-  const x=corridor.position(), stops=direction<0?[...hallDoors].reverse():hallDoors;
-  const stop=stops.find(door=>direction*(door.x-x)>25);
-  if(stop)corridor.go(stop.x);
-  else if(direction>0)corridor.go(hallLight.x);
+  const place=(x,y)=>'left:'+x/9.6+'%;top:'+y/7+'%';
+  const tiles=hallFloor.map(([x,y,w,h])=>'<span class="plan-path" style="'+place(x,y)+';width:'+w/9.6+'%;height:'+h/7+'%"></span>').join("");
+  const doors=hallDoors.map(d=>button("seek",d.name,"plan-point",
+    'data-id="'+d.room+'" style="'+place(d.x,d.y)+';--accent:'+d.color+'" aria-label="'+d.name+'" title="'+d.name+'"')).join("");
+  const lamp=button("seek-light","Фонарь","plan-point",'style="'+place(hallLight.x,hallLight.y)+';--accent:#f1ca8c"');
+  show("plan","Дом философии","План дома",'<p>Выбери дверь, и герой пройдёт к ней через коридоры.</p><div class="floor-plan">'+tiles+doors+lamp+
+    '<span class="plan-name" style="'+place(501,419)+'">Холл</span></div>');
 }
 function home() {
   if(modal.open)modal.close();
@@ -198,7 +191,7 @@ function show(kind,kicker,title,body) {
   view=kind;
   $("modal-kicker").textContent=kicker;
   $("modal-content").innerHTML='<section class="sheet"><h2 id="modal-title" tabindex="-1">'+title+'</h2>'+body+'</section>';
-  if(!modal.open){room.stop();corridor.pause();modal.showModal();}
+  if(!modal.open){room.pause();corridor.pause();modal.showModal();}
   $("modal-title").focus({preventScroll:true});
 }
 function portrait(id) {
@@ -296,9 +289,9 @@ document.addEventListener("click",event=>{
     case "seek":walkHall(hallDoors.find(d=>d.room===id));break;
     case "seek-light":walkHall(hallLight);break;
     case "hall-use":corridor.use();break;
-    case "hall-step":stepHall(id);break;
+    case "hall-step": corridor.step(...[[-1,0],[0,-1],[0,1],[1,0]][id]);break;
     case "close":modal.close();break;
-    case "move":room.go(id);break;
+    case "room-step":room.step(...[[-1,0],[0,-1],[0,1],[1,0]][id]);break;
     case "observe":inspect(0);break;
     case "talk":talk();break;
     case "puzzle":picks=[];mirror=false;puzzle();break;
@@ -309,8 +302,8 @@ document.addEventListener("click",event=>{
     case "journal":journal();break;
     case "ending":ending();break;
     case "restart-question":show("restart","Дом философии","Начать новый путь?",'<p>Пять искр и порядок посещения будут сброшены.</p><div class="actions">'+button("restart","Начать заново","gold")+button("ending","К концовке")+'</div>');break;
-    case "restart": state=fresh();save();corridor.reset();home();break;
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или A и D двигают героя. Нажми на пол или дверь, чтобы подойти к ней. Enter открывает ближайшую дверь или осматривает предмет. План помогает найти дорогу.</p><p>В комнатах поговори с философами и собери искры. Находки в коридоре можно перечитать в журнале. Порядок искр влияет на испытания и концовку. Прогресс сохраняется в браузере.</p>');break;
+    case "restart": state=fresh();save();home();corridor.reset();break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. Enter открывает ближайшую дверь или осматривает предмет. План помогает найти дорогу.</p><p>В комнатах поговори с философами и собери искры. Находки в коридоре можно перечитать в журнале. Порядок искр влияет на испытания и концовку. Прогресс сохраняется в браузере.</p>');break;
   }
 });
 landscape();
