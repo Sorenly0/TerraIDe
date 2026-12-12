@@ -1,5 +1,5 @@
 {
-  "generated_by": "tools/dataset_report.py",
+  "generated_by": "tools/dataset_report.py (corrected split totals)",
   "summary": {
     "classes": 24,
     "image_rows": 298,
@@ -8,8 +8,9 @@
     "training_photos": 230,
     "test_photos": 39,
     "new_test_photos": 7,
-    "outside_test_photos": 0,
-    "commons_photos": 277,
+    "outside_test_photos": 22,
+    "commons_source_photos": 277,
+    "importer_added_photos": 117,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
