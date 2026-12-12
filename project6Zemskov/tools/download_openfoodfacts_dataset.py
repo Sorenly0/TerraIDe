@@ -1,11 +1,10 @@
 """Import exact bakery products from Open Food Facts under its image license.
 
-Only products whose product name explicitly identifies one of the target classes
-are accepted. The importer keeps product attribution and license information,
-deduplicates images, and never relabels generic bread as a named Russian variety.
+Only product names that explicitly identify a class are accepted. Search aliases
+are merged by barcode, product photos retain attribution and CC BY-SA metadata,
+and generic lookalikes are never relabelled as named Russian breads.
 """
 from collections import Counter
-from hashlib import sha1
 from io import BytesIO
 import json
 from pathlib import Path
@@ -22,24 +21,52 @@ DATASET = ROOT / "dataset"
 MANIFEST_PATH = DATASET / "manifest.json"
 REPORT_PATH = DATASET / "openfoodfacts_import_report.json"
 API = "https://world.openfoodfacts.org/cgi/search.pl"
-USER_AGENT = "TerraIDe-Bakery-Dataset/1.0 (https://github.com/Sorenly0/TerraIDe)"
+USER_AGENT = "TerraIDe-Bakery-Dataset/1.1 (https://github.com/Sorenly0/TerraIDe)"
 LICENSE = "CC BY-SA 3.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
 MAX_DOWNLOAD = 24 * 1024 * 1024
 MAX_EDGE = 640
 MAX_NEW_PER_CLASS = 20
+
 SEARCHES = {
-    "saika": ("сайка", ("сайка", "saika", "sajka")),
-    "darnitsky": ("дарницкий", ("дарницк", "darnitsk")),
-    "borodinsky": ("бородинский", ("бородинск", "borodinsk")),
-    "toast": ("тостовый хлеб", ("тостов", "toast", "pain de mie", "sandwich bread")),
-    "brioche": ("бриошь", ("бриош", "brioche")),
+    "saika": {
+        "queries": ["сайка", "булка сайка", "сайка яичная", "сайка с изюмом", "saika", "sajka"],
+        "markers": ("сайка", "saika", "sajka"),
+    },
+    "darnitsky": {
+        "queries": ["дарницкий", "хлеб дарницкий", "darnitsky", "darnitsk bread"],
+        "markers": ("дарницк", "darnitsk"),
+    },
+    "borodinsky": {
+        "queries": ["бородинский", "хлеб бородинский", "borodinsky", "borodino bread"],
+        "markers": ("бородинск", "borodinsk"),
+    },
+    "toast": {
+        "queries": ["тостовый хлеб", "хлеб для тостов", "toast bread", "pain de mie"],
+        "markers": ("тостов", "toast", "pain de mie", "sandwich bread"),
+    },
+    "brioche": {
+        "queries": ["бриошь", "brioche"],
+        "markers": ("бриош", "brioche"),
+    },
+    "plushka": {
+        "queries": ["плюшка", "плюшка московская", "плюшка сахарная", "plyushka"],
+        "markers": ("плюшк", "plyushka", "plushka"),
+    },
+    "vatrushka": {
+        "queries": ["ватрушка", "ватрушка с творогом", "vatrushka", "vatrouchka"],
+        "markers": ("ватрушк", "vatrushka", "vatrouchka"),
+    },
+    "kalach": {
+        "queries": ["муромский калач", "калач с ручкой", "murom kalach"],
+        "markers": ("муромский калач", "калач с ручкой", "murom kalach", "muromskiy kalach"),
+    },
 }
 
 
 def request_bytes(url):
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(5):
+    for attempt in range(6):
         try:
             with urlopen(request, timeout=30) as response:
                 data = response.read(MAX_DOWNLOAD + 1)
@@ -47,7 +74,7 @@ def request_bytes(url):
                 raise ValueError("file exceeds 24 MB")
             return data
         except HTTPError as exc:
-            if exc.code not in (429, 503) or attempt == 4:
+            if exc.code not in (429, 503) or attempt == 5:
                 raise
             delay = min(90, 8 * (2 ** attempt))
             print(f"Open Food Facts rate limit; retrying in {delay}s", flush=True)
@@ -110,8 +137,19 @@ def prepare_image(data):
 def is_relevant(class_id, product):
     name = str(product.get("product_name") or "").casefold()
     categories = " ".join(product.get("categories_tags") or []).casefold()
-    if not any(term in name for term in SEARCHES[class_id][1]):
+    markers = SEARCHES[class_id]["markers"]
+
+    if class_id == "kalach":
+        return (
+            ("муром" in name and "калач" in name)
+            or "калач с ручкой" in name
+            or ("murom" in name and "kalach" in name)
+            or ("muromskiy" in name and "kalach" in name)
+        )
+
+    if not any(term in name for term in markers):
         return False
+
     if class_id == "saika":
         bakery_markers = ("хлеб", "бул", "выпеч", "bread", "bakery", "baked")
         food_categories = ("bread", "bakery", "breads", "хлеб", "выпеч")
@@ -134,30 +172,36 @@ def main():
         "license": LICENSE,
         "license_url": LICENSE_URL,
         "classes": {},
-        "totals": {"downloaded": 0, "duplicates": 0, "skipped": 0, "errors": 0},
+        "totals": {"downloaded": 0, "duplicates": 0, "skipped": 0, "errors": 0, "queries": 0},
     }
 
-    for class_id, (query, _) in SEARCHES.items():
+    for class_id, config in SEARCHES.items():
         class_report = report["classes"].setdefault(class_id, {
-            "query": query, "found": 0, "added": [], "skipped": []
+            "queries": {}, "found": 0, "added": [], "skipped": []
         })
-        try:
-            products = fetch_products(query)
-        except Exception as exc:
-            class_report["skipped"].append({"reason": "search failed: " + str(exc)})
-            report["totals"]["errors"] += 1
-            time.sleep(7)
-            continue
+        products_by_code = {}
+        for query in config["queries"]:
+            try:
+                products = fetch_products(query)
+                class_report["queries"][query] = len(products)
+                report["totals"]["queries"] += 1
+                for product in products:
+                    code = str(product.get("code") or "").strip()
+                    if code:
+                        products_by_code.setdefault(code, product)
+            except Exception as exc:
+                class_report["queries"][query] = {"error": str(exc)}
+                report["totals"]["errors"] += 1
+            time.sleep(2)
 
-        class_report["found"] = len(products)
+        class_report["found"] = len(products_by_code)
         added_for_class = 0
-        for product in products:
+        for code, product in products_by_code.items():
             if added_for_class >= MAX_NEW_PER_CLASS:
                 break
-            code = str(product.get("code") or "").strip()
             name = str(product.get("product_name") or "").strip()
             image_url = product.get("image_front_url") or product.get("image_url")
-            if not code or not name or not image_url or not is_relevant(class_id, product):
+            if not name or not image_url or not is_relevant(class_id, product):
                 report["totals"]["skipped"] += 1
                 continue
             identifier = "off" + re.sub(r"[^A-Za-z0-9_-]", "", code)
@@ -215,7 +259,7 @@ def main():
                 })
                 report["totals"]["errors"] += 1
             time.sleep(1.5)
-        time.sleep(7)
+        time.sleep(5)
 
     MANIFEST_PATH.write_text(
         json.dumps(rows, ensure_ascii=False, indent=2) + "\n",

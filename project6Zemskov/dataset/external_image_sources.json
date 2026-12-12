@@ -1,0 +1,167 @@
+{
+  "purpose": "Supplemental bakery image sources found during web research. These are reference candidates, not downloaded training images.",
+  "policy": "Only reuse images after confirming a compatible license or obtaining permission. A page showing a product photo does not itself grant reuse rights.",
+  "license_note": "No explicit reusable license was located on the inspected commercial/recipe pages below; do not copy these files into the repository until permission or a license is verified.",
+  "sources": [
+    {
+      "class": "saika",
+      "title": "Сайка 450 г",
+      "publisher": "Даниловский хлебозавод",
+      "page_url": "https://danilovhleb.ru/xlebobulochnyie-izdeliya/",
+      "image_url": "https://danilovhleb.ru/images/hlebbul/sajka-450-gr.jpg",
+      "label_evidence": "Product catalogue image is labelled as Sajka 450 g.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "saika",
+      "title": "Сайка",
+      "publisher": "Зеленодольский хлебозавод",
+      "page_url": "https://zelenodolskhleb.ru/hlebobulochnye-izdeliya-1",
+      "image_url": "https://zelenodolskhleb.ru/thumb/2/Xp0k0ECQMZ9GYXWrqEIgew/r/d/sajka.jpg",
+      "label_evidence": "Product catalogue lists the image as Сайка, 0.2 kg.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "saika",
+      "title": "Булка Сайка",
+      "publisher": "ООО Новый Колос",
+      "page_url": "https://novkolos.ru/product/хлебная-продукция/булка-сайка/",
+      "image_url": "https://novkolos.ru/wp-content/uploads/2018/12/Булка-Сайка-600x400.jpg",
+      "label_evidence": "Manufacturer product page names the item Булка Сайка.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "saika",
+      "title": "Хлеб Сайка",
+      "publisher": "Повар.ру",
+      "page_url": "https://povar.ru/recipes/hleb_saika-75283.html",
+      "image_url": "https://img.povar.ru/main-micro/49/1c/90/00/hleb_quotsaikaquot-577078.jpg",
+      "label_evidence": "Recipe page labels the loaf as Сайка.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "saika",
+      "title": "Сайка хлеб",
+      "publisher": "100foto.club",
+      "page_url": "https://100foto.club/21559-sajka-hleb.html",
+      "image_url": "https://100foto.club/uploads/posts/2022-08/1659494245_1-100foto-club-p-saika-khleb-1.png",
+      "label_evidence": "Image page labels the bread as сайка.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "darnitsky",
+      "title": "Хлеб Дарницкий",
+      "publisher": "Зеленодольский хлебозавод",
+      "page_url": "https://zelenodolskhleb.ru/hlebobulochnye-izdeliya-1",
+      "image_url": "https://zelenodolskhleb.ru/thumb/2/OtUm00r0P1HVmxglW-BGUg/r/d/darnickij_2.jpg",
+      "label_evidence": "Product catalogue lists the image as Хлеб Дарницкий.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "darnitsky",
+      "title": "Дарницкий хлеб по ГОСТу",
+      "publisher": "iamcook",
+      "page_url": "https://www.iamcook.ru/showrecipe/24122",
+      "image_url": "https://img.iamcook.ru/2021/upl/recipes/cat/u-bbda1a9ae90463489d64fc76978aecca.jpg",
+      "label_evidence": "Recipe page identifies bread as Дарницкий по ГОСТу.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "darnitsky",
+      "title": "Дарницкий хлеб",
+      "publisher": "Garlyn",
+      "page_url": "https://garlyn.ru/recipes/116",
+      "image_url": "https://s3.garlyn.ru/recipe-images/5efac40a-aa3d-48d9-8bde-846764ef9d62/a1399e0d-9070-4a14-a83e-f3904db9e295.jpg",
+      "label_evidence": "Recipe page names the bread as Дарницкий.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "darnitsky",
+      "title": "Рейтинг и описание Дарницкого хлеба",
+      "publisher": "Роскачество",
+      "page_url": "https://rskrf.ru/ratings/produkty-pitaniya/khlebobulochnye-izdeliya/khleb-darnitskiy/",
+      "image_url": null,
+      "label_evidence": "Authoritative description and technical characteristics; page contains product research.",
+      "license_status": "Page content is copyrighted; use as reference only",
+      "downloaded": false
+    },
+    {
+      "class": "borodinsky",
+      "title": "Хлеб Бородинский",
+      "publisher": "Зеленодольский хлебозавод",
+      "page_url": "https://zelenodolskhleb.ru/hlebobulochnye-izdeliya-1",
+      "image_url": "https://zelenodolskhleb.ru/thumb/2/CYEcqZd4UL86rL_W_y16vA/r/d/borodinkij.jpg",
+      "label_evidence": "Product catalogue lists the image as Хлеб Бородинский.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "plushka",
+      "title": "Московская плюшка с сахаром",
+      "publisher": "Типичный Кулинар",
+      "page_url": "https://tipichnyjkulinar.com/vkusnaya-moskovskaja-pljushka-s-sakharom-page-3566/",
+      "image_url": "https://tipichnyjkulinar.com/files/images/pages/original/2/moskovskaja-pljushka-s-sakharom.jpg",
+      "label_evidence": "Recipe page names the product Московская плюшка с сахаром.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "plushka",
+      "title": "Московская плюшка по ГОСТу",
+      "publisher": "Gastronom",
+      "page_url": "https://www.gastronom.ru/recipe/56927/moskovskaya-plyushka-po-gostu",
+      "image_url": "https://images.gastronom.ru/Wcl3GnAYhC_eDBmZyqMVrKzOwfoyzA0zVUjfWLlSrik/pr%3Arecipe-cover-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzU2ZWIxOTA4LWMzY2ItNGE5OS1hZmI3LWMwOTBiMTgwMmE4NS5qcGc",
+      "label_evidence": "Recipe page names the product Московская плюшка по ГОСТу.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "vatrushka",
+      "title": "Ватрушка с творогом",
+      "publisher": "Travel All Russia",
+      "page_url": "https://www.travelallrussia.com/blog/most-famous-russian-pies",
+      "image_url": "https://www.travelallrussia.com/sites/travelallrussia.com/files/images/pages/vatr_mini.jpg",
+      "label_evidence": "Page caption identifies vatrushka.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "vatrushka",
+      "title": "Ватрушка с творожной начинкой",
+      "publisher": "Яндекс Лавка",
+      "page_url": "https://lavka.yandex.ru/good/vatrushka-s-tvorozhnoj-nachinkoj-100-gram",
+      "image_url": "https://yastatic.net/avatars/get-grocery-goods/2756334/7d414690-a5a1-4829-b15f-4d1f5bd1884c/464x464-webp",
+      "label_evidence": "Product listing explicitly names a vatrushka with cottage-cheese filling.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "kalach",
+      "title": "Музей калача, Коломна",
+      "publisher": "Путеводитель Подмосковья",
+      "page_url": "https://welcome.mosreg.ru/museums/vypecka-svoimi-rukami",
+      "image_url": "https://welcome.mosreg.ru/cache/thumbs/thumb_1280__2007033305.jpg",
+      "label_evidence": "Museum feature describes traditional kalach with handle.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    },
+    {
+      "class": "kalach",
+      "title": "Калач",
+      "publisher": "ТВ Центр — Включи настроение",
+      "page_url": "https://nastroenie.tv/episode/276320",
+      "image_url": "https://cdn.tvc.ru/pictures/mood/bw/113/481.jpg",
+      "label_evidence": "Editorial page labels the product as kalach.",
+      "license_status": "No reuse license found",
+      "downloaded": false
+    }
+  ]
+}

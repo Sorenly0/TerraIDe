@@ -93,11 +93,14 @@
     "vatrushka": {
       "commons_category": "Vatrushka",
       "files": [
+        "Vatrushka.jpg",
+        "Vatrushka (Novgorod).jpg",
+        "Vatrushka (Pastry).jpg",
         "Vatrushka cropped.jpeg",
+        "Vatrushka.jpeg",
         "Vatrushka2.jpg",
         "Vatrushki Traditional Slavic Eastern European Сheesecakes Made of Sweet Yeast Bread Dough.jpg",
         "Dobryanka, Novosibirsk 1.jpg",
-        "Vatruska (Ilomantsi style).jpg",
         "Ce soir c'est vatrouchka avec @batmanuel & @alexmi (8444938871).jpg"
       ]
     },
@@ -220,10 +223,11 @@
       "commons_category": "Kalachi",
       "files": [
         "20240107 093353 Kalach.jpg",
+        "Kalach (1).jpg",
         "Kalach (2).jpg",
         "Kalach (3).jpg",
-        "Kalach 01.jpg",
         "Kalach (4).jpg",
+        "Kalach 01.jpg",
         "Kolacz-muromski.png",
         "Калачи, кафе.jpg"
       ]
@@ -231,13 +235,23 @@
     "saika": {
       "commons_category": "Bread rolls (file explicitly named as Saika)",
       "files": [
+        "Сайка1.jpg",
         "345 Сайка Здоров'я з висівками 2016.jpg"
       ]
+    },
+    "plushka": {
+      "commons_category": "Plyushki",
+      "files": [
+        "Две плюшки.jpg",
+        "Плюшка.jpg",
+        "Тарелка с плюшками.jpg"
+      ],
+      "note": "Three correctly labelled Commons photos by one author; keep them in a single group."
     }
   },
   "not_added": {
-    "saika": "В Commons найдены две точно подписанные фотографии сайки; остальные похожие булочки не переименовываются в сайку.",
-    "darnitsky": "В Commons не нашлось дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не добавляются в этот класс.",
-    "plushka": "В Commons все три найденные фотографии плюшек уже присутствуют в датасете. Кадры кафе и похожих сладких булочек не используются как плюшки."
+    "saika": "В Commons найдены две точно подписанные фотографии сайки. Остальные найденные фото пекарен перечислены в external_image_sources.json, но лицензия на повторное использование не указана.",
+    "darnitsky": "В Commons нет дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не переименовываются в этот класс.",
+    "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   }
 }

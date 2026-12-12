@@ -580,7 +580,8 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/plushka/24704906.jpg",
-    "split": "test"
+    "split": "train_extra",
+    "group": "commons:gryllida"
   },
   {
     "id": "2057601",
@@ -1548,7 +1549,8 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/plushka/24704908.jpg",
-    "split": "test"
+    "split": "train_extra",
+    "group": "commons:gryllida"
   },
   {
     "id": "53048541",
@@ -1592,7 +1594,8 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/plushka/24704907.jpg",
-    "split": "test"
+    "split": "train_extra",
+    "group": "commons:gryllida"
   },
   {
     "id": "off4601347009273",
