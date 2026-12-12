@@ -54,13 +54,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git rebase origin/main
           git add project6Zemskov/dataset/manifest.json
           git add project6Zemskov/dataset/photos
           git add project6Zemskov/dataset/commons_import_report.json
           git add project6Zemskov/dataset/dataset_quality_report.json
-          git diff --cached --quiet || git commit -m "Update bakery dataset and quality report"
+          if ! git diff --cached --quiet; then
+            git commit -m "Update bakery dataset and quality report"
+          fi
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
 
       - name: Download pinned MobileCLIP-S2 text encoder
@@ -97,10 +99,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git rebase origin/main
           git add project6Zemskov/models/text.npz
           git add project6Zemskov/models/heads_augmented.npz
           git add project6Zemskov/models/evaluation_augmented.json
-          git diff --cached --quiet || git commit -m "Add retrained bakery classifier candidate"
+          if ! git diff --cached --quiet; then
+            git commit -m "Add retrained bakery classifier candidate"
+          fi
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
