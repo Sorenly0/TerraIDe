@@ -312,6 +312,9 @@ def main():
     for class_id in sorted(after_counts):
         print(f"  {class_id}: {after_counts[class_id]}")
     print("New held-out photos:", held_out)
+    for class_id, details in sorted(report["classes"].items()):
+        for item in details["skipped"]:
+            print(f"SKIPPED [{class_id}] {item['title']}: {item['reason']}")
 
     if report["totals"]["downloaded"] == 0:
         raise SystemExit("No eligible new images were imported; see dataset/commons_import_report.json")
