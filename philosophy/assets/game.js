@@ -226,7 +226,7 @@ function hallReport(stage,item,anchor) {
   const locked=item?.wall&&!isOpenDoor(item);
   const keyDoor=locked&&item.stage===0&&item.to===1;
   popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
-    item?.name??"");
+    keyDoor?"Дверь":item?.name??"");
 }
 function hallInteract(item) {
   if(item.room!==undefined){enter(item.room);return;}
