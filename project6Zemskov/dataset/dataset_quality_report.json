@@ -2,18 +2,18 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 442,
+    "image_rows": 445,
     "train_photos": 120,
-    "train_extra_photos": 257,
-    "training_photos": 377,
+    "train_extra_photos": 260,
+    "training_photos": 380,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
-    "commons_photos": 281,
+    "commons_photos": 283,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
-    "classes_below_minimum": 2,
+    "classes_below_minimum": 1,
     "minimum_training_photos_per_class": 10
   },
   "classes": [
@@ -81,13 +81,13 @@
       "id": "kalach",
       "name": "Калач",
       "train": 2,
-      "train_extra": 5,
-      "training_total": 7,
+      "train_extra": 8,
+      "training_total": 10,
       "test": 0,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 3,
-      "below_minimum": true
+      "training_groups": 5,
+      "below_minimum": false
     },
     {
       "id": "borodinsky",
@@ -312,22 +312,16 @@
       "name": "Сайка",
       "training_photos": 2,
       "needed": 8
-    },
-    {
-      "id": "kalach",
-      "name": "Калач",
-      "training_photos": 7,
-      "needed": 3
     }
   ],
   "sources": {
-    "Wikimedia Commons": 281,
-    "Other/legacy": 161
+    "Wikimedia Commons": 283,
+    "Other/legacy": 162
   },
   "licenses": {
-    "CC BY-SA 4.0": 94,
+    "CC BY-SA 4.0": 96,
     "CC0": 45,
-    "CC BY 2.0": 36,
+    "CC BY 2.0": 37,
     "CC BY 4.0": 15,
     "CC BY-SA 3.0": 217,
     "Public domain": 12,
