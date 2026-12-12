@@ -42,7 +42,10 @@
         "Brioche Nanterre (mars 2021).jpg",
         "Brioche en Bourgogne.jpg",
         "Brioche de la Saint-Vincent,.jpg",
-        "Brioche Con Ricotta E Uvetta.jpg"
+        "Brioche Con Ricotta E Uvetta.jpg",
+        "Brioche buns.jpg",
+        "Brioche Aux Merveilleux de Fred.jpg",
+        "Pains briochés.jpg"
       ]
     },
     "borodinsky": {
@@ -247,11 +250,17 @@
         "Тарелка с плюшками.jpg"
       ],
       "note": "Three correctly labelled Commons photos by one author; keep them in a single group."
+    },
+    "darnitsky": {
+      "commons_category": "Breads of Russia",
+      "files": [
+        "Darnitskii bread.jpg"
+      ]
     }
   },
   "not_added": {
     "saika": "В Commons найдены две точно подписанные фотографии сайки. Остальные найденные фото пекарен перечислены в external_image_sources.json, но лицензия на повторное использование не указана.",
-    "darnitsky": "В Commons нет дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не переименовываются в этот класс.",
+    "darnitsky": "Добавлена точная фотография Darnitskii bread.jpg с лицензией CC BY 4.0. Для разнообразия всё ещё нужны дополнительные независимые фотографии; похожие ржано-пшеничные сорта не переименовываются в дарницкий.",
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   }
 }

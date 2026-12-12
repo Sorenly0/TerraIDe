@@ -30,11 +30,11 @@ MAX_NEW_PER_CLASS = 20
 
 SEARCHES = {
     "saika": {
-        "queries": ["сайка", "saika", "sajka"],
-        "markers": ("сайка", "saika", "sajka"),
+        "queries": ["сайка", "сайка хлеб", "сайки", "булка сайка", "булочки сайки", "saika bread", "sajka bread"],
+        "markers": ("сайк", "saika", "sajka"),
     },
     "darnitsky": {
-        "queries": ["дарницкий", "darnitsky"],
+        "queries": ["дарницкий", "дарницкий хлеб", "хлеб дарницкий", "darnitsky", "darnitsky rye bread"],
         "markers": ("дарницк", "darnitsk"),
     },
     "borodinsky": {
@@ -205,7 +205,16 @@ def main():
                 break
             name = str(product.get("product_name") or "").strip()
             image_url = product.get("image_front_url") or product.get("image_url")
-            if not name or not image_url or not is_relevant(class_id, product):
+            if not name:
+                class_report["skipped"].append({"code": code, "reason": "missing product name"})
+                report["totals"]["skipped"] += 1
+                continue
+            if not image_url:
+                class_report["skipped"].append({"code": code, "name": name, "reason": "missing product image"})
+                report["totals"]["skipped"] += 1
+                continue
+            if not is_relevant(class_id, product):
+                class_report["skipped"].append({"code": code, "name": name, "reason": "product name does not match the exact class label"})
                 report["totals"]["skipped"] += 1
                 continue
             identifier = "off" + re.sub(r"[^A-Za-z0-9_-]", "", code)
