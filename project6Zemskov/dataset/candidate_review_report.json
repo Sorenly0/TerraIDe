@@ -1,0 +1,100 @@
+[
+  {
+    "id": "openverse-saikas-150463250",
+    "class_candidate": "saika",
+    "title": "Saikas",
+    "url": "https://www.epaveldas.lt/static/sam-bucket/LIMIS-150463250/thumbnail-original/get.jpg",
+    "landing_url": "https://www.limis.lt/valuables/e/805391/150463250",
+    "creator": "Not provided by Openverse",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Openverse Europeana result titled Saikas; inspect source record for creator details.",
+    "path": "dataset/candidate_review/openverse-saikas-150463250.jpg",
+    "original_dimensions": [
+      1400,
+      1016
+    ],
+    "review_status": "downloaded; not added to training manifest"
+  },
+  {
+    "id": "openverse-saikas-221011304",
+    "class_candidate": "saika",
+    "title": "Saikas",
+    "url": "https://www.epaveldas.lt/static/sam-bucket/LIMIS-221011304/thumbnail-original/get.jpg",
+    "landing_url": "https://www.limis.lt/valuables/e/805391/221011304",
+    "creator": "Not provided by Openverse",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Openverse Europeana result titled Saikas; inspect source record for creator details.",
+    "path": "dataset/candidate_review/openverse-saikas-221011304.jpg",
+    "original_dimensions": [
+      1400,
+      1336
+    ],
+    "review_status": "downloaded; not added to training manifest"
+  },
+  {
+    "id": "openverse-kalach-flickr-4156283296",
+    "class_candidate": "kalach",
+    "title": "Калач",
+    "url": "https://live.staticflickr.com/2762/4156283296_dd4434bbd7.jpg",
+    "landing_url": "https://www.flickr.com/photos/88974794@N00/4156283296",
+    "creator": "kudinov_dm",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "attribution": "Openverse Flickr result titled Калач by kudinov_dm.",
+    "path": "dataset/candidate_review/openverse-kalach-flickr-4156283296.jpg",
+    "original_dimensions": [
+      500,
+      375
+    ],
+    "review_status": "downloaded; not added to training manifest"
+  },
+  {
+    "id": "openverse-kalach-flickr-24283679085",
+    "class_candidate": "kalach",
+    "title": "калач",
+    "url": "https://live.staticflickr.com/1679/24283679085_fd05a24696.jpg",
+    "landing_url": "https://www.flickr.com/photos/44701759@N04/24283679085",
+    "creator": "polnostyuvse",
+    "license": "CC BY",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "attribution": "Openverse Flickr result titled калач by polnostyuvse.",
+    "path": "dataset/candidate_review/openverse-kalach-flickr-24283679085.jpg",
+    "original_dimensions": [
+      500,
+      416
+    ],
+    "review_status": "downloaded; not added to training manifest"
+  },
+  {
+    "id": "commons-wedding-kalach",
+    "class_candidate": "kalach",
+    "title": "Свадебный калач.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%D0%A1%D0%B2%D0%B0%D0%B4%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BB%D0%B0%D1%87.jpg",
+    "landing_url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D0%B0%D0%B4%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9_%D0%BA%D0%B0%D0%BB%D0%B0%D1%87.jpg",
+    "creator": "Pîslari Xenia",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Pîslari Xenia, Свадебный калач.jpg, Wikimedia Commons.",
+    "path": "dataset/candidate_review/commons-wedding-kalach.jpg",
+    "original_dimensions": [
+      1667,
+      1250
+    ],
+    "review_status": "downloaded; not added to training manifest"
+  },
+  {
+    "id": "commons-russian-round-bread",
+    "class_candidate": "kalach",
+    "title": "Русский круглый хлеб.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D1%8B%D0%B9_%D1%85%D0%BB%D0%B5%D0%B1.jpg",
+    "landing_url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D1%8B%D0%B9_%D1%85%D0%BB%D0%B5%D0%B1.jpg",
+    "creator": "Пётр Барчуков",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Пётр Барчуков, Русский круглый хлеб.jpg, Wikimedia Commons.",
+    "error": "HTTP Error 404: Not Found",
+    "review_status": "download failed"
+  }
+]\n
