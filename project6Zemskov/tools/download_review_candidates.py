@@ -69,6 +69,17 @@ SOURCES = [
         "attribution": "Pîslari Xenia, Свадебный калач.jpg, Wikimedia Commons.",
     },
     {
+        "id": "commons-ritual-kalach",
+        "class_candidate": "kalach",
+        "title": "Обрядовий калач.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/%D0%9E%D0%B1%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BB%D0%B0%D1%87.jpg",
+        "landing_url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D1%80%D1%8F%D0%B4%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BB%D0%B0%D1%87.jpg",
+        "creator": "Slava0576",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Slava0576, Обрядовий калач.jpg, Wikimedia Commons.",
+    },
+    {
         "id": "commons-russian-round-bread",
         "class_candidate": "kalach",
         "title": "Русский круглый хлеб.jpg",
