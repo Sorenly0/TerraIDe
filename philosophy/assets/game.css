@@ -1235,3 +1235,59 @@ dialog[open] {
     animation:none;
   }
 }
+
+.wing-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.wing-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: #212921;
+}
+.wing-symbol { font: 20px/1 var(--serif); }
+.wing-tab.selected {
+  border-color: var(--wing-accent);
+  color: var(--wing-accent);
+  background: #33362b;
+}
+.room-head h2 i { background: var(--wing-accent); }
+.note-paper {
+  background: repeating-linear-gradient(0deg,#a9916218 0 1px,transparent 1px 25px), #e3d4ae;
+  color: #372f21;
+  border-left: 4px solid #a58d5d;
+  padding: 17px 19px;
+  margin: 14px 0;
+  font: 17px/1.55 var(--serif);
+}
+.dial-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dial {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 78px;
+  border: 3px double #887559;
+  border-radius: 5px;
+  background: #3f382b;
+}
+.dial small { color: #dfc88e; font-family: var(--mono); }
+.dial strong { color: #f5e0aa; font-weight: 500; }
+.board-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+.board-row .slot { min-height: 42px; }
+.controls .selected { border-color: var(--gold); color: var(--gold); }
+@media(max-width:640px) {
+  .wing-map { grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 9px; }
+  .wing-tab { min-height: 34px; padding: 5px 8px; }
+  .dial { min-height: 61px; font-size: 11px; }
+  .board-row { font-size: 12px; }
+}

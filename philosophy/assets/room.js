@@ -130,21 +130,21 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
     const x=146+i*19,y=89+j*16;frame(x,y,18,14,"#7d583c","#503b2b","#a57c50");
     rect(x+5,y+3,8,4,"#bba47a");rect(x+6,y+4,6,1,"#817762");rect(x+7,y+9,5,2,"#c3a36a");}
   rect(143,155,64,5,"#61452e");rect(143,160,6,4,"#483726");rect(199,160,6,4,"#483726");stack(147,80,2);
-  // Screw press with iron wheel and a removable brass die.
-  table(311,143,74);frame(321,139,46,5,"#7b6651","#403a2e","#b1a184");
-  for(const x of [324,360]){rect(x,103,4,36,"#514d40");rect(x,103,1,37,"#a19773");}
-  rect(320,101,49,6,"#665a47");rect(319,100,51,2,"#b39a70");rect(343,96,4,36,"#a69162");
-  for(let y=99;y<130;y+=3)rect(342,y,6,1,"#594c37");
-  rect(333,130,24,5,"#938567");rect(331,135,28,2,"#4c4a3c");
-  line(332,96,358,91,"#b39c6c",2);disk(332,96,2,"#d0af73");disk(358,92,2,"#d0af73");stack(372,145,2);
-  // Transmitted-light bench, desk lamps and a control ledger.
-  table(426,144,76);poly([[434,144],[444,128],[475,128],[468,145]],"#695f4a");poly([[436,142],[445,130],[472,130],[465,142]],"#c1c6a2");line(444,130,472,130,"#f1e7c7");glow(453,137,23,"#dfe8bb32");lamp(486,144,false);
-  plant(521,157,25);stack(218,150,3);stack(224,154,2);
+  // Descartes's desk and the door into the catalogue wing.
+  table(311,143,82);stack(374,144,3);lamp(324,143,true);
+  poly([[337,140],[350,137],[374,141],[359,145]],"#e0d0a2");
+  frame(449,54,60,103,"#644734","#30271f","#ab8854");
+  for(const x of [453,476,500])rect(x,61,2,88,"#a48055");
+  rect(453,84,51,3,"#453124");rect(453,128,51,3,"#453124");
+  rect(495,114,5,3,"#d2af73");rect(445,155,67,4,"#a07c52");
+  lamp(519,145,false);plant(530,157,25);stack(218,150,3);stack(224,154,2);
   // Pendant lights, picture frame and foreground shelving.
   for(const x of [79,343]){rect(x,0,1,19,"#292921");rect(x-3,18,7,3,"#8d7752");poly([[x-3,21],[x+3,21],[x+12,29],[x-12,29]],"#775d3c");rect(x-11,28,22,2,"#c2a26c");rect(x-6,30,12,2,"#f1d191");glow(x,33,45,"#ffd68138");}
   plant(17,250,42);stack(21,253,4);stack(40,260,5);stack(16,261,2);
   table(485,241,65);stack(492,244,3);stack(515,242,5);
   const shade=b.createRadialGradient(267,149,92,267,145,317);shade.addColorStop(0,"#0a1a1c00");shade.addColorStop(.72,"#0a15131b");shade.addColorStop(1,"#07151088");b.fillStyle=shade;b.fillRect(0,0,width,height);
+  const backgrounds=[backdrop];
+  let wing=0;
   const pos={x:248,y:216}, keys=new Set();let target=null, pending=null, face=1, walk=0, last=0;
   let raf=0, motion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sprite=[
@@ -162,6 +162,27 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
       g.fillRect(x-8+xx,y-22+j*1.5+bounce+foot,1.3,1.8);
     }));
     g.fillStyle="#302c23";g.fillRect(x-5,y-2+bounce,4,2);g.fillRect(x+1,y-2+bounce,4,2);
+  }
+  const philosophers=[
+    ["#44332a","#bd8c69","#4b4745","#ead7b0"],
+    ["#342a24","#ccac7f","#6e704a","#debf7d"],
+    ["#b8ada0","#d0a181","#7c5049","#f0cca3"],
+    ["#c9beb2","#deb089","#465868","#ccdbd5"]
+  ];
+  function philosopher(time) {
+    const [hair,skin,coat,trim]=philosophers[wing];
+    const x=365,y=179, offset=motion?0:Math.sin(time/430+wing)>0.45?-1:0;
+    const blink=!motion&&(time+wing*870)%4600>4470;
+    const paint=(dx,dy,w,h,color)=>{g.fillStyle=color;g.fillRect(x+dx,y+dy+offset,w,h);};
+    g.fillStyle="#171c1975";g.beginPath();g.ellipse(x,y,11,3,0,0,Math.PI*2);g.fill();
+    paint(-6,-4,12,4,"#292722");paint(-5,-13,10,10,coat);
+    paint(-8,-18,16,9,coat);paint(-9,-15,3,5,skin);paint(6,-15,3,5,skin);
+    paint(-4,-19,8,7,trim);paint(-1,-18,2,6,coat);
+    paint(-6,-30,12,12,hair);paint(-4,-27,8,9,skin);
+    if(wing!==3){paint(-7,-26,3,10,hair);paint(4,-26,3,10,hair);}
+    if(wing===0)paint(-2,-22,5,1,hair);
+    if(wing===3){paint(-4,-25,8,1,"#3b3a32");paint(-4,-24,1,2,"#3b3a32");paint(3,-24,1,2,"#3b3a32");}
+    paint(-2,-24,1,blink?1:2,"#342e29");paint(2,-24,1,blink?1:2,"#342e29");
   }
   function moveTo(x,y,id=null){
     if(!canMove())return;
@@ -184,10 +205,11 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
       pos.x=Math.max(28,Math.min(513,pos.x));pos.y=Math.max(174,Math.min(246,pos.y));
     }
     if(dx)face=Math.sign(dx);if(moving)walk+=dt*14;
-    g.clearRect(0,0,width,height);g.drawImage(backdrop,0,0);
+    g.clearRect(0,0,width,height);g.drawImage(backgrounds[wing],0,0);
     if(!motion)for(let i=0;i<14;i++){const x=(55+i*117+Math.sin(time/4600+i)*4)%width,y=28+(i*29+time*.003)%113;g.fillStyle="#ecd69b45";g.fillRect(Math.floor(x),Math.floor(y),1,1);}
     if(target&&!motion){g.strokeStyle="#f2d794a0";g.beginPath();g.ellipse(target.x,target.y,5,2,0,0,Math.PI*2);g.stroke();}
-    avatar(time,moving);
+    if(pos.y>=179){philosopher(time);avatar(time,moving);}
+    else{avatar(time,moving);philosopher(time);}
     if(arrived!==null)inspect(arrived);
     if(!document.hidden&&(!motion||target||keys.size))start();
   }
@@ -205,5 +227,14 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
   window.addEventListener("keyup",e=>keys.delete(e.code));window.addEventListener("blur",()=>keys.clear());
   document.addEventListener("visibilitychange",()=>{keys.clear();if(!document.hidden)start();});
   function go(id){moveTo(stations[id].x,stations[id].y,id);}
-  start();return {stations,go,stop(){keys.clear();target=null;pending=null;},reset(){pos.x=248;pos.y=216;start();}};
+  function enter(index) {
+    if(index===wing)return;
+    if(!backgrounds[index]){
+      const scene=document.createElement("canvas");
+      scene.width=width;scene.height=height;
+      paintWing(scene.getContext("2d"),index);backgrounds[index]=scene;
+    }
+    wing=index;pos.x=248;pos.y=226;keys.clear();target=null;pending=null;start();
+  }
+  start();return {stations,go,enter,stop(){keys.clear();target=null;pending=null;},reset(){pos.x=248;pos.y=216;start();}};
 };

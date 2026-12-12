@@ -5,19 +5,20 @@
 <meta name="theme-color" content="#141c1a"><meta name="description" content="Архив разума. Исследуйте ночной архив, изучайте рукопись и раскройте тайну солнечного оттиска.">
 <title>Архив разума · Солнечный оттиск</title>
 <link rel="stylesheet" href="assets/game.css">
-<script src="assets/room.js" defer></script><script src="assets/game.js" defer></script>
+<script src="assets/room.js" defer></script><script src="assets/wings.js" defer></script><script src="assets/game.js" defer></script>
 </head>
 <body>
 <header><div class="top wrap">
 <a href="#field" class="brand" data-action="map"><span class="crest" aria-hidden="true">✷</span> NOCTUA</a>
 <nav aria-label="Навигация"><button class="nav-active" data-action="map">Расследование</button><button data-action="journal">Журнал</button></nav>
-<button class="guide" data-action="help"><span aria-hidden="true">?</span> <b>Как играть</b></button>
+<button class="guide" data-action="help" aria-label="Как играть"><span aria-hidden="true">?</span> <b>Как играть</b></button>
 </div></header>
 <main class="wrap" id="field">
 <section class="heading"><div><div class="eyebrow"><i></i> Детективное приключение</div><h1>Архив <em>разума</em></h1></div><div class="chapter-mark"><span class="moon" aria-hidden="true">☾</span> Ночная смена</div></section>
+<nav id="wings" class="wing-map" aria-label="Карта архива"></nav>
 <div class="field-layout">
 <section class="room-card" aria-label="Игровая сцена">
-<div class="room-head"><h2><i></i> Читальный зал</h2><span>Северное крыло</span></div>
+<div class="room-head"><h2><i></i> <span id="wing-name">Читальный зал</span></h2><span id="wing-area">Северное крыло</span></div>
 <div class="map" id="map"><canvas id="world" width="544" height="284" tabindex="0" aria-label="Читальный зал. Перемещайтесь стрелками или щелчком по полу. Enter — осмотреть ближайшее место. Ниже расположены кнопки всех мест."></canvas><div id="markers"></div></div>
 <div class="room-foot"><span class="keys" aria-hidden="true">← ↑ ↓ →</span><span>Ходить</span><kbd>Enter</kbd><span>Осмотреть</span><span class="touch-tip">Коснитесь пола или отметки</span><button class="sound" data-action="sound" aria-pressed="false">Звук выкл.</button></div>
 <div class="places" id="places" aria-label="Места в архиве"></div>

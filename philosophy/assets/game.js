@@ -40,19 +40,27 @@ const caseFile = [
 const slips = ["Л-4 — поставка Лунной мельницы", "R-17 — рукопись из партии Л-4", "На обложке читается R-17"];
 const order = [2,1,0];
 const key = "noctua.sun.v1";
-const empty = () => ({solved:[], route:null, closed:false});
+const empty = () => ({solved:[], route:null, closed:false, wing:0, clues:[0,0,0,0], tools:[false,false,false,false]});
 function load() {
   try {
     const stored = JSON.parse(localStorage.getItem(key));
     if (stored && Array.isArray(stored.solved) && stored.solved.length <= caseFile.length &&
       stored.solved.every(choice => choice === 0 || choice === 1) &&
       [null,0,1].includes(stored.route) && typeof stored.closed === "boolean" && (stored.detour === undefined || typeof stored.detour === "boolean") &&
-      (!stored.closed || stored.solved.length === caseFile.length)) return stored;
+      (!stored.closed || stored.solved.length === caseFile.length)) {
+      const initial=empty();
+      return {...stored,
+        wing:Number.isInteger(stored.wing)&&stored.wing>=0&&stored.wing<=Math.min(3,stored.solved.length)?stored.wing:Math.min(3,stored.solved.length),
+        clues:initial.clues.map((_,i)=>i<stored.solved.length?3:([0,1,2,3].includes(stored.clues?.[i])?stored.clues[i]:0)),
+        tools:initial.tools.map((_,i)=>i<stored.solved.length||stored.tools?.[i]===true||i===stored.solved.length&&stored.route!==null)
+      };
+    }
   } catch {}
   return empty();
 }
 let state = load();
 let view = "";
+let kit = [], board = [];
 let active = 0;
 let angle = 12, sequence = [], press = 0, lit = false, sample = {x:-2,y:1};
 let sound = false, audio, noticeTimeout;
@@ -67,8 +75,13 @@ const detours = [
   ["Лист другой мельницы", "На этом листе хорошо виден водяной знак. В журнале рядом с образцом указана Речная мельница.", "Достать лист Л-4 из сумки"]
 ];
 const sceneNames = ["Осмотр обложки", "Карточки поставки", "Пробный оттиск", "Проверка листа"];
-const nextActions = ["К письменному столу","К каталогу","К прессу","К световому столу"];
-const objectives = ["Осмотрите обложку. Декарт ждёт у письменного стола.", "Отнесите найденный шифр Спинозе у каталога.", "Воспроизведите оттиск у печатного пресса вместе с Лейбницем.", "Проверьте правило хранителя на световом столе вместе с Поппером."];
+function currentObjective() {
+  const i=state.wing;
+  if(i<step())return i===3?"Сопоставьте улики на доске дела.":"Улика собрана. Дверь в следующий зал открыта.";
+  if(state.clues[i]!==3)return "Осмотрите два предмета в зале. Их записи помогут подготовить проверку.";
+  if(!state.tools[i])return "Записи собраны. Подготовьте опыт у стола философа.";
+  return "Поговорите с философом и завершите проверку.";
+}
 function save() { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} }
 function button(action, text, style="outline", attrs="") {
   return '<button class="'+style+'" data-action="'+action+'" '+attrs+'>'+text+'</button>';
@@ -89,14 +102,27 @@ function notice(text) {
   noticeTimeout=setTimeout(() => {$("notice").textContent="";},3000);
 }
 function render() {
-  const pos=step();
-  $("objective").textContent=objectives[pos] ?? (state.closed ? "Каталожная запись исправлена." : "Все улики собраны. Внесите вывод в каталог.");
-  $("advance").innerHTML=(nextActions[pos] ?? (state.closed?"Открыть итог":"Закрыть дело"))+' <b aria-hidden="true">→</b>';
+  const pos=step(), i=state.wing, wing=wings[i], done=i<pos;
+  room.enter(i);
+  $("wing-name").textContent=wing.name;
+  $("wing-area").textContent=wing.area;
+  $("field").style.setProperty("--wing-accent",wing.color);
+  $("objective").textContent=state.closed?"Каталожная запись исправлена.":currentObjective();
+  const target = state.closed ? "Открыть итог" : done ? wing.places[3] :
+    state.clues[i]!==3 ? wing.places[state.clues[i]&1?1:0] : wing.places[2];
+  $("advance").innerHTML=target+' <b aria-hidden="true">→</b>';
   $("bag-count").textContent=pos+" / "+caseFile.length+" улик";
-  $("markers").innerHTML=room.stations.map((station,i) =>
-    button("place",i<pos?"✓":i+1,"marker"+(pos===i?" active":i<pos?" finished":""),'data-index="'+i+'" aria-label="'+caseFile[i].place+' на карте" style="left:'+station.x/544*100+'%;top:'+station.marker/284*100+'%"')
+  $("wings").innerHTML=wings.map((w,j)=>button("wing",
+    '<span class="wing-symbol" aria-hidden="true">'+w.symbol+'</span><span>'+w.name+'</span>',
+    "wing-tab"+(i===j?" selected":""),'data-index="'+j+'" '+(j>pos?"disabled":i===j?'aria-current="location"':""))).join("");
+  const inspected = [Boolean(state.clues[i]&1),Boolean(state.clues[i]&2),done,false];
+  const nextSpot = done?3:state.clues[i]!==3?(state.clues[i]&1?1:0):2;
+  $("markers").innerHTML=room.stations.map((station,j)=>
+    button("place",inspected[j]?"✓":["•","•","✦","→"][j],"marker"+(nextSpot===j?" active":inspected[j]?" finished":""),
+      'data-index="'+j+'" aria-label="'+wing.places[j]+' на карте" style="left:'+station.x/544*100+'%;top:'+station.marker/284*100+'%"')
   ).join("");
-  $("places").innerHTML=caseFile.map((c,i)=>button("place",'<span class="place-icon" aria-hidden="true">'+c.icon+'</span>'+c.place,"place"+(i===pos?" current":""),'data-index="'+i+'"')).join("");
+  $("places").innerHTML=wing.places.map((place,j)=>button("place",'<span class="place-icon" aria-hidden="true">'+
+    (inspected[j]?"✓":["✧","◇","✦","→"][j])+'</span>'+place,"place"+(nextSpot===j?" current":""),'data-index="'+j+'"')).join("");
   $("items").innerHTML=caseFile.map((c,i)=>button("item",'<span class="loot" aria-hidden="true">'+(i<pos?c.icon:"·")+'</span><span><small>Улика '+(i+1)+'</small><strong>'+(i<pos?c.loot:"Ещё не найдена")+'</strong></span>',"item"+(i<pos?" found":""),'data-index="'+i+'" '+(i>=pos?"disabled":""))).join("");
 }
 function show(kind, label, html, replayAnimation=true) {
@@ -139,16 +165,74 @@ function talk(index, question=false) {
   show(question?"question":"talk",c.place,sheet(content+actions));
   portrait(index);
 }
+function enterWing(index) {
+  if(index>step())return;
+  state.wing=index;save();kit=[];render();ping();
+  if(modal.open)modal.close();
+}
 function inspect(index) {
-  active=index;
-  const c=caseFile[index];
-  if(index<step()){journal(index);return;}
-  if(index>step()){
-    show("locked",c.place,sheet(title("Вернитесь сюда позже")+'<p class="intro">'+objectives[step()]+'</p><div class="controls">'+button("close","К залу","gold")+'</div>'));
+  active=state.wing;
+  const wing=wings[active];
+  if(index<2){
+    const [heading,description]=wing.clues[index];
+    show("clue",wing.name,sheet(title(heading)+'<div class="note-paper">'+description+'</div><div class="controls">'+
+      button("clue",state.clues[active]&(1<<index)?"Вернуться в зал":"Занести в журнал","gold",'data-index="'+index+'"')+'</div>'));
     return;
   }
-  if(state.route===null)talk(index);
+  if(index===3){
+    if(active>=step()){
+      show("locked",wing.name,sheet(title("Проход закрыт")+'<p class="intro">Сначала закончите проверку в этом зале.</p>'));
+      return;
+    }
+    if(active===3){if(state.closed)final();else evidenceBoard();return;}
+    enterWing(active+1);
+    return;
+  }
+  if(active<step()){journal(active);return;}
+  if(state.clues[active]!==3&&!state.tools[active]){
+    show("locked",wing.name,sheet('<div class="conversation"><canvas id="portrait" width="68" height="70" aria-hidden="true"></canvas><div>'+title(caseFile[active].name)+
+      '<p class="speech">Осмотрите два места в зале и запишите, что найдёте. Тогда у нас будет с чего начать.</p></div></div>'));
+    portrait(active);
+    return;
+  }
+  if(!state.tools[active]){kit=[];setup();return;}
+  if(state.route===null)talk(active);
   else followRoute();
+}
+function setup(message="") {
+  const wing=wings[active];
+  const dials=active===0||active===2;
+  const groups=active===2?wing.tiles:wing.solution.map(()=>wing.tiles);
+  const controls=dials?'<div class="dial-list">'+groups.map((values,i)=>
+    button("dial",'<small>'+["I","II","III"][i]+'</small><strong>'+values[kit[i]??0]+'</strong>','dial','data-index="'+i+'"')).join("")+'</div>':
+    '<div class="slips">'+wing.tiles.map((label,i)=>button("kit-add",label,"slip",'data-index="'+i+'" '+(kit.includes(i)||kit.length>=wing.solution.length?"disabled":""))).join("")+
+    '</div><div class="rack">'+wing.solution.map((_,i)=>button("kit-remove",wing.tiles[kit[i]]??"Пусто","slot",'data-index="'+i+'" '+(i>=kit.length?"disabled":""))).join("")+'</div>';
+  show("setup",wing.name,sheet(title(wing.puzzle)+'<p class="intro">'+wing.directions+'</p><div class="panel">'+controls+'</div>'+
+    '<p class="response" role="status">'+message+'</p><details class="notes"><summary>Свериться с записками</summary>'+
+    wing.clues.map(([heading,text])=>'<p><b>'+heading+'</b> · '+text+'</p>').join("")+'</details><div class="controls">'+
+    button("confirm-kit","Проверить настройку","gold")+'</div>'),false);
+}
+function recordTool() {
+  const wing=wings[active];
+  if(!wing.solution.every((value,i)=>value===(kit[i]??(active===0||active===2?0:-1)))){
+    setup("Проверка не сошлась. Сверьте порядок и значения с записками.");
+    return;
+  }
+  state.tools[active]=true;save();render();ping();
+  show("ready",wing.name,sheet(title(wing.tool)+'<p class="intro">Можно начинать проверку.</p><div class="controls">'+button("meet","Позвать философа →","gold")+'</div>'));
+}
+const conclusions=[
+  ["Откуда бумага рукописи? ",1],
+  ["Откуда солнце на обложке? ",2],
+  ["Что опровергает правило о водяном знаке? ",3]
+];
+function evidenceBoard(message="") {
+  const cards=caseFile.map((c,i)=>button("board-card",c.loot,"outline"+(board.includes(i)?" selected":""),'data-index="'+i+'" aria-pressed="'+board.includes(i)+'"')).join("");
+  const slots=conclusions.map(([question],i)=>'<div class="board-row"><span>'+question+'</span>'+
+    button("board-remove",caseFile[board[i]]?.loot??"Место для улики","slot",'data-index="'+i+'" '+(board[i]===undefined?"disabled":""))+'</div>').join("");
+  show("board","Дело № 01",sheet(title("Доска дела")+'<p class="intro">Выберите улики по порядку. Если нужно изменить выбор, нажмите на заполненное место.</p>'+
+    '<div class="controls">'+cards+'</div><div class="panel">'+slots+'</div><p class="response" role="status">'+message+'</p><div class="controls">'+
+    button("publish","Исправить карточку","gold",'id="publish" '+(board.length!==3?"disabled":""))+'</div>'),false);
 }
 function followRoute() {
   const c=caseFile[active];
@@ -225,13 +309,15 @@ function finish() {
   const c=caseFile[active];
   state.solved.push(state.route);state.route=null;state.detour=false;save();render();resetPuzzle();ping();
   show("evidence",c.name,sheet('<div class="label">В сумку добавлена улика</div>'+title(c.loot)+'<p class="intro">'+c.evidence+'</p><div class="notes"><p>'+c.takeaway+'</p></div><div class="controls">'+
-    button(step()<caseFile.length?"close":"final",step()<caseFile.length?"Вернуться в зал":"Оформить заключение →","gold")+'</div>'));
+    button("close","Вернуться в зал","gold")+'</div>'));
 }
 function journal(index) {
   const found=state.solved.map((choice,i)=>({i,choice,c:caseFile[i]}));
+  const clueEntries=index===undefined?wings.map((wing,j)=>wing.clues.map(([heading,text],k)=>
+    state.clues[j]&(1<<k)?'<article class="journal-entry"><div class="label">'+wing.name+'</div><h3>'+heading+'</h3><p>'+text+'</p></article>':"").join("")).join(""):"";
   const entries=(index===undefined?found:found.filter(item=>item.i===index)).map(({c,choice})=>
     '<article class="journal-entry"><div class="label">'+c.name+'</div><h3>'+c.loot+'</h3><p>'+c.evidence+'</p><p>Выбранный ход — '+c.routes[choice].toLowerCase()+'.</p></article>').join("");
-  show("journal","Записи архивиста",sheet(title("Журнал расследования")+(entries||'<p class="intro">Пока здесь пусто. Осмотрите письменный стол.</p>')+'<div class="controls">'+button("close","К залу","gold")+'</div>'));
+  show("journal","Записи архивиста",sheet(title("Журнал расследования")+((entries+clueEntries)||'<p class="intro">Пока здесь пусто. Осмотрите предметы в зале.</p>')+'<div class="controls">'+button("close","К залу","gold")+'</div>'));
 }
 function final() {
   if(step()!==caseFile.length)return;
@@ -253,12 +339,39 @@ document.addEventListener("click",e=>{
     case "close": if(modal.open)modal.close();break;
     case "sound": sound=!sound;node.textContent=sound?"Звук вкл.":"Звук выкл.";node.setAttribute("aria-pressed",String(sound));ping();break;
     case "place": room.go(index);break;
-    case "advance": if(step()<caseFile.length)room.go(step());else final();break;
+    case "wing": enterWing(index);break;
+    case "advance":
+      if(state.closed)final();
+      else if(state.wing<step())room.go(3);
+      else if(state.clues[state.wing]!==3)room.go(state.clues[state.wing]&1?1:0);
+      else room.go(2);
+      break;
+    case "clue": state.clues[active]|=1<<index;save();render();ping();modal.close();break;
+    case "dial": {
+      const wing=wings[active];
+      const values=active===2?wing.tiles[index]:wing.tiles;
+      kit[index]=((kit[index]??0)+1)%values.length;setup();break;
+    }
+    case "kit-add": kit.push(index);setup();break;
+    case "kit-remove": kit.splice(index,1);setup();break;
+    case "confirm-kit": recordTool();break;
+    case "meet": talk(active);break;
+    case "board-card": {
+      const previous=board.indexOf(index);
+      if(previous>=0)board.splice(previous,1);
+      else if(board.length<conclusions.length)board.push(index);
+      evidenceBoard();break;
+    }
+    case "board-remove": board.splice(index,1);evidenceBoard();break;
+    case "publish":
+      if(conclusions.every(([,expected],i)=>board[i]===expected))final();
+      else evidenceBoard("Одна из улик отвечает на другой вопрос. Сверьте выводы с журналом.");
+      break;
     case "item": journal(index);break;
     case "journal": journal();break;
     case "help":
       show("help","Управление",sheet(title("Как играть")+
-        '<ol class="help-list"><li>Перемещайтесь стрелками, нажимайте на пол или выбирайте место на карте. Нажмите Enter, чтобы осмотреть ближайшее место.</li><li>Выслушайте собеседника, выберите, как начать проверку, и проверьте дело на найденных предметах.</li><li>Улики попадают в сумку. Их можно перечитать в журнале. Ход расследования сохраняется в этом браузере.</li></ol><div class="controls">'+button("close","Вернуться в зал","gold")+'</div>'));break;
+        '<ol class="help-list"><li>Перемещайтесь стрелками, нажимайте на пол или выбирайте место на карте. Нажмите Enter, чтобы осмотреть ближайшее место.</li><li>Сначала осмотрите два места в зале и используйте записи для настройки прибора. Затем поговорите с философом и проведите проверку.</li><li>Улика открывает следующую дверь. В конце сопоставьте находки на доске дела. Записи и прогресс сохраняются в браузере.</li></ol><div class="controls">'+button("close","Вернуться в зал","gold")+'</div>'));break;
     case "question": if(view==="talk")talk(active,true);break;
     case "route": if(view==="question"&&state.route===null){state.route=index;save();resetPuzzle();ping();followRoute();}break;
     case "detour": if(view==="detour"){state.detour=true;save();work(true);}break;
@@ -277,7 +390,7 @@ document.addEventListener("click",e=>{
     case "restart-check":
       show("restart","Солнечный оттиск",sheet(title("Начать расследование заново?")+
         '<p class="intro">Сумка и журнал будут очищены.</p><div class="controls">'+button("restart","Очистить дело","gold")+button("final","К итогу")+'</div>'));break;
-    case "restart": state=empty();save();resetPuzzle();modal.close();room.reset();render();notice("Начато новое расследование");break;
+    case "restart": state=empty();kit=[];board=[];save();resetPuzzle();modal.close();room.reset();render();notice("Начато новое расследование");break;
   }
 });
 render();
