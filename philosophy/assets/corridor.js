@@ -1,11 +1,12 @@
 "use strict";
 
+// Each door has a wall threshold and a separate walkable landing.
 const hallDoors = [
-  {x:110,y:150, room:0, name:"Зеркальная", color:"#ffd096"},
-  {x:290,y:570, room:1, name:"Библиотека", color:"#badd88"},
-  {x:490,y:110, room:2, name:"Часовая", color:"#ff9a74"},
-  {x:850,y:230, room:4, name:"Лаборатория", color:"#9fc7ff"},
-  {x:810,y:610, room:3, name:"Обсерватория", color:"#efb3ee"}
+  {x:110,y:150, wall:{x:80,y:150,turn:-1}, room:0, name:"Зеркальная", color:"#ffd096"},
+  {x:290,y:570, wall:{x:290,y:600,turn:2}, room:1, name:"Библиотека", color:"#badd88"},
+  {x:490,y:110, wall:{x:490,y:80,turn:0}, room:2, name:"Часовая", color:"#ff9a74"},
+  {x:850,y:230, wall:{x:850,y:200,turn:0}, room:4, name:"Лаборатория", color:"#9fc7ff"},
+  {x:830,y:610, wall:{x:860,y:610,turn:1}, room:3, name:"Обсерватория", color:"#efb3ee"}
 ];
 const hallFinds = [
   {x:170,y:190, name:"Корабль Тесея", icon:"boat", description:"На модели все доски съёмные. Табличка спрашивает: когда поменяешь последнюю, это будет тот же корабль? Мастер ответил: «Чек всё ещё тот же»."},
@@ -55,10 +56,20 @@ function corridorArt() {
   for(const [x,y] of [[96,259],[145,301],[367,328],[333,482],[641,541],[787,260],[882,250],[845,381],[672,565]]){
     oval(x,y,8,6,"#39283d");oval(x-2,y-4,7,5,"#747d58");oval(x+4,y-3,6,4,"#566951");
   }
-  for(const d of hallDoors){
-    cabinet(d.x-29,d.y-30,58,14,["#231d2c","#523c53",d.color]);
-    rect(d.x-24,d.y-26,48,6,d.color);line(d.x,d.y-29,d.x,d.y-16,"#2b2434");
-    light(d.x,d.y-7,33,d.color+"53");text(d.x,d.y+19,d.name,d.color,10);
+  for(const door of hallDoors){
+    const {x,y,turn}=door.wall;
+    g.save();g.translate(x,y);g.rotate(turn*Math.PI/2);
+    rect(-26,-10,52,22,"#231b30");
+    rect(-22,-7,44,16,"#604351");
+    rect(-21,-6,42,3,door.color);
+    rect(-24,-8,4,18,"#b28b7b");rect(20,-8,4,18,"#b28b7b");
+    rect(-17,0,34,5,door.color+"b0");
+    line(0,-5,0,6,"#402936");
+    rect(-4,2,2,2,door.color);rect(2,2,2,2,door.color);
+    light(0,10,31,door.color+"47");g.restore();
+
+    // Labels sit in the hall and mark where the hero waits to enter.
+    text(door.x,door.y+16,door.name,door.color,9);
   }
   const propColors=["#d8bd89","#adc679","#e0a2b2","#efc68c","#d9bc98","#b7cbd5","#b1a2ce","#deb893"];
   hallFinds.forEach((item,i)=>{

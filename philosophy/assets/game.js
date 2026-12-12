@@ -173,7 +173,7 @@ function plan() {
   const place=(x,y)=>'left:'+x/9.6+'%;top:'+y/7+'%';
   const tiles=hallFloor.map(([x,y,w,h])=>'<span class="plan-path" style="'+place(x,y)+';width:'+w/9.6+'%;height:'+h/7+'%"></span>').join("");
   const doors=hallDoors.map(d=>button("seek",d.name,"plan-point",
-    'data-id="'+d.room+'" style="'+place(d.x,d.y)+';--accent:'+d.color+'" aria-label="'+d.name+'" title="'+d.name+'"')).join("");
+    'data-id="'+d.room+'" style="'+place(d.wall.x,d.wall.y)+';--accent:'+d.color+'" aria-label="'+d.name+'" title="'+d.name+'"')).join("");
   const lamp=button("seek-light","Фонарь","plan-point",'style="'+place(hallLight.x,hallLight.y)+';--accent:#f1ca8c"');
   show("plan","Дом философии","План дома",'<p>Выбери дверь, и герой пройдёт к ней через коридоры.</p><div class="floor-plan">'+tiles+doors+lamp+
     '<span class="plan-name" style="'+place(501,419)+'">Холл</span></div>');

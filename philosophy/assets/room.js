@@ -74,14 +74,13 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
   }
   function resize() {
     if(!enabled)return;
-    const {width,height}=canvas.getBoundingClientRect();
+    const {width,height}=canvas.parentElement.getBoundingClientRect();
     if(!width||!height)return;
-    canvas.height=Math.min(viewportHeight,scene.art.height);
-    canvas.width=Math.max(90,Math.round(width/height*canvas.height));
-    if(canvas.width>scene.art.width){
-      canvas.height=Math.max(70,Math.round(canvas.height*scene.art.width/canvas.width));
-      canvas.width=scene.art.width;
-    }
+    const ratio=width/height;
+    const nextWidth=Math.max(90,Math.min(scene.art.width,Math.round(ratio*viewportHeight)));
+    const nextHeight=Math.max(70,Math.min(scene.art.height,Math.round(nextWidth/ratio)));
+    if(canvas.width===nextWidth&&canvas.height===nextHeight)return;
+    canvas.width=nextWidth;canvas.height=nextHeight;
     centerCamera(true);
   }
   function drawActor(px,py,time,npc=false,color="#6d9a7e") {
@@ -136,8 +135,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     ctx.drawImage(scene.art,0,0);
     for(const p of scene.points){
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color);
-      ctx.fillStyle=p.color??"#f7d393";
-      ctx.fillRect(p.x-2,p.y-26,4,4);
+      if(!p.wall){ctx.fillStyle=p.color??"#f7d393";ctx.fillRect(p.x-2,p.y-26,4,4);}
     }
     drawActor(Math.round(x),Math.round(y),time);ctx.restore();
     report?.(x,y,closest());
@@ -147,7 +145,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     if(!enabled||!allowed())return;
     const bounds=canvas.getBoundingClientRect();
     const px=camX+(event.clientX-bounds.left)*canvas.width/bounds.width,py=camY+(event.clientY-bounds.top)*canvas.height/bounds.height;
-    const point=scene.points.find(p=>Math.abs(p.x-px)<19&&Math.abs(p.y-py)<30);
+    const point=scene.points.find(p=>{
+      if(p.wall){
+        const side=Math.abs(p.wall.turn)===1;
+        return Math.abs(p.wall.x-px)<(side?14:26)&&Math.abs(p.wall.y-py)<(side?26:14)||
+          Math.abs(p.x-px)<15&&Math.abs(p.y-py)<20;
+      }
+      return Math.abs(p.x-px)<19&&Math.abs(p.y-py)<30;
+    });
     aim(point??{x:px,y:py},Boolean(point));
     canvas.focus({preventScroll:true});
   });
@@ -162,12 +167,12 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
   });
   window.addEventListener("keyup",event=>keys.delete(event.code));
   window.addEventListener("blur",()=>keys.clear());
-  if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas);
+  if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas.parentElement);
   return {
     start(next,point) {
       scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
       keys.clear();path=[];interaction=null;
-      resize();report?.(x,y,closest());
+      resize();centerCamera(true);report?.(x,y,closest());
       if(!raf)raf=requestAnimationFrame(tick);
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
