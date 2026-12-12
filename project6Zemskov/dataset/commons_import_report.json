@@ -3,6 +3,18 @@
   "target_training_photos_per_class": 10,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
+    "brioche": {
+      "added": [
+        {
+          "title": "Pains briochés.jpg",
+          "id": "commons_b1199031b3356067",
+          "license": "CC BY-SA 4.0",
+          "author": "Thomon",
+          "image": "dataset/photos/brioche/commons_b1199031b3356067.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "toast": {
       "added": [],
       "skipped": [
@@ -34,11 +46,11 @@
   },
   "not_added": {
     "saika": "В Commons найдены две точно подписанные фотографии сайки. Остальные найденные фото пекарен перечислены в external_image_sources.json, но лицензия на повторное использование не указана.",
-    "darnitsky": "В Commons нет дополнительных независимых фотографий, однозначно подписанных как дарницкий хлеб. Похожие ржано-пшеничные сорта не переименовываются в этот класс.",
+    "darnitsky": "Добавлена точная фотография Darnitskii bread.jpg с лицензией CC BY 4.0. Для разнообразия всё ещё нужны дополнительные независимые фотографии; похожие ржано-пшеничные сорта не переименовываются в дарницкий.",
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 0,
+    "downloaded": 1,
     "rejected": 1,
     "duplicates": 0,
     "errors": 2,
@@ -49,14 +61,14 @@
     "baguette": 10,
     "ciabatta": 10,
     "saika": 2,
-    "brioche": 14,
+    "brioche": 33,
     "borodinsky": 26,
-    "darnitsky": 16,
-    "toast": 10,
+    "darnitsky": 17,
+    "toast": 25,
     "karavay": 13,
     "croissant": 10,
-    "plushka": 6,
-    "vatrushka": 9,
+    "plushka": 12,
+    "vatrushka": 15,
     "pirozhok": 10,
     "poppy": 10,
     "cinnamon": 14,
@@ -75,14 +87,14 @@
     "baguette": 10,
     "ciabatta": 10,
     "saika": 2,
-    "brioche": 14,
+    "brioche": 34,
     "borodinsky": 26,
-    "darnitsky": 16,
-    "toast": 10,
+    "darnitsky": 17,
+    "toast": 25,
     "karavay": 13,
     "croissant": 10,
-    "plushka": 6,
-    "vatrushka": 9,
+    "plushka": 12,
+    "vatrushka": 15,
     "pirozhok": 10,
     "poppy": 10,
     "cinnamon": 14,
@@ -107,8 +119,6 @@
   },
   "below_target_after_import": {
     "kalach": 1,
-    "plushka": 4,
-    "saika": 8,
-    "vatrushka": 1
+    "saika": 8
   }
 }
