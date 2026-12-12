@@ -4848,5 +4848,31 @@
     "split": "train_extra",
     "group": "Учёный Владимир",
     "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_55e7bb2cca4e61a3",
+    "category": "poppy",
+    "title": "345Булки з маком, Україна, грудень2015.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:345%D0%91%D1%83%D0%BB%D0%BA%D0%B8_%D0%B7_%D0%BC%D0%B0%D0%BA%D0%BE%D0%BC,_%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0,_%D0%B3%D1%80%D1%83%D0%B4%D0%B5%D0%BD%D1%8C2015.jpg",
+    "author": "композиція Lorry",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/poppy/commons_55e7bb2cca4e61a3.jpg",
+    "split": "train_extra",
+    "group": "композиція Lorry",
+    "commons_category": "Poppy seed breads"
+  },
+  {
+    "id": "commons_8c76add2372d73be",
+    "category": "cinnamon",
+    "title": "Cinnamon Rolls!.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnamon_Rolls!.jpg",
+    "author": "Anna from Eagle, WI, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/cinnamon/commons_8c76add2372d73be.jpg",
+    "split": "train_extra",
+    "group": "Anna from Eagle, WI, USA",
+    "commons_category": "Cinnamon rolls"
   }
 ]

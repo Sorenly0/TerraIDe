@@ -1,20 +1,19 @@
 {
-  "generated_by": "tools/dataset_report.py (corrected split totals)",
+  "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 296,
+    "image_rows": 298,
     "train_photos": 120,
-    "train_extra_photos": 108,
-    "training_photos": 228,
+    "train_extra_photos": 110,
+    "training_photos": 230,
     "test_photos": 39,
     "new_test_photos": 7,
-    "outside_test_photos": 22,
-    "commons_source_photos": 275,
-    "importer_added_photos": 115,
+    "outside_test_photos": 0,
+    "commons_photos": 277,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
-    "classes_below_minimum": 7,
+    "classes_below_minimum": 6,
     "minimum_training_photos_per_class": 10
   },
   "classes": [
@@ -190,24 +189,24 @@
       "id": "poppy",
       "name": "Булочка с маком",
       "train": 4,
-      "train_extra": 5,
-      "training_total": 9,
+      "train_extra": 6,
+      "training_total": 10,
       "test": 1,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 8,
-      "below_minimum": true
+      "training_groups": 9,
+      "below_minimum": false
     },
     {
       "id": "cinnamon",
       "name": "Булочка с корицей",
       "train": 8,
-      "train_extra": 4,
-      "training_total": 12,
+      "train_extra": 5,
+      "training_total": 13,
       "test": 2,
       "new_test": 1,
       "outside_test": 0,
-      "training_groups": 12,
+      "training_groups": 13,
       "below_minimum": false
     },
     {
@@ -343,24 +342,18 @@
       "name": "Ватрушка",
       "training_photos": 9,
       "needed": 1
-    },
-    {
-      "id": "poppy",
-      "name": "Булочка с маком",
-      "training_photos": 9,
-      "needed": 1
     }
   ],
   "sources": {
-    "Wikimedia Commons": 275,
+    "Wikimedia Commons": 277,
     "Other/legacy": 21
   },
   "licenses": {
     "CC BY-SA 4.0": 93,
     "CC0": 45,
-    "CC BY 2.0": 35,
+    "CC BY 2.0": 36,
     "CC BY 4.0": 15,
-    "CC BY-SA 3.0": 73,
+    "CC BY-SA 3.0": 74,
     "Public domain": 12,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,

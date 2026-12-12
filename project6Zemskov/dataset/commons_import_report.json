@@ -3,68 +3,8 @@
   "target_training_photos_per_class": 10,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
-    "brioche": {
-      "added": [
-        {
-          "title": "Brioche de la Saint-Vincent,.jpg",
-          "id": "commons_c0d324850c41e339",
-          "license": "CC BY-SA 4.0",
-          "author": "Thomon",
-          "image": "dataset/photos/brioche/commons_c0d324850c41e339.jpg"
-        },
-        {
-          "title": "Brioche Con Ricotta E Uvetta.jpg",
-          "id": "commons_c6248ab45a6cbe47",
-          "license": "CC BY-SA 4.0",
-          "author": "DinaBenedettoFerrandina",
-          "image": "dataset/photos/brioche/commons_c6248ab45a6cbe47.jpg"
-        }
-      ],
-      "skipped": []
-    },
-    "borodinsky": {
-      "added": [
-        {
-          "title": "Borodinoer Brot, brordinsky bread, бородинский хлеб.jpg",
-          "id": "commons_a6a06427d40ccbc9",
-          "license": "CC BY-SA 3.0",
-          "author": "Saboteur",
-          "image": "dataset/photos/borodinsky/commons_a6a06427d40ccbc9.jpg"
-        }
-      ],
-      "skipped": []
-    },
     "toast": {
-      "added": [
-        {
-          "title": "Pullman loaf.jpg",
-          "id": "commons_2f42a5dfaf307d01",
-          "license": "CC BY 2.0",
-          "author": "loppear",
-          "image": "dataset/photos/toast/commons_2f42a5dfaf307d01.jpg"
-        },
-        {
-          "title": "Pullman loaf (1).jpg",
-          "id": "commons_219d38290263503f",
-          "license": "CC BY 2.0",
-          "author": "rpavich from Bridgeport, United States",
-          "image": "dataset/photos/toast/commons_219d38290263503f.jpg"
-        },
-        {
-          "title": "Tin Loaf - one slash in the crust.jpg",
-          "id": "commons_11023ff973dcb525",
-          "license": "CC BY 2.0",
-          "author": "Mike Finn",
-          "image": "dataset/photos/toast/commons_11023ff973dcb525.jpg"
-        },
-        {
-          "title": "White bread (1).jpg",
-          "id": "commons_bc356b43c4c6175d",
-          "license": "CC BY-SA 4.0",
-          "author": "Sakhalinio",
-          "image": "dataset/photos/toast/commons_bc356b43c4c6175d.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Shokupan.jpg",
@@ -72,65 +12,17 @@
         }
       ]
     },
-    "karavay": {
-      "added": [
-        {
-          "title": "Коровай прикрашений 01.jpg",
-          "id": "commons_3e88cc7ddb677e4b",
-          "license": "CC BY-SA 4.0",
-          "author": "Любмир",
-          "image": "dataset/photos/karavay/commons_3e88cc7ddb677e4b.jpg"
-        },
-        {
-          "title": "Коровай1.jpg",
-          "id": "commons_850e4e87aba7023c",
-          "license": "CC BY-SA 3.0",
-          "author": "uk:User:Andrii",
-          "image": "dataset/photos/karavay/commons_850e4e87aba7023c.jpg"
-        }
-      ],
-      "skipped": []
-    },
-    "pirozhok": {
-      "added": [
-        {
-          "title": "Pirozhki made by Rocket in Sonoma - Sarah Stierch.jpg",
-          "id": "commons_4718ad3628adafcc",
-          "license": "CC BY 4.0",
-          "author": "Missvain",
-          "image": "dataset/photos/pirozhok/commons_4718ad3628adafcc.jpg"
-        },
-        {
-          "title": "Piroshki.JPG",
-          "id": "commons_a1921a6356bfbbec",
-          "license": "CC BY 3.0",
-          "author": "Evilmonkey0013 at English Wikipedia",
-          "image": "dataset/photos/pirozhok/commons_a1921a6356bfbbec.jpg"
-        },
-        {
-          "title": "Krestsy Pirojki.jpg",
-          "id": "commons_323b84c991f9096f",
-          "license": "CC BY-SA 3.0",
-          "author": "Дар Ветер",
-          "image": "dataset/photos/pirozhok/commons_323b84c991f9096f.jpg"
-        },
-        {
-          "title": "Пирошки.jpg",
-          "id": "commons_36c0d59d291ae172",
-          "license": "CC BY-SA 4.0",
-          "author": "Тиверополник",
-          "image": "dataset/photos/pirozhok/commons_36c0d59d291ae172.jpg"
-        }
-      ],
-      "skipped": []
-    },
     "poppy": {
-      "added": [],
-      "skipped": [
+      "added": [
         {
           "title": "345Булки з маком, Україна, грудень2015.jpg",
-          "reason": "HTTP Error 429: Too many requests (f061ab2)"
-        },
+          "id": "commons_55e7bb2cca4e61a3",
+          "license": "CC BY-SA 3.0",
+          "author": "композиція Lorry",
+          "image": "dataset/photos/poppy/commons_55e7bb2cca4e61a3.jpg"
+        }
+      ],
+      "skipped": [
         {
           "title": "Strucla sweet bread.jpg",
           "reason": "license not in allowlist",
@@ -139,28 +31,24 @@
       ]
     },
     "cinnamon": {
-      "added": [],
+      "added": [
+        {
+          "title": "Cinnamon Rolls!.jpg",
+          "id": "commons_8c76add2372d73be",
+          "license": "CC BY 2.0",
+          "author": "Anna from Eagle, WI, USA",
+          "image": "dataset/photos/cinnamon/commons_8c76add2372d73be.jpg"
+        }
+      ],
       "skipped": [
         {
           "title": "Cinnamon rolls.jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
-        },
-        {
-          "title": "Cinnamon Rolls!.jpg",
-          "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+          "reason": "HTTP Error 429: Too many requests (f061ab2)"
         }
       ]
     },
     "lavash": {
-      "added": [
-        {
-          "title": "Traditional lavash bread making.jpg",
-          "id": "commons_275113c21fea6278",
-          "license": "CC BY-SA 2.0",
-          "author": "Shaun Dunphy from Lindfield, United Kingdom",
-          "image": "dataset/photos/lavash/commons_275113c21fea6278.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
@@ -173,22 +61,7 @@
       ]
     },
     "pita": {
-      "added": [
-        {
-          "title": "Greek pitas.jpg",
-          "id": "commons_4c4bb0685f68e5ed",
-          "license": "CC0",
-          "author": "NikosLikomitros",
-          "image": "dataset/photos/pita/commons_4c4bb0685f68e5ed.jpg"
-        },
-        {
-          "title": "GreekPittaKhartoum RomanDeckert24042018.jpg",
-          "id": "commons_18eff87d383c4d50",
-          "license": "CC BY-SA 4.0",
-          "author": "RomanDeckert",
-          "image": "dataset/photos/pita/commons_18eff87d383c4d50.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Pita.jpg",
@@ -197,22 +70,7 @@
       ]
     },
     "kulich": {
-      "added": [
-        {
-          "title": "Kulichi.jpg",
-          "id": "commons_641c672849db94b9",
-          "license": "CC BY-SA 4.0",
-          "author": "Wolverène",
-          "image": "dataset/photos/kulich/commons_641c672849db94b9.jpg"
-        },
-        {
-          "title": "Куличи обычные и шоколадные.jpg",
-          "id": "commons_92a7450b140b12cc",
-          "license": "CC BY-SA 4.0",
-          "author": "Учёный Владимир",
-          "image": "dataset/photos/kulich/commons_92a7450b140b12cc.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Easter cake Moscow2006.jpg",
@@ -236,39 +94,13 @@
     "plushka": "В Commons все три найденные фотографии плюшек уже присутствуют в датасете. Кадры кафе и похожих сладких булочек не используются как плюшки."
   },
   "totals": {
-    "downloaded": 18,
+    "downloaded": 2,
     "rejected": 1,
     "duplicates": 1,
-    "errors": 8,
-    "new_test_holdout": 2
+    "errors": 6,
+    "new_test_holdout": 0
   },
   "training_counts_before": {
-    "baton": 10,
-    "baguette": 10,
-    "ciabatta": 10,
-    "saika": 1,
-    "brioche": 10,
-    "borodinsky": 8,
-    "darnitsky": 8,
-    "toast": 7,
-    "karavay": 11,
-    "croissant": 10,
-    "vatrushka": 9,
-    "pirozhok": 7,
-    "poppy": 9,
-    "cinnamon": 12,
-    "bublik": 10,
-    "sushka": 10,
-    "pretzel": 10,
-    "donut": 11,
-    "lavash": 9,
-    "pita": 8,
-    "focaccia": 11,
-    "kulich": 9,
-    "kalach": 9,
-    "plushka": 3
-  },
-  "training_counts_after": {
     "baton": 10,
     "baguette": 10,
     "ciabatta": 10,
@@ -294,6 +126,32 @@
     "kalach": 9,
     "plushka": 3
   },
+  "training_counts_after": {
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
+    "saika": 1,
+    "brioche": 12,
+    "borodinsky": 9,
+    "darnitsky": 8,
+    "toast": 10,
+    "karavay": 13,
+    "croissant": 10,
+    "vatrushka": 9,
+    "pirozhok": 10,
+    "poppy": 10,
+    "cinnamon": 13,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
+    "donut": 11,
+    "lavash": 10,
+    "pita": 10,
+    "focaccia": 11,
+    "kulich": 11,
+    "kalach": 9,
+    "plushka": 3
+  },
   "new_test_counts_after": {
     "baton": 1,
     "ciabatta": 1,
@@ -308,7 +166,6 @@
     "darnitsky": 2,
     "kalach": 1,
     "plushka": 7,
-    "poppy": 1,
     "saika": 9,
     "vatrushka": 1
   }
