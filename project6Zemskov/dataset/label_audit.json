@@ -1,5 +1,5 @@
 {
-  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective. Toast class is restricted to soft sliced sandwich/toast loaves; crisp snack toasts, rusks, crostini, croutons and toast rolls are excluded.",
+  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective. Toast class is restricted to soft sliced sandwich/toast loaves; crisp snack toasts, rusks, crostini, croutons and toast rolls are excluded. Kalach class contains only clear photographs of actual Russian kalach bread; logos, shop signs, collages and illustrations are excluded.",
   "excluded": [
     {
       "id": "off4607030201283",
@@ -144,6 +144,22 @@
       "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
       "evidence_url": "https://world.openfoodfacts.org/product/0056951420404",
       "deleted_image": "dataset/photos/toast/off0056951420404.jpg"
+    },
+    {
+      "id": "commons_4184f958c700d99e",
+      "category": "kalach",
+      "title": "Kolacz-muromski.png",
+      "reason": "Composite collage containing a small bread illustration plus unrelated painting and heraldry; not a clean photograph of kalach.",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Kolacz-muromski.png",
+      "deleted_image": "dataset/photos/kalach/commons_4184f958c700d99e.jpg"
+    },
+    {
+      "id": "commons_614a200852d30075",
+      "category": "kalach",
+      "title": "Калачи, кафе.jpg",
+      "reason": "Cafe sign/logo, not a photograph of a kalach bread product.",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B0%D1%87%D0%B8,_%D0%BA%D0%B0%D1%84%D0%B5.jpg",
+      "deleted_image": "dataset/photos/kalach/commons_614a200852d30075.jpg"
     }
   ]
 }

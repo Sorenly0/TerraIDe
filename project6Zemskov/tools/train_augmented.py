@@ -51,12 +51,35 @@ def encode_augmentations(rows, encoder):
 
 
 def expand_rows(rows, vectors, augmented):
-    counts = Counter(row["category"] for row in rows)
+    def group_key(row):
+        value = row.get("group") or row.get("author")
+        normalized_value = str(value or "").strip().casefold()
+        if normalized_value in ("", "unknown", "unknown author", "unknown author unknown author"):
+            return str(row["id"])
+        return normalized_value
+
+    group_counts = Counter(
+        (row["category"], group_key(row))
+        for row in rows
+    )
+    groups_per_class = Counter(
+        row["category"] for row in rows
+        for _ in {group_key(row)}
+    )
     features, targets, weights = [], [], []
     for row in rows:
-        label = KEYS.index(row["category"])
+        category = row["category"]
+        group = group_key(row)
+        label = KEYS.index(category)
         views = [vectors[row["id"]], *augmented.get(row["id"], [])]
-        per_view_weight = 1.0 / (len(KEYS) * counts[row["category"]] * len(views))
+        # Equal total weight per class, then per source group, then per photo.
+        # This prevents one prolific photographer/brand from dominating a class.
+        per_view_weight = 1.0 / (
+            len(KEYS)
+            * groups_per_class[category]
+            * group_counts[(category, group)]
+            * len(views)
+        )
         for vector in views:
             features.append(vector)
             targets.append(label)
@@ -109,10 +132,18 @@ def fit_weighted(x, y, sample_weights, labels, epochs, validation=None):
             balanced_loss = np.mean([
                 nll[vy == label].mean() for label in np.unique(vy)
             ])
+            predicted = pv.argmax(axis=1)
+            per_class_accuracy = {
+                KEYS[label]: round(float(np.mean(predicted[vy == label] == label)), 6)
+                for label in np.unique(vy)
+            }
+            macro_accuracy = float(np.mean(list(per_class_accuracy.values())))
             history.append({
                 "epoch": epoch,
                 "loss": round(float(balanced_loss), 6),
-                "correct": int((pv.argmax(axis=1) == vy).sum()),
+                "correct": int((predicted == vy).sum()),
+                "macro_accuracy": round(macro_accuracy, 6),
+                "per_class_accuracy": per_class_accuracy,
                 "validation": int(len(vy)),
             })
 
@@ -213,7 +244,14 @@ def main():
     )
     if not history:
         raise ValueError("Не удалось построить историю валидации.")
-    selected = min(history, key=lambda item: item["loss"])
+    selected = max(
+        history,
+        key=lambda item: (
+            item["macro_accuracy"],
+            item["correct"],
+            -item["loss"],
+        ),
+    )
     print(
         f"Выбрано эпох: {selected['epoch']}; "
         f"validation loss: {selected['loss']}"
@@ -284,6 +322,8 @@ def main():
         "fit": {
             "optimization": "Adam",
             "loss": "class-balanced cross-entropy + L2",
+            "selection_metric": "validation macro accuracy, then overall correct, then lower balanced loss",
+            "group_balanced_samples": True,
             "selected_epochs": selected["epoch"],
             "validation_choice": selected,
             "validation_history": history,

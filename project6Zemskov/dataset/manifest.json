@@ -4593,32 +4593,6 @@
     "commons_category": "Kalachi"
   },
   {
-    "id": "commons_4184f958c700d99e",
-    "category": "kalach",
-    "title": "Kolacz-muromski.png",
-    "source": "https://commons.wikimedia.org/wiki/File:Kolacz-muromski.png",
-    "author": "Joanna Kośmider",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "image": "dataset/photos/kalach/commons_4184f958c700d99e.jpg",
-    "split": "train_extra",
-    "group": "Joanna Kośmider",
-    "commons_category": "Kalachi"
-  },
-  {
-    "id": "commons_614a200852d30075",
-    "category": "kalach",
-    "title": "Калачи, кафе.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B0%D1%87%D0%B8,_%D0%BA%D0%B0%D1%84%D0%B5.jpg",
-    "author": "К.Артём.1",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "image": "dataset/photos/kalach/commons_614a200852d30075.jpg",
-    "split": "train_extra",
-    "group": "К.Артём.1",
-    "commons_category": "Kalachi"
-  },
-  {
     "id": "commons_c0d324850c41e339",
     "category": "brioche",
     "title": "Brioche de la Saint-Vincent,.jpg",

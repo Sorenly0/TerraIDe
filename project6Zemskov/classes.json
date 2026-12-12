@@ -63,10 +63,14 @@
     "id": "kalach",
     "name": "Калач",
     "group": "Хлеб",
-    "description": "Для этого класса выбран русский калач с «ручкой». У него толстое тело, надрезанная «губа» и тонкая дужка над отверстием.",
+    "description": "Калач — традиционное русское пшеничное хлебобулочное изделие. В датасете представлены несколько достоверных форм: толстый хлебный бублик-кольцо, плетёный круглый калач и отдельные региональные варианты, включая муромский калач с характерной ручкой. Калач обычно крупнее и толще бублика, может иметь плетение или разрыв формы. Не относить к этому классу вывески, логотипы, рисунки и коллажи.",
     "prompts": [
-      "a traditional Russian kalach, a white bread loaf shaped like a padlock with a narrow handle",
-      "a flour dusted Murom kalach bread with a thick belly and a thin arched handle"
+      "a traditional Russian kalach bread, thick round wheat bread ring with a golden crust, photographed as real food",
+      "a Russian braided kalach, round plaited wheat bread loaf with a golden brown crust",
+      "a traditional Murom kalach bread shaped like a padlock, thick belly and a thin arched handle",
+      "a large Russian kalach ring bread with a thick irregular body and soft pale crumb",
+      "a sliced Russian kalach showing a soft white wheat crumb and golden crust",
+      "a traditional Russian cheese kalach, a round thick ring-shaped wheat bread with a baked golden crust"
     ]
   },
   {
