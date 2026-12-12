@@ -26,7 +26,7 @@ REPORT_PATH = DATASET / "commons_import_report.json"
 API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "TerraIDe-Bakery-Dataset/1.0 (educational image-classification project)"
 MAX_DOWNLOAD = 24 * 1024 * 1024
-MAX_EDGE = 1024
+MAX_EDGE = 640
 
 
 class TextExtractor(HTMLParser):
@@ -331,7 +331,7 @@ def main():
             print(f"SKIPPED [{class_id}] {item['title']}: {item['reason']}")
 
     if report["totals"]["downloaded"] == 0:
-        raise SystemExit("No eligible new images were imported; see dataset/commons_import_report.json")
+        print("Новых фотографий не добавлено. Продолжаем проверку и обучение на текущем датасете.")
 
 
 if __name__ == "__main__":
