@@ -54,11 +54,27 @@ const roomStyles=[
   {base:["#293d52","#35526a","#40617b","#4d7389"],cloth:"#2b5064",trim:"#9dddff",name:"ЛАБОРАТОРИЯ"}
 ];
 
-const chamberSize={width:840,height:480};
-const chamberOffset={x:140,y:100};
+const chamberLayouts=[
+  {width:760,height:500},
+  {width:1040,height:500},
+  {width:760,height:600},
+  {width:1040,height:620},
+  {width:820,height:460},
+  {width:940,height:540}
+];
 
-function placeInChamber(point) {
-  const {x,y}=chamberOffset;
+function chamberMetrics(id) {
+  const size=chamberLayouts[id]??chamberLayouts[0];
+  return {
+    size,
+    offset:{
+      x:Math.round((size.width-540)/2),
+      y:Math.round((size.height-280)/2)
+    }
+  };
+}
+function placeInChamber(point,offset) {
+  const {x,y}=offset;
   const hit=point.hit;
   return {...point,x:point.x+x,y:point.y+y,...(hit?{hit:[hit[0]+x,hit[1]+y,hit[2],hit[3]]}:{})};
 }
@@ -66,10 +82,10 @@ const roomKeySpots=[
   {id:6,x:410,y:195,hit:[426,184,18,10]},
   {id:6,x:410,y:200,hit:[426,189,18,10]},
   {id:6,x:430,y:200,hit:[446,187,18,10]}
-].map(placeInChamber);
+];
 
-function chamberShell(p, base, trim, name, southEntrance) {
-  const {width,height}=chamberSize, center=width/2;
+function chamberShell(p, base, trim, name, southEntrance, size) {
+  const {width,height}=size, center=width/2;
   const y=southEntrance?height-20:20, facing=southEntrance?[0,-1]:[0,1];
   p.rect(0,0,width,height,"#1c1627");
   p.rect(13,13,width-26,height-26,trim+"75");
@@ -79,14 +95,13 @@ function chamberShell(p, base, trim, name, southEntrance) {
   for(const x of [38,width-38]){
     p.rect(x-7,36,14,height-72,base[0]);
     p.line(x,40,x,height-40,trim+"70");
-    for(const pos of [70,160,310,403]) {
+    for(const pos of [0.15,0.38,0.62,0.85].map(part=>Math.round(height*part))) {
       p.light(x,pos,51,trim+"45");p.oval(x,pos,5,3,trim);
     }
   }
   p.text(center,southEntrance?59:height-52,name,trim,11);
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
-  p.text(center,y+facing[1]*20,"В КОРИДОР",trim,8);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
     points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}}],
@@ -104,9 +119,10 @@ function bedsideLights(p) {
   }
 }
 function paintFinalRoom() {
-  const p=housePainter(chamberSize.width,chamberSize.height);
-  const scene=chamberShell(p,["#493a35","#685141","#795c4a","#86654f"],"#f0ba71","ЗАЛ ПРОСВЕТЛЕНИЯ",true);
-  p.g.save();p.g.translate(chamberOffset.x,chamberOffset.y);
+  const {size,offset}=chamberMetrics(5);
+  const p=housePainter(size.width,size.height);
+  const scene=chamberShell(p,["#493a35","#685141","#795c4a","#86654f"],"#f0ba71","ЗАЛ ПРОСВЕТЛЕНИЯ",true,size);
+  p.g.save();p.g.translate(offset.x,offset.y);
   p.carpet(140,62,260,170,"#624050","#c0986e");
   for(const x of [70,474])for(const y of [63,122,182,231]){
     p.oval(x,y,8,5,"#ad7954");p.oval(x,y-1,4,4,"#ffe2a0");p.light(x,y,43,"#ffcb7778");
@@ -121,25 +137,33 @@ function paintFinalRoom() {
   p.cabinet(245,88,50,34,["#2a2131","#a77962","#ffda97"]);
   p.text(270,105,"✷","#ffe4a9",16);
   p.g.restore();
-  scene.blocks.push([245+chamberOffset.x,88+chamberOffset.y,50,34]);
-  scene.points.push(placeInChamber({id:5,x:270,y:150}));
+  scene.blocks.push([245+offset.x,88+offset.y,50,34]);
+  scene.points.push(placeInChamber({id:5,x:270,y:150},offset));
   return scene;
 }
 function paintRoom(id) {
   if(id===5)return paintFinalRoom();
 
-  const p=housePainter(chamberSize.width,chamberSize.height), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
+  const {size,offset}=chamberMetrics(id);
+  const p=housePainter(size.width,size.height), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
   const {base,cloth,trim,name}=roomStyles[id];
-  const scene=chamberShell(p,base,trim,name,id!==4);
+  const scene=chamberShell(p,base,trim,name,id!==4,size);
   const blocks=scene.blocks;
-  g.save();g.translate(chamberOffset.x,chamberOffset.y);
+  g.save();g.translate(offset.x,offset.y);
   const color=["#875070","#3c3440","#a65a4e","#9373aa","#5b8ea9"][id];
+  const tableTargets=[
+    {x:130,y:194,hit:[40,174,80,40]},
+    {x:130,y:170,hit:[40,130,80,60]},
+    {x:110,y:198,hit:[40,178,60,40]},
+    {x:324,y:116,hit:[230,96,80,40]},
+    {x:270,y:90,hit:[160,60,100,60]}
+  ];
   const points=[
-    {id:0,x:[90,130,90,130,90][id],y:[130,170,150,150,150][id],...(id===1?{hit:[40,130,80,60]}:{})},
+    {id:0,...tableTargets[id]},
     {id:2,x:[390,410,390,410,390][id],y:[130,130,150,130,130][id],npc:true,color,hair:["#382638","#241b24","#b5a4a0","#d1b4a6","#c5afa3"][id]}
   ];
   const furniture=(x,y,w,h)=>{
-    blocks.push([x+chamberOffset.x,y+chamberOffset.y,w,h]);
+    blocks.push([x+offset.x,y+offset.y,w,h]);
     cabinet(x,y,w,h,["#30243a",base[2],trim]);
   };
   if(id===0){
@@ -186,6 +210,6 @@ function paintRoom(id) {
     if(!item.hit){oval(item.x,item.y+3,15,8,"#20172875");ring(item.x,item.y+2,8,trim+"8a");}
   }
   g.restore();
-  scene.points.push(...points.map(placeInChamber));
+  scene.points.push(...points.map(point=>placeInChamber(point,offset)));
   return scene;
 }
