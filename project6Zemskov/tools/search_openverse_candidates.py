@@ -18,10 +18,11 @@ USER_AGENT = "TerraIDe-Bakery-Dataset/1.1 (https://github.com/Sorenly0/TerraIDe)
 
 SEARCHES = {
     "saika": [
-        "сайка хлеб", "сайка булочка", "saika bread", "sajka bread",
+        "сайка", "saika", "sajka", "saika bread", "saika bun", "сайка хлеб",
     ],
     "kalach": [
-        "калач хлеб", "kalach bread", "murom kalach", "russian kalach",
+        "калач", "kalach", "murom kalach", "kolacz bread", "kolach bread",
+        "russian bread ring",
     ],
 }
 BREAD_MARKERS = (
@@ -45,8 +46,8 @@ def clean(value):
 def fetch(query):
     params = urlencode({
         "q": query,
+        "license": "cc0,by,by-sa,pdm",
         "license_type": "commercial",
-        "category": "photograph",
         "page": "1",
         "page_size": "20",
         "filter_dead": "true",
