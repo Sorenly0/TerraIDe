@@ -142,3 +142,57 @@ summary {cursor:pointer;font-size:13px}
 
 .home.enlightened .roof-light {background:var(--ending-tint);box-shadow:0 0 55px var(--ending-tint);}
 .home.enlightened .house-shell {box-shadow:0 0 48px color-mix(in srgb,var(--ending-tint) 38%,transparent);}
+
+.hall-screen {
+  display: grid;
+  place-items: center;
+  background: #2a2034;
+  overflow: hidden;
+  height: clamp(235px, calc(100svh - 237px), 1050px);
+}
+#hall-world {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.hall-dock .room-actions .outline {
+  min-width: 44px;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 9px;
+  margin-top: 16px;
+}
+.plan-wing {
+  display: grid;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid var(--edge);
+  background: #1e1a2a;
+  border-radius: 4px;
+}
+.plan-wing:nth-child(2) {margin-bottom: 14px;}
+.plan-wing:nth-child(3) {margin-bottom: 28px;}
+.plan-wing h3 {font-size: 14px;line-height: 1.15;}
+.plan-door {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  color: var(--accent, var(--gold));
+  text-align: left;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.plan-door span {color: var(--soft);font-size: 11px;}
+@media(max-width:420px) {
+  .bar-actions button {padding-inline:5px;}
+  .bar-actions button[data-action="plan"] {display:none;}
+  .plan-grid {grid-template-columns: 1fr;}
+  .plan-wing:nth-child(n) {margin-bottom: 0;}
+}

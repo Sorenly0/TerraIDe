@@ -57,13 +57,15 @@ const rooms = [
   }
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[]});
 function load() {
   try {
     const data=JSON.parse(localStorage.getItem(key));
     if(data&&Array.isArray(data.path)&&data.path.every(id=>Number.isInteger(id)&&rooms[id])&&
       new Set(data.path).size===data.path.length&&data.variants&&typeof data.variants==="object"&&
-      typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return data;
+      typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return {...data,
+      finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[]
+    };
   }catch{}
   return fresh();
 }
@@ -71,6 +73,7 @@ let state=load(), active=null, view="", picks=[], mirror=false;
 const $=id=>document.getElementById(id);
 const modal=$("modal");
 const room=ArchiveRoom($("world"),inspect,()=>active!==null&&!modal.open);
+const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open,()=>state.path.length===rooms.length);
 const accents=rooms.map(x=>x.color);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
@@ -110,22 +113,20 @@ function renderHouse() {
   $("roof-light").classList.toggle("ready",count===5);
   $("house-status").textContent=finalRoom?finalRoom.ending[0]+" · Путь завершён.":count===5?"Все искры собраны. На крыше зажглось окно.":count?rooms[state.path[0]].opening:"";
   $("house-route").textContent=count?state.path.map(i=>rooms[i].short).join(" → "):"";
-  const next=rooms.findIndex((r,i)=>!state.path.includes(i));
   const primary=$("primary");
-  primary.dataset.action=count===5?"ending":"enter";
-  primary.dataset.id=next;
-  primary.innerHTML=(count===5?(state.ending?"Посмотреть концовку":"Подняться к свету"):count?"Войти в следующую комнату":"Войти в дом")+' <span aria-hidden="true">→</span>';
+  primary.dataset.action=count===5?"seek-light":"hall";
+  primary.innerHTML=(count===5?"Подняться к свету":count?"Вернуться в коридор":"Войти в дом")+' <span aria-hidden="true">→</span>';
   $("modules").innerHTML=rooms.map((r,i)=>{
     const n=state.path.indexOf(i);
-    return button("enter",'<canvas width="272" height="142" aria-hidden="true"></canvas><span class="module-state" aria-hidden="true">'+(n===-1?r.symbol:n+1)+'</span><span class="module-label"><strong>'+r.room+'</strong><small>'+r.short+'</small></span>',"module"+(n!==-1?" done":""),'data-id="'+i+'" style="--accent:'+r.color+'"');
+    return button("seek",'<canvas width="272" height="142" aria-hidden="true"></canvas><span class="module-state" aria-hidden="true">'+(n===-1?r.symbol:n+1)+'</span><span class="module-label"><strong>'+r.room+'</strong><small>'+r.short+'</small></span>',"module"+(n!==-1?" done":""),'data-id="'+i+'" style="--accent:'+r.color+'"');
   }).join("");
   $("modules").querySelectorAll("canvas").forEach((c,i)=>c.getContext("2d").drawImage(room.background(i),0,0,c.width,c.height));
 }
 function enter(index) {
   if(!rooms[index])return;
   if(modal.open)modal.close();
-  active=index;picks=[];mirror=false;
-  $("home").hidden=true;$("interior").hidden=false;
+  corridor.stop();active=index;picks=[];mirror=false;
+  $("home").hidden=true;$("corridor").hidden=true;$("interior").hidden=false;
   $("interior").style.setProperty("--accent",accents[index]);
   room.enter(index);
   const r=rooms[index];
@@ -140,9 +141,54 @@ function enter(index) {
   }).join("");
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
-function house() {
+function walkHall(destination) {
   if(modal.open)modal.close();
-  room.stop();active=null;$("interior").hidden=true;$("home").hidden=false;renderHouse();
+  const fromRoom=hallDoors.find(door=>door.room===active);
+  room.stop();active=null;
+  $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
+  corridor.start(fromRoom?.x);
+  if(destination)corridor.go(destination.x,destination);
+  $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
+}
+function hallReport(zone,item) {
+  $("hall-zone").textContent=zone;
+  $("hall-title").textContent=item?.name??"Коридор";
+  $("hall-hint").textContent=item?.room!==undefined?"Нажми Enter, чтобы открыть дверь.":
+    item?"Нажми Enter, чтобы осмотреть.":"Стрелки или A и D · идти. Можно нажать на дверь или предмет.";
+  const use=$("hall-use");
+  use.disabled=!item;
+  use.textContent=item?.room!==undefined?"Войти":"Осмотреть";
+}
+function hallInteract(item) {
+  if(item.room!==undefined){enter(item.room);return;}
+  if(item===hallLight){
+    if(state.path.length===rooms.length)ending();
+    else show("lantern","Верхнее крыло",item.name,'<p>В фонаре пять гнёзд. Свет появится, когда герой соберёт все искры.</p>');
+    return;
+  }
+  const index=hallFinds.indexOf(item);
+  if(!state.finds.includes(index)){state.finds.push(index);save();}
+  show("find","Находки в доме",item.name,'<div class="paper"><p>'+item.description+'</p></div><div class="actions">'+button("close","Продолжить прогулку","gold")+'</div>');
+}
+function plan() {
+  const sections=["Западное крыло","Центральная галерея","Верхнее крыло"];
+  const cards=sections.map((label,i)=>{
+    const doors=hallDoors.filter(d=>i===0?d.x<827:i===1?d.x>=827&&d.x<1430:d.x>=1430);
+    return '<section class="plan-wing"><h3>'+label+'</h3>'+doors.map(d=>button("seek",'<strong>'+d.name+'</strong><span>'+rooms[d.room].name+(state.path.includes(d.room)?" · ✓":"")+'</span>',"plan-door",'data-id="'+d.room+'" style="--accent:'+d.color+'"')).join("")+
+      (i===2?button("seek-light","Световой фонарь","plan-door"):"")+'</section>';
+  }).join("");
+  show("plan","Дом философии","План дома",'<p>Выбери дверь. Герой пройдёт к ней по коридору и войдёт в комнату.</p><div class="plan-grid">'+cards+'</div>');
+}
+function stepHall(direction) {
+  const x=corridor.position(), stops=direction<0?[...hallDoors].reverse():hallDoors;
+  const stop=stops.find(door=>direction*(door.x-x)>25);
+  if(stop)corridor.go(stop.x);
+  else if(direction>0)corridor.go(hallLight.x);
+}
+function home() {
+  if(modal.open)modal.close();
+  room.stop();corridor.stop();active=null;
+  $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();
   $("primary").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function variant(id) {
@@ -152,7 +198,7 @@ function show(kind,kicker,title,body) {
   view=kind;
   $("modal-kicker").textContent=kicker;
   $("modal-content").innerHTML='<section class="sheet"><h2 id="modal-title" tabindex="-1">'+title+'</h2>'+body+'</section>';
-  if(!modal.open){room.stop();modal.showModal();}
+  if(!modal.open){room.stop();corridor.pause();modal.showModal();}
   $("modal-title").focus({preventScroll:true});
 }
 function portrait(id) {
@@ -174,7 +220,7 @@ function portrait(id) {
 }
 function inspect(spot) {
   if(active===null)return;
-  if(spot===3){house();return;}
+  if(spot===3){walkHall();return;}
   if(spot===2){talk();return;}
   const r=rooms[active];
   show("observe",r.room,"На столе",'<div class="paper"><p>'+(variant(active)?r.changed:r.observation)+'</p></div><div class="actions">'+button("talk","Поговорить →","gold")+'</div>');
@@ -223,14 +269,15 @@ function check() {
   const affected=rooms.filter((other,i)=>other.source===active&&!state.path.includes(i));
   const influence=affected.length?"Искра изменила детали в комнате «"+affected[0].room+"».":"";
   show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+r.hint+'</p>'+
-    (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("house",state.path.length===5?"К свету дома →":"На план дома →","gold")+'</div>');
+    (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("hall",state.path.length===5?"В коридор к фонарю →":"Вернуться в коридор →","gold")+'</div>');
 }
 function journal() {
   const entries=state.path.map((id,i)=>{
     const r=rooms[id];
     return '<article class="entry"><div class="eyebrow">'+(i+1)+'. '+r.name+'</div><h3>'+r.reward+'</h3><p>'+(variant(id)?r.changed:r.observation)+'</p></article>';
   }).join("");
-  show("journal","Записи героя","Журнал",entries||'<p>Записи появятся после первого испытания.</p>');
+  const finds=state.finds.map(i=>hallFinds[i]).map(item=>'<article class="entry"><h3>'+item.name+'</h3><p>'+item.description+'</p></article>').join("");
+  show("journal","Записи героя","Журнал",(entries||'<p>Пока искр нет. Загляни в одну из комнат.</p>')+(finds?'<details><summary>Находки в доме · '+state.finds.length+' / '+hallFinds.length+'</summary>'+finds+'</details>':""));
 }
 function ending() {
   if(state.path.length!==rooms.length)return;
@@ -244,8 +291,12 @@ document.addEventListener("click",event=>{
   if(!target||target.disabled)return;
   const id=Number(target.dataset.id);
   switch(target.dataset.action){
-    case "enter": enter(id);break;
-    case "house": house();break;
+    case "plan":plan();break;
+    case "hall":walkHall();break;
+    case "seek":walkHall(hallDoors.find(d=>d.room===id));break;
+    case "seek-light":walkHall(hallLight);break;
+    case "hall-use":corridor.use();break;
+    case "hall-step":stepHall(id);break;
     case "close":modal.close();break;
     case "move":room.go(id);break;
     case "observe":inspect(0);break;
@@ -258,8 +309,8 @@ document.addEventListener("click",event=>{
     case "journal":journal();break;
     case "ending":ending();break;
     case "restart-question":show("restart","Дом философии","Начать новый путь?",'<p>Пять искр и порядок посещения будут сброшены.</p><div class="actions">'+button("restart","Начать заново","gold")+button("ending","К концовке")+'</div>');break;
-    case "restart": state=fresh();save();house();break;
-    case "guide":show("guide","Управление","Как играть",'<p>Выбери любую комнату на плане дома. Внутри можно ходить стрелками или нажать на пол. Enter осматривает ближайший предмет. Кнопки над сценой и под ней тоже открывают действия.</p><p>Послушай философа, реши головоломку и забери искру. Порядок искр влияет на испытания и концовку. Прогресс сохраняется в браузере.</p>');break;
+    case "restart": state=fresh();save();corridor.reset();home();break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или A и D двигают героя. Нажми на пол или дверь, чтобы подойти к ней. Enter открывает ближайшую дверь или осматривает предмет. План помогает найти дорогу.</p><p>В комнатах поговори с философами и собери искры. Находки в коридоре можно перечитать в журнале. Порядок искр влияет на испытания и концовку. Прогресс сохраняется в браузере.</p>');break;
   }
 });
 landscape();

@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="assets/game.css">
 <script src="assets/wings.js" defer></script>
 <script src="assets/room.js" defer></script>
+<script src="assets/corridor.js" defer></script>
 <script src="assets/game.js" defer></script>
 </head>
 <body>
 <header class="bar">
-<button class="brand" data-action="house"><span aria-hidden="true">✷</span> Дом философии</button>
+<button class="brand" data-action="plan"><span aria-hidden="true">✷</span> Дом философии</button>
 <div class="progress"><span>Просветление</span><div id="sparks" aria-hidden="true"></div><strong id="score">0 / 5</strong></div>
-<div class="bar-actions"><button data-action="journal">Журнал</button><button data-action="guide" aria-label="Как играть">?</button></div>
+<div class="bar-actions"><button data-action="plan">План</button><button data-action="journal">Журнал</button><button data-action="guide" aria-label="Как играть">?</button></div>
 </header>
 <main>
 <section id="home" class="home">
@@ -26,7 +27,7 @@
 <h1>Дом<br><em>философии</em></h1>
 <p>Свет в доме погас. За пятью дверями ждут философы. Заходите в любом порядке, решайте их головоломки и соберите пять искр просветления.</p>
 <div id="house-status" class="house-status" aria-live="polite"></div>
-<button id="primary" class="gold" data-action="enter" data-id="0">Войти в дом <span aria-hidden="true">→</span></button>
+<button id="primary" class="gold" data-action="hall">Войти в дом <span aria-hidden="true">→</span></button>
 </div>
 <section class="house" aria-label="Комнаты Дома философии">
 <div class="pediment"><div class="roof-light" id="roof-light" aria-hidden="true">✷</div></div>
@@ -34,10 +35,18 @@
 <div class="foundation"></div>
 </section>
 </div>
-<div class="home-foot"><span>Выберите комнату. Порядок открытий изменит историю.</span><span id="house-route"></span></div>
+<div class="home-foot"><span>Выбери дверь или отправься исследовать коридор.</span><span id="house-route"></span></div>
+</section>
+<section id="corridor" class="interior corridor" aria-label="Коридор Дома философии" hidden>
+<div class="room-top"><button data-action="plan" class="back">⌑ План дома</button><div id="hall-zone" class="eyebrow">Центральная галерея</div></div>
+<div class="hall-screen"><canvas id="hall-world" width="620" height="270" tabindex="0" aria-label="Коридор. Стрелки или A и D перемещают героя. Enter осматривает предмет или открывает дверь рядом. Также можно нажать на дверь или предмет."></canvas></div>
+<div class="room-dock hall-dock">
+<div><div class="eyebrow">Дом философии</div><h2 id="hall-title">Коридор</h2><p id="hall-hint">Исследуй дом. Двери открыты.</p></div>
+<div class="room-actions"><button class="outline" data-action="hall-step" data-id="-1" aria-label="Идти к двери слева">←</button><button class="outline" data-action="hall-step" data-id="1" aria-label="Идти к двери справа">→</button><button class="gold" id="hall-use" data-action="hall-use" disabled>Осмотреть</button></div>
+</div>
 </section>
 <section id="interior" class="interior" aria-label="Комната философа" hidden>
-<div class="room-top"><button data-action="house" class="back">← План дома</button><div id="room-tag" class="eyebrow"></div></div>
+<div class="room-top"><button data-action="hall" class="back">← В коридор</button><div id="room-tag" class="eyebrow"></div></div>
 <div class="room-viewport" id="map">
 <canvas id="world" width="544" height="284" tabindex="0" aria-label="Игровой зал. Передвигайтесь стрелками или щелчком по полу. Enter осматривает ближайший объект. Можно пользоваться кнопками под залом."></canvas>
 <div id="markers"></div>
