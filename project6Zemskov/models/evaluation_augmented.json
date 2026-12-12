@@ -3,193 +3,176 @@
   "encoder": "MobileCLIP-S2",
   "classes": 24,
   "training_data": "Images only; recipe/text feature vectors excluded.",
-  "train_photos": 120,
-  "fit_photos_before_augmentation": 94,
-  "validation_photos": 26,
-  "augmented_training_views": 720,
+  "train_photos": 230,
+  "fit_photos_before_augmentation": 197,
+  "validation_photos": 33,
+  "augmented_training_views": 1380,
   "recipe_features_excluded": 124,
   "class_photo_counts": {
-    "baton": 4,
-    "baguette": 6,
-    "ciabatta": 6,
+    "baton": 10,
+    "baguette": 10,
+    "ciabatta": 10,
     "saika": 1,
-    "brioche": 7,
-    "borodinsky": 3,
+    "brioche": 12,
+    "borodinsky": 9,
     "darnitsky": 8,
-    "toast": 3,
-    "karavay": 8,
-    "croissant": 6,
-    "vatrushka": 3,
-    "pirozhok": 3,
-    "poppy": 4,
-    "cinnamon": 8,
-    "bublik": 7,
-    "sushka": 4,
-    "pretzel": 6,
+    "toast": 10,
+    "karavay": 13,
+    "croissant": 10,
+    "vatrushka": 9,
+    "pirozhok": 10,
+    "poppy": 10,
+    "cinnamon": 13,
+    "bublik": 10,
+    "sushka": 10,
+    "pretzel": 10,
     "donut": 11,
-    "lavash": 2,
-    "pita": 4,
-    "focaccia": 8,
-    "kulich": 3,
-    "kalach": 2,
+    "lavash": 10,
+    "pita": 10,
+    "focaccia": 11,
+    "kulich": 11,
+    "kalach": 9,
     "plushka": 3
   },
   "low_data_classes_below_10_photos": {
-    "baton": 4,
-    "baguette": 6,
-    "ciabatta": 6,
     "saika": 1,
-    "brioche": 7,
-    "borodinsky": 3,
+    "borodinsky": 9,
     "darnitsky": 8,
-    "toast": 3,
-    "karavay": 8,
-    "croissant": 6,
-    "vatrushka": 3,
-    "pirozhok": 3,
-    "poppy": 4,
-    "cinnamon": 8,
-    "bublik": 7,
-    "sushka": 4,
-    "pretzel": 6,
-    "lavash": 2,
-    "pita": 4,
-    "focaccia": 8,
-    "kulich": 3,
-    "kalach": 2,
+    "vatrushka": 9,
+    "kalach": 9,
     "plushka": 3
   },
-  "new_test_photo_count": 0,
+  "new_test_photo_count": 7,
   "fit": {
     "optimization": "Adam",
     "loss": "class-balanced cross-entropy + L2",
-    "selected_epochs": 5,
+    "selected_epochs": 25,
     "validation_choice": {
-      "epoch": 5,
-      "loss": 0.979121,
-      "correct": 19,
-      "validation": 26
+      "epoch": 25,
+      "loss": 0.96876,
+      "correct": 24,
+      "validation": 33
     },
     "validation_history": [
       {
         "epoch": 5,
-        "loss": 0.979121,
-        "correct": 19,
-        "validation": 26
+        "loss": 0.988149,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 10,
-        "loss": 0.993598,
-        "correct": 19,
-        "validation": 26
+        "loss": 0.993126,
+        "correct": 24,
+        "validation": 33
       },
       {
         "epoch": 15,
-        "loss": 1.015095,
-        "correct": 19,
-        "validation": 26
+        "loss": 0.99615,
+        "correct": 24,
+        "validation": 33
       },
       {
         "epoch": 20,
-        "loss": 1.023225,
-        "correct": 19,
-        "validation": 26
+        "loss": 0.980801,
+        "correct": 24,
+        "validation": 33
       },
       {
         "epoch": 25,
-        "loss": 1.001947,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.96876,
+        "correct": 24,
+        "validation": 33
       },
       {
         "epoch": 30,
-        "loss": 0.991137,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.975203,
+        "correct": 24,
+        "validation": 33
       },
       {
         "epoch": 35,
-        "loss": 0.998932,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.976941,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 40,
-        "loss": 1.002508,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.975756,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 45,
-        "loss": 1.005064,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.980745,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 50,
-        "loss": 1.004526,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.981907,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 55,
-        "loss": 1.004716,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.980141,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 60,
-        "loss": 1.003032,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.981815,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 65,
-        "loss": 1.003336,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.981757,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 70,
-        "loss": 1.003249,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.981613,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 75,
-        "loss": 1.003439,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.98288,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 80,
-        "loss": 1.003626,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.982256,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 85,
-        "loss": 1.004042,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.982227,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 90,
-        "loss": 1.004399,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.982336,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 95,
-        "loss": 1.004321,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.982214,
+        "correct": 23,
+        "validation": 33
       },
       {
         "epoch": 100,
-        "loss": 1.004483,
-        "correct": 18,
-        "validation": 26
+        "loss": 0.982679,
+        "correct": 23,
+        "validation": 33
       }
     ]
   },
@@ -486,10 +469,10 @@
   "candidate": {
     "trained": {
       "count": 39,
-      "top1_correct": 34,
-      "top1_percent": 87.18,
-      "top3_correct": 36,
-      "accepted_correct": 33,
+      "top1_correct": 35,
+      "top1_percent": 89.74,
+      "top3_correct": 37,
+      "accepted_correct": 34,
       "known_rejected": 1,
       "outside_count": 22,
       "outside_rejected": 21,
@@ -500,7 +483,7 @@
         },
         "ciabatta": {
           "total": 2,
-          "correct": 1
+          "correct": 0
         },
         "brioche": {
           "total": 2,
@@ -544,11 +527,11 @@
         },
         "bublik": {
           "total": 2,
-          "correct": 1
+          "correct": 2
         },
         "sushka": {
           "total": 1,
-          "correct": 0
+          "correct": 1
         },
         "pretzel": {
           "total": 2,
@@ -582,10 +565,10 @@
     },
     "adapted": {
       "count": 39,
-      "top1_correct": 32,
-      "top1_percent": 82.05,
-      "top3_correct": 35,
-      "accepted_correct": 31,
+      "top1_correct": 31,
+      "top1_percent": 79.49,
+      "top3_correct": 37,
+      "accepted_correct": 30,
       "known_rejected": 1,
       "outside_count": 22,
       "outside_rejected": 21,
@@ -624,11 +607,11 @@
         },
         "pirozhok": {
           "total": 1,
-          "correct": 1
+          "correct": 0
         },
         "poppy": {
           "total": 1,
-          "correct": 0
+          "correct": 1
         },
         "cinnamon": {
           "total": 2,
@@ -636,7 +619,7 @@
         },
         "darnitsky": {
           "total": 3,
-          "correct": 2
+          "correct": 3
         },
         "bublik": {
           "total": 2,
@@ -660,11 +643,11 @@
         },
         "pita": {
           "total": 2,
-          "correct": 2
+          "correct": 1
         },
         "focaccia": {
           "total": 3,
-          "correct": 2
+          "correct": 1
         },
         "baton": {
           "total": 1,
@@ -680,8 +663,8 @@
       "count": 39,
       "top1_correct": 27,
       "top1_percent": 69.23,
-      "top3_correct": 36,
-      "accepted_correct": 23,
+      "top3_correct": 34,
+      "accepted_correct": 24,
       "known_rejected": 6,
       "outside_count": 22,
       "outside_rejected": 22,
@@ -696,7 +679,7 @@
         },
         "brioche": {
           "total": 2,
-          "correct": 1
+          "correct": 0
         },
         "borodinsky": {
           "total": 1,
@@ -760,7 +743,7 @@
         },
         "focaccia": {
           "total": 3,
-          "correct": 1
+          "correct": 2
         },
         "baton": {
           "total": 1,
@@ -775,106 +758,106 @@
   },
   "baseline_training_photos_diagnostic": {
     "trained": {
-      "count": 120,
-      "top1_correct": 111,
-      "top1_percent": 92.5,
-      "top3_correct": 117,
-      "accepted_correct": 109,
-      "known_rejected": 2,
+      "count": 230,
+      "top1_correct": 179,
+      "top1_percent": 77.83,
+      "top3_correct": 206,
+      "accepted_correct": 173,
+      "known_rejected": 10,
       "outside_count": 22,
       "outside_rejected": 21,
       "per_class": {
         "baton": {
-          "total": 4,
+          "total": 10,
           "correct": 2
         },
         "baguette": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 9
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 5
+          "total": 10,
+          "correct": 7
         },
         "saika": {
           "total": 1,
           "correct": 0
         },
         "brioche": {
-          "total": 7,
-          "correct": 5
+          "total": 12,
+          "correct": 9
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 7
         },
         "darnitsky": {
           "total": 8,
           "correct": 8
         },
         "toast": {
-          "total": 3,
-          "correct": 3
-        },
-        "karavay": {
-          "total": 8,
-          "correct": 7
-        },
-        "croissant": {
-          "total": 6,
-          "correct": 6
-        },
-        "vatrushka": {
-          "total": 3,
-          "correct": 3
-        },
-        "pirozhok": {
-          "total": 3,
-          "correct": 3
-        },
-        "poppy": {
-          "total": 4,
-          "correct": 3
-        },
-        "cinnamon": {
-          "total": 8,
+          "total": 10,
           "correct": 8
         },
-        "bublik": {
-          "total": 7,
-          "correct": 7
+        "karavay": {
+          "total": 13,
+          "correct": 12
         },
-        "sushka": {
-          "total": 4,
+        "croissant": {
+          "total": 10,
+          "correct": 10
+        },
+        "vatrushka": {
+          "total": 9,
+          "correct": 6
+        },
+        "pirozhok": {
+          "total": 10,
           "correct": 4
         },
-        "pretzel": {
-          "total": 6,
+        "poppy": {
+          "total": 10,
           "correct": 6
+        },
+        "cinnamon": {
+          "total": 13,
+          "correct": 12
+        },
+        "bublik": {
+          "total": 10,
+          "correct": 8
+        },
+        "sushka": {
+          "total": 10,
+          "correct": 6
+        },
+        "pretzel": {
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 2
+          "total": 10,
+          "correct": 10
         },
         "pita": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 8
         },
         "focaccia": {
-          "total": 8,
-          "correct": 7
+          "total": 11,
+          "correct": 10
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 8
         },
         "kalach": {
-          "total": 2,
-          "correct": 2
+          "total": 9,
+          "correct": 5
         },
         "plushka": {
           "total": 3,
@@ -883,106 +866,106 @@
       }
     },
     "adapted": {
-      "count": 120,
-      "top1_correct": 108,
-      "top1_percent": 90.0,
-      "top3_correct": 117,
-      "accepted_correct": 106,
-      "known_rejected": 2,
+      "count": 230,
+      "top1_correct": 169,
+      "top1_percent": 73.48,
+      "top3_correct": 208,
+      "accepted_correct": 164,
+      "known_rejected": 10,
       "outside_count": 22,
       "outside_rejected": 21,
       "per_class": {
         "baton": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 7
         },
         "baguette": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 9
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 7
         },
         "saika": {
           "total": 1,
           "correct": 0
         },
         "brioche": {
-          "total": 7,
-          "correct": 5
+          "total": 12,
+          "correct": 8
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 7
         },
         "darnitsky": {
           "total": 8,
           "correct": 7
         },
         "toast": {
-          "total": 3,
-          "correct": 2
+          "total": 10,
+          "correct": 5
         },
         "karavay": {
-          "total": 8,
-          "correct": 7
+          "total": 13,
+          "correct": 12
         },
         "croissant": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "vatrushka": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 6
         },
         "pirozhok": {
-          "total": 3,
+          "total": 10,
           "correct": 3
         },
         "poppy": {
-          "total": 4,
-          "correct": 2
-        },
-        "cinnamon": {
-          "total": 8,
-          "correct": 8
-        },
-        "bublik": {
-          "total": 7,
-          "correct": 7
-        },
-        "sushka": {
-          "total": 4,
+          "total": 10,
           "correct": 4
         },
+        "cinnamon": {
+          "total": 13,
+          "correct": 12
+        },
+        "bublik": {
+          "total": 10,
+          "correct": 9
+        },
+        "sushka": {
+          "total": 10,
+          "correct": 5
+        },
         "pretzel": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 2
+          "total": 10,
+          "correct": 7
         },
         "pita": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 8
         },
         "focaccia": {
-          "total": 8,
-          "correct": 6
+          "total": 11,
+          "correct": 8
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 8
         },
         "kalach": {
-          "total": 2,
-          "correct": 1
+          "total": 9,
+          "correct": 3
         },
         "plushka": {
           "total": 3,
@@ -991,106 +974,106 @@
       }
     },
     "text": {
-      "count": 120,
-      "top1_correct": 83,
-      "top1_percent": 69.17,
-      "top3_correct": 110,
-      "accepted_correct": 78,
-      "known_rejected": 10,
+      "count": 230,
+      "top1_correct": 138,
+      "top1_percent": 60.0,
+      "top3_correct": 194,
+      "accepted_correct": 128,
+      "known_rejected": 28,
       "outside_count": 22,
       "outside_rejected": 22,
       "per_class": {
         "baton": {
-          "total": 4,
-          "correct": 2
+          "total": 10,
+          "correct": 4
         },
         "baguette": {
-          "total": 6,
-          "correct": 4
+          "total": 10,
+          "correct": 7
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 4
+          "total": 10,
+          "correct": 5
         },
         "saika": {
           "total": 1,
           "correct": 0
         },
         "brioche": {
-          "total": 7,
-          "correct": 1
+          "total": 12,
+          "correct": 3
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 8
         },
         "darnitsky": {
           "total": 8,
           "correct": 2
         },
         "toast": {
-          "total": 3,
-          "correct": 2
+          "total": 10,
+          "correct": 5
         },
         "karavay": {
-          "total": 8,
-          "correct": 8
+          "total": 13,
+          "correct": 13
         },
         "croissant": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "vatrushka": {
-          "total": 3,
-          "correct": 2
+          "total": 9,
+          "correct": 3
         },
         "pirozhok": {
-          "total": 3,
+          "total": 10,
           "correct": 1
         },
         "poppy": {
-          "total": 4,
-          "correct": 2
+          "total": 10,
+          "correct": 4
         },
         "cinnamon": {
-          "total": 8,
-          "correct": 8
+          "total": 13,
+          "correct": 12
         },
         "bublik": {
-          "total": 7,
-          "correct": 7
+          "total": 10,
+          "correct": 8
         },
         "sushka": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 4
         },
         "pretzel": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 1
+          "total": 10,
+          "correct": 5
         },
         "pita": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 8
         },
         "focaccia": {
-          "total": 8,
-          "correct": 4
+          "total": 11,
+          "correct": 6
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 8
         },
         "kalach": {
-          "total": 2,
-          "correct": 0
+          "total": 9,
+          "correct": 1
         },
         "plushka": {
           "total": 3,
@@ -1101,106 +1084,106 @@
   },
   "candidate_training_photos_diagnostic": {
     "trained": {
-      "count": 120,
-      "top1_correct": 116,
-      "top1_percent": 96.67,
-      "top3_correct": 119,
-      "accepted_correct": 115,
-      "known_rejected": 1,
+      "count": 230,
+      "top1_correct": 223,
+      "top1_percent": 96.96,
+      "top3_correct": 230,
+      "accepted_correct": 214,
+      "known_rejected": 9,
       "outside_count": 22,
       "outside_rejected": 21,
       "per_class": {
         "baton": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 10
         },
         "baguette": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "saika": {
           "total": 1,
           "correct": 1
         },
         "brioche": {
-          "total": 7,
-          "correct": 6
+          "total": 12,
+          "correct": 11
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 9
         },
         "darnitsky": {
           "total": 8,
           "correct": 8
         },
         "toast": {
-          "total": 3,
-          "correct": 3
+          "total": 10,
+          "correct": 9
         },
         "karavay": {
-          "total": 8,
-          "correct": 7
+          "total": 13,
+          "correct": 12
         },
         "croissant": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "vatrushka": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 9
         },
         "pirozhok": {
-          "total": 3,
-          "correct": 3
+          "total": 10,
+          "correct": 9
         },
         "poppy": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 10
         },
         "cinnamon": {
-          "total": 8,
-          "correct": 8
+          "total": 13,
+          "correct": 13
         },
         "bublik": {
-          "total": 7,
-          "correct": 7
+          "total": 10,
+          "correct": 10
         },
         "sushka": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 10
         },
         "pretzel": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 2
+          "total": 10,
+          "correct": 10
         },
         "pita": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 10
         },
         "focaccia": {
-          "total": 8,
-          "correct": 7
+          "total": 11,
+          "correct": 10
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 11
         },
         "kalach": {
-          "total": 2,
-          "correct": 2
+          "total": 9,
+          "correct": 7
         },
         "plushka": {
           "total": 3,
@@ -1209,106 +1192,106 @@
       }
     },
     "adapted": {
-      "count": 120,
-      "top1_correct": 110,
-      "top1_percent": 91.67,
-      "top3_correct": 118,
-      "accepted_correct": 109,
-      "known_rejected": 1,
+      "count": 230,
+      "top1_correct": 188,
+      "top1_percent": 81.74,
+      "top3_correct": 215,
+      "accepted_correct": 179,
+      "known_rejected": 9,
       "outside_count": 22,
       "outside_rejected": 21,
       "per_class": {
         "baton": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 10
         },
         "baguette": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 9
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 5
+          "total": 10,
+          "correct": 8
         },
         "saika": {
           "total": 1,
           "correct": 1
         },
         "brioche": {
-          "total": 7,
-          "correct": 5
+          "total": 12,
+          "correct": 8
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 9
         },
         "darnitsky": {
           "total": 8,
-          "correct": 8
+          "correct": 7
         },
         "toast": {
-          "total": 3,
-          "correct": 2
+          "total": 10,
+          "correct": 6
         },
         "karavay": {
-          "total": 8,
-          "correct": 7
+          "total": 13,
+          "correct": 12
         },
         "croissant": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "vatrushka": {
-          "total": 3,
-          "correct": 3
-        },
-        "pirozhok": {
-          "total": 3,
-          "correct": 3
-        },
-        "poppy": {
-          "total": 4,
-          "correct": 3
-        },
-        "cinnamon": {
-          "total": 8,
+          "total": 9,
           "correct": 8
         },
+        "pirozhok": {
+          "total": 10,
+          "correct": 6
+        },
+        "poppy": {
+          "total": 10,
+          "correct": 5
+        },
+        "cinnamon": {
+          "total": 13,
+          "correct": 12
+        },
         "bublik": {
-          "total": 7,
-          "correct": 7
+          "total": 10,
+          "correct": 9
         },
         "sushka": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 5
         },
         "pretzel": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 2
+          "total": 10,
+          "correct": 9
         },
         "pita": {
-          "total": 4,
-          "correct": 4
+          "total": 10,
+          "correct": 9
         },
         "focaccia": {
-          "total": 8,
-          "correct": 6
+          "total": 11,
+          "correct": 9
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 8
         },
         "kalach": {
-          "total": 2,
-          "correct": 1
+          "total": 9,
+          "correct": 4
         },
         "plushka": {
           "total": 3,
@@ -1317,106 +1300,106 @@
       }
     },
     "text": {
-      "count": 120,
-      "top1_correct": 86,
-      "top1_percent": 71.67,
-      "top3_correct": 108,
-      "accepted_correct": 81,
-      "known_rejected": 9,
+      "count": 230,
+      "top1_correct": 144,
+      "top1_percent": 62.61,
+      "top3_correct": 190,
+      "accepted_correct": 134,
+      "known_rejected": 25,
       "outside_count": 22,
       "outside_rejected": 22,
       "per_class": {
         "baton": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 4
         },
         "baguette": {
-          "total": 6,
-          "correct": 4
+          "total": 10,
+          "correct": 7
         },
         "ciabatta": {
-          "total": 6,
-          "correct": 4
+          "total": 10,
+          "correct": 5
         },
         "saika": {
           "total": 1,
           "correct": 0
         },
         "brioche": {
-          "total": 7,
-          "correct": 4
+          "total": 12,
+          "correct": 8
         },
         "borodinsky": {
-          "total": 3,
-          "correct": 3
+          "total": 9,
+          "correct": 8
         },
         "darnitsky": {
           "total": 8,
           "correct": 2
         },
         "toast": {
-          "total": 3,
-          "correct": 2
+          "total": 10,
+          "correct": 5
         },
         "karavay": {
-          "total": 8,
-          "correct": 7
+          "total": 13,
+          "correct": 12
         },
         "croissant": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "vatrushka": {
-          "total": 3,
-          "correct": 2
+          "total": 9,
+          "correct": 3
         },
         "pirozhok": {
-          "total": 3,
+          "total": 10,
           "correct": 1
         },
         "poppy": {
-          "total": 4,
-          "correct": 2
+          "total": 10,
+          "correct": 4
         },
         "cinnamon": {
-          "total": 8,
-          "correct": 8
+          "total": 13,
+          "correct": 12
         },
         "bublik": {
-          "total": 7,
-          "correct": 7
+          "total": 10,
+          "correct": 9
         },
         "sushka": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 4
         },
         "pretzel": {
-          "total": 6,
-          "correct": 6
+          "total": 10,
+          "correct": 10
         },
         "donut": {
           "total": 11,
           "correct": 11
         },
         "lavash": {
-          "total": 2,
-          "correct": 1
+          "total": 10,
+          "correct": 5
         },
         "pita": {
-          "total": 4,
-          "correct": 3
+          "total": 10,
+          "correct": 9
         },
         "focaccia": {
-          "total": 8,
-          "correct": 4
+          "total": 11,
+          "correct": 6
         },
         "kulich": {
-          "total": 3,
-          "correct": 3
+          "total": 11,
+          "correct": 8
         },
         "kalach": {
-          "total": 2,
-          "correct": 0
+          "total": 9,
+          "correct": 1
         },
         "plushka": {
           "total": 3,
@@ -1427,72 +1410,246 @@
   },
   "baseline_new_test_photos": {
     "trained": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 6,
+      "top1_percent": 85.71,
+      "top3_correct": 7,
+      "accepted_correct": 6,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 21,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 1
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 1
+        },
+        "toast": {
+          "total": 1,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     },
     "adapted": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 5,
+      "top1_percent": 71.43,
+      "top3_correct": 7,
+      "accepted_correct": 5,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 21,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 1
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 1
+        },
+        "toast": {
+          "total": 1,
+          "correct": 0
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     },
     "text": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 4,
+      "top1_percent": 57.14,
+      "top3_correct": 7,
+      "accepted_correct": 4,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 22,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 0
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 1
+        },
+        "toast": {
+          "total": 1,
+          "correct": 0
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     }
   },
   "candidate_new_test_photos": {
     "trained": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 5,
+      "top1_percent": 71.43,
+      "top3_correct": 7,
+      "accepted_correct": 5,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 21,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 1
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 0
+        },
+        "toast": {
+          "total": 1,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     },
     "adapted": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 5,
+      "top1_percent": 71.43,
+      "top3_correct": 7,
+      "accepted_correct": 5,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 21,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 0
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 1
+        },
+        "toast": {
+          "total": 1,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     },
     "text": {
-      "count": 0,
-      "top1_correct": 0,
-      "top1_percent": 0.0,
-      "top3_correct": 0,
-      "accepted_correct": 0,
+      "count": 7,
+      "top1_correct": 4,
+      "top1_percent": 57.14,
+      "top3_correct": 7,
+      "accepted_correct": 4,
       "known_rejected": 0,
       "outside_count": 22,
       "outside_rejected": 22,
-      "per_class": {}
+      "per_class": {
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 0
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 1,
+          "correct": 1
+        },
+        "toast": {
+          "total": 1,
+          "correct": 0
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        }
+      }
     }
   },
   "promotion": "Candidate saved separately; active heads.npz is unchanged.",
