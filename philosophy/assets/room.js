@@ -10,6 +10,8 @@ const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d"), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const renderScale=3;
+  const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, heading=[0,1];
   const tile=20, radius=6;
@@ -73,7 +75,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   function overlay(point) {
     if(!point)return null;
     const anchor=point.wall??(point.hit?{x:point.hit[0]+point.hit[2]/2,y:point.hit[1]}:point);
-    return {x:(anchor.x-Math.round(camX))/canvas.width*100,y:(anchor.y-Math.round(camY)-12)/canvas.height*100};
+    return {x:(anchor.x-camX)/viewWidth()*100,y:(anchor.y-camY-12)/viewportHeight*100};
   }
   function aim(itemOrPoint) {
     if(!enabled||!allowed()||!itemOrPoint)return;
@@ -83,10 +85,11 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     return path.length>0;
   }
   function centerCamera(immediate,dt=0) {
-    const horizontal=scene.art.width-canvas.width, vertical=scene.art.height-canvas.height;
-    const cx=horizontal<0?horizontal/2:clamp(x-canvas.width/2,0,horizontal);
-    const cy=vertical<0?vertical/2:clamp(y-canvas.height/2,0,vertical);
-    const blend=immediate||reduced.matches?1:Math.min(1,dt*12);
+    const width=viewWidth(), height=viewportHeight;
+    const horizontal=scene.art.width-width, vertical=scene.art.height-height;
+    const cx=horizontal<0?horizontal/2:clamp(x-width/2,0,horizontal);
+    const cy=vertical<0?vertical/2:clamp(y-height/2,0,vertical);
+    const blend=immediate||reduced.matches?1:1-Math.exp(-14*dt);
     camX+=(cx-camX)*blend;
     camY+=(cy-camY)*blend;
   }
@@ -95,10 +98,11 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const {width,height}=canvas.parentElement.getBoundingClientRect();
     if(!width||!height)return;
     const ratio=width/height;
-    const nextWidth=Math.max(1,Math.round(ratio*viewportHeight));
-    const nextHeight=viewportHeight;
+    const nextWidth=Math.max(1,Math.round(ratio*viewportHeight*renderScale));
+    const nextHeight=viewportHeight*renderScale;
     if(canvas.width===nextWidth&&canvas.height===nextHeight)return;
     canvas.width=nextWidth;canvas.height=nextHeight;
+    ctx.imageSmoothingEnabled=false;
     centerCamera(true);
   }
   function drawActor(px,py,time,npc=false,color="#6d9a7e",hair) {
@@ -107,7 +111,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const z=py+bob;
     const fill=(a,b,c,d,t)=>{ctx.fillStyle=t;ctx.fillRect(px+a,z+b,c,d);};
     ctx.fillStyle="#17132387";ctx.beginPath();ctx.ellipse(px,py+3,8,4,0,0,Math.PI*2);ctx.fill();
-    const stride=npc?0:Math.round(Math.sin(gait)*1.4);
+    const stride=npc?0:Math.sin(gait)*1.15;
     fill(-5,0,4,4+stride,"#292239");fill(1,0,4,4-stride,"#292239");
     fill(-7,-9,14,10,color);fill(-5,-13,10,12,color);
     fill(direction[0]<0?-6:4,-7,3,4,"#e1a788");
@@ -130,23 +134,25 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       const length=Math.hypot(...vector);
       if(length){
         path=[];
-        const nx=x+vector[0]/length*178*dt, ny=y+vector[1]/length*178*dt;
+        const nx=x+vector[0]/length*145*dt, ny=y+vector[1]/length*145*dt;
         if(canStand(nx,y))x=nx;
         if(canStand(x,ny))y=ny;
         heading=vector;
       }else if(path.length){
         const [px,py]=path[0], dx=px-x,dy=py-y,distance=Math.hypot(dx,dy);
-        if(distance<=260*dt){
+        if(distance<=200*dt){
           x=px;y=py;path.shift();
         }else{
-          x+=dx/distance*260*dt;y+=dy/distance*260*dt;heading=[dx,dy];
+          x+=dx/distance*200*dt;y+=dy/distance*200*dt;heading=[dx,dy];
         }
       }
     }
     gait=x===oldX&&y===oldY?0:gait+dt*17;
     centerCamera(false,dt);
+    ctx.setTransform(1,0,0,1,0,0);
     ctx.fillStyle="#17141f";ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.save();ctx.translate(-Math.round(camX),-Math.round(camY));
+    ctx.save();ctx.setTransform(renderScale,0,0,renderScale,0,0);
+    ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
     const at=closest();
     if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
@@ -165,14 +171,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         }
       }
     }
-    drawActor(Math.round(x),Math.round(y),time);ctx.restore();
+    drawActor(x,y,time);ctx.restore();
     report?.(x,y,at,overlay(at));
     raf=requestAnimationFrame(tick);
   }
   canvas.addEventListener("pointerdown",event=>{
     if(!enabled||!allowed())return;
     const bounds=canvas.getBoundingClientRect();
-    const px=camX+(event.clientX-bounds.left)*canvas.width/bounds.width,py=camY+(event.clientY-bounds.top)*canvas.height/bounds.height;
+    const px=camX+(event.clientX-bounds.left)*viewWidth()/bounds.width,py=camY+(event.clientY-bounds.top)*viewportHeight/bounds.height;
     const point=scene.points.find(p=>{
       if(p.wall){
         const side=Math.abs(p.wall.turn)===1;
