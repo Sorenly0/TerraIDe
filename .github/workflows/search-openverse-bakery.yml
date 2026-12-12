@@ -1,0 +1,44 @@
+name: Search openly licensed bakery image candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/search-openverse-bakery.yml'
+      - 'project6Zemskov/tools/search_openverse_candidates.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openverse-bakery-search
+  cancel-in-progress: true
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Search Openverse for candidate photos
+        working-directory: project6Zemskov
+        run: python tools/search_openverse_candidates.py
+      - name: Commit candidate report only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/openverse_candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Find openly licensed bakery image candidates"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
