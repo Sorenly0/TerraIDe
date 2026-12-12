@@ -332,7 +332,7 @@ function renderDialogue(done=state.path.includes(active)) {
   const r=rooms[active], line=dialogue[dialogueIndex], last=dialogueIndex===dialogue.length-1;
   const action=done?button("close","Попрощаться","gold"):button("next-line",last?"К испытанию":"Дальше","gold");
   show("talk",r.method,r.name,'<div class="speaker" style="--accent:'+r.color+'"><canvas id="portrait" width="45" height="47" aria-hidden="true"></canvas><div><strong>'+line.who+'</strong><p>'+line.text+'</p></div></div><div class="actions">'+action+
-    (done?"":'<span class="dialog-step">Пробел · '+(dialogueIndex+1)+' / '+dialogue.length+'</span>')+'</div>');
+    (done?"":'<span class="dialog-step">'+(dialogueIndex+1)+' / '+dialogue.length+'</span>')+'</div>');
   portrait(line.who==="Ты"?5:active);
 }
 function advanceDialogue() {
@@ -443,7 +443,6 @@ document.addEventListener("click",event=>{
     case "restore-menu": $("exit-screen").hidden=true;$("main-menu").hidden=false;$("primary").focus();break;
     case "plan":plan();break;
     case "map-tab":plan(id);break;
-    case "hall":walkHall();break;
     case "seek": {
       if(mapTab!==state.stage||$("corridor").hidden)break;
       const marker=target.dataset.marker;
