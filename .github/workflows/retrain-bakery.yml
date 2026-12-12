@@ -2,10 +2,6 @@ name: Fine-tune bakery classifier
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'project6Zemskov/tools/train_augmented.py'
 
 permissions:
   contents: write
@@ -36,14 +32,14 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r project6Zemskov/requirements.txt
 
-      - name: Fine-tune classification head with image augmentations
+      - name: Fine-tune image-only classifier
         working-directory: project6Zemskov
         run: python tools/train_augmented.py
 
       - name: Upload candidate checkpoint and evaluation
         uses: actions/upload-artifact@v4
         with:
-          name: bakery-mobileclip-augmented-${{ github.run_id }}
+          name: bakery-mobileclip-image-only-${{ github.run_id }}
           path: |
             project6Zemskov/models/heads_augmented.npz
             project6Zemskov/models/evaluation_augmented.json
@@ -55,5 +51,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/models/heads_augmented.npz project6Zemskov/models/evaluation_augmented.json
-          git diff --cached --quiet || git commit -m "Add augmented MobileCLIP bakery classifier candidate"
+          git diff --cached --quiet || git commit -m "Add image-only MobileCLIP bakery classifier candidate"
           git push
