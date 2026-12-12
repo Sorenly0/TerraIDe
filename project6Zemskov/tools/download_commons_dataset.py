@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import time
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
@@ -68,11 +69,23 @@ def commons_page_url(title):
 
 def request_bytes(url):
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=45) as response:
-        data = response.read(MAX_DOWNLOAD + 1)
-    if len(data) > MAX_DOWNLOAD:
-        raise ValueError("file exceeds 24 MB")
-    return data
+    for attempt in range(6):
+        try:
+            with urlopen(request, timeout=45) as response:
+                data = response.read(MAX_DOWNLOAD + 1)
+            if len(data) > MAX_DOWNLOAD:
+                raise ValueError("file exceeds 24 MB")
+            return data
+        except HTTPError as exc:
+            if exc.code != 429 or attempt == 5:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = float(retry_after) if retry_after else min(60, 4 * (2 ** attempt))
+            except ValueError:
+                delay = min(60, 4 * (2 ** attempt))
+            print(f"Commons rate limit; retrying in {delay:.0f}s: {url}", flush=True)
+            time.sleep(delay)
 
 
 def average_hash(image):
@@ -163,7 +176,8 @@ def main():
     requested = []
     for class_id, details in sources.get("classes", {}).items():
         for title in details.get("files", []):
-            requested.append((class_id, details.get("commons_category", ""), title))
+            if title.strip().casefold() not in existing_titles:
+                requested.append((class_id, details.get("commons_category", ""), title))
 
     metadata_by_title = {}
     for offset in range(0, len(requested), 25):
@@ -178,7 +192,7 @@ def main():
                     "title": title, "reason": "Commons metadata request failed: " + str(exc)
                 })
                 report["totals"]["errors"] += 1
-        time.sleep(0.35)
+        time.sleep(1.0)
 
     for class_id, commons_category, title in requested:
         class_report = report["classes"].setdefault(class_id, {"added": [], "skipped": []})
@@ -260,7 +274,7 @@ def main():
         except Exception as exc:
             class_report["skipped"].append({"title": title, "reason": str(exc)})
             report["totals"]["errors"] += 1
-        time.sleep(0.2)
+        time.sleep(1.0)
 
     held_out = 0
     for class_id, new_rows in new_by_class.items():
