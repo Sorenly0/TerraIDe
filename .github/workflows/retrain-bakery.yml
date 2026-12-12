@@ -65,6 +65,7 @@ jobs:
         run: python tools/build_text.py "$RUNNER_TEMP/text_model_int8.onnx" "$RUNNER_TEMP/tokenizer.json"
 
       - name: Fine-tune image-only classification head
+        if: github.event_name == 'workflow_dispatch'
         id: fine_tune
         timeout-minutes: 105
         continue-on-error: true
