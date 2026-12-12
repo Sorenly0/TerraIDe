@@ -69,21 +69,21 @@ def commons_page_url(title):
 
 def request_bytes(url):
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(6):
+    for attempt in range(4):
         try:
-            with urlopen(request, timeout=45) as response:
+            with urlopen(request, timeout=20) as response:
                 data = response.read(MAX_DOWNLOAD + 1)
             if len(data) > MAX_DOWNLOAD:
                 raise ValueError("file exceeds 24 MB")
             return data
         except HTTPError as exc:
-            if exc.code != 429 or attempt == 5:
+            if exc.code != 429 or attempt == 3:
                 raise
             retry_after = exc.headers.get("Retry-After")
             try:
-                delay = float(retry_after) if retry_after else min(60, 4 * (2 ** attempt))
+                delay = min(20, float(retry_after)) if retry_after else min(20, 3 * (2 ** attempt))
             except ValueError:
-                delay = min(60, 4 * (2 ** attempt))
+                delay = min(20, 3 * (2 ** attempt))
             print(f"Commons rate limit; retrying in {delay:.0f}s: {url}", flush=True)
             time.sleep(delay)
 
