@@ -54,16 +54,59 @@ const roomStyles=[
   {base:["#293d52","#35526a","#40617b","#4d7389"],cloth:"#2b5064",trim:"#9dddff",name:"ЛАБОРАТОРИЯ"}
 ];
 
+const chamberSize={width:840,height:480};
+const chamberOffset={x:140,y:100};
+
+function placeInChamber(point) {
+  const {x,y}=chamberOffset;
+  const hit=point.hit;
+  return {...point,x:point.x+x,y:point.y+y,...(hit?{hit:[hit[0]+x,hit[1]+y,hit[2],hit[3]]}:{})};
+}
 const roomKeySpots=[
   {id:6,x:410,y:195,hit:[426,184,18,10]},
   {id:6,x:410,y:200,hit:[426,189,18,10]},
   {id:6,x:430,y:200,hit:[446,187,18,10]}
-];
+].map(placeInChamber);
+
+function chamberShell(p, base, trim, name, southEntrance) {
+  const {width,height}=chamberSize, center=width/2;
+  const y=southEntrance?height-20:20, facing=southEntrance?[0,-1]:[0,1];
+  p.rect(0,0,width,height,"#1c1627");
+  p.rect(13,13,width-26,height-26,trim+"75");
+  p.boards(20,20,width-40,height-40,base);
+  p.rect(20,20,width-40,10,base[0]);
+  p.rect(20,height-30,width-40,10,base[0]);
+  for(const x of [38,width-38]){
+    p.rect(x-7,36,14,height-72,base[0]);
+    p.line(x,40,x,height-40,trim+"70");
+    for(const pos of [70,160,310,403]) {
+      p.light(x,pos,51,trim+"45");p.oval(x,pos,5,3,trim);
+    }
+  }
+  p.text(center,southEntrance?59:height-52,name,trim,11);
+  p.rect(center-24,y-7,48,14,"#261d2e");
+  p.rect(center-18,y-4,36,8,trim);
+  p.text(center,y+facing[1]*20,"В КОРИДОР",trim,8);
+  return {
+    art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
+    points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}}],
+    spawn:{x:center,y:y+facing[1]*50,facing}
+  };
+}
+
+function bedsideLights(p) {
+  p.cabinet(46,179,48,34,["#30243a","#754c40","#e6a278"]);
+  for(const x of [55,70,85]){
+    p.light(x,193,24,"#ffc88368");
+    p.oval(x,195,6,7,"#78564b");
+    p.oval(x,191,5,5,"#f0ba79");
+    p.oval(x,190,3,2,"#ffe5a2");
+  }
+}
 function paintFinalRoom() {
-  const p=housePainter(544,284);
-  p.rect(0,0,544,284,"#1b1525");
-  p.rect(14,14,512,252,"#9b6b53");
-  p.boards(20,20,500,240,["#493a35","#685141","#795c4a","#86654f"]);
+  const p=housePainter(chamberSize.width,chamberSize.height);
+  const scene=chamberShell(p,["#493a35","#685141","#795c4a","#86654f"],"#f0ba71","ЗАЛ ПРОСВЕТЛЕНИЯ",true);
+  p.g.save();p.g.translate(chamberOffset.x,chamberOffset.y);
   p.carpet(140,62,260,170,"#624050","#c0986e");
   for(const x of [70,474])for(const y of [63,122,182,231]){
     p.oval(x,y,8,5,"#ad7954");p.oval(x,y-1,4,4,"#ffe2a0");p.light(x,y,43,"#ffcb7778");
@@ -77,29 +120,28 @@ function paintFinalRoom() {
   p.light(270,104,65,"#ffc77b80");
   p.cabinet(245,88,50,34,["#2a2131","#a77962","#ffda97"]);
   p.text(270,105,"✷","#ffe4a9",16);
-  p.rect(247,252,46,11,"#f0ba71");
-  return {art:p.art,floor:[[20,20,500,240]],blocks:[[245,88,50,34]],points:[{id:5,x:270,y:150},{id:3,x:270,y:243,wall:{x:270,y:260,turn:2}}],spawn:{x:270,y:222}};
+  p.g.restore();
+  scene.blocks.push([245+chamberOffset.x,88+chamberOffset.y,50,34]);
+  scene.points.push(placeInChamber({id:5,x:270,y:150}));
+  return scene;
 }
 function paintRoom(id) {
   if(id===5)return paintFinalRoom();
 
-  const p=housePainter(544,284), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
+  const p=housePainter(chamberSize.width,chamberSize.height), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
   const {base,cloth,trim,name}=roomStyles[id];
-  const floor=[[20,20,500,240]],blocks=[];
+  const scene=chamberShell(p,base,trim,name,id!==4);
+  const blocks=scene.blocks;
+  g.save();g.translate(chamberOffset.x,chamberOffset.y);
   const color=["#875070","#3c3440","#a65a4e","#9373aa","#5b8ea9"][id];
   const points=[
     {id:0,x:[90,130,90,130,90][id],y:[130,170,150,150,150][id],...(id===1?{hit:[40,130,80,60]}:{})},
-    {id:2,x:[390,410,390,410,390][id],y:[130,130,150,130,130][id],npc:true,color,hair:["#382638","#241b24","#b5a4a0","#d1b4a6","#c5afa3"][id]},
-    {id:3,x:270,y:243,wall:{x:270,y:260,turn:2}}
+    {id:2,x:[390,410,390,410,390][id],y:[130,130,150,130,130][id],npc:true,color,hair:["#382638","#241b24","#b5a4a0","#d1b4a6","#c5afa3"][id]}
   ];
-  rect(0,0,544,284,"#1c1627");
-  rect(13,11,514,253,"#241b30");rect(15,13,510,251,base[0]);
-  boards(20,20,500,240,base,id===4);
-  rect(20,20,500,14,base[0]);rect(20,34,500,2,trim+"a0");
-  rect(20,36,4,224,base[0]);rect(516,36,4,224,base[0]);
-  text(270,31,name,trim,9);
-  for(const x of [51,493]){light(x,45,68,trim+"55");oval(x,36,5,3,trim);}
-  const furniture=(x,y,w,h)=>{blocks.push([x,y,w,h]);cabinet(x,y,w,h,["#30243a",base[2],trim]);};
+  const furniture=(x,y,w,h)=>{
+    blocks.push([x+chamberOffset.x,y+chamberOffset.y,w,h]);
+    cabinet(x,y,w,h,["#30243a",base[2],trim]);
+  };
   if(id===0){
     carpet(137,100,260,108,cloth,trim+"80");
     for(const x of [40,120,400,460]){
@@ -123,7 +165,7 @@ function paintRoom(id) {
       for(let j=0;j<12;j++){const a=j*Math.PI/6;oval(x+Math.cos(a)*r*.57,y+Math.sin(a)*r*.57,2,2,trim);}
       line(x,y,x+r*.37,y-5,trim);line(x,y,x-5,y-r*.32,"#ffe2b7");
     }
-    furniture(40,178,60,40);furniture(440,178,60,40);
+    furniture(40,178,60,40);bedsideLights(p);furniture(440,178,60,40);
   }else if(id===3){
     carpet(160,48,228,172,cloth,trim+"78");
     for(const x of [85,194,280,360,454])for(const y of [75,123,162,203])oval(x+Math.sin(x)*11,y+Math.cos(y)*9,1,1,"#f8d3ed");
@@ -132,8 +174,8 @@ function paintRoom(id) {
     furniture(230,96,80,40);line(248,125,298,100,"#f0c9df");line(248,128,298,103,"#ada0d4");oval(297,100,8,5,"#dba6dd");
     furniture(40,62,80,40);furniture(420,175,80,40);
   }else{
-    furniture(40,60,100,60);furniture(220,60,100,60);furniture(400,60,100,60);
-    for(const x of [60,240,430]){
+    furniture(40,60,100,60);furniture(160,60,100,60);furniture(400,60,100,60);
+    for(const x of [60,180,430]){
       for(let i=0;i<3;i++){oval(x+i*16,86,6,8,"#95d9d7");oval(x+i*16,83,4,6,"#d9f1dc");}
       rect(x-9,94,52,7,"#294458");light(x+10,92,23,"#83e9e576");
     }
@@ -142,8 +184,8 @@ function paintRoom(id) {
   }
   for(const item of points){
     if(!item.hit){oval(item.x,item.y+3,15,8,"#20172875");ring(item.x,item.y+2,8,trim+"8a");}
-
-    if(item.id===3){rect(item.x-23,250,46,17,"#24182d");rect(item.x-19,254,38,5,trim);text(item.x,277,"В КОРИДОР",trim,8);}
   }
-  return {art:p.art,floor,blocks,points,spawn:{x:270,y:222}};
+  g.restore();
+  scene.points.push(...points.map(placeInChamber));
+  return scene;
 }

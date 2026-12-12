@@ -27,7 +27,7 @@ const rooms = [
     intro:"Фонарь может гореть по разным причинам. Найди условия, которые вместе объяснят именно этот случай.",
     observation:"Предохранитель цел. Для этой цепи нужны ток и замкнутый контакт. Медный звонок подключён отдельно.",
     changed:"Цепочка Спинозы проявила вторую схему. Ток уже подаётся, но выгорел предохранитель.",
-    question:["Замкни цепь и зажги пробный фонарь.","Восстанови цепь, в которой ток уже есть."],
+    question:["Зажги на тумбочке светильники, отмечающие нужные условия.","Ток уже подаётся. Зажги светильники для двух оставшихся условий."],
     options:[["Подать ток","Включить звонок","Замкнуть контакт"],["Замкнуть контакт","Заменить предохранитель","Включить звонок"]],
     solution:[[0,2],[0,1]], hint:"Сверься с табличкой. Звонок работает в другой цепи.",
     reward:"Искра основания", opening:"Дом впервые отозвался коротким гудением. Ты запомнил, какие условия заставили фонарь загореться.",
@@ -224,7 +224,7 @@ function hallReport(stage,item,anchor) {
   const locked=item?.wall&&!isOpenDoor(item);
   const keyDoor=locked&&item.stage===0&&item.to===1;
   popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,keyDoor?(hasKey()?"Отпереть":"Осмотреть замок"):locked?"Проверить дверь":"Осмотреть",
-    keyDoor?"Дверь под ключ":locked?"Дверь к финалу":"");
+    keyDoor?"Дверь под ключ":locked?item.name:"");
 }
 function hallInteract(item) {
   if(item.room!==undefined){enter(item.room);return;}
@@ -236,7 +236,7 @@ function hallInteract(item) {
       return;
     }
     if(item.to===2&&!hasAll()){
-      show("locked",stages[1].name,"Дверь к финалу закрыта",'<p>Заверши оба углублённых испытания и вернись к этой двери.</p>');
+      show("locked",stages[1].name,"Порог понимания закрыт",'<p>Заверши оба углублённых испытания и вернись к этой двери.</p>');
       return;
     }
     if(item.stage===0&&item.to===1){state.unlocked=true;$("key-state").hidden=true;}
@@ -351,7 +351,14 @@ function puzzle(feedback="") {
   if(multi)play+='<div class="tiles">'+answer.map((_,i)=>button("remove",((r.mode==="align"?["Раньше","Позже"][i]:(i+1))+"  ·  "+(labels[picks[i]]??"Пусто")),"slot",'data-id="'+i+'" '+(i>=picks.length?"disabled":""))).join("")+'</div>';
   if(r.mode==="switches") {
     const lit=picks.length===answer.length&&answer.every(i=>picks.includes(i));
-    play+='<div class="device"><div class="device-icon bulb'+(lit?" glowing":"")+'" aria-hidden="true">☼</div><span role="status">'+(lit?"Пробный фонарь горит.":"Пробный фонарь погашен.")+'</span></div>';
+    const lamps=labels.map((label,i)=>{
+      const on=picks.includes(i);
+      return button("pick",'<span class="lamp-model" aria-hidden="true"><i></i></span><span class="lamp-plaque">'+label+'</span>',
+        "lamp-switch"+(on?" lit":""),'data-id="'+i+'" aria-pressed="'+on+'"');
+    }).join("");
+    play='<div class="nightstand" aria-label="Светильники на тумбочке">'+lamps+'</div>'+
+      '<div class="device"><div class="device-icon bulb'+(lit?" glowing":"")+'" aria-hidden="true">☼</div><span role="status">'+
+      (lit?"Пробный фонарь горит.":"Пробный фонарь погашен.")+'</span></div>';
   }
   if(r.mode==="experiment")play+='<div class="device"><div class="device-icon sample'+(picks.length?" glowing":"")+'" aria-hidden="true">'+(picks.length?"▤":"▱")+'</div><span>'+(picks.length?"Образец установлен. Лампа готова к проверке.":"Стол свободен. Выбери образец.")+'</span></div>';
   show("puzzle",r.name,"Испытание",
@@ -365,6 +372,7 @@ function select(id) {
   else if(picks.includes(id))picks=picks.filter(x=>x!==id);
   else picks.push(id);
   puzzle();
+  if(mode==="switches")$("modal-content").querySelector('.lamp-switch[data-id="'+id+'"]').focus({preventScroll:true});
 }
 function extension(id){
   if(id===3&&state.path.includes(4))return {

@@ -11,7 +11,7 @@ const hallDoors = [
 const transitions=[
   {stage:0,x:870,y:370,wall:{x:900,y:370,turn:1},to:1,name:"Дверь под ключ",color:"#e5b76b"},
   {stage:1,x:170,y:350,wall:{x:140,y:350,turn:-1},to:0,name:"К началу",color:"#a19cbe"},
-  {stage:1,x:790,y:350,wall:{x:820,y:350,turn:1},to:2,name:"Дверь к финалу",color:"#ffe0a2"},
+  {stage:1,x:790,y:350,wall:{x:820,y:350,turn:1},to:2,name:"Порог понимания",color:"#ffe0a2"},
   {stage:2,x:490,y:510,wall:{x:490,y:540,turn:2},to:1,name:"Назад к проверке",color:"#a19cbe"},
   {stage:2,x:490,y:150,wall:{x:490,y:120,turn:0},room:5,name:"Зал просветления",color:"#f3d78a"}
 ];
@@ -84,7 +84,7 @@ function corridorArt(index) {
 function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
   const scenes=[];
   let stage=0, position=stages[0].spawn;
-  const walker=walkingScene(canvas,activate,(x,y,item,anchor)=>{position={x,y};report(stage,item,anchor);},allowed,330,autoDoor);
+  const walker=walkingScene(canvas,activate,(x,y,item,anchor)=>{position={x,y};report(stage,item,anchor);},allowed,houseViewHeight,autoDoor);
   return {
     start(index,point){
       if(index!==stage&&!point)point=stages[index].spawn;

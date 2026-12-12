@@ -4,6 +4,7 @@ const travelKeys = {
   ArrowLeft:[-1,0], KeyA:[-1,0], ArrowRight:[1,0], KeyD:[1,0],
   ArrowUp:[0,-1], KeyW:[0,-1], ArrowDown:[0,1], KeyS:[0,1]
 };
+const houseViewHeight=330;
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
@@ -82,8 +83,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     return path.length>0;
   }
   function centerCamera(immediate,dt=0) {
-    const cx=clamp(x-canvas.width/2,0,Math.max(0,scene.art.width-canvas.width));
-    const cy=clamp(y-canvas.height/2,0,Math.max(0,scene.art.height-canvas.height));
+    const horizontal=scene.art.width-canvas.width, vertical=scene.art.height-canvas.height;
+    const cx=horizontal<0?horizontal/2:clamp(x-canvas.width/2,0,horizontal);
+    const cy=vertical<0?vertical/2:clamp(y-canvas.height/2,0,vertical);
     const blend=immediate||reduced.matches?1:Math.min(1,dt*12);
     camX+=(cx-camX)*blend;
     camY+=(cy-camY)*blend;
@@ -93,8 +95,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const {width,height}=canvas.parentElement.getBoundingClientRect();
     if(!width||!height)return;
     const ratio=width/height;
-    const nextWidth=Math.max(90,Math.min(scene.art.width,Math.round(ratio*viewportHeight)));
-    const nextHeight=Math.max(70,Math.min(scene.art.height,Math.round(nextWidth/ratio)));
+    const nextWidth=Math.max(1,Math.round(ratio*viewportHeight));
+    const nextHeight=viewportHeight;
     if(canvas.width===nextWidth&&canvas.height===nextHeight)return;
     canvas.width=nextWidth;canvas.height=nextHeight;
     centerCamera(true);
@@ -201,6 +203,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   return {
     start(next,point) {
       scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
+      if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize();centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
       if(!raf)raf=requestAnimationFrame(tick);
@@ -214,7 +217,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
 }
 
 function ArchiveRoom(canvas, inspect, report, allowed, showsKey) {
-  const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,284,p=>p.id===3);
+  const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,houseViewHeight,p=>p.id===3);
   let current;
   const cache=[];
   function get(id){return cache[id]??(cache[id]=paintRoom(id));}
