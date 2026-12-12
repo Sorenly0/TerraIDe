@@ -72,7 +72,7 @@ def main():
 
     if additions:
         rows.extend(additions)
-        MANIFEST.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        MANIFEST.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     counts = Counter(
         row["category"] for row in rows
