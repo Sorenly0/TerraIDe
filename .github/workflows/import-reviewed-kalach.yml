@@ -1,0 +1,51 @@
+name: Import reviewed kalach photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-reviewed-kalach.yml'
+      - 'project6Zemskov/tools/import_reviewed_kalach.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-reviewed-kalach
+  cancel-in-progress: true
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Pillow
+        run: python -m pip install pillow
+      - name: Import visually reviewed kalach photos
+        working-directory: project6Zemskov
+        run: python tools/import_reviewed_kalach.py
+      - name: Update dataset integrity report
+        working-directory: project6Zemskov
+        run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --fail-on-missing
+      - name: Commit reviewed photos and manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/manifest.json
+          git add project6Zemskov/dataset/photos/kalach
+          git add project6Zemskov/dataset/dataset_quality_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified kalach photos to bakery dataset"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
