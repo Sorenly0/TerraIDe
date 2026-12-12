@@ -87,8 +87,6 @@ function corridorArt(index) {
     rect(-4,2,2,2,door.color);rect(2,2,2,2,door.color);
     light(0,10,31,door.color+"47");g.restore();
 
-    // Labels sit in the hall and mark where the hero waits to enter.
-    if(door.stage===0&&door.to===1)text(door.x-12,door.y+25,"НУЖЕН КЛЮЧ",door.color,8);
   }
   const propColors=["#d8bd89","#adc679","#e0a2b2","#efc68c","#d9bc98","#b7cbd5","#b1a2ce","#deb893"];
   hallFinds.forEach((item,i)=>{
