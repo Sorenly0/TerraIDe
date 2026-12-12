@@ -62,10 +62,11 @@ def expand_rows(rows, vectors, augmented):
         (row["category"], group_key(row))
         for row in rows
     )
-    groups_per_class = Counter(
-        row["category"] for row in rows
-        for _ in {group_key(row)}
-    )
+    unique_groups = {
+        (row["category"], group_key(row))
+        for row in rows
+    }
+    groups_per_class = Counter(category for category, _ in unique_groups)
     features, targets, weights = [], [], []
     for row in rows:
         category = row["category"]
