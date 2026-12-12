@@ -26,7 +26,8 @@ LICENSE = "CC BY-SA 3.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
 MAX_DOWNLOAD = 24 * 1024 * 1024
 MAX_EDGE = 640
-MAX_NEW_PER_CLASS = 20
+MAX_NEW_PER_CLASS = 10
+TARGET_TRAINING_PHOTOS_PER_CLASS = 10
 
 SEARCHES = {
     "saika": {
@@ -188,6 +189,10 @@ def is_relevant(class_id, product):
 
 def main():
     rows = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    training_counts_before = Counter(
+        row["category"] for row in rows
+        if row.get("image") and row.get("split") in ("train", "train_extra")
+    )
     existing_ids = {str(row.get("id")) for row in rows}
     existing_codes = {
         str(row.get("openfoodfacts_code") or row.get("id", "")).removeprefix("off")
@@ -206,6 +211,12 @@ def main():
         class_report = report["classes"].setdefault(class_id, {
             "queries": {}, "found": 0, "added": [], "skipped": []
         })
+        if training_counts_before[class_id] >= TARGET_TRAINING_PHOTOS_PER_CLASS:
+            class_report["skipped_reason"] = (
+                f"already has {training_counts_before[class_id]} training photos; "
+                f"target is {TARGET_TRAINING_PHOTOS_PER_CLASS}"
+            )
+            continue
         products_by_code = {}
         for query in config["queries"]:
             try:
