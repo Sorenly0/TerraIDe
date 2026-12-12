@@ -269,10 +269,10 @@ def main():
         "added": len(added),
         "failed": len(failures),
         "saika_training_photos_including_existing": sum(
-            row.get("category") == "saika"
-            and row.get("image")
+            1 for row in rows
+            if row.get("category") == "saika"
+            and bool(row.get("image"))
             and row.get("split") in ("train", "train_extra")
-            for row in rows
         ),
         "added_ids": [row["id"] for row in added],
         "failures": failures,

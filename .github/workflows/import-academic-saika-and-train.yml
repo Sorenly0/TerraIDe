@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: bakery-academic-saika-training
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import-and-train:
