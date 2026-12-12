@@ -1,4 +1,4 @@
-name: Fine-tune bakery classifier
+name: Import and train bakery candidate
 
 on:
   workflow_dispatch:
@@ -7,8 +7,11 @@ on:
     paths:
       - '.github/workflows/retrain-bakery.yml'
       - 'project6Zemskov/tools/train_augmented.py'
+      - 'project6Zemskov/tools/dataset_report.py'
       - 'project6Zemskov/tools/download_commons_dataset.py'
       - 'project6Zemskov/dataset/commons_sources.json'
+      - 'project6Zemskov/requirements.txt'
+      - 'project6Zemskov/classes.json'
 
 permissions:
   contents: write
@@ -18,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  fine-tune:
+  train:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -34,26 +37,33 @@ jobs:
           cache: pip
           cache-dependency-path: project6Zemskov/requirements.txt
 
-      - name: Install dependencies
+      - name: Install project dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r project6Zemskov/requirements.txt
-          python -m pip install tokenizers
 
-      - name: Download curated, openly licensed Commons photos
+      - name: Import openly licensed Commons photos
         working-directory: project6Zemskov
         run: python tools/download_commons_dataset.py
 
-      - name: Commit imported photos and attribution before model training
+      - name: Check dataset balance and file integrity
+        working-directory: project6Zemskov
+        run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --fail-on-missing
+
+      - name: Commit dataset, attribution and quality report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/commons_import_report.json
-          git diff --cached --quiet || git commit -m "Import openly licensed bakery photos with attribution"
-          git push
+          git fetch origin main
+          git rebase origin/main
+          git add project6Zemskov/dataset/manifest.json
+          git add project6Zemskov/dataset/photos
+          git add project6Zemskov/dataset/commons_import_report.json
+          git add project6Zemskov/dataset/dataset_quality_report.json
+          git diff --cached --quiet || git commit -m "Update bakery dataset and quality report"
+          git push origin HEAD:main
 
       - name: Download pinned MobileCLIP-S2 text encoder
-        if: github.event_name == 'workflow_dispatch'
         run: |
           REVISION=0c311c620b36a2270b851db7bef9135f3eaae5d7
           curl -L --fail --retry 3 -o "$RUNNER_TEMP/text_model_int8.onnx" \
@@ -61,37 +71,36 @@ jobs:
           curl -L --fail --retry 3 -o "$RUNNER_TEMP/tokenizer.json" \
             "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/tokenizer.json"
 
-      - name: Rebuild text prototypes from class descriptions
-        if: github.event_name == 'workflow_dispatch'
+      - name: Rebuild text prototypes
         working-directory: project6Zemskov
         run: python tools/build_text.py "$RUNNER_TEMP/text_model_int8.onnx" "$RUNNER_TEMP/tokenizer.json"
 
       - name: Fine-tune image-only classification head
-        if: github.event_name == 'workflow_dispatch'
-        id: fine_tune
-        timeout-minutes: 105
-        continue-on-error: true
         working-directory: project6Zemskov
+        timeout-minutes: 105
         run: python tools/train_augmented.py
 
-      - name: Upload candidate checkpoints and evaluation
-        if: steps.fine_tune.outcome == 'success'
+      - name: Upload candidate and evaluation
         uses: actions/upload-artifact@v4
         with:
-          name: bakery-mobileclip-candidate-${{ github.run_id }}
+          name: bakery-candidate-\${{ github.run_id }}
           path: |
             project6Zemskov/models/text.npz
             project6Zemskov/models/heads_augmented.npz
             project6Zemskov/models/evaluation_augmented.json
+            project6Zemskov/dataset/dataset_quality_report.json
             project6Zemskov/dataset/commons_import_report.json
           if-no-files-found: error
           retention-days: 30
 
-      - name: Commit candidate model without replacing the active checkpoint
-        if: steps.fine_tune.outcome == 'success'
+      - name: Commit candidate model without replacing the active model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/text.npz project6Zemskov/models/heads_augmented.npz project6Zemskov/models/evaluation_augmented.json
-          git diff --cached --quiet || git commit -m "Add evaluated bakery classifier candidate"
-          git push
+          git fetch origin main
+          git rebase origin/main
+          git add project6Zemskov/models/text.npz
+          git add project6Zemskov/models/heads_augmented.npz
+          git add project6Zemskov/models/evaluation_augmented.json
+          git diff --cached --quiet || git commit -m "Add retrained bakery classifier candidate"
+          git push origin HEAD:main
