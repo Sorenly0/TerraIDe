@@ -134,6 +134,14 @@ def prepare_image(data):
         return image.copy(), output.getvalue()
 
 
+EXCLUDED_PRODUCT_CODES = {
+    "toast": {
+        "12111886": "Open Food Facts image shows fruit crisps, not sandwich bread.",
+        "4009097037001": "Product image is labelled Toastbrötchen (toast rolls), not a soft sliced toast loaf.",
+    }
+}
+
+
 def is_relevant(class_id, product):
     name = str(product.get("product_name") or "").casefold()
     categories = " ".join(product.get("categories_tags") or []).casefold()
@@ -226,6 +234,11 @@ def main():
                 continue
             if not image_url:
                 class_report["skipped"].append({"code": code, "name": name, "reason": "missing product image"})
+                report["totals"]["skipped"] += 1
+                continue
+            excluded_reason = EXCLUDED_PRODUCT_CODES.get(class_id, {}).get(code)
+            if excluded_reason:
+                class_report["skipped"].append({"code": code, "name": name, "reason": excluded_reason})
                 report["totals"]["skipped"] += 1
                 continue
             if not is_relevant(class_id, product):

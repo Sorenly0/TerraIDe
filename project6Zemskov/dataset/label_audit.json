@@ -1,5 +1,5 @@
 {
-  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective. Toast class is restricted to soft sliced sandwich/toast loaves; crisp snack toasts, rusks, crostini, croutons and toast rolls are excluded. Kalach class contains only clear photographs of actual Russian kalach bread; logos, shop signs, collages and illustrations are excluded.",
+  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective. Toast class is restricted to soft sliced sandwich/toast loaves; crisp snack toasts, rusks, crostini, croutons and toast rolls are excluded. Kalach class contains only clear photographs of actual Russian kalach bread; logos, shop signs, collages and illustrations are excluded. Open Food Facts records are excluded when the supplied product image contradicts the product title or shows toast rolls rather than sliced toast bread.",
   "excluded": [
     {
       "id": "off4607030201283",
@@ -160,6 +160,22 @@
       "reason": "Cafe sign/logo, not a photograph of a kalach bread product.",
       "evidence_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BB%D0%B0%D1%87%D0%B8,_%D0%BA%D0%B0%D1%84%D0%B5.jpg",
       "deleted_image": "dataset/photos/kalach/commons_614a200852d30075.jpg"
+    },
+    {
+      "id": "off12111886",
+      "category": "toast",
+      "title": "Wheat Sandwich Bread",
+      "reason": "Open Food Facts image depicts fruit crisps instead of the named wheat sandwich bread; image/product mismatch.",
+      "evidence_url": "https://world.openfoodfacts.org/product/12111886",
+      "deleted_image": "dataset/photos/toast/off12111886.jpg"
+    },
+    {
+      "id": "off4009097037001",
+      "category": "toast",
+      "title": "Weizen Toast",
+      "reason": "Open Food Facts image is labelled Toastbrötchen (toast rolls), not a soft sliced toast loaf.",
+      "evidence_url": "https://world.openfoodfacts.org/product/4009097037001",
+      "deleted_image": "dataset/photos/toast/off4009097037001.jpg"
     }
   ]
 }

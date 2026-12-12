@@ -6373,20 +6373,6 @@
     "brand": "Great Value"
   },
   {
-    "id": "off12111886",
-    "category": "toast",
-    "title": "Wheat Sandwich Bread",
-    "source": "https://world.openfoodfacts.org/product/12111886",
-    "author": "Open Food Facts contributors • foodvisor",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "image": "dataset/photos/toast/off12111886.jpg",
-    "split": "train_extra",
-    "group": "brand:market pantry",
-    "openfoodfacts_code": "12111886",
-    "brand": "Market Pantry"
-  },
-  {
     "id": "off00519861",
     "category": "toast",
     "title": "Sourdough Sandwich Bread",
@@ -6525,20 +6511,6 @@
     "group": "brand:blumenfelder mühle",
     "openfoodfacts_code": "8051886090663",
     "brand": "Blumenfelder Mühle"
-  },
-  {
-    "id": "off4009097037001",
-    "category": "toast",
-    "title": "Weizen Toast",
-    "source": "https://world.openfoodfacts.org/product/4009097037001",
-    "author": "Open Food Facts contributors • kiliweb",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "image": "dataset/photos/toast/off4009097037001.jpg",
-    "split": "train_extra",
-    "group": "product:4009097037001",
-    "openfoodfacts_code": "4009097037001",
-    "brand": ""
   },
   {
     "id": "off4009249001010",
