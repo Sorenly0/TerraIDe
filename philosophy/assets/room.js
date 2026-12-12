@@ -10,7 +10,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
   const ctx=canvas.getContext("2d"), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
-  let path=[], interaction=null, gait=0, heading=[0,1];
+  let path=[], gait=0, heading=[0,1];
   const tile=20, radius=6;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function canStand(px,py) {
@@ -46,18 +46,26 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     return result;
   }
   function closest() {
-    return scene.points.find(p=>Math.hypot(p.x-x,p.y-y)<24);
+    let nearest, best=Infinity;
+    for(const point of scene.points){
+      const distance=Math.hypot(point.x-x,point.y-y);
+      const wall=point.wall;
+      const isSide=wall&&Math.abs(wall.turn)===1;
+      const inThreshold=wall&&(isSide?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<27:
+        Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<27);
+      if((distance<26||inThreshold)&&distance<best){nearest=point;best=distance;}
+    }
+    return nearest;
   }
-  function aim(itemOrPoint, use=false) {
+  function aim(itemOrPoint) {
     if(!enabled||!allowed()||!itemOrPoint)return;
     path=route(itemOrPoint.x,itemOrPoint.y);
-    interaction=use&&path.length?itemOrPoint:null;
     keys.clear();
     return path.length>0;
   }
   function step(dx,dy) {
     if(!enabled||!allowed())return;
-    keys.clear();interaction=null;path=[];
+    keys.clear();path=[];
     let distance=0;
     for(let n=4;n<=60;n+=4){
       if(!canStand(x+dx*n,y+dy*n))break;
@@ -110,7 +118,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
       const vector=[...keys].map(k=>travelKeys[k]).reduce(([a,b],[dx,dy])=>[a+dx,b+dy],[0,0]);
       const length=Math.hypot(...vector);
       if(length){
-        path=[];interaction=null;
+        path=[];
         const nx=x+vector[0]/length*178*dt, ny=y+vector[1]/length*178*dt;
         if(canStand(nx,y))x=nx;
         if(canStand(x,ny))y=ny;
@@ -119,10 +127,6 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
         const [px,py]=path[0], dx=px-x,dy=py-y,distance=Math.hypot(dx,dy);
         if(distance<=260*dt){
           x=px;y=py;path.shift();
-          if(!path.length&&interaction){
-            const item=interaction;interaction=null;activate(item);
-            if(!enabled)return;
-          }
         }else{
           x+=dx/distance*260*dt;y+=dy/distance*260*dt;heading=[dx,dy];
         }
@@ -133,12 +137,22 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     ctx.fillStyle="#17141f";ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.save();ctx.translate(-Math.round(camX),-Math.round(camY));
     ctx.drawImage(scene.art,0,0);
+    const at=closest();
     for(const p of scene.points){
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color);
-      if(!p.wall){ctx.fillStyle=p.color??"#f7d393";ctx.fillRect(p.x-2,p.y-26,4,4);}
+      if(p===at) {
+        ctx.strokeStyle="#ffe3a2";ctx.lineWidth=2;
+        if(p.wall){
+          const side=Math.abs(p.wall.turn)===1;
+          ctx.strokeRect(p.wall.x-(side?11:27),p.wall.y-(side?27:11),side?22:54,side?54:22);
+        }else{
+          ctx.beginPath();ctx.ellipse(p.x,p.y-9,17,10,0,0,Math.PI*2);ctx.stroke();
+          ctx.fillStyle="#ffe3a2";ctx.fillRect(p.x-2,p.y-27,4,4);
+        }
+      }
     }
     drawActor(Math.round(x),Math.round(y),time);ctx.restore();
-    report?.(x,y,closest());
+    report?.(x,y,at);
     raf=requestAnimationFrame(tick);
   }
   canvas.addEventListener("pointerdown",event=>{
@@ -153,7 +167,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
       }
       return Math.abs(p.x-px)<19&&Math.abs(p.y-py)<30;
     });
-    aim(point??{x:px,y:py},Boolean(point));
+    aim(point??{x:px,y:py});
     canvas.focus({preventScroll:true});
   });
   window.addEventListener("keydown",event=>{
@@ -171,20 +185,20 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
   return {
     start(next,point) {
       scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
-      keys.clear();path=[];interaction=null;
+      keys.clear();path=[];
       resize();centerCamera(true);report?.(x,y,closest());
       if(!raf)raf=requestAnimationFrame(tick);
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
-    pause(){keys.clear();path=[];interaction=null;},
+    pause(){keys.clear();path=[];},
     aim,step,
     use(){const item=closest();if(item)activate(item);},
     position:()=>({x,y})
   };
 }
 
-function ArchiveRoom(canvas, inspect, allowed) {
-  const walker=walkingScene(canvas,p=>inspect(p.id),null,allowed,284);
+function ArchiveRoom(canvas, inspect, report, allowed) {
+  const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,284);
   let current;
   const cache=[];
   function get(id){return cache[id]??(cache[id]=paintRoom(id));}
@@ -192,6 +206,7 @@ function ArchiveRoom(canvas, inspect, allowed) {
     enter(id) {current=get(id);walker.start(current,current.spawn);},
     background:id=>get(id).art,
     step:walker.step,
+    use:walker.use,
     stop:walker.stop,
     pause:walker.pause
   };

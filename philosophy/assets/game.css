@@ -193,3 +193,28 @@ summary {cursor:pointer;font-size:13px}
   .corridor {height:calc(100svh - 55px);grid-template-rows:auto minmax(0,1fr) 145px;}
   .hall-dock {align-content:center;}
 }
+
+#landscape,#modules,.hall-screen,.room-viewport {filter:brightness(var(--game-brightness,1));}
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.setting-row input {accent-color:var(--gold);max-width:43%;}
+.setting-row output {min-width:44px;text-align:right;}
+.key-awarded,.result-route {border-left:3px solid var(--gold);padding:8px 11px;background:#49354a;color:#ffe4a5!important;}
+.map-tabs button[aria-pressed="true"] {border-color:var(--gold);color:var(--gold);}
+.floor-plan .plan-avatar {position:absolute;width:11px;height:11px;border:2px solid #201426;background:#ffe3a3;box-shadow:0 0 0 2px #ffe3a3;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.map-legend {white-space:nowrap;color:var(--gold);}
+.hero .actions {margin-top:10px;}
+.hero .actions .gold {margin-top:0;}
+#exit-screen button {margin-top:9px;}
+@media(max-width:420px) {
+  .brand {font-size:14px;}
+  .bar-actions {gap:2px;}
+}
+.hall-status {display:flex;align-items:center;justify-content:flex-end;gap:8px 16px;flex-wrap:wrap}
+#key-state {color:#ffdd98;font-size:11px}

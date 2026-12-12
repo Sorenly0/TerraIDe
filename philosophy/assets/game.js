@@ -57,23 +57,76 @@ const rooms = [
   }
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[]});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,stage:0});
+const foundations=[0,1,2];
+const hasKey=()=>foundations.every(id=>state.path.includes(id));
+const hasAll=()=>state.path.length===rooms.length;
+const currentEnding=()=>{
+  if(Number.isInteger(state.endingId)&&rooms[state.endingId])return state.endingId;
+  const first=state.path.find(id=>foundations.includes(id))??0;
+  const last=state.path.filter(id=>id>=3).at(-1);
+  return last===4?[4,1,2][first]:first===0?0:3;
+};
 function load() {
   try {
     const data=JSON.parse(localStorage.getItem(key));
     if(data&&Array.isArray(data.path)&&data.path.every(id=>Number.isInteger(id)&&rooms[id])&&
       new Set(data.path).size===data.path.length&&data.variants&&typeof data.variants==="object"&&
       typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return {...data,
-      finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[]
+      finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
+      unlocked:(data.unlocked===true||data.ending)&&foundations.every(id=>data.path.includes(id)),
+      finalOpen:(data.finalOpen===true||data.ending)&&data.path.length===rooms.length,
+      stage:Math.min(data.finalOpen||data.ending?2:data.unlocked?1:0,Number.isInteger(data.stage)?Math.max(0,data.stage):0),
+      endingId:data.ending?(data.endingId??data.path.at(-1)):undefined
     };
   }catch{}
   return fresh();
 }
-let state=load(), active=null, view="", picks=[], mirror=false;
+let state=load(), active=null, view="", picks=[], mirror=false, advanced=false;
+let preferences={music:true,brightness:100};
+try{
+  const saved=JSON.parse(localStorage.getItem("philosophy.settings"));
+  if(saved)preferences={music:saved.music!==false,brightness:Math.min(135,Math.max(60,Number(saved.brightness)||100))};
+}catch{}
+let audio, musicClock, beat=0;
+function syncMusic() {
+  if(!preferences.music||document.hidden||!$("exit-screen").hidden){
+    clearInterval(musicClock);musicClock=null;
+    if(audio?.state==="running")audio.suspend().catch(()=>{});
+    return;
+  }
+  if(!audio||musicClock)return;
+  audio.resume().catch(()=>{});
+  const chords=[[146.83,220,293.66,349.23],[130.81,196,261.63,329.63],[116.54,174.61,233.08,293.66],[130.81,196,261.63,311.13]];
+  function note(){
+    const now=audio.currentTime, chord=chords[Math.floor(beat/8)%chords.length];
+    const tone=audio.createOscillator(), gain=audio.createGain();
+    tone.type="sine";tone.frequency.value=chord[[0,2,1,3,2,1,3,2][beat%8]];
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.037,now+.07);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+2.6);
+    tone.connect(gain);gain.connect(audio.destination);tone.start(now);tone.stop(now+2.7);beat++;
+  }
+  note();musicClock=setInterval(note,650);
+}
+function beginMusic() {
+  if(!preferences.music)return;
+  try{audio??=new (window.AudioContext||window.webkitAudioContext)();syncMusic();}catch{}
+}
+function saveSettings() {
+  document.documentElement.style.setProperty("--game-brightness",preferences.brightness/100);
+  try{localStorage.setItem("philosophy.settings",JSON.stringify(preferences));}catch{}
+}
+function settings() {
+  show("settings","Дом философии","Настройки",
+    '<label class="setting-row"><span>Фоновая музыка</span><input id="setting-music" type="checkbox" '+(preferences.music?"checked":"")+'></label>'+
+    '<label class="setting-row"><span>Яркость</span><input id="setting-brightness" type="range" min="60" max="135" value="'+preferences.brightness+'"><output id="brightness-value">'+preferences.brightness+'%</output></label>'+
+    '<div class="actions">'+button("close","Готово","gold")+'</div>');
+}
+
 const $=id=>document.getElementById(id);
 const modal=$("modal");
-const room=ArchiveRoom($("world"),inspect,()=>active!==null&&!modal.open);
-const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open,()=>state.path.length===rooms.length);
+const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open);
+const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open);
 const accents=rooms.map(x=>x.color);
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
@@ -105,78 +158,98 @@ function landscape() {
 function renderHouse() {
   const count=state.path.length;
   $("score").textContent=count+" / 5";
+  $("key-state").hidden=!hasKey()||state.unlocked;
   $("sparks").innerHTML=rooms.map((r,i)=>'<i class="'+(i<count?"lit":"")+'"></i>').join("");
-  const finalRoom=state.ending?rooms[state.path.at(-1)]:null;
+  const finalRoom=state.ending?rooms[currentEnding()]:null;
   $("home").classList.toggle("enlightened",Boolean(finalRoom));
   $("home").style.setProperty("--ending-tint",finalRoom?.color??"#f2be78");
   $("roof-light").textContent=finalRoom?.symbol??"✷";
   $("roof-light").classList.toggle("ready",count===5);
-  $("house-status").textContent=finalRoom?finalRoom.ending[0]+" · Путь завершён.":count===5?"Все искры собраны. На крыше зажглось окно.":count?rooms[state.path[0]].opening:"";
+  $("house-status").textContent=finalRoom?finalRoom.ending[0]+" · Путь завершён.":hasAll()?"Открыт путь к залу просветления.":hasKey()?"Получен ключ от второго коридора.":count?rooms[state.path[0]].opening:"";
   $("house-route").textContent=count?state.path.map(i=>rooms[i].short).join(" → "):"";
-  const primary=$("primary");
-  primary.dataset.action=count===5?"seek-light":"hall";
-  primary.innerHTML=(count===5?"Подняться к свету":count?"Вернуться в коридор":"Войти в дом")+' <span aria-hidden="true">→</span>';
   $("modules").innerHTML=rooms.map((r,i)=>{
     const n=state.path.indexOf(i);
-    return button("seek",'<canvas width="272" height="142" aria-hidden="true"></canvas><span class="module-state" aria-hidden="true">'+(n===-1?r.symbol:n+1)+'</span><span class="module-label"><strong>'+r.room+'</strong><small>'+r.short+'</small></span>',"module"+(n!==-1?" done":""),'data-id="'+i+'" style="--accent:'+r.color+'"');
+    return '<div class="module'+(n!==-1?" done":"")+'" style="--accent:'+r.color+'"><canvas width="272" height="142" aria-hidden="true"></canvas><span class="module-state" aria-hidden="true">'+(n===-1?r.symbol:n+1)+'</span><span class="module-label"><strong>'+r.room+'</strong><small>'+r.short+'</small></span></div>';
   }).join("");
   $("modules").querySelectorAll("canvas").forEach((c,i)=>c.getContext("2d").drawImage(room.background(i),0,0,c.width,c.height));
 }
 function enter(index) {
-  if(!rooms[index])return;
+  if(index!==5&&!rooms[index]||index===5&&!state.finalOpen)return;
   if(modal.open)modal.close();
-  corridor.stop();active=index;picks=[];mirror=false;
+  corridor.stop();active=index;picks=[];mirror=false;advanced=false;
   $("home").hidden=true;$("corridor").hidden=true;$("interior").hidden=false;
-  $("interior").style.setProperty("--accent",accents[index]);
-  room.enter(index);
+  $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
-  $("room-tag").textContent=r.name;
-  $("method").textContent=r.method;
-  $("room-name").textContent=r.room;
-  $("room-line").textContent=state.path.includes(index)?"Искра уже собрана. Здесь можно перечитать запись.":"Осмотри предметы или подойди к философу.";
-  $("meet").textContent=state.path.includes(index)?"Посмотреть запись":"Поговорить с "+["Декартом","Спинозой","Лейбницем","Кантом","Поппером"][index];
+  $("room-tag").textContent=r?.name??"Финал";
+  $("method").textContent=r?.method??"Просветление";
+  $("room-name").textContent=r?.room??"Зал просветления";
+  $("room-line").textContent="Подойди ближе и осмотри предмет или поговори.";
+  room.enter(index);
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
-function walkHall(destination) {
+function walkHall(arrival) {
   if(modal.open)modal.close();
-  const fromRoom=hallDoors.find(door=>door.room===active);
+  const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
   room.stop();active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
-  corridor.start(fromRoom);
-  if(destination)corridor.go(destination);
+  corridor.start(state.stage,arrival??fromRoom);
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
-let lastHallZone, lastHallItem;
-function hallReport(zone,item) {
-  if(lastHallZone===zone&&lastHallItem===item)return;
-  lastHallZone=zone;lastHallItem=item;
-  $("hall-zone").textContent=zone;
-  $("hall-title").textContent=item?.name??"Коридор";
-  $("hall-hint").textContent=item?.room!==undefined?"Нажми Enter, чтобы открыть дверь.":
-    item?"Нажми Enter, чтобы осмотреть.":"Стрелки или WASD · идти. Можно нажать на дверь или предмет.";
-  const use=$("hall-use");
-  use.disabled=!item;
-  use.textContent=item?.room!==undefined?"Войти":"Осмотреть";
+function roomReport(x,y,item) {
+  const use=$("meet"), label=item?.npc?"Поговорить":item?.id===3?"Выйти":"Осмотреть";
+  if(use.disabled===Boolean(item))use.disabled=!item;
+  if(use.textContent!==label)use.textContent=label;
+}
+let lastHallStage,lastHallItem,lastHallHint;
+function hallReport(stage,item) {
+  const hint=item?.wall?"У двери можно нажать Enter.":item?"Предмет подсвечен. Нажми «Осмотреть».":"Стрелки или WASD · идти. Касание пола задаёт путь.";
+  if(lastHallStage===stage&&lastHallItem===item&&lastHallHint===hint)return;
+  lastHallStage=stage;lastHallItem=item;lastHallHint=hint;
+  $("hall-zone").textContent=stages[stage].label+" · "+stages[stage].name;
+  $("hall-title").textContent=stages[stage].name;
+  $("hall-hint").textContent=hint;
+  const use=$("hall-use");use.disabled=!item;
+  const lock=item?.stage===0&&item?.to===1;
+  use.textContent=lock&&hasKey()&&!state.unlocked?"Отпереть":item?.wall?(item.to!==undefined?"Открыть":"Войти"):"Осмотреть";
 }
 function hallInteract(item) {
   if(item.room!==undefined){enter(item.room);return;}
-  if(item===hallLight){
-    if(state.path.length===rooms.length)ending();
-    else show("lantern","Северный переход",item.name,'<p>В фонаре пять гнёзд. Свет появится, когда герой соберёт все искры.</p>');
+  if(item.to!==undefined){
+    if(item.to===1&&state.stage===0&&!hasKey()){
+      show("locked",stages[0].name,"Дверь заперта",'<p>Ключ появится после трёх испытаний этого коридора. Пройдено '+foundations.filter(i=>state.path.includes(i)).length+' из 3.</p>');
+      return;
+    }
+    if(item.to===2&&!hasAll()){
+      show("locked",stages[1].name,"Дверь к финалу закрыта",'<p>Заверши оба углублённых испытания и вернись к этой двери.</p>');
+      return;
+    }
+    if(item.stage===0&&item.to===1){state.unlocked=true;$("key-state").hidden=true;}
+    if(item.to===2)state.finalOpen=true;
+    state.stage=item.to;save();
+    walkHall(transitions.find(d=>d.stage===item.to&&d.to===item.stage));
     return;
   }
   const index=hallFinds.indexOf(item);
   if(!state.finds.includes(index)){state.finds.push(index);save();}
   show("find","Находки в доме",item.name,'<div class="paper"><p>'+item.description+'</p></div><div class="actions">'+button("close","Продолжить прогулку","gold")+'</div>');
 }
-function plan() {
+let mapTab=0;
+function plan(index=state.stage) {
+  mapTab=index;
   const place=(x,y)=>'left:'+x/9.6+'%;top:'+y/7+'%';
-  const tiles=hallFloor.map(([x,y,w,h])=>'<span class="plan-path" style="'+place(x,y)+';width:'+w/9.6+'%;height:'+h/7+'%"></span>').join("");
-  const doors=hallDoors.map(d=>button("seek",d.name,"plan-point",
-    'data-id="'+d.room+'" style="'+place(d.wall.x,d.wall.y)+';--accent:'+d.color+'" aria-label="'+d.name+'" title="'+d.name+'"')).join("");
-  const lamp=button("seek-light","Фонарь","plan-point",'style="'+place(hallLight.x,hallLight.y)+';--accent:#f1ca8c"');
-  show("plan","Дом философии","План дома",'<p>Выбери дверь, и герой пройдёт к ней через коридоры.</p><div class="floor-plan">'+tiles+doors+lamp+
-    '<span class="plan-name" style="'+place(501,419)+'">Холл</span></div>');
+  const stage=stages[index];
+  const position=corridor.position();
+  const tiles=stage.floor.map(([x,y,w,h])=>'<span class="plan-path" style="'+place(x,y)+';width:'+w/9.6+'%;height:'+h/7+'%"></span>').join("");
+  const doors=[...hallDoors,...transitions].filter(d=>d.stage===index).map((d)=>{
+    const visited=state.path.includes(d.room);
+    const id=d.to!==undefined?"pass-"+d.to:"room-"+d.room;
+    return button("seek",d.name+(visited?" ✓":""),"plan-point",
+      'data-marker="'+id+'" style="'+place(d.x,d.y+(d.wall.turn===2?-20:20))+';--accent:'+d.color+'" '+(index!==state.stage||$("corridor").hidden?"disabled":""));
+  }).join("");
+  const avatar=index===state.stage?'<span class="plan-avatar" style="'+place(position.x,position.y)+'" aria-label="Герой здесь"></span>':"";
+  const tabs=stages.map((item,i)=>button("map-tab",item.label+" · "+item.name,"outline",'data-id="'+i+'" aria-pressed="'+(i===index)+'"')).join("");
+  const status=index===0?(state.unlocked?"Четвёртая дверь открыта.":hasKey()?"Ключ у героя.":"Ключ выдаётся за три искры."):index===1?(state.unlocked?"Два углублённых испытания.":"Коридор пока закрыт."):state.finalOpen?"Путь к залу просветления открыт.":"Вход откроется после пяти искр.";
+  show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
 }
 function home() {
   if(modal.open)modal.close();
@@ -213,6 +286,7 @@ function portrait(id) {
 }
 function inspect(spot) {
   if(active===null)return;
+  if(spot===5){ending();return;}
   if(spot===3){walkHall();return;}
   if(spot===2){talk();return;}
   const r=rooms[active];
@@ -226,6 +300,7 @@ function talk() {
   portrait(active);
 }
 function puzzle(feedback="") {
+  if(advanced){deepPuzzle(feedback);return;}
   const r=rooms[active], v=variant(active), labels=r.options[v], answer=r.solution[v];
   const multi=r.mode==="order"||r.mode==="align";
   const checked=r.mode==="switches"?picks.length>0:multi?picks.length===answer.length:picks.length===1;
@@ -245,24 +320,51 @@ function puzzle(feedback="") {
 }
 function select(id) {
   const mode=rooms[active].mode;
-  if(["mirror","experiment"].includes(mode))picks=[id];
+  if(advanced||["mirror","experiment"].includes(mode))picks=[id];
   else if(picks.includes(id))picks=picks.filter(x=>x!==id);
   else picks.push(id);
   puzzle();
 }
+function extension(id){
+  if(id===3&&state.path.includes(4))return {
+    text:"Три листа уже лежат перед тобой. Один найден вчера, два сегодня. Наблюдатель разложил их по времени. Что именно он добавил к самóму наблюдению?",
+    options:["Цвет бумаги","Временной порядок записей","Ещё один лист"], answer:1,
+    note:"Кант различает чувственные данные и формы, в которых мы упорядочиваем опыт. Здесь важна временная последовательность."
+  };
+  if(id===3)return {
+    text:"Два наблюдателя отметили звезду. Первый записал, когда её видел, второй — только цвет. Чего не хватает для вывода о её движении?",
+    options:["Ещё одного описания цвета","Имени наблюдателя","Положений в разные моменты времени"], answer:2,
+    note:"Чтобы описать движение, нужны наблюдения, связанные пространством и временем. Так понятие дополняется данными опыта."
+  };
+  return {
+    text:"Другая гипотеза гласит: «Вся бумага из этой партии светится под лампой». Как устроить строгую проверку?",
+    options:["Сначала проверить лампу, затем искать лист этой партии без свечения","Отобрать только уже светящиеся листы","Испытать лист из любой другой партии"], answer:0,
+    note:"Проверка аппаратуры и происхождения образца нужна, чтобы контрпример касался именно заявленной гипотезы."
+  };
+}
+function deepPuzzle(feedback=""){
+  const task=extension(active);
+  show("puzzle","Углублённое испытание",rooms[active].name,'<div class="paper"><p>'+task.text+'</p></div><div class="tiles">'+
+    task.options.map((option,i)=>button("pick",option,picks[0]===i?"selected":"",'data-id="'+i+'" aria-pressed="'+(picks[0]===i)+'"')).join("")+
+    '</div><p class="feedback" role="status">'+feedback+'</p><div class="actions">'+button("check","Проверить вывод","gold",picks.length?"":"disabled")+'</div>');
+}
 function check() {
   if(view!=="puzzle"||state.path.includes(active))return;
-  const r=rooms[active], v=variant(active), answer=r.solution[v];
+  const r=rooms[active], v=variant(active), task=advanced?extension(active):null, answer=task?[task.answer]:r.solution[v];
   const values=r.mode==="switches"?[...picks].sort((a,b)=>a-b):picks;
   if(values.length!==answer.length||!answer.every((id,i)=>values[i]===id)){
     puzzle(r.mode==="experiment"?"Этот образец не опровергает правило. Проверь его происхождение и результат.":"Проверка не сошлась. Перечитай наблюдение и попробуй ещё раз.");
     return;
   }
+  if(active>=3&&!advanced){advanced=true;picks=[];deepPuzzle();return;}
+  const priorKey=hasKey();
   state.variants[active]=v;state.path.push(active);save();renderHouse();
+  const keyNotice=!priorKey&&hasKey()?'<p class="key-awarded" role="status">✦ Получен ключ. Он открывает четвёртую дверь в конце этого коридора.</p>':"";
+  const finalNotice=hasAll()?'<p>Обе проверки завершены. Теперь доступна дверь в финальную галерею.</p>':"";
   const affected=rooms.filter((other,i)=>other.source===active&&!state.path.includes(i));
   const influence=affected.length?"Искра изменила детали в комнате «"+affected[0].room+"».":"";
-  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+r.hint+'</p>'+
-    (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("hall",state.path.length===5?"В коридор к фонарю →":"Вернуться в коридор →","gold")+'</div>');
+  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+(task?.note??r.hint)+'</p>'+keyNotice+finalNotice+
+    (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("hall","Вернуться в коридор →","gold")+'</div>');
 }
 function journal() {
   const entries=state.path.map((id,i)=>{
@@ -273,10 +375,11 @@ function journal() {
   show("journal","Записи героя","Журнал",(entries||'<p>Пока искр нет. Загляни в одну из комнат.</p>')+(finds?'<details><summary>Находки в доме · '+state.finds.length+' / '+hallFinds.length+'</summary>'+finds+'</details>':""));
 }
 function ending() {
-  if(state.path.length!==rooms.length)return;
-  state.ending=true;save();renderHouse();
-  const first=rooms[state.path[0]], last=rooms[state.path.at(-1)];
-  show("ending","Просветление · 5 из 5",last.ending[0],'<div class="final-art" aria-hidden="true">'+last.symbol+'</div><p>'+first.opening+'</p><p>'+last.ending[1]+
+  if(!hasAll()||active!==5)return;
+  state.endingId=currentEnding();state.ending=true;save();renderHouse();
+  const first=rooms[state.path[0]], last=rooms[state.endingId];
+  const route=state.path.map(id=>rooms[id].short).join(" → ");
+  show("ending","Просветление · 5 из 5",last.ending[0],'<div class="final-art" aria-hidden="true">'+last.symbol+'</div><p>'+first.opening+'</p><p>'+last.ending[1]+'</p><p class="result-route"><strong>Результат · 5 из 5 искр</strong><br>'+route+
     '</p><div class="actions">'+button("journal","Открыть журнал")+button("restart-question","Начать новый путь","gold")+'</div>');
 }
 document.addEventListener("click",event=>{
@@ -284,17 +387,28 @@ document.addEventListener("click",event=>{
   if(!target||target.disabled)return;
   const id=Number(target.dataset.id);
   switch(target.dataset.action){
+    case "play": beginMusic();walkHall();break;
+    case "menu":home();break;
+    case "settings":settings();break;
+    case "exit": save();$("main-menu").hidden=true;$("exit-screen").hidden=false;syncMusic();window.close();break;
+    case "restore-menu": $("exit-screen").hidden=true;$("main-menu").hidden=false;$("primary").focus();break;
     case "plan":plan();break;
+    case "map-tab":plan(id);break;
     case "hall":walkHall();break;
-    case "seek":walkHall(hallDoors.find(d=>d.room===id));break;
-    case "seek-light":walkHall(hallLight);break;
+    case "seek": {
+      if(mapTab!==state.stage||$("corridor").hidden)break;
+      const marker=target.dataset.marker;
+      const point=[...hallDoors,...transitions].find(d=>d.stage===state.stage&&(d.to!==undefined?"pass-"+d.to:"room-"+d.room)===marker);
+      if(point){modal.close();corridor.go(point);$("hall-world").focus({preventScroll:true});}
+      break;
+    }
     case "hall-use":corridor.use();break;
     case "hall-step": corridor.step(...[[-1,0],[0,-1],[0,1],[1,0]][id]);break;
     case "close":modal.close();break;
     case "room-step":room.step(...[[-1,0],[0,-1],[0,1],[1,0]][id]);break;
-    case "observe":inspect(0);break;
+    case "room-use":room.use();break;
     case "talk":talk();break;
-    case "puzzle":picks=[];mirror=false;puzzle();break;
+    case "puzzle":picks=[];mirror=false;advanced=false;puzzle();break;
     case "mirror":mirror=true;puzzle();break;
     case "pick":select(id);break;
     case "remove":picks.splice(id,1);puzzle();break;
@@ -303,8 +417,21 @@ document.addEventListener("click",event=>{
     case "ending":ending();break;
     case "restart-question":show("restart","Дом философии","Начать новый путь?",'<p>Пять искр и порядок посещения будут сброшены.</p><div class="actions">'+button("restart","Начать заново","gold")+button("ending","К концовке")+'</div>');break;
     case "restart": state=fresh();save();home();corridor.reset();break;
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. Enter открывает ближайшую дверь или осматривает предмет. План помогает найти дорогу.</p><p>В комнатах поговори с философами и собери искры. Находки в коридоре можно перечитать в журнале. Порядок искр влияет на испытания и концовку. Прогресс сохраняется в браузере.</p>');break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. Enter открывает ближайшую дверь или осматривает предмет. План помогает найти дорогу.</p><p>Пройди три комнаты первого коридора, получи ключ и открой четвёртую дверь. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
   }
 });
+document.addEventListener("change",event=>{
+  if(event.target.id==="setting-music"){
+    preferences.music=event.target.checked;saveSettings();
+    if(preferences.music)beginMusic();else syncMusic();
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="setting-brightness"){
+    preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();
+  }
+});
+document.addEventListener("visibilitychange",syncMusic);
+saveSettings();
 landscape();
 renderHouse();

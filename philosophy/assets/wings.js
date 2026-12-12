@@ -54,7 +54,30 @@ const roomStyles=[
   {base:["#293d52","#35526a","#40617b","#4d7389"],cloth:"#2b5064",trim:"#9dddff",name:"ЛАБОРАТОРИЯ"}
 ];
 
+function paintFinalRoom() {
+  const p=housePainter(544,284);
+  p.rect(0,0,544,284,"#1b1525");
+  p.rect(14,14,512,252,"#9b6b53");
+  p.boards(20,20,500,240,["#493a35","#685141","#795c4a","#86654f"]);
+  p.carpet(140,62,260,170,"#624050","#c0986e");
+  for(const x of [70,474])for(const y of [63,122,182,231]){
+    p.oval(x,y,8,5,"#ad7954");p.oval(x,y-1,4,4,"#ffe2a0");p.light(x,y,43,"#ffcb7778");
+  }
+  for(const r of [25,43,52])p.ring(270,104,r,"#f4cc83");
+  for(let i=0;i<5;i++){
+    const a=(i/5)*Math.PI*2-Math.PI/2;
+    const x=270+42*Math.cos(a),y=104+42*Math.sin(a);
+    p.oval(x,y,5,5,"#ffe1a4");
+  }
+  p.light(270,104,65,"#ffc77b80");
+  p.cabinet(245,88,50,34,["#2a2131","#a77962","#ffda97"]);
+  p.text(270,105,"✷","#ffe4a9",16);
+  p.rect(247,252,46,11,"#f0ba71");
+  return {art:p.art,floor:[[20,20,500,240]],blocks:[[245,88,50,34]],points:[{id:5,x:270,y:150},{id:3,x:270,y:250}],spawn:{x:270,y:230}};
+}
 function paintRoom(id) {
+  if(id===5)return paintFinalRoom();
+
   const p=housePainter(544,284), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
   const {base,cloth,trim,name}=roomStyles[id];
   const floor=[[20,20,500,240]],blocks=[];
@@ -114,7 +137,7 @@ function paintRoom(id) {
   }
   for(const item of points){
     oval(item.x,item.y+3,15,8,"#20172875");ring(item.x,item.y+2,8,trim+"8a");
-    if(item.id===0)text(item.x,item.y+22,"ОСМОТР",trim,8);
+
     if(item.id===3){rect(item.x-23,250,46,17,"#24182d");rect(item.x-19,254,38,5,trim);text(item.x,277,"В КОРИДОР",trim,8);}
   }
   return {art:p.art,floor,blocks,points,spawn:{x:270,y:230}};
