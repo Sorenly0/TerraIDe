@@ -31,7 +31,7 @@ const hallFinds = [
   {stage:2,x:510,y:290, name:"Кот на коробке", icon:"cat", description:"Кот спит прямо на закрытой коробке. Табличка предлагает сначала проверить, что именно открытие коробки способно нам сообщить. Кот предлагает оставить всё как есть."}
 ];
 function corridorArt(index) {
-  const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,rand}=p;
+  const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
   rect(0,0,960,700,"#201827");
@@ -47,12 +47,33 @@ function corridorArt(index) {
   if(index===1)carpet(210,328,535,40,"#4d4269","#c193b5");
   if(index===2)carpet(451,180,78,291,"#755347","#edc285");
   const fixtures=[
-    [[112,336],[311,337],[512,337],[713,337],[810,427]],
-    [[181,275],[410,276],[553,275],[720,401]],
-    [[435,182],[546,241],[434,345],[546,441]]
+    [[145,338],[315,422],[500,338],[685,422],[820,338]],
+    [[220,278],[400,402],[580,278],[760,402]],
+    [[438,185],[542,300],[438,420]]
+  ][index];
+  const blocks=[];
+  const lampColor=["#ffc584","#c8b6ed","#f2ca8d"][index];
+  const lampPalette=[
+    ["#2c2031","#674438","#c38d60"],
+    ["#28253b","#514366","#b99acb"],
+    ["#302536","#70513e","#d4a36b"]
   ][index];
   for(const [x,y] of fixtures){
-    light(x,y,44,"#ffc58475");oval(x,y,7,4,"#544055");oval(x,y-1,4,3,"#ffe1a0");
+    light(x,y-15,58,lampColor+"66");
+    oval(x,y+11,21,8,"#211728a8");
+    cabinet(x-17,y-12,34,24,lampPalette);
+    rect(x-11,y+3,22,7,"#3b2938");
+    rect(x-2,y+5,4,2,lampColor);
+    oval(x,y-4,5,3,"#d4ac7c");
+    line(x,y-5,x,y-11,"#d7b181");
+    g.fillStyle=lampColor;
+    g.beginPath();
+    g.moveTo(x-7,y-10);g.lineTo(x-5,y-20);g.lineTo(x+5,y-20);g.lineTo(x+7,y-10);
+    g.closePath();g.fill();
+    rect(x-7,y-11,14,2,"#ffe0a3");
+    light(x,y-16,30,lampColor+"70");
+    oval(x,y-17,3,2,"#fff0bf");
+    blocks.push([x-17,y-12,34,24]);
   }
   for(const door of points.filter(item=>item.wall)){
     const {x,y,turn}=door.wall;
@@ -79,7 +100,7 @@ function corridorArt(index) {
     else if(item.icon==="razor"){line(x-6,y+3,x+6,y-4,c);line(x-4,y+5,x+7,y-2,c);}
     else{oval(x,y-1,7,4,c);oval(x+4,y-4,3,4,c);rect(x+5,y-5,3,2,"#bd896e");}
   });
-  return {art:p.art,floor:stage.floor,blocks:[],points};
+  return {art:p.art,floor:stage.floor,blocks,points};
 }
 function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
   const scenes=[];
