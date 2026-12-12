@@ -52,7 +52,7 @@
     "brioche": 33,
     "borodinsky": 30,
     "darnitsky": 17,
-    "toast": 30,
+    "toast": 50,
     "karavay": 13,
     "croissant": 10,
     "plushka": 12,
@@ -68,7 +68,7 @@
     "pita": 11,
     "focaccia": 11,
     "kulich": 12,
-    "kalach": 9
+    "kalach": 7
   },
   "training_counts_after": {
     "baton": 10,
@@ -78,7 +78,7 @@
     "brioche": 33,
     "borodinsky": 30,
     "darnitsky": 17,
-    "toast": 30,
+    "toast": 50,
     "karavay": 13,
     "croissant": 10,
     "plushka": 12,
@@ -94,7 +94,7 @@
     "pita": 11,
     "focaccia": 11,
     "kulich": 12,
-    "kalach": 9
+    "kalach": 7
   },
   "new_test_counts_after": {
     "baton": 1,
@@ -106,7 +106,7 @@
     "pirozhok": 1
   },
   "below_target_after_import": {
-    "kalach": 1,
+    "kalach": 3,
     "saika": 8
   }
 }

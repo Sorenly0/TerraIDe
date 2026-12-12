@@ -2,14 +2,14 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 406,
+    "image_rows": 424,
     "train_photos": 120,
-    "train_extra_photos": 221,
-    "training_photos": 341,
+    "train_extra_photos": 239,
+    "training_photos": 359,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
-    "commons_photos": 283,
+    "commons_photos": 281,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
@@ -81,12 +81,12 @@
       "id": "kalach",
       "name": "Калач",
       "train": 2,
-      "train_extra": 7,
-      "training_total": 9,
+      "train_extra": 5,
+      "training_total": 7,
       "test": 0,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 5,
+      "training_groups": 3,
       "below_minimum": true
     },
     {
@@ -117,12 +117,12 @@
       "id": "toast",
       "name": "Тостовый хлеб",
       "train": 3,
-      "train_extra": 47,
-      "training_total": 50,
+      "train_extra": 67,
+      "training_total": 70,
       "test": 1,
       "new_test": 1,
       "outside_test": 0,
-      "training_groups": 39,
+      "training_groups": 54,
       "below_minimum": false
     },
     {
@@ -316,20 +316,20 @@
     {
       "id": "kalach",
       "name": "Калач",
-      "training_photos": 9,
-      "needed": 1
+      "training_photos": 7,
+      "needed": 3
     }
   ],
   "sources": {
-    "Wikimedia Commons": 283,
-    "Other/legacy": 123
+    "Wikimedia Commons": 281,
+    "Other/legacy": 143
   },
   "licenses": {
-    "CC BY-SA 4.0": 96,
+    "CC BY-SA 4.0": 94,
     "CC0": 45,
     "CC BY 2.0": 36,
     "CC BY 4.0": 15,
-    "CC BY-SA 3.0": 179,
+    "CC BY-SA 3.0": 199,
     "Public domain": 12,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,
