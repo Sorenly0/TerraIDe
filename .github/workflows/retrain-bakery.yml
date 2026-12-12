@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fine-tune:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,6 +44,14 @@ jobs:
         working-directory: project6Zemskov
         run: python tools/download_commons_dataset.py
 
+      - name: Commit imported photos and attribution before model training
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/commons_import_report.json
+          git diff --cached --quiet || git commit -m "Import openly licensed bakery photos with attribution"
+          git push
+
       - name: Download pinned MobileCLIP-S2 text encoder
         run: |
           REVISION=0c311c620b36a2270b851db7bef9135f3eaae5d7
@@ -57,10 +65,14 @@ jobs:
         run: python tools/build_text.py "$RUNNER_TEMP/text_model_int8.onnx" "$RUNNER_TEMP/tokenizer.json"
 
       - name: Fine-tune image-only classification head
+        id: fine_tune
+        timeout-minutes: 105
+        continue-on-error: true
         working-directory: project6Zemskov
         run: python tools/train_augmented.py
 
-      - name: Upload candidate checkpoints, photo report and evaluation
+      - name: Upload candidate checkpoints and evaluation
+        if: steps.fine_tune.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: bakery-mobileclip-candidate-${{ github.run_id }}
@@ -72,11 +84,11 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Commit imported photos, metadata and candidate model
+      - name: Commit candidate model without replacing the active checkpoint
+        if: steps.fine_tune.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/commons_import_report.json
           git add project6Zemskov/models/text.npz project6Zemskov/models/heads_augmented.npz project6Zemskov/models/evaluation_augmented.json
-          git diff --cached --quiet || git commit -m "Import licensed bakery photos and train new candidate"
+          git diff --cached --quiet || git commit -m "Add evaluated bakery classifier candidate"
           git push
