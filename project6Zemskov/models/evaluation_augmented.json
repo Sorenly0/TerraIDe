@@ -1,0 +1,401 @@
+{
+  "method": "MobileCLIP-S2 frozen visual encoder + augmented linear softmax head",
+  "augmentation": [
+    "horizontal flip",
+    "rotation -6 degrees",
+    "rotation +6 degrees",
+    "brightness 0.90 and contrast 1.08",
+    "brightness 1.10 and color 0.92"
+  ],
+  "encoder": "MobileCLIP-S2",
+  "image_size": 256,
+  "features": 512,
+  "classes": 24,
+  "train_originals": 204,
+  "training_rows_after_augmentation": 804,
+  "validation_originals": 31,
+  "fit": {
+    "optimization": "Adam",
+    "loss": "class-balanced cross-entropy + L2",
+    "selected_epochs": 5,
+    "validation_choice": {
+      "epoch": 5,
+      "loss": 1.063625,
+      "correct": 21,
+      "validation": 31
+    },
+    "validation_history": [
+      {
+        "epoch": 5,
+        "loss": 1.063625,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 10,
+        "loss": 1.131835,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 15,
+        "loss": 1.143007,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 20,
+        "loss": 1.145944,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 25,
+        "loss": 1.155987,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 30,
+        "loss": 1.14543,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 35,
+        "loss": 1.14232,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 40,
+        "loss": 1.145364,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 45,
+        "loss": 1.145163,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 50,
+        "loss": 1.147595,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 55,
+        "loss": 1.147827,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 60,
+        "loss": 1.146801,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 65,
+        "loss": 1.147741,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 70,
+        "loss": 1.147542,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 75,
+        "loss": 1.147559,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 80,
+        "loss": 1.147719,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 85,
+        "loss": 1.147993,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 90,
+        "loss": 1.148105,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 95,
+        "loss": 1.148203,
+        "correct": 21,
+        "validation": 31
+      },
+      {
+        "epoch": 100,
+        "loss": 1.148437,
+        "correct": 21,
+        "validation": 31
+      }
+    ]
+  },
+  "baseline": {
+    "test_photos": {
+      "count": 39,
+      "top1": 35,
+      "accepted_correct": 34,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "test_recipe_features": {
+      "count": 11,
+      "top1": 8,
+      "accepted_correct": 8,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "new_test_recipe_features": {
+      "count": 0,
+      "top1": 0,
+      "accepted_correct": 0,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "outside_photos": {
+      "count": 0,
+      "top1": 0,
+      "accepted_correct": 0,
+      "outside_count": 22,
+      "outside_rejected": 21
+    }
+  },
+  "candidate": {
+    "test_photos": {
+      "count": 39,
+      "top1": 35,
+      "accepted_correct": 34,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "test_recipe_features": {
+      "count": 11,
+      "top1": 8,
+      "accepted_correct": 8,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "new_test_recipe_features": {
+      "count": 0,
+      "top1": 0,
+      "accepted_correct": 0,
+      "outside_count": 0,
+      "outside_rejected": 0
+    },
+    "outside_photos": {
+      "count": 0,
+      "top1": 0,
+      "accepted_correct": 0,
+      "outside_count": 22,
+      "outside_rejected": 21
+    }
+  },
+  "all_baseline_checkpoints": {
+    "trained": {
+      "test_photos": {
+        "count": 39,
+        "top1": 35,
+        "accepted_correct": 34,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 8,
+        "accepted_correct": 8,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 21
+      }
+    },
+    "adapted": {
+      "test_photos": {
+        "count": 39,
+        "top1": 32,
+        "accepted_correct": 31,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 10,
+        "accepted_correct": 10,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 21
+      }
+    },
+    "text": {
+      "test_photos": {
+        "count": 39,
+        "top1": 27,
+        "accepted_correct": 24,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 7,
+        "accepted_correct": 7,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 22
+      }
+    }
+  },
+  "all_candidate_checkpoints": {
+    "trained": {
+      "test_photos": {
+        "count": 39,
+        "top1": 35,
+        "accepted_correct": 34,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 8,
+        "accepted_correct": 8,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 21
+      }
+    },
+    "adapted": {
+      "test_photos": {
+        "count": 39,
+        "top1": 33,
+        "accepted_correct": 32,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 8,
+        "accepted_correct": 8,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 21
+      }
+    },
+    "text": {
+      "test_photos": {
+        "count": 39,
+        "top1": 27,
+        "accepted_correct": 24,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "test_recipe_features": {
+        "count": 11,
+        "top1": 7,
+        "accepted_correct": 7,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "new_test_recipe_features": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 0,
+        "outside_rejected": 0
+      },
+      "outside_photos": {
+        "count": 0,
+        "top1": 0,
+        "accepted_correct": 0,
+        "outside_count": 22,
+        "outside_rejected": 22
+      }
+    }
+  },
+  "promotion": "Candidate is saved separately; active heads.npz is not overwritten.",
+  "notes": [
+    "Validation authors are separated before augmentation.",
+    "Only train/train_extra examples are used for fitting.",
+    "Test and outside_test images are never augmented or used for fitting.",
+    "new_test contains recipe feature vectors, not raw photographs."
+  ]
+}
