@@ -154,11 +154,6 @@ def main():
         if row["split"] in ("train", "train_extra")
         and row["category"] in KEYS
     ]
-    test_rows = [
-        row for row in image_rows
-        if row["split"] in ("test", "outside_test")
-    ]
-
     counts = Counter(row["category"] for row in train_rows)
     missing = [key for key in KEYS if counts[key] == 0]
     if missing:
@@ -242,6 +237,14 @@ def main():
         key: evaluate(image_rows, vectors, candidate_bank, key)
         for key in CHECKPOINTS
     }
+    baseline_new_test = {
+        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test")
+        for key in CHECKPOINTS
+    }
+    candidate_new_test = {
+        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test")
+        for key in CHECKPOINTS
+    }
 
     report = {
         "method": "MobileCLIP-S2 frozen visual encoder + image-only augmented linear head",
@@ -254,6 +257,10 @@ def main():
         "augmented_training_views": int(len(x_all)),
         "recipe_features_excluded": sum(not row.get("image") for row in rows),
         "class_photo_counts": dict(counts),
+        "low_data_classes_below_10_photos": {
+            key: count for key, count in counts.items() if count < 10
+        },
+        "new_test_photo_count": sum(row["split"] == "new_test" for row in image_rows),
         "fit": {
             "optimization": "Adam",
             "loss": "class-balanced cross-entropy + L2",
@@ -266,6 +273,12 @@ def main():
         },
         "candidate": {
             key: summarize(value) for key, value in candidate_results.items()
+        },
+        "baseline_new_test_photos": {
+            key: summarize(value) for key, value in baseline_new_test.items()
+        },
+        "candidate_new_test_photos": {
+            key: summarize(value) for key, value in candidate_new_test.items()
         },
         "promotion": "Candidate saved separately; active heads.npz is unchanged.",
         "notes": [
