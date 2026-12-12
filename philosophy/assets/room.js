@@ -4,7 +4,7 @@ const travelKeys = {
   ArrowLeft:[-1,0], KeyA:[-1,0], ArrowRight:[1,0], KeyD:[1,0],
   ArrowUp:[0,-1], KeyW:[0,-1], ArrowDown:[0,1], KeyS:[0,1]
 };
-const houseViewHeight=330;
+const houseViewHeight=260;
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
@@ -222,8 +222,9 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey) {
   const cache=[];
   function get(id){return cache[id]??(cache[id]=paintRoom(id));}
   function sceneWithKey(base,id){
-    const point=roomKeySpots[id];
-    if(!point||!showsKey(id))return base;
+    const spot=roomKeySpots[id];
+    if(!spot||!showsKey(id))return base;
+    const point=placeInChamber(spot,chamberMetrics(id).offset);
     const art=document.createElement("canvas");
     art.width=base.art.width;art.height=base.art.height;
     const g=art.getContext("2d");g.drawImage(base.art,0,0);
