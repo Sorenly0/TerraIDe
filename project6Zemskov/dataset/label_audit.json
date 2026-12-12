@@ -1,5 +1,5 @@
 {
-  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective.",
+  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective. Toast class is restricted to soft sliced sandwich/toast loaves; crisp snack toasts, rusks, crostini, croutons and toast rolls are excluded.",
   "excluded": [
     {
       "id": "off4607030201283",
@@ -16,6 +16,134 @@
       "reason": "Smoked sausage; removed from bakery class.",
       "evidence_url": "https://rozumovich.kz/product/servelat-borodinskij/",
       "deleted_image": "dataset/photos/borodinsky/off4610009438627.jpg"
+    },
+    {
+      "id": "off3017760771894",
+      "category": "brioche",
+      "title": "Biscotte gout brioche heudebert",
+      "reason": "Brioche-flavoured rusk (biscotte), not brioche bread. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3017760771894",
+      "deleted_image": "dataset/photos/brioche/off3017760771894.jpg"
+    },
+    {
+      "id": "off3564706597341",
+      "category": "toast",
+      "title": "Toasts fin sésame",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3564706597341",
+      "deleted_image": "dataset/photos/toast/off3564706597341.jpg"
+    },
+    {
+      "id": "off3350033757516",
+      "category": "toast",
+      "title": "Toasts fins apéro sésame",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3350033757516",
+      "deleted_image": "dataset/photos/toast/off3350033757516.jpg"
+    },
+    {
+      "id": "off3596710348442",
+      "category": "toast",
+      "title": "Toasts briochés",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3596710348442",
+      "deleted_image": "dataset/photos/toast/off3596710348442.jpg"
+    },
+    {
+      "id": "off7311070336160",
+      "category": "toast",
+      "title": "Roast’n Toast",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/7311070336160",
+      "deleted_image": "dataset/photos/toast/off7311070336160.jpg"
+    },
+    {
+      "id": "off3270160851041",
+      "category": "toast",
+      "title": "Mini Toasts Apéritif",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3270160851041",
+      "deleted_image": "dataset/photos/toast/off3270160851041.jpg"
+    },
+    {
+      "id": "off5400141477580",
+      "category": "toast",
+      "title": "Tarwe Toasts froment",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/5400141477580",
+      "deleted_image": "dataset/photos/toast/off5400141477580.jpg"
+    },
+    {
+      "id": "off8901063325753",
+      "category": "toast",
+      "title": "Britannia Toastea Premium Bake Rusk with Real Elaichi",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/8901063325753",
+      "deleted_image": "dataset/photos/toast/off8901063325753.jpg"
+    },
+    {
+      "id": "off8710649120909",
+      "category": "toast",
+      "title": "Sesame crostini crunchy little toasts with bold possibilities",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/8710649120909",
+      "deleted_image": "dataset/photos/toast/off8710649120909.jpg"
+    },
+    {
+      "id": "off3394610004136",
+      "category": "toast",
+      "title": "Les toasts de baguette croustillants",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3394610004136",
+      "deleted_image": "dataset/photos/toast/off3394610004136.jpg"
+    },
+    {
+      "id": "off5201485000188",
+      "category": "toast",
+      "title": "Elite Classic Toast",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/5201485000188",
+      "deleted_image": "dataset/photos/toast/off5201485000188.jpg"
+    },
+    {
+      "id": "off20352776",
+      "category": "toast",
+      "title": "Melba Toast Naturel",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/20352776",
+      "deleted_image": "dataset/photos/toast/off20352776.jpg"
+    },
+    {
+      "id": "off0070200010635",
+      "category": "toast",
+      "title": "Texas Toast Garlic & Butter Flavored Croutons",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/0070200010635",
+      "deleted_image": "dataset/photos/toast/off0070200010635.jpg"
+    },
+    {
+      "id": "off29048465",
+      "category": "toast",
+      "title": "Toast Brötchen",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/29048465",
+      "deleted_image": "dataset/photos/toast/off29048465.jpg"
+    },
+    {
+      "id": "off3375160002032",
+      "category": "toast",
+      "title": "Toasts grillés croustillants",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/3375160002032",
+      "deleted_image": "dataset/photos/toast/off3375160002032.jpg"
+    },
+    {
+      "id": "off0056951420404",
+      "category": "toast",
+      "title": "Melba toast",
+      "reason": "Crisp toast snack, rusk, crostini, crouton or toast roll; not a soft sandwich toast loaf. Removed to prevent class-label noise.",
+      "evidence_url": "https://world.openfoodfacts.org/product/0056951420404",
+      "deleted_image": "dataset/photos/toast/off0056951420404.jpg"
     }
   ]
 }

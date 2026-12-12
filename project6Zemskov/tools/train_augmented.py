@@ -168,6 +168,15 @@ def main():
     vectors = encode_images(image_rows, encoder)
 
     mask = validation_mask(train_rows)
+    rare_class_validation_exemptions = []
+    for class_id in KEYS:
+        class_indices = [
+            index for index, row in enumerate(train_rows)
+            if row["category"] == class_id
+        ]
+        if len(class_indices) < 5:
+            mask[class_indices] = False
+            rare_class_validation_exemptions.append(class_id)
     fit_rows = [row for row, is_validation in zip(train_rows, mask) if not is_validation]
     validation_rows = [row for row, is_validation in zip(train_rows, mask) if is_validation]
     if not validation_rows:
@@ -262,6 +271,9 @@ def main():
         "train_photos": len(train_rows),
         "fit_photos_before_augmentation": len(fit_rows),
         "validation_photos": len(validation_rows),
+        "rare_class_validation_exemptions": rare_class_validation_exemptions,
+        "fit_class_photo_counts": dict(Counter(row["category"] for row in fit_rows)),
+        "validation_class_photo_counts": dict(Counter(row["category"] for row in validation_rows)),
         "augmented_training_views": int(len(x_all)),
         "recipe_features_excluded": sum(not row.get("image") for row in rows),
         "class_photo_counts": dict(counts),

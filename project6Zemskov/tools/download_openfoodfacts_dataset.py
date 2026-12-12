@@ -42,8 +42,8 @@ SEARCHES = {
         "markers": ("бородинск", "borodinsk"),
     },
     "toast": {
-        "queries": ["тостовый хлеб", "toast bread"],
-        "markers": ("тостов", "toast", "pain de mie", "sandwich bread"),
+        "queries": ["тостовый хлеб", "toast bread", "pain de mie", "sandwich bread", "weizen toast", "vollkorntoast"],
+        "markers": ("тостов", "toast bread", "weizen toast", "vollkorntoast", "toast integrale", "toast dunkel", "pain de mie", "sandwich bread"),
     },
     "brioche": {
         "queries": ["бриошь", "brioche"],
@@ -146,6 +146,21 @@ def is_relevant(class_id, product):
             or ("murom" in name and "kalach" in name)
             or ("muromskiy" in name and "kalach" in name)
         )
+
+    if class_id == "toast":
+        snack_markers = (
+            "melba", "crostini", "crouton", "rusk", "rusks",
+            "apero", "apéro", "brötchen", "toasts fins",
+            "toasts grillés", "toasts grilles", "mini toast",
+            "toasts briochés", "toasts brioches", "toast brioché",
+            "toast brioche",
+        )
+        if any(term in name for term in snack_markers):
+            return False
+        return any(term in name for term in markers)
+
+    if class_id == "brioche" and any(term in name for term in ("biscotte", "biscottes", "rusk")):
+        return False
 
     if not any(term in name for term in markers):
         return False
