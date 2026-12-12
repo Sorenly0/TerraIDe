@@ -211,7 +211,9 @@ function popup(container,anchor,label,caption="") {
   if(name.textContent!==caption)name.textContent=caption;
 }
 function roomReport(x,y,item,anchor) {
-  popup("room-prompt",item?.wall?null:anchor,item?.npc?"Поговорить":"Осмотреть");
+  const objectNames=["Зеркало","Карточки","Схема цепи","Звёздная карта","Образцы"];
+  const name=item?.npc?rooms[active]?.name:item?.id===6?"Ключ":objectNames[active]??"Предмет";
+  popup("room-prompt",item?.wall?null:anchor,item?.npc?"Поговорить":"Осмотреть",name);
 }
 function isOpenDoor(item) {
   if(item.stage===0&&item.to===1)return state.unlocked;
@@ -223,8 +225,8 @@ function hallReport(stage,item,anchor) {
   if(zone.textContent!==label)zone.textContent=label;
   const locked=item?.wall&&!isOpenDoor(item);
   const keyDoor=locked&&item.stage===0&&item.to===1;
-  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,keyDoor?(hasKey()?"Отпереть":"Осмотреть замок"):locked?"Проверить дверь":"Осмотреть",
-    keyDoor?"Дверь под ключ":locked?item.name:"");
+  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
+    item?.name??"");
 }
 function hallInteract(item) {
   if(item.room!==undefined){enter(item.room);return;}
