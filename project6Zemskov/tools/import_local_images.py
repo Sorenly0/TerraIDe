@@ -1,4 +1,4 @@
-"""Import user-owned bakery photos into the image dataset."""
+"""Импорт пользовательских фотографий в обучающую выборку."""
 import argparse
 import hashlib
 import json
@@ -16,28 +16,29 @@ SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Import photos from folders grouped by separate loaf/session."
+        description="Import user-owned bakery photos grouped by loaf or photo session."
     )
     parser.add_argument("--class", dest="category", required=True)
-    parser.add_argument("--input", required=True, help="Folder containing loaf_01, loaf_02, ...")
+    parser.add_argument("--input", required=True, help="Folder containing separate loaf/session subfolders")
     args = parser.parse_args()
 
     classes = json.loads(CLASSES_FILE.read_text(encoding="utf-8"))
     valid = {item["id"] for item in classes}
     if args.category not in valid:
-        raise SystemExit(f"Unknown class: {args.category}. Valid: {', '.join(sorted(valid))}")
+        raise SystemExit(
+            f"Неизвестный класс: {args.category}. Допустимые: {', '.join(sorted(valid))}"
+        )
 
     source_dir = Path(args.input).expanduser().resolve()
     if not source_dir.is_dir():
-        raise SystemExit(f"Input folder does not exist: {source_dir}")
+        raise SystemExit(f"Папка не найдена: {source_dir}")
 
     rows = json.loads(MANIFEST.read_text(encoding="utf-8"))
     known_ids = {row["id"] for row in rows}
     target_dir = DATASET / "photos" / args.category
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    imported = 0
-    skipped = 0
+    imported = skipped = 0
     for source in sorted(source_dir.rglob("*")):
         if not source.is_file() or source.suffix.lower() not in SUPPORTED:
             continue
@@ -59,7 +60,8 @@ def main():
                 destination = target_dir / f"{sample_id}.jpg"
                 image.save(destination, format="JPEG", quality=92, optimize=True)
 
-            group_name = source.parent.name if source.parent != source_dir else source.stem
+            relative_group = source.parent.relative_to(source_dir).as_posix()
+            group_name = relative_group if relative_group != "." else source.stem
             rows.append({
                 "id": sample_id,
                 "category": args.category,
@@ -67,7 +69,8 @@ def main():
                 "source": "User-provided local photograph",
                 "author": "user-provided",
                 "group": f"local-{group_name}",
-                "license": "User-provided; verify reuse rights before public redistribution",
+                "license": "User-provided; confirm permission before public redistribution",
+                "license_url": "",
                 "image": destination.relative_to(ROOT).as_posix(),
                 "split": "train_extra",
             })
