@@ -2,10 +2,10 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 402,
+    "image_rows": 406,
     "train_photos": 120,
-    "train_extra_photos": 217,
-    "training_photos": 337,
+    "train_extra_photos": 221,
+    "training_photos": 341,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
@@ -69,12 +69,12 @@
       "id": "brioche",
       "name": "Бриошь",
       "train": 7,
-      "train_extra": 27,
-      "training_total": 34,
+      "train_extra": 26,
+      "training_total": 33,
       "test": 2,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 25,
+      "training_groups": 24,
       "below_minimum": false
     },
     {
@@ -117,12 +117,12 @@
       "id": "toast",
       "name": "Тостовый хлеб",
       "train": 3,
-      "train_extra": 42,
-      "training_total": 45,
+      "train_extra": 47,
+      "training_total": 50,
       "test": 1,
       "new_test": 1,
       "outside_test": 0,
-      "training_groups": 43,
+      "training_groups": 39,
       "below_minimum": false
     },
     {
@@ -322,14 +322,14 @@
   ],
   "sources": {
     "Wikimedia Commons": 283,
-    "Other/legacy": 119
+    "Other/legacy": 123
   },
   "licenses": {
     "CC BY-SA 4.0": 96,
     "CC0": 45,
     "CC BY 2.0": 36,
     "CC BY 4.0": 15,
-    "CC BY-SA 3.0": 175,
+    "CC BY-SA 3.0": 179,
     "Public domain": 12,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,

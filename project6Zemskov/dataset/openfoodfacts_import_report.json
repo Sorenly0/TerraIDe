@@ -11,7 +11,9 @@
         "булка сайка": 0,
         "булочки сайки": 0,
         "saika bread": 0,
-        "sajka bread": 0
+        "sajka bread": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
       },
       "found": 2,
       "added": [],
@@ -86,36 +88,7 @@
         "borodinsky": 7
       },
       "found": 38,
-      "added": [
-        {
-          "code": "0701010203206",
-          "name": "Borodinsky Bread",
-          "brand": "Standard II Inc.",
-          "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/borodinsky/off0701010203206.jpg"
-        },
-        {
-          "code": "5292918000165",
-          "name": "Borodinsky Bread",
-          "brand": "Mavrangelides",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/borodinsky/off5292918000165.jpg"
-        },
-        {
-          "code": "6295199200445",
-          "name": "Borodinsky Bread",
-          "brand": "Katrina",
-          "author": "Open Food Facts contributors • macrofactor",
-          "image": "dataset/photos/borodinsky/off6295199200445.jpg"
-        },
-        {
-          "code": "0094922639264",
-          "name": "Borodinsky bread",
-          "brand": "Fairy Tale Bakery",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/borodinsky/off0094922639264.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "code": "4603413005325",
@@ -212,149 +185,153 @@
     "toast": {
       "queries": {
         "тостовый хлеб": 38,
-        "toast bread": 100
+        "toast bread": 100,
+        "pain de mie": 100,
+        "sandwich bread": 100,
+        "weizen toast": 26,
+        "vollkorntoast": 65
       },
-      "found": 138,
+      "found": 416,
       "added": [
         {
-          "code": "4056489007166",
-          "name": "Weizen Toast",
-          "brand": "Lidl",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off4056489007166.jpg"
-        },
-        {
-          "code": "3564706597341",
-          "name": "Toasts fin sésame",
-          "brand": "Marque Repère",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off3564706597341.jpg"
-        },
-        {
-          "code": "5201673001034",
-          "name": "Toast Bread",
-          "brand": "Καραμολεγκος",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off5201673001034.jpg"
-        },
-        {
-          "code": "7613404249895",
-          "name": "Toast Integrale",
-          "brand": "Migros",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off7613404249895.jpg"
-        },
-        {
-          "code": "3350033757516",
-          "name": "Toasts fins apéro sésame",
-          "brand": "Monoprix",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off3350033757516.jpg"
-        },
-        {
-          "code": "3596710348442",
-          "name": "Toasts briochés",
-          "brand": "Auchan",
-          "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/toast/off3596710348442.jpg"
-        },
-        {
-          "code": "7311070336160",
-          "name": "Roast’n Toast",
-          "brand": "Pågen",
-          "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/toast/off7311070336160.jpg"
-        },
-        {
-          "code": "3270160851041",
-          "name": "Mini Toasts Apéritif",
-          "brand": "Picard",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off3270160851041.jpg"
-        },
-        {
-          "code": "5400141477580",
-          "name": "Tarwe Toasts froment",
-          "brand": "Boni Selection",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off5400141477580.jpg"
-        },
-        {
-          "code": "8901063325753",
-          "name": "Britannia Toastea Premium Bake Rusk with Real Elaichi",
-          "brand": "Britannia",
-          "author": "Open Food Facts contributors • foodless",
-          "image": "dataset/photos/toast/off8901063325753.jpg"
-        },
-        {
-          "code": "4311501450512",
-          "name": "Vollkorntoast",
-          "brand": "GUT&GÜNSTIG",
-          "author": "Open Food Facts contributors • waistline-app",
-          "image": "dataset/photos/toast/off4311501450512.jpg"
-        },
-        {
-          "code": "8710649120909",
-          "name": "Sesame crostini crunchy little toasts with bold possibilities",
-          "brand": "van der Meulen",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off8710649120909.jpg"
-        },
-        {
-          "code": "7623186244032",
-          "name": "Toast dunkel | foncé | scuro",
-          "brand": "Migros BIO",
+          "code": "7627535717260",
+          "name": "Toast Dunkel Geschnitten",
+          "brand": "Prix Garantie",
           "author": "Open Food Facts contributors • foodvisor",
-          "image": "dataset/photos/toast/off7623186244032.jpg"
+          "image": "dataset/photos/toast/off7627535717260.jpg"
         },
         {
-          "code": "3394610004136",
-          "name": "Les toasts de baguette croustillants",
-          "brand": "Le Grand Lejon",
+          "code": "6134602000015",
+          "name": "Pain de mie",
+          "brand": "Arruapan",
           "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off3394610004136.jpg"
+          "image": "dataset/photos/toast/off6134602000015.jpg"
         },
         {
-          "code": "5201485000188",
-          "name": "Elite Classic Toast",
-          "brand": "Elite",
-          "author": "Open Food Facts contributors • tconst",
-          "image": "dataset/photos/toast/off5201485000188.jpg"
-        },
-        {
-          "code": "20352776",
-          "name": "Melba Toast Naturel",
-          "brand": "Rivercote",
+          "code": "4099200009827",
+          "name": "Vollkorntoastbrot",
+          "brand": "American",
           "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off20352776.jpg"
+          "image": "dataset/photos/toast/off4099200009827.jpg"
         },
         {
-          "code": "0070200010635",
-          "name": "Texas Toast Garlic & Butter Flavored Croutons",
-          "brand": "New York Bakery",
-          "author": "Open Food Facts contributors • usda-ndb-import",
-          "image": "dataset/photos/toast/off0070200010635.jpg"
-        },
-        {
-          "code": "29048465",
-          "name": "Toast Brötchen",
-          "brand": "Goldähren",
-          "author": "Open Food Facts contributors • freddii",
-          "image": "dataset/photos/toast/off29048465.jpg"
-        },
-        {
-          "code": "3375160002032",
-          "name": "Toasts grillés croustillants",
-          "brand": "La Sablaise",
-          "author": "Open Food Facts contributors • kiliweb",
-          "image": "dataset/photos/toast/off3375160002032.jpg"
-        },
-        {
-          "code": "0056951420404",
-          "name": "Melba toast",
-          "brand": "Boulangerie Grissol",
+          "code": "3760049790214",
+          "name": "Pain De Mie Bio",
+          "brand": "La Boulangère",
           "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/toast/off0056951420404.jpg"
+          "image": "dataset/photos/toast/off3760049790214.jpg"
+        },
+        {
+          "code": "3760049798609",
+          "name": "Pain de mie grandes tranches Seigle & Graines 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3760049798609.jpg"
+        },
+        {
+          "code": "3228857002344",
+          "name": "Pain de mie american sandwich complet sans sucres ajoutés 600g",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • smoothie-app",
+          "image": "dataset/photos/toast/off3228857002344.jpg"
+        },
+        {
+          "code": "3760049794298",
+          "name": "Pain de mie Bio grandes tranches céréales & graines 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • openfoodfacts-contributors",
+          "image": "dataset/photos/toast/off3760049794298.jpg"
+        },
+        {
+          "code": "3228857002245",
+          "name": "Pain de mie seigle Sandwich Harrys sans sucres ajoutés",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • org-barilla-france-sa",
+          "image": "dataset/photos/toast/off3228857002245.jpg"
+        },
+        {
+          "code": "3760049790252",
+          "name": "Pain de mie grandes tranches Toastiligne complet",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • dentdelion",
+          "image": "dataset/photos/toast/off3760049790252.jpg"
+        },
+        {
+          "code": "3760049798869",
+          "name": "Pain de mie Bio grandes tranches farine complète sans sucres ajoutés 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3760049798869.jpg"
+        },
+        {
+          "code": "3760049795479",
+          "name": "Pain de mie grandes tranches Toastiligne céréales & graines 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • akasha22",
+          "image": "dataset/photos/toast/off3760049795479.jpg"
+        },
+        {
+          "code": "3760049798845",
+          "name": "Pain de mie grandes tranches Avoine & Graines 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3760049798845.jpg"
+        },
+        {
+          "code": "4056489235798",
+          "name": "Pain de mie grandes tranches 7 cereales",
+          "brand": "Maître Jean Pierre",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off4056489235798.jpg"
+        },
+        {
+          "code": "3560071232719",
+          "name": "Pain de mie complet",
+          "brand": "Carrefour BIO",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3560071232719.jpg"
+        },
+        {
+          "code": "8008698005576",
+          "name": "MAESTRO CLASSIC - Pain de mie tranché nature",
+          "brand": "Schär",
+          "author": "Open Food Facts contributors • sebleouf",
+          "image": "dataset/photos/toast/off8008698005576.jpg"
+        },
+        {
+          "code": "6111246910023",
+          "name": "Pain de mie complet",
+          "brand": "Ekmek",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off6111246910023.jpg"
+        },
+        {
+          "code": "3228857001507",
+          "name": "Harrys pain de mie extra moelleux complet sans sucres ajoutés 280g",
+          "brand": "Harrys",
+          "author": "Open Food Facts contributors • foodvisor",
+          "image": "dataset/photos/toast/off3228857001507.jpg"
+        },
+        {
+          "code": "3760049794380",
+          "name": "Pain de mie grandes tranches nature sans sucres ajoutés 500G",
+          "brand": "Bien",
+          "author": "Open Food Facts contributors • keronos",
+          "image": "dataset/photos/toast/off3760049794380.jpg"
+        },
+        {
+          "code": "3596710473625",
+          "name": "Pain de mie à la farine complète* biologique",
+          "brand": "Auchan",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3596710473625.jpg"
+        },
+        {
+          "code": "3760049791174",
+          "name": "Pain de mie grandes tranches Maïs & Graines 500g",
+          "brand": "La Boulangère",
+          "author": "Open Food Facts contributors • kiliweb",
+          "image": "dataset/photos/toast/off3760049791174.jpg"
         }
       ],
       "skipped": [
@@ -539,6 +516,11 @@
           "reason": "product name does not match the exact class label"
         },
         {
+          "code": "3564706597341",
+          "name": "Toasts fin sésame",
+          "reason": "product name does not match the exact class label"
+        },
+        {
           "code": "3350031674037",
           "name": "Petits Pains grillés au blé complet",
           "reason": "product name does not match the exact class label"
@@ -556,7 +538,12 @@
         {
           "code": "4009249022565",
           "name": "Vollkorn Toast",
-          "reason": "image is too small for training"
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3350033757516",
+          "name": "Toasts fins apéro sésame",
+          "reason": "product name does not match the exact class label"
         },
         {
           "code": "3222475223709",
@@ -569,13 +556,33 @@
           "reason": "product name does not match the exact class label"
         },
         {
+          "code": "3596710348442",
+          "name": "Toasts briochés",
+          "reason": "product name does not match the exact class label"
+        },
+        {
           "code": "3250390557142",
           "name": "Toast Rond Brioché 250g",
-          "reason": "image is too small for training"
+          "reason": "product name does not match the exact class label"
         },
         {
           "code": "5026764253808",
           "name": "Crispbakes",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "7311070336160",
+          "name": "Roast’n Toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3270160851041",
+          "name": "Mini Toasts Apéritif",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5400141477580",
+          "name": "Tarwe Toasts froment",
           "reason": "product name does not match the exact class label"
         },
         {
@@ -586,6 +593,11 @@
         {
           "code": "8001405013048",
           "name": "le Fresche biscottate integrali bio",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8901063325753",
+          "name": "Britannia Toastea Premium Bake Rusk with Real Elaichi",
           "reason": "product name does not match the exact class label"
         },
         {
@@ -614,8 +626,23 @@
           "reason": "product name does not match the exact class label"
         },
         {
+          "code": "8710649120909",
+          "name": "Sesame crostini crunchy little toasts with bold possibilities",
+          "reason": "product name does not match the exact class label"
+        },
+        {
           "code": "3250393427411",
           "name": "Biscottes complètes",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3394610004136",
+          "name": "Les toasts de baguette croustillants",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201485000188",
+          "name": "Elite Classic Toast",
           "reason": "product name does not match the exact class label"
         },
         {
@@ -633,8 +660,23 @@
           "reason": "product name does not match the exact class label"
         },
         {
+          "code": "20352776",
+          "name": "Melba Toast Naturel",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0070200010635",
+          "name": "Texas Toast Garlic & Butter Flavored Croutons",
+          "reason": "product name does not match the exact class label"
+        },
+        {
           "code": "5604321044429",
           "name": "Mini Marinheiras Tomate Cem Porcento",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "29048465",
+          "name": "Toast Brötchen",
           "reason": "product name does not match the exact class label"
         },
         {
@@ -645,16 +687,393 @@
         {
           "code": "3350033006065",
           "name": "Toast croustillant au fromage et graines de courge",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3375160002032",
+          "name": "Toasts grillés croustillants",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0056951420404",
+          "name": "Melba toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0061077856310",
+          "name": "Whole West Toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3174500000086",
+          "name": "Toast pour l'apéro",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3564700009673",
+          "name": "Pains grillés au Froment",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8410706003632",
+          "name": "Pan tostado",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8480017053879",
+          "name": "Pan tostado 100 integral",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "01048162",
+          "name": "Melba Toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4022993047097",
+          "name": "Glutenfree Bread' n toast dark",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0070459005581",
+          "name": "Texas Toast Real Garlic",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330063636",
+          "name": "Toasts briochés pour foie gras",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4009249007135",
+          "name": "American Sandwich",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0658480001347",
+          "name": "Salmas Salted Corn Crackers",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5014908008544",
+          "name": "Cranberry & raisin Toasts",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201485008443",
+          "name": "100% Ολικής Αλέσεως Φέτες Ψωμί",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4337256691192",
+          "name": "American Sandwich",
+          "reason": "missing product image"
+        },
+        {
+          "code": "5607047012956",
+          "name": "Tostas com trufa",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "7311070031959",
+          "name": "USØDET SURDEJSBRØD",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8410131031545",
+          "name": "Croûtons - Original",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4337256789844",
+          "name": "VOLLKORN Sandwich",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3248850009607",
+          "name": "Toast Français",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201004059239",
+          "name": "Toast Gefsi 2 Wheat",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8906031251263",
+          "name": "Chakote Suji Toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0070200010659",
+          "name": "Texas Toast Seasoned Croutons",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330063643",
+          "name": "Lotx2 toasts ronds nature & foie gras 500g special fetes",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0056951412508",
+          "name": "Melba Toast grains germés avec semences",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "20511753",
+          "name": "Thick White Toastie",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5900864520117",
+          "name": "Toast bread",
           "reason": "image is too small for training"
+        },
+        {
+          "code": "7613404176436",
+          "name": "Américain toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "7613404265451",
+          "name": "High Protein toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5941143004256",
+          "name": "french toast secara",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201485009020",
+          "name": "the classic toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4056489875918",
+          "name": "American Style Sandwich: Vollkorn",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201004059222",
+          "name": "Toast gefsi²",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201673001058",
+          "name": "Wheat And Rye Sliced Bread",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "7610829588219",
+          "name": "Qualité & Prix Sandwich",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "0667888082421",
+          "name": "40  Wheat Flour Toasts",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "2007030049182",
+          "name": "Melba toast",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5201673006572",
+          "name": "Διπλοζυμωτό σταρένιο ψωμί του τόστ",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5712877457768",
+          "name": "Sandwichtoast Vollkorn",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3564700999943",
+          "name": "Pain d'épices au miel et aux zestes de citron (spécial saumon)",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "5941867190495",
+          "name": "KB Toast - pâine Toast cu făină integrală",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330022428",
+          "name": "14 Maxi Tranches complet sans sucres ajoutés",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049791006",
+          "name": "Pain Tartines campagne 450g",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857000166",
+          "name": "100% mie complet",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "4056489007180",
+          "name": "Pain complet tranché lidl",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857001194",
+          "name": "Beau & bon Céréales & graines",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857000852",
+          "name": "Pain de mie 100% mie nature",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857002184",
+          "name": "American sandwich nature",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049798029",
+          "name": "Tartines Bio quinoa & graines 450g",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857002221",
+          "name": "American sandwich Céréales",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049796384",
+          "name": "Tartines céréales & graines 450g",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857002351",
+          "name": "Pain de mie american sandwich complet sans sucres ajoutés maxi 900g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857000883",
+          "name": "Extra moelleux nature",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049794373",
+          "name": "PAIN MIE SANDWICH BIO* COMPLET Sans sucres ajoutés 500G",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049799408",
+          "name": "Complet & Graines",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330022411",
+          "name": "Maxi Tranches Sans sucre ajouté Nature",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "8008698007389",
+          "name": "MAESTRO CEREALE - Pain aux céréales tranché",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330004240",
+          "name": "Fines Tartines farine de Seigle",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857001101",
+          "name": "Beau & bon à la farine complète de blé",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330069898",
+          "name": "Tartines p’tit dej",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857001118",
+          "name": "Pain 100% mie nature sans sucre ajouté",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857002191",
+          "name": "Pain de mie american sandwich nature sans sucres ajoutés maxi",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3029330071280",
+          "name": "Pain complet",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857000913",
+          "name": "Pain de mie nature",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857000869",
+          "name": "100% mie",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3228857000876",
+          "name": "Pain Extra Moelleux Nature Sans Sucres Ajoutés",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3760049797909",
+          "name": "Pain de mie Bio petites tranches complet & levain sans sucres ajoutés 280g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228850006035",
+          "name": "Pain de mie longue conservation",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3760049794397",
+          "name": "Pain mie sandwich bio* cereales 500g",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3560071472719",
+          "name": "Maxi tranches complet",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3029330068518",
+          "name": "Pavé complet 350g",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3256222646985",
+          "name": "Pain de mie sandwich complet 550g",
+          "reason": "image is too small for training"
+        },
+        {
+          "code": "3228857001521",
+          "name": "100% mie complet",
+          "reason": "product name does not match the exact class label"
+        },
+        {
+          "code": "3256228667113",
+          "name": "Pain mie à la farine complète grande tranches 500g",
+          "reason": "product name does not match the exact class label"
         }
       ]
     },
     "brioche": {
       "queries": {
         "бриошь": 6,
-        "brioche": 100
+        "brioche": {
+          "error": "HTTP Error 503: Service Temporarily Unavailable"
+        }
       },
-      "found": 106,
+      "found": 6,
       "added": [],
       "skipped": [
         {
@@ -676,411 +1095,6 @@
           "code": "2050453726697",
           "name": "Бриошь С Курицей И Коул Слоу",
           "reason": "missing product image"
-        },
-        {
-          "code": "3284230006408",
-          "name": "Brioche Tranchée Bio 400g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3587220002252",
-          "name": "La gâche tranchée",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3284230011884",
-          "name": "8 Pains au lait frais Bio 280g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3228857001231",
-          "name": "Harrys brioche tressee nature au sucre perle sans additifs 500g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3228857001316",
-          "name": "Brioche Tranchée Recette Classique",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3182180001477",
-          "name": "Grilletine au froment sans sucres ajoutés",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049798890",
-          "name": "12 Pains au lait frais Bio 420g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049798876",
-          "name": "10 Pains au lait frais sans sucres ajoutés 350g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3182180060320",
-          "name": "Tartines de Pain Blé Complet",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049790818",
-          "name": "4 Baguettes viennoises",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3228857001347",
-          "name": "Harrys brioche tranchee pepites de chocolat 485g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3256540002890",
-          "name": "Pains au lait Bio",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256540001787",
-          "name": "brioche tressée à la main",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3228857001132",
-          "name": "Doo Wap pépites choco",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220551507",
-          "name": "La Gâche Tranchée aux pépites de chocolat",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256540001756",
-          "name": "Pasquier",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3228857002313",
-          "name": "Brioche tressée nature allegée en sucres sans additifs 450g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3760049798616",
-          "name": "8 Pains au lait frais Bio à la farine complète 280g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256549997302",
-          "name": "Pains au Lait -30% de sucre",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256549997296",
-          "name": "Brioche Tranchée -30% De Sucres",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3279840006290",
-          "name": "Pains au lait",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256549999337",
-          "name": "Brioches barre chocolat au lait",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3760049798937",
-          "name": "Brioche Muffin x 5 250g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3392460488809",
-          "name": "Toast brioché",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "20055431",
-          "name": "Gâche tranchée pur beurre",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049799248",
-          "name": "Brioche tranchée skyr",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3182189999829",
-          "name": "Biscotte blé complet",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3228857001156",
-          "name": "DooWap pépites chocolait ss additif",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3250390819455",
-          "name": "Petits pains grillés au blé complet",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256540000704",
-          "name": "Pains au lait format familial",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3182180000692",
-          "name": "Grilletine Briochée x18",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3029330069904",
-          "name": "Tartine p'tit dej Brioché",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256549999368",
-          "name": "Brioche Pépites de Chocolat",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3245390068682",
-          "name": "Brioche vendéenne Igp",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3760049790955",
-          "name": "Brioche Muffin",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3228857001330",
-          "name": "Harrys brioche tranchée farine complète",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3587221227609",
-          "name": "Chinois crème pâtissière",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049798760",
-          "name": "Gâche tranchée Bio",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220002269",
-          "name": "8 Navettes au beurre frais et à la crème fraîche",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3068111752222",
-          "name": "Ma levure boulangère",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049790672",
-          "name": "4 Baguettes viennoises complètes sans sucres ajoutés 340g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3250391774111",
-          "name": "Petits pains grillés aux 5 céréales et 2 graines - BIO",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256540035126",
-          "name": "Brioche Tressée Tranchée Pépites",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "8076809542753",
-          "name": "Pan Goccioli",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "20037710",
-          "name": "Panettone Classico",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3250390440338",
-          "name": "Pains au lait *10 350g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049797862",
-          "name": "pains burger",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3245390068675",
-          "name": "Gâche vendéenne IGP",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "4056489915683",
-          "name": "Brioche tressée",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3250390148999",
-          "name": "Brioche tranchée",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "8431876292121",
-          "name": "panettone",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3228857001972",
-          "name": "Bt nature",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220221509",
-          "name": "La Gâche Tranchée au sucre x 14 tranches",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3560071259686",
-          "name": "Gâche tranchée",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3029330801931",
-          "name": "Géant brioché",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3284230001991",
-          "name": "Brioche tressée pur beurre 800g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3284230002288",
-          "name": "Gâche tranchée pur beurre 400g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3564700019313",
-          "name": "Brioche tranchée nature",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3182189999775",
-          "name": "Petits pain au Froment",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3392460482906",
-          "name": "pain grillé palletier",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220001521",
-          "name": "GACHE DES GOURMANDS TRANCHEE 450G",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3182180002306",
-          "name": "Toasts apero campagne",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3029330001652",
-          "name": "Toasts Brioché",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3700679606035",
-          "name": "Brioche tranchee bio* nature 400g",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3587220120505",
-          "name": "La Gâche",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3513851560298",
-          "name": "Scone",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "8002331005565",
-          "name": "Panettone",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3760049799385",
-          "name": "8 Pains au lait frais Bio aux pépites de chocolat 280g",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587221125271",
-          "name": "6 petits chinois",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220003525",
-          "name": "4 Brioch'Bagel",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220004126",
-          "name": "Gâche tranchrée bio",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3173310017307",
-          "name": "Gâche en tranches épaisses",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3587220003822",
-          "name": "La brioche tressée tranchée",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3256540003491",
-          "name": "Gâche tranchée aux œufs frais, beurre et crème fraîche",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3182180001026",
-          "name": "Grilletine Céréales et Graines x18",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3029330802150",
-          "name": "Pain brioché burger",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3250391503698",
-          "name": "Petits pains grillés nature / au froment",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3564709015408",
-          "name": "Brioche vendéenne IGP",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3228857001149",
-          "name": "Doo Wap pépites choco sans additif",
-          "reason": "product name does not match the exact class label"
-        },
-        {
-          "code": "3256549998170",
-          "name": "Brioches aux pépites de chocolat",
-          "reason": "image is too small for training"
-        },
-        {
-          "code": "3760049791112",
-          "name": "Pains burger seigle & flocons de ble 250g",
-          "reason": "product name does not match the exact class label"
         }
       ]
     },
@@ -1195,12 +1209,12 @@
     }
   },
   "totals": {
-    "downloaded": 24,
+    "downloaded": 20,
     "duplicates": 0,
-    "skipped": 160,
-    "errors": 27,
-    "queries": 24,
-    "training_photos_after": 337,
+    "skipped": 185,
+    "errors": 11,
+    "queries": 26,
+    "training_photos_after": 341,
     "classes_below_10": {
       "saika": 8,
       "kalach": 1
@@ -1211,10 +1225,10 @@
     "baguette": 10,
     "ciabatta": 10,
     "saika": 2,
-    "brioche": 34,
+    "brioche": 33,
     "borodinsky": 30,
     "darnitsky": 17,
-    "toast": 45,
+    "toast": 50,
     "karavay": 13,
     "croissant": 10,
     "plushka": 12,

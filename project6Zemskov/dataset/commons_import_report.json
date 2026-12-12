@@ -3,18 +3,6 @@
   "target_training_photos_per_class": 10,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
-    "brioche": {
-      "added": [
-        {
-          "title": "Pains briochés.jpg",
-          "id": "commons_b1199031b3356067",
-          "license": "CC BY-SA 4.0",
-          "author": "Thomon",
-          "image": "dataset/photos/brioche/commons_b1199031b3356067.jpg"
-        }
-      ],
-      "skipped": []
-    },
     "toast": {
       "added": [],
       "skipped": [
@@ -50,7 +38,7 @@
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 1,
+    "downloaded": 0,
     "rejected": 1,
     "duplicates": 0,
     "errors": 2,
@@ -62,9 +50,9 @@
     "ciabatta": 10,
     "saika": 2,
     "brioche": 33,
-    "borodinsky": 26,
+    "borodinsky": 30,
     "darnitsky": 17,
-    "toast": 25,
+    "toast": 30,
     "karavay": 13,
     "croissant": 10,
     "plushka": 12,
@@ -87,10 +75,10 @@
     "baguette": 10,
     "ciabatta": 10,
     "saika": 2,
-    "brioche": 34,
-    "borodinsky": 26,
+    "brioche": 33,
+    "borodinsky": 30,
     "darnitsky": 17,
-    "toast": 25,
+    "toast": 30,
     "karavay": 13,
     "croissant": 10,
     "plushka": 12,
