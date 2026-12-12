@@ -12,7 +12,8 @@ def train_centers(x, y, num_classes):
 def validation_mask(rows):
     by_class = defaultdict(lambda: defaultdict(list))
     for i, row in enumerate(rows):
-        by_class[row["category"]][row["author"].casefold()].append(i)
+        group = row.get("group") or row.get("author", "unknown")
+        by_class[row["category"]][str(group).casefold()].append(i)
     mask = np.zeros(len(rows), dtype=bool)
     for category, groups in by_class.items():
         if len(groups) < 2:
