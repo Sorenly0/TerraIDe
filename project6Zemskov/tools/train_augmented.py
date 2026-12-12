@@ -237,6 +237,14 @@ def main():
         key: evaluate(image_rows, vectors, candidate_bank, key)
         for key in CHECKPOINTS
     }
+    baseline_train_results = {
+        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"))
+        for key in CHECKPOINTS
+    }
+    candidate_train_results = {
+        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"))
+        for key in CHECKPOINTS
+    }
     baseline_new_test = {
         key: evaluate(image_rows, vectors, baseline_bank, key, "new_test")
         for key in CHECKPOINTS
@@ -273,6 +281,12 @@ def main():
         },
         "candidate": {
             key: summarize(value) for key, value in candidate_results.items()
+        },
+        "baseline_training_photos_diagnostic": {
+            key: summarize(value) for key, value in baseline_train_results.items()
+        },
+        "candidate_training_photos_diagnostic": {
+            key: summarize(value) for key, value in candidate_train_results.items()
         },
         "baseline_new_test_photos": {
             key: summarize(value) for key, value in baseline_new_test.items()
