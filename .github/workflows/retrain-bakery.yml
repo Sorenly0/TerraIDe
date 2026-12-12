@@ -5,7 +5,10 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/retrain-bakery.yml'
       - 'project6Zemskov/tools/train_augmented.py'
+      - 'project6Zemskov/tools/download_commons_dataset.py'
+      - 'project6Zemskov/dataset/commons_sources.json'
 
 permissions:
   contents: write
@@ -17,7 +20,7 @@ concurrency:
 jobs:
   fine-tune:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,13 +38,18 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r project6Zemskov/requirements.txt
-          python -m pip install tokenizers
+
+      - name: Download curated, openly licensed Commons photos
+        working-directory: project6Zemskov
+        run: python tools/download_commons_dataset.py
 
       - name: Download pinned MobileCLIP-S2 text encoder
         run: |
           REVISION=0c311c620b36a2270b851db7bef9135f3eaae5d7
-          curl -L --fail --retry 3 -o "$RUNNER_TEMP/text_model_int8.onnx"             "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/onnx/text_model_int8.onnx"
-          curl -L --fail --retry 3 -o "$RUNNER_TEMP/tokenizer.json"             "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/tokenizer.json"
+          curl -L --fail --retry 3 -o "$RUNNER_TEMP/text_model_int8.onnx" \
+            "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/onnx/text_model_int8.onnx"
+          curl -L --fail --retry 3 -o "$RUNNER_TEMP/tokenizer.json" \
+            "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/tokenizer.json"
 
       - name: Rebuild text prototypes from class descriptions
         working-directory: project6Zemskov
@@ -51,7 +59,7 @@ jobs:
         working-directory: project6Zemskov
         run: python tools/train_augmented.py
 
-      - name: Upload candidate checkpoints and evaluation
+      - name: Upload candidate checkpoints, photo report and evaluation
         uses: actions/upload-artifact@v4
         with:
           name: bakery-mobileclip-candidate-${{ github.run_id }}
@@ -59,13 +67,15 @@ jobs:
             project6Zemskov/models/text.npz
             project6Zemskov/models/heads_augmented.npz
             project6Zemskov/models/evaluation_augmented.json
+            project6Zemskov/dataset/commons_import_report.json
           if-no-files-found: error
           retention-days: 30
 
-      - name: Commit candidate model without replacing the active checkpoint
+      - name: Commit imported photos, metadata and candidate model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/commons_import_report.json
           git add project6Zemskov/models/text.npz project6Zemskov/models/heads_augmented.npz project6Zemskov/models/evaluation_augmented.json
-          git diff --cached --quiet || git commit -m "Refresh bakery text prototypes and add image-only candidate"
+          git diff --cached --quiet || git commit -m "Import licensed bakery photos and train new candidate"
           git push
