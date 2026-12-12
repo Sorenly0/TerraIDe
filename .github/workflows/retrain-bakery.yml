@@ -9,6 +9,7 @@ on:
       - 'project6Zemskov/tools/train_augmented.py'
       - 'project6Zemskov/tools/dataset_report.py'
       - 'project6Zemskov/tools/download_commons_dataset.py'
+      - 'project6Zemskov/tools/download_openfoodfacts_dataset.py'
       - 'project6Zemskov/dataset/commons_sources.json'
       - 'project6Zemskov/requirements.txt'
       - 'project6Zemskov/classes.json'
@@ -46,6 +47,10 @@ jobs:
         working-directory: project6Zemskov
         run: python tools/download_commons_dataset.py
 
+      - name: Import exact Open Food Facts bakery product photos
+        working-directory: project6Zemskov
+        run: python tools/download_openfoodfacts_dataset.py
+
       - name: Check dataset balance and file integrity
         working-directory: project6Zemskov
         run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --fail-on-missing
@@ -57,6 +62,7 @@ jobs:
           git add project6Zemskov/dataset/manifest.json
           git add project6Zemskov/dataset/photos
           git add project6Zemskov/dataset/commons_import_report.json
+          git add project6Zemskov/dataset/openfoodfacts_import_report.json
           git add project6Zemskov/dataset/dataset_quality_report.json
           if ! git diff --cached --quiet; then
             git commit -m "Update bakery dataset and quality report"
@@ -93,6 +99,7 @@ jobs:
             project6Zemskov/models/evaluation_augmented.json
             project6Zemskov/dataset/dataset_quality_report.json
             project6Zemskov/dataset/commons_import_report.json
+            project6Zemskov/dataset/openfoodfacts_import_report.json
           if-no-files-found: error
           retention-days: 30
 
