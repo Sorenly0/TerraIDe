@@ -1,0 +1,188 @@
+{
+  "source": "Wikimedia Commons",
+  "target_training_photos_per_class": 10,
+  "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
+  "classes": {
+    "baton": {
+      "commons_category": "Baton (bread)",
+      "files": [
+        "Baton volgograd.jpg",
+        "Batonas.jpg",
+        "Breads of Moskovskaya Oblast. img 008.jpg",
+        "Breads of Moskovskaya Oblast. img 009.jpg",
+        "Breads of Moskovskaya Oblast. img 010.jpg",
+        "Батон Слобожанский Харьков.JPG"
+      ]
+    },
+    "baguette": {
+      "commons_category": "Baguettes",
+      "files": [
+        "Baguette 001.jpg",
+        "Bagietki-02.jpg",
+        "Baguettes.jpg",
+        "Frenchbread3000ppx.jpg"
+      ]
+    },
+    "ciabatta": {
+      "commons_category": "Ciabatta",
+      "files": [
+        "Ciabatta Bread - 50882797221.jpg",
+        "CiabattaLT.jpg",
+        "Pane Ciabatta Fatto In Casa.jpg",
+        "Домашен чијабата леб.webp",
+        "Леб Чиабата.jpg"
+      ]
+    },
+    "brioche": {
+      "commons_category": "Brioche",
+      "files": [
+        "29012008-Brioche Cl J Weber04-2.jpg",
+        "Brioche Nanterre (mars 2021).jpg",
+        "Brioche en Bourgogne.jpg"
+      ]
+    },
+    "borodinsky": {
+      "commons_category": "Borodinsky bread",
+      "files": [
+        "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 01.jpg",
+        "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 03.jpg"
+      ]
+    },
+    "toast": {
+      "commons_category": "Sandwich bread",
+      "files": [
+        "Pullman loaf.jpg",
+        "Shokupan.jpg"
+      ]
+    },
+    "karavay": {
+      "commons_category": "Korovai",
+      "files": [
+        "Коровай прикрашений 01.jpg",
+        "Коровай на Вінниччині.jpg"
+      ]
+    },
+    "croissant": {
+      "commons_category": "Croissants",
+      "files": [
+        "00 Croissant. Yum.jpg",
+        "APileOfCroissants.jpg",
+        "Butter Croissant (54408180656).jpg",
+        "500px photo (188685533).jpeg"
+      ]
+    },
+    "vatrushka": {
+      "commons_category": "Vatrushka",
+      "files": [
+        "Vatrushka cropped.jpeg",
+        "Vatrushka2.jpg",
+        "Vatrushki Traditional Slavic Eastern European Сheesecakes Made of Sweet Yeast Bread Dough.jpg",
+        "Dobryanka, Novosibirsk 1.jpg"
+      ]
+    },
+    "pirozhok": {
+      "commons_category": "Pirozhki",
+      "files": [
+        "Pirozhki in the shape of flowers.jpg",
+        "Pirozhki made by Rocket in Sonoma - Sarah Stierch.jpg",
+        "Pirozshki 030.jpg",
+        "Pizoshki vendor in Baku.jpg"
+      ]
+    },
+    "poppy": {
+      "commons_category": "Poppy seed breads",
+      "files": [
+        "345Булки з маком, Україна, грудень2015.jpg",
+        "Mohnzopf.jpg",
+        "Poppy seed roll.jpg",
+        "Mohnschneck.jpg",
+        "Poppy seed bread (4187980412).jpg"
+      ]
+    },
+    "cinnamon": {
+      "commons_category": "Cinnamon rolls",
+      "files": [
+        "2009 Cinnabon clone.jpg",
+        "Cinnamon rolls.jpg",
+        "Cinnamon Rolls!.jpg"
+      ]
+    },
+    "bublik": {
+      "commons_category": "Bubliki",
+      "files": [
+        "Bublik (3).jpg",
+        "Bublik in Kiev 2.jpg",
+        "Bublik, baranka (1).jpg"
+      ]
+    },
+    "sushka": {
+      "commons_category": "Sushki",
+      "files": [
+        "Sushki (2).jpg",
+        "Sushki (3).jpg",
+        "Sushki (4).jpg",
+        "Sushki (5).jpg",
+        "Сушки с маком.JPG"
+      ]
+    },
+    "pretzel": {
+      "commons_category": "Pretzels",
+      "files": [
+        "BrezelnSalz02.JPG",
+        "2011-365-180 This Trip is Powered By Pretzels (5886767136).jpg",
+        "2024-09-28 ORM Offenburg 013.jpg"
+      ]
+    },
+    "lavash": {
+      "commons_category": "Lavash",
+      "files": [
+        "Azərbaycan Lavaşı.jpg",
+        "Iğdır Lavaş.jpg",
+        "Lavash stacked at GUM market in Yerevan, Armenia.jpg",
+        "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
+        "Lavash, Temple Fortune, London (4444266714).jpg"
+      ]
+    },
+    "pita": {
+      "commons_category": "Pita",
+      "files": [
+        "Arabic Bread Pita.jpg",
+        "Pita From Greece.jpg",
+        "Pita bread in Bethlehem, Palestine in 2018.jpg",
+        "Pita Bread, Khan el-Khalili El Cairo - panoramio.jpg"
+      ]
+    },
+    "focaccia": {
+      "commons_category": "Focaccia",
+      "files": [
+        "A homemade rosemary focaccia baked in the United States.jpg",
+        "A square of focaccia.jpg",
+        "02024 1724 Focaccia.jpg"
+      ]
+    },
+    "kulich": {
+      "commons_category": "Kulich",
+      "files": [
+        "2015-04-12-0157 (16949639749).jpg",
+        "Easter cake Moscow2006.jpg",
+        "Kulich pies.JPG",
+        "Kulich top.jpeg",
+        "Kulich with Rushnyk.jpg"
+      ]
+    },
+    "kalach": {
+      "commons_category": "Kalachi",
+      "files": [
+        "20240107 093353 Kalach.jpg",
+        "Kalach (2).jpg",
+        "Kalach (3).jpg",
+        "Kalach 01.jpg"
+      ]
+    }
+  },
+  "not_added": {
+    "saika": "В Commons нашлась только одна точно подписанная фотография сайки; она уже есть в датасете. Не подменять сайку похожей булкой.",
+    "darnitsky": "В Commons уже есть одна точно подписанная фотография дарницкого хлеба; другие ржано-пшеничные буханки не переименовывать в дарницкие.",
+    "plushka": "Три фотографии из категории Plyushki уже присутствуют в датасете; кафе с названием «Плюшка» не является фотографией изделия."
+  }
+}
