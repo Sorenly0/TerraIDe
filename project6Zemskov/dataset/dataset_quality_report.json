@@ -2,10 +2,10 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 445,
+    "image_rows": 459,
     "train_photos": 120,
-    "train_extra_photos": 260,
-    "training_photos": 380,
+    "train_extra_photos": 274,
+    "training_photos": 394,
     "test_photos": 36,
     "new_test_photos": 7,
     "outside_test_photos": 0,
@@ -13,7 +13,7 @@
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
-    "classes_below_minimum": 1,
+    "classes_below_minimum": 0,
     "minimum_training_photos_per_class": 10
   },
   "classes": [
@@ -57,13 +57,13 @@
       "id": "saika",
       "name": "Сайка",
       "train": 1,
-      "train_extra": 1,
-      "training_total": 2,
+      "train_extra": 15,
+      "training_total": 16,
       "test": 0,
       "new_test": 0,
       "outside_test": 0,
-      "training_groups": 2,
-      "below_minimum": true
+      "training_groups": 11,
+      "below_minimum": false
     },
     {
       "id": "brioche",
@@ -306,17 +306,10 @@
       "below_minimum": false
     }
   ],
-  "below_minimum": [
-    {
-      "id": "saika",
-      "name": "Сайка",
-      "training_photos": 2,
-      "needed": 8
-    }
-  ],
+  "below_minimum": [],
   "sources": {
     "Wikimedia Commons": 283,
-    "Other/legacy": 162
+    "Other/legacy": 176
   },
   "licenses": {
     "CC BY-SA 4.0": 96,
@@ -328,7 +321,8 @@
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 16,
     "CC BY 3.0": 5,
-    "CC BY-SA 2.5": 1
+    "CC BY-SA 2.5": 1,
+    "Rights not verified; private non-commercial classroom demo only": 14
   },
   "missing_files": [],
   "duplicate_ids": [],

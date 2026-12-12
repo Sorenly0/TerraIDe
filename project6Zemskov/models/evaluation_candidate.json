@@ -1,0 +1,6825 @@
+{
+  "encoder": "MobileCLIP-S2",
+  "method": "Original frozen encoder + original linear-head training; no architecture change",
+  "image_size": 256,
+  "features": 512,
+  "total_rows": 583,
+  "training_rows": 478,
+  "image_rows": 459,
+  "recipe_features": 124,
+  "groups": {
+    "baton": {
+      "train": 9,
+      "test": 3,
+      "new_test": 3,
+      "train_extra": 11
+    },
+    "baguette": {
+      "train": 6,
+      "test": 2,
+      "train_extra": 7,
+      "new_test": 2
+    },
+    "ciabatta": {
+      "train": 6,
+      "test": 2,
+      "train_extra": 9,
+      "new_test": 3
+    },
+    "saika": {
+      "train": 4,
+      "test": 1,
+      "train_extra": 15
+    },
+    "brioche": {
+      "train": 7,
+      "test": 2,
+      "train_extra": 29,
+      "new_test": 1
+    },
+    "kalach": {
+      "train": 3,
+      "test": 1,
+      "train_extra": 8
+    },
+    "borodinsky": {
+      "test": 2,
+      "train": 6,
+      "train_extra": 28,
+      "new_test": 1
+    },
+    "darnitsky": {
+      "train": 11,
+      "test": 4,
+      "train_extra": 9
+    },
+    "toast": {
+      "train": 3,
+      "test": 1,
+      "new_test": 2,
+      "train_extra": 88
+    },
+    "karavay": {
+      "train": 8,
+      "test": 2,
+      "train_extra": 8,
+      "new_test": 2
+    },
+    "croissant": {
+      "train": 6,
+      "test": 2,
+      "new_test": 1,
+      "train_extra": 7
+    },
+    "plushka": {
+      "train_extra": 9,
+      "train": 4,
+      "new_test": 1
+    },
+    "vatrushka": {
+      "train": 3,
+      "test": 1,
+      "new_test": 1,
+      "train_extra": 13
+    },
+    "pirozhok": {
+      "train": 3,
+      "test": 1,
+      "train_extra": 11,
+      "new_test": 2
+    },
+    "poppy": {
+      "test": 3,
+      "train": 9,
+      "new_test": 2,
+      "train_extra": 8
+    },
+    "cinnamon": {
+      "train": 8,
+      "test": 2,
+      "new_test": 2,
+      "train_extra": 9
+    },
+    "bublik": {
+      "train": 7,
+      "test": 2,
+      "train_extra": 6,
+      "new_test": 2
+    },
+    "sushka": {
+      "train": 4,
+      "test": 1,
+      "new_test": 1,
+      "train_extra": 6
+    },
+    "pretzel": {
+      "train": 6,
+      "test": 2,
+      "new_test": 2,
+      "train_extra": 6
+    },
+    "donut": {
+      "train": 11,
+      "test": 4,
+      "train_extra": 6,
+      "new_test": 2
+    },
+    "lavash": {
+      "train": 2,
+      "test": 1,
+      "new_test": 1,
+      "train_extra": 9
+    },
+    "pita": {
+      "train": 4,
+      "test": 2,
+      "train_extra": 9,
+      "new_test": 1
+    },
+    "focaccia": {
+      "train": 8,
+      "test": 3,
+      "new_test": 2,
+      "train_extra": 8
+    },
+    "kulich": {
+      "train": 8,
+      "test": 3,
+      "train_extra": 13,
+      "new_test": 2
+    }
+  },
+  "baseline": {
+    "checkpoints": {
+      "trained": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 40,
+        "top3": 44,
+        "accepted_correct": 39,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 1
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 3
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 3
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 2
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 3
+          },
+          "baton": {
+            "total": 3,
+            "correct": 2
+          },
+          "toast": {
+            "total": 1,
+            "correct": 1
+          },
+          "saika": {
+            "total": 1,
+            "correct": 1
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 0
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0042,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0026,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.051,
+            "rejected": false
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "saika",
+            "outside_score": 0.0337,
+            "rejected": false
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0686,
+            "rejected": false
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0779,
+            "rejected": false
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0554,
+            "rejected": false
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.02,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "poppy",
+            "outside_score": 0.0016,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0553,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0218,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8084,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0103,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0015,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0011,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "saika",
+            "outside_score": 0.0121,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "donut",
+            "outside_score": 0.0007,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.4865,
+            "rejected": false
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0015,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0101,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0007,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0017,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0033,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0018,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9867,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9991,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7451,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.396,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9782,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7965,
+            "rejected": true
+          }
+        ]
+      },
+      "adapted": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 39,
+        "top3": 44,
+        "accepted_correct": 38,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 1
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 3
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 3
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 2
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 2
+          },
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "toast": {
+            "total": 1,
+            "correct": 0
+          },
+          "saika": {
+            "total": 1,
+            "correct": 1
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 1
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0032,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "baton",
+            "outside_score": 0.0567,
+            "rejected": false
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "saika",
+            "outside_score": 0.0481,
+            "rejected": false
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0005,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0005,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0505,
+            "rejected": false
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.1025,
+            "rejected": false
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0792,
+            "rejected": false
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.02,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "ciabatta",
+            "outside_score": 0.0017,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0422,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.02,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8107,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0145,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "baton",
+            "outside_score": 0.0024,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "saika",
+            "outside_score": 0.0136,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "kalach",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.4809,
+            "rejected": false
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0021,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0128,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0019,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0033,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0028,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9875,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9994,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7894,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4497,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "text": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 31,
+        "top3": 41,
+        "accepted_correct": 28,
+        "known_rejected": 6,
+        "outside_rejected": 22,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 1
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 0
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 2
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 0
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 1
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 1
+          },
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "toast": {
+            "total": 1,
+            "correct": 1
+          },
+          "saika": {
+            "total": 1,
+            "correct": 0
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 0
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0575,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0037,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "baton",
+            "outside_score": 0.6698,
+            "rejected": true
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "saika",
+            "outside_score": 0.6252,
+            "rejected": true
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0228,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0026,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.5149,
+            "rejected": true
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0189,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0035,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "saika",
+            "outside_score": 0.495,
+            "rejected": false
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.7617,
+            "rejected": true
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0148,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "borodinsky",
+            "outside_score": 0.0351,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "baton",
+            "outside_score": 0.0009,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "baton",
+            "outside_score": 0.0011,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "kalach",
+            "outside_score": 0.0091,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.003,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0051,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0035,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0023,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.2438,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "lavash",
+            "outside_score": 0.0312,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.01,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8913,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.003,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.0571,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0175,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0761,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "baton",
+            "outside_score": 0.4884,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "vatrushka",
+            "outside_score": 0.0098,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.7637,
+            "rejected": true
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0173,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0147,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "karavay",
+            "outside_score": 0.3297,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0193,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0373,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0323,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0192,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0394,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "bublik",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "brioche",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9956,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9429,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.6673,
+            "rejected": true
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      }
+    },
+    "fresh": {
+      "trained": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 22,
+        "top3": 34,
+        "accepted_correct": 21,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 0
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 2
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 1
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 1
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 0
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 2,
+            "correct": 2
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 1
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 1
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baguette",
+            "outside_score": 0.0026,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0046,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "toast",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0235,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.0195,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "ciabatta",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0005,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "saika",
+            "outside_score": 0.0047,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "saika",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "cinnamon",
+            "outside_score": 0.0036,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.7701,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "kalach",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0007,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0046,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0022,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "ciabatta",
+            "outside_score": 0.0014,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "lavash",
+            "outside_score": 0.0579,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "donut",
+            "outside_score": 0.0843,
+            "rejected": false
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.003,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0097,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0047,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0248,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9867,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9991,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7451,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.396,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9782,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7965,
+            "rejected": true
+          }
+        ]
+      },
+      "adapted": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 24,
+        "top3": 33,
+        "accepted_correct": 23,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 2
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 2
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 0
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 1
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 2
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 2,
+            "correct": 1
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 1
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 1
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0045,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0102,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.022,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.0229,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "ciabatta",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "pirozhok",
+            "outside_score": 0.0074,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "vatrushka",
+            "outside_score": 0.0043,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "cinnamon",
+            "outside_score": 0.0042,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.8385,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0023,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "pirozhok",
+            "outside_score": 0.0182,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0022,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "ciabatta",
+            "outside_score": 0.0021,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "lavash",
+            "outside_score": 0.0619,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "donut",
+            "outside_score": 0.1238,
+            "rejected": false
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0036,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0076,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "darnitsky",
+            "outside_score": 0.0047,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0245,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9875,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9994,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7894,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4497,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "text": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 20,
+        "top3": 29,
+        "accepted_correct": 20,
+        "known_rejected": 2,
+        "outside_rejected": 22,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 0
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 0
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 0
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 0
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 2
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 2,
+            "correct": 2
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 2
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 1
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baguette",
+            "outside_score": 0.1855,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "ciabatta",
+            "outside_score": 0.0148,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0139,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.1192,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.0215,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.0728,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "vatrushka",
+            "outside_score": 0.235,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "ciabatta",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0225,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "vatrushka",
+            "outside_score": 0.1306,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0016,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "vatrushka",
+            "outside_score": 0.0168,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "cinnamon",
+            "outside_score": 0.0145,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "pirozhok",
+            "outside_score": 0.8802,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0018,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0513,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.007,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0557,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0075,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0355,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0331,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "ciabatta",
+            "outside_score": 0.0329,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.007,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.4195,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "donut",
+            "outside_score": 0.5401,
+            "rejected": true
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0027,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0293,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0291,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "darnitsky",
+            "outside_score": 0.1428,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.2499,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "bublik",
+            "outside_score": 0.9961,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9997,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9978,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "brioche",
+            "outside_score": 0.9964,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9956,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9429,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.6673,
+            "rejected": true
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "checkpoints": {
+      "trained": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 41,
+        "top3": 44,
+        "accepted_correct": 40,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 0
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 3
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 3
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 2
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 2
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 3
+          },
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "toast": {
+            "total": 1,
+            "correct": 1
+          },
+          "saika": {
+            "total": 1,
+            "correct": 1
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 0
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0044,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.0491,
+            "rejected": false
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "baguette",
+            "outside_score": 0.03,
+            "rejected": false
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0012,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0795,
+            "rejected": false
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0914,
+            "rejected": false
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0374,
+            "rejected": false
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0012,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0553,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0151,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8218,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0114,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0022,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "saika",
+            "outside_score": 0.0101,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "donut",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.4325,
+            "rejected": false
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0082,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0009,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0011,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0017,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0014,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.995,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9746,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9981,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7733,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4434,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "adapted": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 41,
+        "top3": 44,
+        "accepted_correct": 40,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 1
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 3
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 3
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 2
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 2
+          },
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "toast": {
+            "total": 1,
+            "correct": 1
+          },
+          "saika": {
+            "total": 1,
+            "correct": 1
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 1
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0032,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.0323,
+            "rejected": false
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "baguette",
+            "outside_score": 0.058,
+            "rejected": false
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0005,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0005,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0505,
+            "rejected": false
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.1025,
+            "rejected": false
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0792,
+            "rejected": false
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0047,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "ciabatta",
+            "outside_score": 0.0017,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0422,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.02,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8107,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0145,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0013,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.002,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "saika",
+            "outside_score": 0.0137,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "kalach",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.4809,
+            "rejected": false
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0021,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0128,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0019,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0033,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0028,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "baton",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "brioche",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9965,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9875,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9994,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7894,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4497,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "text": {
+        "test": 47,
+        "outside_test": 22,
+        "top1": 34,
+        "top3": 43,
+        "accepted_correct": 31,
+        "known_rejected": 7,
+        "outside_rejected": 22,
+        "by_class": {
+          "baguette": {
+            "total": 2,
+            "correct": 2
+          },
+          "ciabatta": {
+            "total": 2,
+            "correct": 1
+          },
+          "brioche": {
+            "total": 2,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 2,
+            "correct": 2
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 2,
+            "correct": 2
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 1,
+            "correct": 0
+          },
+          "poppy": {
+            "total": 3,
+            "correct": 2
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "darnitsky": {
+            "total": 4,
+            "correct": 3
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 0
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 4,
+            "correct": 4
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 2,
+            "correct": 1
+          },
+          "focaccia": {
+            "total": 3,
+            "correct": 1
+          },
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "toast": {
+            "total": 1,
+            "correct": 1
+          },
+          "saika": {
+            "total": 1,
+            "correct": 0
+          },
+          "kalach": {
+            "total": 1,
+            "correct": 0
+          },
+          "kulich": {
+            "total": 3,
+            "correct": 3
+          }
+        },
+        "predictions": [
+          {
+            "id": "10754956",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "150590680",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0141,
+            "rejected": false
+          },
+          {
+            "id": "109110317",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0575,
+            "rejected": false
+          },
+          {
+            "id": "117145020",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0037,
+            "rejected": false
+          },
+          {
+            "id": "98943304",
+            "target": "brioche",
+            "first": "baton",
+            "outside_score": 0.6698,
+            "rejected": true
+          },
+          {
+            "id": "98056662",
+            "target": "brioche",
+            "first": "baguette",
+            "outside_score": 0.6501,
+            "rejected": true
+          },
+          {
+            "id": "16445603",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0228,
+            "rejected": false
+          },
+          {
+            "id": "161346763",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "75278345",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0026,
+            "rejected": false
+          },
+          {
+            "id": "132394780",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.5149,
+            "rejected": true
+          },
+          {
+            "id": "136174858",
+            "target": "croissant",
+            "first": "croissant",
+            "outside_score": 0.0189,
+            "rejected": false
+          },
+          {
+            "id": "18494752",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0035,
+            "rejected": false
+          },
+          {
+            "id": "19556940",
+            "target": "pirozhok",
+            "first": "vatrushka",
+            "outside_score": 0.5316,
+            "rejected": true
+          },
+          {
+            "id": "77125738",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.7617,
+            "rejected": true
+          },
+          {
+            "id": "10301429",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "83514001",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0148,
+            "rejected": false
+          },
+          {
+            "id": "off4601787007327",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.025,
+            "rejected": false
+          },
+          {
+            "id": "off4607019820900",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0007,
+            "rejected": false
+          },
+          {
+            "id": "off4627107393581",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "outside_score": 0.0009,
+            "rejected": false
+          },
+          {
+            "id": "52960369",
+            "target": "bublik",
+            "first": "vatrushka",
+            "outside_score": 0.0128,
+            "rejected": false
+          },
+          {
+            "id": "52960362",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "52960352",
+            "target": "sushka",
+            "first": "donut",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "103533989",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.003,
+            "rejected": false
+          },
+          {
+            "id": "24501386",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0051,
+            "rejected": false
+          },
+          {
+            "id": "39563079",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "107910767",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0035,
+            "rejected": false
+          },
+          {
+            "id": "77249626",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0023,
+            "rejected": false
+          },
+          {
+            "id": "155916798",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.2438,
+            "rejected": false
+          },
+          {
+            "id": "72229629",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "12062818",
+            "target": "pita",
+            "first": "saika",
+            "outside_score": 0.024,
+            "rejected": false
+          },
+          {
+            "id": "152559917",
+            "target": "pita",
+            "first": "pita",
+            "outside_score": 0.01,
+            "rejected": false
+          },
+          {
+            "id": "114927832",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.8913,
+            "rejected": true
+          },
+          {
+            "id": "31118236",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.003,
+            "rejected": false
+          },
+          {
+            "id": "199670050",
+            "target": "focaccia",
+            "first": "ciabatta",
+            "outside_score": 0.0571,
+            "rejected": false
+          },
+          {
+            "id": "off2112407713921",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0175,
+            "rejected": false
+          },
+          {
+            "id": "off2000000133957",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0538,
+            "rejected": false
+          },
+          {
+            "id": "recipe127942",
+            "target": "saika",
+            "first": "brioche",
+            "outside_score": 0.3799,
+            "rejected": false
+          },
+          {
+            "id": "recipe116040",
+            "target": "kalach",
+            "first": "vatrushka",
+            "outside_score": 0.0098,
+            "rejected": false
+          },
+          {
+            "id": "recipe183606",
+            "target": "darnitsky",
+            "first": "focaccia",
+            "outside_score": 0.7637,
+            "rejected": true
+          },
+          {
+            "id": "recipe65550",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0173,
+            "rejected": false
+          },
+          {
+            "id": "recipe120918",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0147,
+            "rejected": false
+          },
+          {
+            "id": "recipe139968",
+            "target": "poppy",
+            "first": "karavay",
+            "outside_score": 0.3297,
+            "rejected": false
+          },
+          {
+            "id": "recipe96906",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0193,
+            "rejected": false
+          },
+          {
+            "id": "recipe145616",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0373,
+            "rejected": false
+          },
+          {
+            "id": "recipe105954",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0323,
+            "rejected": false
+          },
+          {
+            "id": "recipe74604",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0192,
+            "rejected": false
+          },
+          {
+            "id": "recipe137201",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0394,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "cinnamon",
+            "outside_score": 0.9965,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9956,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9429,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.6673,
+            "rejected": true
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      }
+    },
+    "fresh": {
+      "trained": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 27,
+        "top3": 33,
+        "accepted_correct": 26,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 3
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 2
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 1
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 2
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 1
+          },
+          "donut": {
+            "total": 2,
+            "correct": 2
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 2
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 2
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0026,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0038,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "saika",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0283,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "saika",
+            "outside_score": 0.0228,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "saika",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "pirozhok",
+            "outside_score": 0.0045,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "saika",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.0039,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.7482,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "sushka",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0003,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0046,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0057,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "saika",
+            "outside_score": 0.0017,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.0591,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0843,
+            "rejected": false
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0025,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0042,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "sushka",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.0143,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0261,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "saika",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "donut",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.995,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9746,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9981,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7733,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4434,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "adapted": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 24,
+        "top3": 33,
+        "accepted_correct": 23,
+        "known_rejected": 1,
+        "outside_rejected": 21,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 2
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 2
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 1
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 1
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 1
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 1
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 2,
+            "correct": 1
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 1
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 1
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0045,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "baton",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.0102,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.022,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "brioche",
+            "outside_score": 0.0268,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "saika",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "pirozhok",
+            "outside_score": 0.0074,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0002,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "vatrushka",
+            "outside_score": 0.0043,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "cinnamon",
+            "outside_score": 0.0042,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "poppy",
+            "outside_score": 0.8385,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "kalach",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0008,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0023,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "pirozhok",
+            "outside_score": 0.0182,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0022,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "ciabatta",
+            "outside_score": 0.0021,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.001,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "lavash",
+            "outside_score": 0.0619,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "donut",
+            "outside_score": 0.1238,
+            "rejected": false
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "ciabatta",
+            "outside_score": 0.0036,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0076,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.008,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.0245,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "baton",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "brioche",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9965,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9875,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9994,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.7894,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.4497,
+            "rejected": false
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      },
+      "text": {
+        "test": 36,
+        "outside_test": 22,
+        "top1": 21,
+        "top3": 31,
+        "accepted_correct": 21,
+        "known_rejected": 2,
+        "outside_rejected": 22,
+        "by_class": {
+          "baton": {
+            "total": 3,
+            "correct": 0
+          },
+          "baguette": {
+            "total": 2,
+            "correct": 1
+          },
+          "ciabatta": {
+            "total": 3,
+            "correct": 0
+          },
+          "brioche": {
+            "total": 1,
+            "correct": 0
+          },
+          "borodinsky": {
+            "total": 1,
+            "correct": 1
+          },
+          "toast": {
+            "total": 2,
+            "correct": 1
+          },
+          "karavay": {
+            "total": 2,
+            "correct": 2
+          },
+          "croissant": {
+            "total": 1,
+            "correct": 0
+          },
+          "plushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "vatrushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pirozhok": {
+            "total": 2,
+            "correct": 1
+          },
+          "poppy": {
+            "total": 2,
+            "correct": 0
+          },
+          "cinnamon": {
+            "total": 2,
+            "correct": 2
+          },
+          "bublik": {
+            "total": 2,
+            "correct": 2
+          },
+          "sushka": {
+            "total": 1,
+            "correct": 1
+          },
+          "pretzel": {
+            "total": 2,
+            "correct": 2
+          },
+          "donut": {
+            "total": 2,
+            "correct": 2
+          },
+          "lavash": {
+            "total": 1,
+            "correct": 1
+          },
+          "pita": {
+            "total": 1,
+            "correct": 0
+          },
+          "focaccia": {
+            "total": 2,
+            "correct": 2
+          },
+          "kulich": {
+            "total": 2,
+            "correct": 1
+          }
+        },
+        "predictions": [
+          {
+            "id": "recipe169904",
+            "target": "baton",
+            "first": "baguette",
+            "outside_score": 0.1855,
+            "rejected": false
+          },
+          {
+            "id": "recipe154444",
+            "target": "baton",
+            "first": "ciabatta",
+            "outside_score": 0.0148,
+            "rejected": false
+          },
+          {
+            "id": "recipe56943",
+            "target": "baguette",
+            "first": "ciabatta",
+            "outside_score": 0.0139,
+            "rejected": false
+          },
+          {
+            "id": "recipe29155",
+            "target": "baguette",
+            "first": "baguette",
+            "outside_score": 0.1192,
+            "rejected": false
+          },
+          {
+            "id": "recipe8314",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.0215,
+            "rejected": false
+          },
+          {
+            "id": "recipe25379",
+            "target": "ciabatta",
+            "first": "baton",
+            "outside_score": 0.0728,
+            "rejected": false
+          },
+          {
+            "id": "recipe16306",
+            "target": "brioche",
+            "first": "vatrushka",
+            "outside_score": 0.235,
+            "rejected": false
+          },
+          {
+            "id": "recipe135372",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "recipe161375",
+            "target": "toast",
+            "first": "ciabatta",
+            "outside_score": 0.0034,
+            "rejected": false
+          },
+          {
+            "id": "recipe89565",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0225,
+            "rejected": false
+          },
+          {
+            "id": "recipe89837",
+            "target": "croissant",
+            "first": "vatrushka",
+            "outside_score": 0.1306,
+            "rejected": false
+          },
+          {
+            "id": "recipe35006",
+            "target": "plushka",
+            "first": "plushka",
+            "outside_score": 0.0016,
+            "rejected": false
+          },
+          {
+            "id": "recipe148221",
+            "target": "vatrushka",
+            "first": "vatrushka",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "recipe152693",
+            "target": "pirozhok",
+            "first": "vatrushka",
+            "outside_score": 0.0168,
+            "rejected": false
+          },
+          {
+            "id": "recipe155607",
+            "target": "poppy",
+            "first": "cinnamon",
+            "outside_score": 0.0145,
+            "rejected": false
+          },
+          {
+            "id": "recipe182378",
+            "target": "poppy",
+            "first": "pirozhok",
+            "outside_score": 0.8802,
+            "rejected": true
+          },
+          {
+            "id": "recipe129163",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0006,
+            "rejected": false
+          },
+          {
+            "id": "recipe36924",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0018,
+            "rejected": false
+          },
+          {
+            "id": "recipe33806",
+            "target": "bublik",
+            "first": "bublik",
+            "outside_score": 0.0513,
+            "rejected": false
+          },
+          {
+            "id": "recipe90108",
+            "target": "sushka",
+            "first": "sushka",
+            "outside_score": 0.007,
+            "rejected": false
+          },
+          {
+            "id": "recipe24929",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0557,
+            "rejected": false
+          },
+          {
+            "id": "recipe42527",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0075,
+            "rejected": false
+          },
+          {
+            "id": "recipe54267",
+            "target": "donut",
+            "first": "donut",
+            "outside_score": 0.0355,
+            "rejected": false
+          },
+          {
+            "id": "recipe164352",
+            "target": "lavash",
+            "first": "lavash",
+            "outside_score": 0.0331,
+            "rejected": false
+          },
+          {
+            "id": "recipe120592",
+            "target": "pita",
+            "first": "ciabatta",
+            "outside_score": 0.0329,
+            "rejected": false
+          },
+          {
+            "id": "recipe37548",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.007,
+            "rejected": false
+          },
+          {
+            "id": "recipe103410",
+            "target": "focaccia",
+            "first": "focaccia",
+            "outside_score": 0.4195,
+            "rejected": false
+          },
+          {
+            "id": "recipe157314",
+            "target": "kulich",
+            "first": "kulich",
+            "outside_score": 0.0004,
+            "rejected": false
+          },
+          {
+            "id": "recipe24102",
+            "target": "kulich",
+            "first": "donut",
+            "outside_score": 0.5401,
+            "rejected": true
+          },
+          {
+            "id": "commons_b0392f422683672e",
+            "target": "baton",
+            "first": "toast",
+            "outside_score": 0.0022,
+            "rejected": false
+          },
+          {
+            "id": "commons_9952855a79a54c31",
+            "target": "ciabatta",
+            "first": "baguette",
+            "outside_score": 0.0293,
+            "rejected": false
+          },
+          {
+            "id": "commons_37ed2160d0f85187",
+            "target": "karavay",
+            "first": "karavay",
+            "outside_score": 0.0291,
+            "rejected": false
+          },
+          {
+            "id": "commons_def4ea1c222c7db5",
+            "target": "cinnamon",
+            "first": "cinnamon",
+            "outside_score": 0.0001,
+            "rejected": false
+          },
+          {
+            "id": "commons_fd27c189ffc1b554",
+            "target": "pretzel",
+            "first": "pretzel",
+            "outside_score": 0.0246,
+            "rejected": false
+          },
+          {
+            "id": "commons_2f42a5dfaf307d01",
+            "target": "toast",
+            "first": "toast",
+            "outside_score": 0.1245,
+            "rejected": false
+          },
+          {
+            "id": "commons_a1921a6356bfbbec",
+            "target": "pirozhok",
+            "first": "pirozhok",
+            "outside_score": 0.2499,
+            "rejected": false
+          },
+          {
+            "id": "80791472",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "76252576",
+            "target": "outside",
+            "first": "darnitsky",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "97169491",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "144635525",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "96409277",
+            "target": "outside",
+            "first": "baguette",
+            "outside_score": 1.0,
+            "rejected": true
+          },
+          {
+            "id": "148157074",
+            "target": "outside",
+            "first": "toast",
+            "outside_score": 0.9946,
+            "rejected": true
+          },
+          {
+            "id": "18365873",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "164959",
+            "target": "outside",
+            "first": "pirozhok",
+            "outside_score": 0.9996,
+            "rejected": true
+          },
+          {
+            "id": "98469414",
+            "target": "outside",
+            "first": "croissant",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "83154603",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "10260993",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9998,
+            "rejected": true
+          },
+          {
+            "id": "68875096",
+            "target": "outside",
+            "first": "sushka",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "163223138",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.996,
+            "rejected": true
+          },
+          {
+            "id": "33078923",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.9999,
+            "rejected": true
+          },
+          {
+            "id": "84717270",
+            "target": "outside",
+            "first": "cinnamon",
+            "outside_score": 0.9965,
+            "rejected": true
+          },
+          {
+            "id": "189462449",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9956,
+            "rejected": true
+          },
+          {
+            "id": "95619801",
+            "target": "outside",
+            "first": "kulich",
+            "outside_score": 0.9995,
+            "rejected": true
+          },
+          {
+            "id": "95619732",
+            "target": "outside",
+            "first": "poppy",
+            "outside_score": 0.9992,
+            "rejected": true
+          },
+          {
+            "id": "100303227",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9429,
+            "rejected": true
+          },
+          {
+            "id": "105918958",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.6673,
+            "rejected": true
+          },
+          {
+            "id": "17252637",
+            "target": "outside",
+            "first": "focaccia",
+            "outside_score": 0.9792,
+            "rejected": true
+          },
+          {
+            "id": "137706460",
+            "target": "outside",
+            "first": "ciabatta",
+            "outside_score": 0.8008,
+            "rejected": true
+          }
+        ]
+      }
+    }
+  },
+  "fit": {
+    "epochs": 20,
+    "optimization": "Adam",
+    "loss": "balanced cross-entropy + L2",
+    "validation": 64,
+    "validation_fit": 414,
+    "training": 478,
+    "validation_history": [
+      {
+        "epoch": 5,
+        "loss": 0.729392,
+        "correct": 47
+      },
+      {
+        "epoch": 10,
+        "loss": 0.702249,
+        "correct": 49
+      },
+      {
+        "epoch": 15,
+        "loss": 0.688918,
+        "correct": 50
+      },
+      {
+        "epoch": 20,
+        "loss": 0.676188,
+        "correct": 50
+      },
+      {
+        "epoch": 25,
+        "loss": 0.681443,
+        "correct": 50
+      },
+      {
+        "epoch": 30,
+        "loss": 0.688087,
+        "correct": 49
+      },
+      {
+        "epoch": 35,
+        "loss": 0.686374,
+        "correct": 49
+      },
+      {
+        "epoch": 40,
+        "loss": 0.688665,
+        "correct": 49
+      },
+      {
+        "epoch": 45,
+        "loss": 0.692677,
+        "correct": 49
+      },
+      {
+        "epoch": 50,
+        "loss": 0.689933,
+        "correct": 49
+      },
+      {
+        "epoch": 55,
+        "loss": 0.691229,
+        "correct": 49
+      },
+      {
+        "epoch": 60,
+        "loss": 0.692089,
+        "correct": 49
+      },
+      {
+        "epoch": 65,
+        "loss": 0.692142,
+        "correct": 49
+      },
+      {
+        "epoch": 70,
+        "loss": 0.69301,
+        "correct": 49
+      },
+      {
+        "epoch": 75,
+        "loss": 0.692781,
+        "correct": 49
+      },
+      {
+        "epoch": 80,
+        "loss": 0.693106,
+        "correct": 49
+      },
+      {
+        "epoch": 85,
+        "loss": 0.693232,
+        "correct": 49
+      },
+      {
+        "epoch": 90,
+        "loss": 0.693553,
+        "correct": 49
+      },
+      {
+        "epoch": 95,
+        "loss": 0.693839,
+        "correct": 49
+      },
+      {
+        "epoch": 100,
+        "loss": 0.693983,
+        "correct": 49
+      }
+    ],
+    "validation_choice": {
+      "epoch": 20,
+      "loss": 0.676188,
+      "correct": 50
+    }
+  }
+}

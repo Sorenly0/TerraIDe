@@ -1,0 +1,267 @@
+{
+  "purpose": "Private, non-commercial classroom demonstration only.",
+  "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+  "sources": [
+    {
+      "id": "web_saika_golosilovskaya_main",
+      "title": "Сайка Голосиловская — готовый хлеб",
+      "url": "https://hlebopechka.ru/forum/result-photo/409927.webp",
+      "page": "https://hlebopechka.ru/a/index.php?topic=409927.0",
+      "author": "notglass",
+      "group": "hlebopechka-golosilovskaya-notglass",
+      "note": "Main finished loaf photo from a recipe explicitly titled Сайка Голосиловская.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_golosilovskaya_main.jpg",
+      "original_dimensions": [
+        550,
+        364
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_golosilovskaya_close",
+      "title": "Сайка Голосиловская — крупный план",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/60758/9464.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=409927.0",
+      "author": "notglass",
+      "group": "hlebopechka-golosilovskaya-notglass",
+      "note": "Close-up of the finished loaf from the same named recipe.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_golosilovskaya_close.jpg",
+      "original_dimensions": [
+        550,
+        383
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_golosilovskaya_cut",
+      "title": "Сайка Голосиловская — мякиш",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/60758/9467.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=409927.0",
+      "author": "notglass",
+      "group": "hlebopechka-golosilovskaya-notglass",
+      "note": "Cut view showing the crumb of the finished saika.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_golosilovskaya_cut.jpg",
+      "original_dimensions": [
+        550,
+        348
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_milk_sesame_main",
+      "title": "Сайки молочные с кунжутом",
+      "url": "https://hlebopechka.ru/forum/result-photo/390796.webp",
+      "page": "https://hlebopechka.ru/a/index.php?topic=390796.0",
+      "author": "Sonadora",
+      "group": "hlebopechka-milk-sesame-sonadora",
+      "note": "Finished loaf from a recipe explicitly titled Сайки молочные с кунжутом.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_milk_sesame_main.jpg",
+      "original_dimensions": [
+        550,
+        378
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_milk_sesame_slice1",
+      "title": "Сайки молочные с кунжутом — разрез",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/37222/saika2.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=390796.0",
+      "author": "Sonadora",
+      "group": "hlebopechka-milk-sesame-sonadora",
+      "note": "Cut view of the finished milk saika from the same recipe.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_milk_sesame_slice1.jpg",
+      "original_dimensions": [
+        550,
+        378
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_milk_sesame_slice2",
+      "title": "Сайки молочные с кунжутом — мякиш",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/37222/saika3.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=390796.0",
+      "author": "Sonadora",
+      "group": "hlebopechka-milk-sesame-sonadora",
+      "note": "Another crumb view from the same explicitly named recipe.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_milk_sesame_slice2.jpg",
+      "original_dimensions": [
+        550,
+        381
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_moscow_baked",
+      "title": "Сайка Московская — готовые булочки",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/90696/IMG_20151223_131138.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=439336.0",
+      "author": "Тришка",
+      "group": "hlebopechka-moscow-saika-trishka",
+      "note": "Finished baked buns from a recipe explicitly titled Сайка Московская.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_moscow_baked.jpg",
+      "original_dimensions": [
+        550,
+        412
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_moscow_cut",
+      "title": "Сайка Московская — готовая выпечка на тарелке",
+      "url": "https://hlebopechka.ru/gallery/albums/userpics/90696/IMG_20151223_132037.jpg",
+      "page": "https://hlebopechka.ru/a/index.php?topic=439336.0",
+      "author": "Тришка",
+      "group": "hlebopechka-moscow-saika-trishka",
+      "note": "Finished Moscow saika from the same named recipe, shown on a plate.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_moscow_cut.jpg",
+      "original_dimensions": [
+        550,
+        412
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_povar_galina",
+      "title": "Хлеб Сайка",
+      "url": "https://img.povar.ru/main-micro/49/1c/90/00/hleb_quotsaikaquot-577078.jpg",
+      "page": "https://povar.ru/recipes/hleb_saika-75283.html",
+      "author": "Galina.budanova",
+      "group": "povar-galina-budanova-saika",
+      "note": "Finished elongated oval buns from a recipe explicitly titled Хлеб Сайка.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_povar_galina.jpg",
+      "original_dimensions": [
+        1920,
+        1287
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_danilov_factory",
+      "title": "Сайка 450 г",
+      "url": "https://danilovhleb.ru/images/hlebbul/sajka-450-gr.jpg",
+      "page": "https://danilovhleb.ru/xlebobulochnyie-izdeliya/",
+      "author": "Даниловский хлебозавод",
+      "group": "danilov-bakery",
+      "note": "Manufacturer catalogue image listed as Сайка 450 гр.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_danilov_factory.jpg",
+      "original_dimensions": [
+        1280,
+        853
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_novkolos",
+      "title": "Булка Сайка",
+      "url": "https://novkolos.ru/wp-content/uploads/2018/12/%D0%91%D1%83%D0%BB%D0%BA%D0%B0-%D0%A1%D0%B0%D0%B9%D0%BA%D0%B0-600x400.jpg",
+      "page": "https://novkolos.ru/product/%D1%85%D0%BB%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%86%D0%B8%D1%8F/%D0%B1%D1%83%D0%BB%D0%BA%D0%B0-%D1%81%D0%B0%D0%B9%D0%BA%D0%B0/",
+      "author": "ООО Новый Колос",
+      "group": "novkolos-bakery",
+      "note": "Manufacturer product page names the item Булка Сайка.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_novkolos.jpg",
+      "original_dimensions": [
+        600,
+        400
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_100foto",
+      "title": "Сайка хлеб",
+      "url": "https://100foto.club/uploads/posts/2022-08/1659494245_1-100foto-club-p-saika-khleb-1.png",
+      "page": "https://100foto.club/21559-sajka-hleb.html",
+      "author": "100foto.club (individual photographer not listed on the page)",
+      "group": "100foto-saika",
+      "note": "Image page labels the bread as сайка хлеб.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_100foto.jpg",
+      "original_dimensions": [
+        1402,
+        952
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_perekrestok_cut",
+      "title": "Из пекарни: Сайка с изюмом, 70 г",
+      "url": "https://tsx.x5static.net/i/800x800-fit/xdelivery/files/e2/1c/a7654cb5931ea407c6b2d3310c2b.jpg",
+      "page": "https://www.perekrestok.ru/cat/196/p/iz-pekarni-sajka-s-izumom-70g-78035707",
+      "author": "Пекарня Перекрёсток",
+      "group": "perekrestok-bakery-saika-raisins",
+      "note": "Retail bakery product explicitly named Сайка с изюмом; cut side shows crumb.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_perekrestok_cut.jpg",
+      "original_dimensions": [
+        800,
+        800
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    },
+    {
+      "id": "web_saika_zelenodolsk",
+      "title": "Сайка 0,2 кг",
+      "url": "https://zelenodolskhleb.ru/thumb/2/Xp0k0ECQMZ9GYXWrqEIgew/r/d/sajka.jpg",
+      "page": "https://zelenodolskhleb.ru/hlebobulochnye-izdeliya-1",
+      "author": "Зеленодольский хлебозавод",
+      "group": "zelenodolsk-bakery",
+      "note": "Manufacturer catalogue lists the product as Сайка, 0.2 kg.",
+      "rights_status": "Rights not verified; private classroom demo only",
+      "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
+      "image_path": "dataset/photos/saika/web_saika_zelenodolsk.jpg",
+      "original_dimensions": [
+        1280,
+        999
+      ],
+      "status": "downloaded and visually pre-reviewed"
+    }
+  ],
+  "summary": {
+    "attempted": 14,
+    "added": 14,
+    "failed": 0,
+    "saika_training_photos_including_existing": 16,
+    "added_ids": [
+      "web_saika_golosilovskaya_main",
+      "web_saika_golosilovskaya_close",
+      "web_saika_golosilovskaya_cut",
+      "web_saika_milk_sesame_main",
+      "web_saika_milk_sesame_slice1",
+      "web_saika_milk_sesame_slice2",
+      "web_saika_moscow_baked",
+      "web_saika_moscow_cut",
+      "web_saika_povar_galina",
+      "web_saika_danilov_factory",
+      "web_saika_novkolos",
+      "web_saika_100foto",
+      "web_saika_perekrestok_cut",
+      "web_saika_zelenodolsk"
+    ],
+    "failures": []
+  }
+}
