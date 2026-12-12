@@ -1,35 +1,60 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#141c1a"><meta name="description" content="Архив разума. Исследуйте ночной архив, изучайте рукопись и раскройте тайну солнечного оттиска.">
-<title>Архив разума · Солнечный оттиск</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12121d">
+<meta name="description" content="Дом философии. Пять философов, пять головоломок и история, которая меняется вместе с вашим маршрутом.">
+<title>Дом философии</title>
 <link rel="stylesheet" href="assets/game.css">
-<script src="assets/room.js" defer></script><script src="assets/wings.js" defer></script><script src="assets/game.js" defer></script>
+<script src="assets/wings.js" defer></script>
+<script src="assets/room.js" defer></script>
+<script src="assets/game.js" defer></script>
 </head>
 <body>
-<header><div class="top wrap">
-<a href="#field" class="brand" data-action="map"><span class="crest" aria-hidden="true">✷</span> NOCTUA</a>
-<nav aria-label="Навигация"><button class="nav-active" data-action="map">Расследование</button><button data-action="journal">Журнал</button></nav>
-<button class="guide" data-action="help" aria-label="Как играть"><span aria-hidden="true">?</span> <b>Как играть</b></button>
-</div></header>
-<main class="wrap" id="field">
-<section class="heading"><div><div class="eyebrow"><i></i> Детективное приключение</div><h1>Архив <em>разума</em></h1></div><div class="chapter-mark"><span class="moon" aria-hidden="true">☾</span> Ночная смена</div></section>
-<nav id="wings" class="wing-map" aria-label="Карта архива"></nav>
-<div class="field-layout">
-<section class="room-card" aria-label="Игровая сцена">
-<div class="room-head"><h2><i></i> <span id="wing-name">Читальный зал</span></h2><span id="wing-area">Северное крыло</span></div>
-<div class="map" id="map"><canvas id="world" width="544" height="284" tabindex="0" aria-label="Читальный зал. Перемещайтесь стрелками или щелчком по полу. Enter — осмотреть ближайшее место. Ниже расположены кнопки всех мест."></canvas><div id="markers"></div></div>
-<div class="room-foot"><span class="keys" aria-hidden="true">← ↑ ↓ →</span><span>Ходить</span><kbd>Enter</kbd><span>Осмотреть</span><span class="touch-tip">Коснитесь пола или отметки</span><button class="sound" data-action="sound" aria-pressed="false">Звук выкл.</button></div>
-<div class="places" id="places" aria-label="Места в архиве"></div>
+<header class="bar">
+<button class="brand" data-action="house"><span aria-hidden="true">✷</span> Дом философии</button>
+<div class="progress"><span>Просветление</span><div id="sparks" aria-hidden="true"></div><strong id="score">0 / 5</strong></div>
+<div class="bar-actions"><button data-action="journal">Журнал</button><button data-action="guide" aria-label="Как играть">?</button></div>
+</header>
+<main>
+<section id="home" class="home">
+<canvas id="landscape" width="960" height="550" aria-hidden="true"></canvas>
+<div class="home-grid">
+<div class="hero">
+<div class="eyebrow"><i></i> Интерактивная история</div>
+<h1>Дом<br><em>философии</em></h1>
+<p>Свет в доме погас. За пятью дверями ждут философы. Заходите в любом порядке, решайте их головоломки и соберите пять искр просветления.</p>
+<div id="house-status" class="house-status" aria-live="polite"></div>
+<button id="primary" class="gold" data-action="enter" data-id="0">Войти в дом <span aria-hidden="true">→</span></button>
+</div>
+<section class="house" aria-label="Комнаты Дома философии">
+<div class="pediment"><div class="roof-light" id="roof-light" aria-hidden="true">✷</div></div>
+<div class="house-shell"><div class="modules" id="modules"></div></div>
+<div class="foundation"></div>
 </section>
-<aside class="case-card" aria-labelledby="case-name"><div class="case-number"><span>ДЕЛО № 01</span><span class="line"></span><span class="sun-icon" aria-hidden="true">☼</span></div>
-<h2 id="case-name">Солнечный<br><em>оттиск</em></h2>
-<p class="premise">Хранитель приписал рукопись Солнечной мельнице по знаку на обложке. Выясните, где сделали бумагу и откуда взялось солнце.</p>
-<div class="objective"><div class="label" id="mission-label">Ваша цель</div><p id="objective"></p></div><button class="gold" data-action="advance" id="advance"></button>
-</aside></div>
-<section class="bag" aria-label="Сумка архивиста"><div class="bag-head"><div class="eyebrow"><i></i> Инвентарь</div><h2>Сумка архивиста</h2><span id="bag-count"></span></div><div class="items" id="items"></div></section>
+</div>
+<div class="home-foot"><span>Выберите комнату. Порядок открытий изменит историю.</span><span id="house-route"></span></div>
+</section>
+<section id="interior" class="interior" aria-label="Комната философа" hidden>
+<div class="room-top"><button data-action="house" class="back">← План дома</button><div id="room-tag" class="eyebrow"></div></div>
+<div class="room-viewport" id="map">
+<canvas id="world" width="544" height="284" tabindex="0" aria-label="Игровой зал. Передвигайтесь стрелками или щелчком по полу. Enter осматривает ближайший объект. Можно пользоваться кнопками под залом."></canvas>
+<div id="markers"></div>
+</div>
+<div class="room-dock">
+<div><div class="eyebrow" id="method"></div><h2 id="room-name"></h2><p id="room-line"></p></div>
+<div class="room-actions">
+<button class="outline" data-action="observe">Осмотреть комнату</button>
+<button class="gold" data-action="talk" id="meet">Поговорить</button>
+</div>
+</div>
+</section>
 </main>
-<dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><span id="modal-kicker"></span><button data-action="close" class="close" aria-label="Закрыть">×</button></div><div id="modal-content"></div></dialog>
-<div id="notice" role="status" aria-live="polite"></div><noscript>Для игры включите JavaScript в браузере.</noscript>
-</body></html>
+<dialog id="modal" aria-labelledby="modal-title">
+<div class="modal-bar"><span id="modal-kicker"></span><button data-action="close" aria-label="Закрыть">×</button></div>
+<div id="modal-content"></div>
+</dialog>
+<noscript>Для игры включите JavaScript в браузере.</noscript>
+</body>
+</html>

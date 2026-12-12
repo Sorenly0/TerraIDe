@@ -167,7 +167,8 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
     ["#44332a","#bd8c69","#4b4745","#ead7b0"],
     ["#342a24","#ccac7f","#6e704a","#debf7d"],
     ["#b8ada0","#d0a181","#7c5049","#f0cca3"],
-    ["#c9beb2","#deb089","#465868","#ccdbd5"]
+    ["#c9beb2","#deb089","#465868","#ccdbd5"],
+    ["#ede1cc","#e6b99d","#765681","#e7be9b"]
   ];
   function philosopher(time) {
     const [hair,skin,coat,trim]=philosophers[wing];
@@ -215,6 +216,7 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
   }
   canvas.addEventListener("pointerdown",e=>{
     const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*width,y=(e.clientY-r.top)/r.height*height;
+    if(Math.abs(x-365)<13&&y>=149&&y<=179){go(2);return;}
     if(y>=168){moveTo(x,y);canvas.focus({preventScroll:true});}
     else {const id=stations.findIndex(s=>Math.abs(s.x-x)<40&&y>=s.marker-8&&y<=s.y);if(id!==-1)go(id);}
   });
@@ -227,14 +229,20 @@ window.ArchiveRoom = function createRoom(canvas, inspect, canMove) {
   window.addEventListener("keyup",e=>keys.delete(e.code));window.addEventListener("blur",()=>keys.clear());
   document.addEventListener("visibilitychange",()=>{keys.clear();if(!document.hidden)start();});
   function go(id){moveTo(stations[id].x,stations[id].y,id);}
-  function enter(index) {
-    if(index===wing)return;
+  function background(index) {
     if(!backgrounds[index]){
       const scene=document.createElement("canvas");
       scene.width=width;scene.height=height;
-      paintWing(scene.getContext("2d"),index);backgrounds[index]=scene;
+      paintWing(scene.getContext("2d"),index===3?4:index===4?3:index);
+      backgrounds[index]=scene;
     }
-    wing=index;pos.x=248;pos.y=226;keys.clear();target=null;pending=null;start();
+    return backgrounds[index];
   }
-  start();return {stations,go,enter,stop(){keys.clear();target=null;pending=null;},reset(){pos.x=248;pos.y=216;start();}};
+  function enter(index) {
+    if(index===wing)return;
+    background(index);wing=index;pos.x=248;pos.y=226;
+    keys.clear();target=null;pending=null;start();
+  }
+  start();
+  return {stations,go,enter,background,stop(){keys.clear();target=null;pending=null;}};
 };
