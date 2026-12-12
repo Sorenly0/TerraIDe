@@ -5000,20 +5000,6 @@
     "brand": "Д"
   },
   {
-    "id": "off4607030201283",
-    "category": "darnitsky",
-    "title": "Балык Дарницкий сервировочная нарезка",
-    "source": "https://world.openfoodfacts.org/product/4607030201283",
-    "author": "Open Food Facts contributors • openfoodfacts-contributors",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "image": "dataset/photos/darnitsky/off4607030201283.jpg",
-    "split": "train_extra",
-    "group": "brand:ремит",
-    "openfoodfacts_code": "4607030201283",
-    "brand": "ремит"
-  },
-  {
     "id": "off4602391001183",
     "category": "darnitsky",
     "title": "Хлеб Дарницкий",
@@ -5250,20 +5236,6 @@
     "group": "brand:ооо &quot;имэкс&quot;",
     "openfoodfacts_code": "4850009060033",
     "brand": "ООО &quot;ИМЭКС&quot;"
-  },
-  {
-    "id": "off4610009438627",
-    "category": "borodinsky",
-    "title": "сервелат Бородинский",
-    "source": "https://world.openfoodfacts.org/product/4610009438627",
-    "author": "Open Food Facts contributors • foodless",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "image": "dataset/photos/borodinsky/off4610009438627.jpg",
-    "split": "train_extra",
-    "group": "product:4610009438627",
-    "openfoodfacts_code": "4610009438627",
-    "brand": ""
   },
   {
     "id": "off4620021165937",

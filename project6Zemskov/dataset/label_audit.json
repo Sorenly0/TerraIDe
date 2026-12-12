@@ -1,0 +1,21 @@
+{
+  "policy": "Images are only assigned to a bakery class when the product itself is bread/pastry, not merely because a meat product name contains the same adjective.",
+  "excluded": [
+    {
+      "id": "off4607030201283",
+      "category": "darnitsky",
+      "title": "Балык Дарницкий сервировочная нарезка",
+      "reason": "Pork meat product; removed from bakery class.",
+      "evidence_url": "https://nutrifoodindex.com/product/balyk-darnickij-servirovocnaa-narezka",
+      "deleted_image": "dataset/photos/darnitsky/off4607030201283.jpg"
+    },
+    {
+      "id": "off4610009438627",
+      "category": "borodinsky",
+      "title": "Сервелат Бородинский",
+      "reason": "Smoked sausage; removed from bakery class.",
+      "evidence_url": "https://rozumovich.kz/product/servelat-borodinskij/",
+      "deleted_image": "dataset/photos/borodinsky/off4610009438627.jpg"
+    }
+  ]
+}

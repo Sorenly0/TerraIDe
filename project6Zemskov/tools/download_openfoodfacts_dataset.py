@@ -30,19 +30,19 @@ MAX_NEW_PER_CLASS = 20
 
 SEARCHES = {
     "saika": {
-        "queries": ["сайка", "булка сайка", "сайка яичная", "сайка с изюмом", "saika", "sajka"],
+        "queries": ["сайка", "saika", "sajka"],
         "markers": ("сайка", "saika", "sajka"),
     },
     "darnitsky": {
-        "queries": ["дарницкий", "хлеб дарницкий", "darnitsky", "darnitsk bread"],
+        "queries": ["дарницкий", "darnitsky"],
         "markers": ("дарницк", "darnitsk"),
     },
     "borodinsky": {
-        "queries": ["бородинский", "хлеб бородинский", "borodinsky", "borodino bread"],
+        "queries": ["бородинский", "borodinsky"],
         "markers": ("бородинск", "borodinsk"),
     },
     "toast": {
-        "queries": ["тостовый хлеб", "хлеб для тостов", "toast bread", "pain de mie"],
+        "queries": ["тостовый хлеб", "toast bread"],
         "markers": ("тостов", "toast", "pain de mie", "sandwich bread"),
     },
     "brioche": {
@@ -50,15 +50,15 @@ SEARCHES = {
         "markers": ("бриош", "brioche"),
     },
     "plushka": {
-        "queries": ["плюшка", "плюшка московская", "плюшка сахарная", "plyushka"],
+        "queries": ["плюшка", "plyushka"],
         "markers": ("плюшк", "plyushka", "plushka"),
     },
     "vatrushka": {
-        "queries": ["ватрушка", "ватрушка с творогом", "vatrushka", "vatrouchka"],
+        "queries": ["ватрушка", "vatrushka"],
         "markers": ("ватрушк", "vatrushka", "vatrouchka"),
     },
     "kalach": {
-        "queries": ["муромский калач", "калач с ручкой", "murom kalach"],
+        "queries": ["муромский калач", "murom kalach"],
         "markers": ("муромский калач", "калач с ручкой", "murom kalach", "muromskiy kalach"),
     },
 }
@@ -66,17 +66,17 @@ SEARCHES = {
 
 def request_bytes(url):
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(6):
+    for attempt in range(3):
         try:
-            with urlopen(request, timeout=30) as response:
+            with urlopen(request, timeout=15) as response:
                 data = response.read(MAX_DOWNLOAD + 1)
             if len(data) > MAX_DOWNLOAD:
                 raise ValueError("file exceeds 24 MB")
             return data
         except HTTPError as exc:
-            if exc.code not in (429, 503) or attempt == 5:
+            if exc.code not in (429, 503) or attempt == 2:
                 raise
-            delay = min(90, 8 * (2 ** attempt))
+            delay = min(20, 5 * (2 ** attempt))
             print(f"Open Food Facts rate limit; retrying in {delay}s", flush=True)
             time.sleep(delay)
 
@@ -149,6 +149,10 @@ def is_relevant(class_id, product):
 
     if not any(term in name for term in markers):
         return False
+
+    if class_id in ("darnitsky", "borodinsky"):
+        bakery_markers = ("хлеб", "bread", "loaf", "булка", "bakery")
+        return any(term in name + " " + categories for term in bakery_markers)
 
     if class_id == "saika":
         bakery_markers = ("хлеб", "бул", "выпеч", "bread", "bakery", "baked")

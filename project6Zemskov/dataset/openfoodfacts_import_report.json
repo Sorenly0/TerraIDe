@@ -42,13 +42,6 @@
           "image": "dataset/photos/darnitsky/off4640010204515.jpg"
         },
         {
-          "code": "4607030201283",
-          "name": "Балык Дарницкий сервировочная нарезка",
-          "brand": "ремит",
-          "author": "Open Food Facts contributors • openfoodfacts-contributors",
-          "image": "dataset/photos/darnitsky/off4607030201283.jpg"
-        },
-        {
           "code": "4602391001183",
           "name": "Хлеб Дарницкий",
           "brand": "Риат",
@@ -82,6 +75,11 @@
           "code": "4612734740396",
           "name": "хлеб дарницкий (нарезка)",
           "reason": "image is too small for training"
+        },
+        {
+          "code": "4607030201283",
+          "name": "Балык Дарницкий сервировочная нарезка",
+          "reason": "Removed by manual label audit: Мясной продукт из свинины, не хлеб."
         }
       ]
     },
@@ -181,13 +179,6 @@
           "image": "dataset/photos/borodinsky/off4850009060033.jpg"
         },
         {
-          "code": "4610009438627",
-          "name": "сервелат Бородинский",
-          "brand": "",
-          "author": "Open Food Facts contributors • foodless",
-          "image": "dataset/photos/borodinsky/off4610009438627.jpg"
-        },
-        {
           "code": "4620021165937",
           "name": "Хлеб Бородинский Новый",
           "brand": "Селяночка",
@@ -216,7 +207,13 @@
           "image": "dataset/photos/borodinsky/off4870001373122.jpg"
         }
       ],
-      "skipped": []
+      "skipped": [
+        {
+          "code": "4610009438627",
+          "name": "Сервелат Бородинский",
+          "reason": "Removed by manual label audit: Мясное колбасное изделие, не хлеб."
+        }
+      ]
     },
     "toast": {
       "query": "тостовый хлеб",
@@ -255,10 +252,14 @@
     "duplicates": 0,
     "skipped": 24,
     "errors": 2,
-    "training_photos_after": 264,
+    "training_photos_after": 265,
     "classes_below_10": {
-      "saika": 8
-    }
+      "saika": 8,
+      "plushka": 4,
+      "vatrushka": 1,
+      "kalach": 1
+    },
+    "excluded_after_audit": 2
   },
   "training_counts_after": {
     "baton": 10,
@@ -266,11 +267,12 @@
     "ciabatta": 10,
     "saika": 2,
     "brioche": 14,
-    "borodinsky": 27,
-    "darnitsky": 17,
+    "borodinsky": 26,
+    "darnitsky": 16,
     "toast": 10,
     "karavay": 13,
     "croissant": 10,
+    "plushka": 6,
     "vatrushka": 9,
     "pirozhok": 10,
     "poppy": 10,
@@ -283,7 +285,25 @@
     "pita": 11,
     "focaccia": 11,
     "kulich": 12,
-    "kalach": 9,
-    "plushka": 3
+    "kalach": 9
+  },
+  "manual_label_audit": {
+    "excluded_after_import": [
+      {
+        "id": "off4607030201283",
+        "category": "darnitsky",
+        "title": "Балык Дарницкий сервировочная нарезка",
+        "reason": "Мясной продукт из свинины, не хлеб.",
+        "evidence": "https://nutrifoodindex.com/product/balyk-darnickij-servirovocnaa-narezka"
+      },
+      {
+        "id": "off4610009438627",
+        "category": "borodinsky",
+        "title": "Сервелат Бородинский",
+        "reason": "Мясное колбасное изделие, не хлеб.",
+        "evidence": "https://rozumovich.kz/product/servelat-borodinskij/"
+      }
+    ],
+    "reason": "Product names containing a bread variety are not enough: the product itself must be a bakery item."
   }
 }
