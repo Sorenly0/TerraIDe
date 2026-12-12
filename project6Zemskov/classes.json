@@ -33,20 +33,26 @@
     "id": "saika",
     "name": "Сайка",
     "group": "Хлеб",
-    "description": "Мягкая продолговатая пшеничная булка с округлой верхушкой. У саек, испечённых вплотную, бока светлые и мягкие.",
+    "description": "Небольшой пшеничный хлебец или булка продолговато-овальной формы. Может выпекаться отдельной буханочкой или несколькими соединёнными округлыми сегментами. Корка обычно ровная золотистая, мякиш светлый; сайка не имеет обязательной квадратной формы тостового хлеба и не обязана быть такой маслянистой, как бриошь.",
     "prompts": [
-      "a Russian saika bread roll, plain elongated golden bun with pale soft sides",
-      "small plain oblong wheat rolls baked touching in a row, Russian sayka"
+      "a traditional Russian saika wheat bread roll, small oblong oval loaf with rounded ends and a smooth golden crust",
+      "Russian saika bread rolls baked close together in a row, separate elongated oval wheat buns with pale soft sides",
+      "a plain Russian wheat saika bun, oblong shape, even golden crust, light bread crumb, not sliced sandwich bread",
+      "sajka, traditional Russian small wheat bread loaf, elongated rounded roll with a simple crust",
+      "several Russian saika rolls touching while baking, soft oblong wheat rolls with rounded tops"
     ]
   },
   {
     "id": "brioche",
     "name": "Бриошь",
     "group": "Сдоба",
-    "description": "Сдобная булка с глянцевой золотистой корочкой и жёлтым мелкопористым мякишем. У формы à tête сверху есть маленький шарик теста.",
+    "description": "Сдобный французский хлеб из обогащённого маслом и яйцами теста. Бывает круглым, плетёным или в форме Nanterre — буханкой из соединённых округлых шариков теста. Обычно имеет выраженный глянцевый золотистый верх и нежный мелкопористый мякиш желтоватого оттенка.",
     "prompts": [
-      "a French butter brioche, glossy fluted bun with a small ball of dough on top",
-      "golden French brioche buns with a shiny domed crust and rich yellow crumb"
+      "a French brioche Nanterre loaf, a pull-apart rectangular loaf made of several attached round domes, glossy egg-washed golden crust",
+      "classic buttery French brioche bread loaf, enriched with eggs and butter, shiny deep golden crust and tender yellow fine crumb",
+      "brioche a tete, a small round French butter bun with a little topknot, glossy golden egg-washed crust",
+      "a braided French brioche loaf, rich buttery egg-enriched bread with a glossy golden crust",
+      "a pull-apart brioche loaf with connected domed rolls, soft yellow interior and shiny golden-brown top"
     ]
   },
   {
@@ -83,10 +89,12 @@
     "id": "toast",
     "name": "Тостовый хлеб",
     "group": "Хлеб",
-    "description": "Формовой хлеб с мягкой тонкой коркой и равномерным мякишем. Ломтики почти квадратные, одной толщины и без крупных пустот.",
+    "description": "Формовой хлеб для тостов: высокая прямоугольная буханка с ровными боковыми стенками и плоской или слегка выпуклой верхушкой. Обычно имеет тонкую равномерную корку и светлый однородный мякиш; часто продаётся уже нарезанным. Не имеет отдельных округлых сегментов, как сайка или бриошь Nanterre.",
     "prompts": [
-      "a square sliced white sandwich loaf of bread, pain de mie",
-      "a stack of soft rectangular slices of white toast bread with thin brown crusts"
+      "a rectangular square sandwich bread loaf for toast, flat top, straight vertical sides, thin even pale crust",
+      "a sliced white toast bread sandwich loaf, uniform square slices and soft fine white crumb",
+      "pain de mie, a tall rectangular pan bread loaf with a flat top and straight sides, made for toast",
+      "a plain rectangular toast bread loaf, evenly shaped cuboid with a uniform light crust, no rounded attached rolls"
     ]
   },
   {
