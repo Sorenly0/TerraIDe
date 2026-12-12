@@ -56,8 +56,46 @@ const rooms = [
     ending:["Свет проверки","Ты оставляешь главную лампу у дверей лаборатории. Рядом лежит журнал проверок. Каждый новый посетитель сможет проверить, при каких условиях свет снова погаснет."]
   }
 ];
+const philosophicalNotes=[
+  {
+    name:"Рене Декарт",method:"Методическое сомнение",
+    idea:"Декарт предлагает временно усомниться во всём, что может оказаться ненадёжным: свидетельствах чувств, привычных убеждениях и даже математических рассуждениях. Цель сомнения — не отрицание ради отрицания, а поиск основания, которое выдержит проверку. В «cogito» он обнаруживает: пока я мыслю, невозможно отрицать сам факт происходящего мышления.",
+    distinction:"«Я мыслю, следовательно, существую» удостоверяет существование мыслящего субъекта в момент мышления. Само по себе это ещё не доказывает, что внешний мир устроен именно так, как он нам представляется.",
+    reflection:"Если чувства иногда обманывают, какие способы проверки помогают отличить ошибку от знания?"
+  },
+  {
+    name:"Бенедикт Спиноза",method:"Геометрический метод",
+    idea:"В «Этике» Спиноза строит изложение через определения, аксиомы, положения и доказательства. Он стремится показать связность мира и человеческой жизни, а не просто перечислить мнения. Его рационализм связан с представлением о единой бесконечной субстанции — Боге, или Природе (Deus sive Natura).",
+    distinction:"Свобода у Спинозы — не произвольность и не отсутствие причин. Она связана с пониманием необходимости, собственных аффектов и причин, которые определяют наши поступки.",
+    reflection:"Можно ли считать человека свободным, если его желания и поступки имеют причины?"
+  },
+  {
+    name:"Готфрид Вильгельм Лейбниц",method:"Принцип достаточного основания",
+    idea:"Принцип достаточного основания требует искать объяснение каждого факта: почему он существует именно так, а не иначе. Для Лейбница это не только правило бытового поиска причин, но и фундаментальный принцип рационального устройства мира. Он также различает истины разума и истины факта.",
+    distinction:"Наличие основания не означает, что человек всегда способен его узнать. Объяснить ближайшую причину события и ответить, почему мир в целом устроен именно так, — вопросы разного уровня.",
+    reflection:"Всегда ли у каждого события есть объяснение, даже если мы не можем его обнаружить?"
+  },
+  {
+    name:"Иммануил Кант",method:"Условия возможности познания",
+    idea:"Кант спрашивает не только, что мы знаем, но и при каких условиях опыт вообще становится возможным. Пространство и время выступают априорными формами чувственного созерцания, а категории рассудка помогают мыслить данные опыта как связное целое. Познание активно организует материал ощущений.",
+    distinction:"Мы познаём явления — вещи такими, какими они даны в человеческом опыте. Вещь сама по себе не становится предметом теоретического знания простым устранением всех условий нашего восприятия и мышления.",
+    reflection:"Можем ли мы выйти за пределы собственных способов воспринимать и мыслить мир?"
+  },
+  {
+    name:"Карл Поппер",method:"Критический рационализм",
+    idea:"Научная гипотеза должна допускать риск опровержения: необходимо заранее понимать, какое наблюдение или эксперимент вступит с ней в противоречие. Развитие знания происходит через выдвижение смелых предположений и их критическую проверку, а не через накопление только удобных подтверждений.",
+    distinction:"Множество успешных проверок не превращает теорию в окончательно доказанную истину: она лишь выдержала эти проверки. Но неудачный результат тоже требует анализа измерений, приборов и вспомогательных предположений.",
+    reflection:"Когда опровержение действительно разрушает теорию, а когда оно указывает на ошибку измерения или условий опыта?"
+  },
+  {
+    name:"Ханс-Георг Гадамер",method:"Философская герменевтика",
+    idea:"Гадамер рассматривает понимание как диалог между читателем и текстом, собеседником или традицией. Мы никогда не начинаем с абсолютной пустоты: у нас уже есть язык, опыт и предварительные ожидания. Встреча с другим смыслом может изменить наш собственный горизонт понимания.",
+    distinction:"Предварительное суждение не всегда является простой ошибкой: оно может быть исходной точкой понимания. Но его необходимо проверять в диалоге, позволяя самому тексту поставить под вопрос наши ожидания.",
+    reflection:"Может ли человек понять текст, совсем не привнося в него собственный опыт, или понимание возникает именно во встрече разных горизонтов?"
+  }
+];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{}});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
@@ -77,6 +115,7 @@ function load() {
       new Set(data.path).size===data.path.length&&data.variants&&typeof data.variants==="object"&&
       typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return {...data,
       finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
+      reflections:Object.fromEntries(philosophicalNotes.map((_,i)=>[i,typeof data.reflections?.[i]==="string"?data.reflections[i].slice(0,1200):""])),
       keyFound:data.keyFound===true||data.unlocked===true||data.ending,
       unlocked:(data.unlocked===true||data.ending)&&foundations.every(id=>data.path.includes(id)),
       finalOpen:(data.finalOpen===true||data.ending)&&data.path.length===rooms.length,
@@ -163,6 +202,7 @@ function landscape() {
 function renderHouse() {
   const count=state.path.length;
   $("score").textContent=count+" / 5";
+  $("new-game").hidden=!(count||state.finds.length||state.keyFound||state.ending);
   $("key-state").hidden=!hasKey()||state.unlocked;
   $("sparks").innerHTML=rooms.map((r,i)=>'<i class="'+(i<count?"lit":"")+'"></i>').join("");
   const finalRoom=state.ending?rooms[currentEnding()]:null;
@@ -315,11 +355,11 @@ function inspect(spot) {
   show("observe",r.room,"На столе",'<div class="paper"><p>'+(variant(active)?r.changed:r.observation)+'</p></div><div class="actions">'+button("close","Закрыть","gold")+'</div>');
 }
 const dialogueDetails=[
-  ["Ты уверен, что видишь свечу. Но зеркало повторит даже свет от спрятанного экрана.","Сомнение помогает отбросить то, что может нас обмануть. Что останется после этой проверки?"],
-  ["Посылки должны вести к выводу. Если поменять карточки местами, станет труднее увидеть связь.","Сначала найди общее правило. Потом посмотри, к какому случаю его можно применить."],
-  ["Я слышу звонок и вижу погасший фонарь. Совпадение ещё не говорит, что одно вызвало другое.","Проверь, какие условия вместе объясняют свет в этой цепи."],
-  ["Представь две записи о звезде. Пока они лежат вразнобой, по ним трудно понять движение.","Разложи наблюдения по времени. Потом обсудим, что именно даёт порядок."],
-  ["Один удачный опыт ещё не делает правило всеобщим.","Выбери проверку, которая могла бы опровергнуть гипотезу. Затем проверим, насколько хорош сам опыт."]
+  ["Сомнение здесь — не цель, а инструмент: оно временно отстраняет убеждения, которые могут оказаться ошибочными.","Даже если я сомневаюсь, сам акт сомнения подтверждает, что мышление происходит. Это и есть отправная точка cogito.","Но из существования мыслящего субъекта ещё не следует, что все представления о внешнем мире верны."],
+  ["Геометрический метод начинается с определений и аксиом, а затем шаг за шагом выводит положения.","В «Этике» я говорю о единой субстанции — Боге, или Природе. Всё существующее связано с её необходимостью.","Свобода не означает беспричинный выбор. Она возрастает, когда мы понимаем причины своих желаний и поступков."],
+  ["Принцип достаточного основания требует спрашивать не только «что произошло?», но и «почему именно так, а не иначе?».","Событие может иметь ближайшую причину, но объяснение причины ещё не всегда раскрывает весь смысл и порядок факта.","Основание может существовать, даже если наш разум не способен полностью его обнаружить."],
+  ["Пространство и время у меня не просто свойства вещей: это априорные формы, через которые человеку дан чувственный опыт.","Рассудок связывает данные опыта с помощью категорий, например причинности. Поэтому опыт — не хаотичная сумма ощущений.","Мы познаём явления, но не можем просто снять все условия человеческого познания и увидеть вещи сами по себе."],
+  ["Теория научна, если можно указать условия, при которых она оказалась бы ошибочной.","Подтверждающие примеры сами по себе не доказывают универсальный закон: сколько бы белых лебедей мы ни увидели, это не докажет, что других не существует.","Но неудачный опыт тоже требует проверки: ошибка прибора или исходных условий может выглядеть как опровержение."]
 ];
 function talk() {
   if(!rooms[active])return;
@@ -417,13 +457,39 @@ function check() {
   show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+(task?.note??r.hint)+'</p>'+keyNotice+finalNotice+
     (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("close","Продолжить в комнате","gold")+'</div>');
 }
-function journal() {
+function escapeHTML(value) {
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function journal(savedId=null) {
   const entries=state.path.map((id,i)=>{
     const r=rooms[id];
     return '<article class="entry"><div class="eyebrow">'+(i+1)+'. '+r.name+'</div><h3>'+r.reward+'</h3><p>'+(variant(id)?r.changed:r.observation)+'</p></article>';
   }).join("");
   const finds=state.finds.map(i=>hallFinds[i]).map(item=>'<article class="entry"><h3>'+item.name+'</h3><p>'+item.description+'</p></article>').join("");
-  show("journal","Записи героя","Журнал",(entries||'<p>Пока искр нет. Загляни в одну из комнат.</p>')+(finds?'<details><summary>Находки в доме · '+state.finds.length+' / '+hallFinds.length+'</summary>'+finds+'</details>':""));
+  const ideas=philosophicalNotes.map((note,id)=>{
+    const completed=id<rooms.length&&state.path.includes(id);
+    const saved=state.reflections?.[id]??"";
+    return '<details class="idea-card"'+(savedId===id?" open":"")+'><summary><span class="idea-heading"><strong>'+note.name+'</strong><small>'+note.method+'</small></span><span class="idea-status">'+(id===5?"дополнительная глава":completed?"испытание пройдено":"справочник")+'</span></summary><div class="idea-body">'+
+      '<p><strong>Основная идея.</strong> '+note.idea+'</p><p><strong>Важное различие.</strong> '+note.distinction+'</p>'+
+      '<p class="reflection-question"><strong>Вопрос для размышления.</strong> '+note.reflection+'</p>'+
+      '<label for="reflection-'+id+'">Твоя мысль</label><textarea class="reflection-input" id="reflection-'+id+'" rows="3" maxlength="1200" placeholder="Запиши свою позицию...">'+escapeHTML(saved)+'</textarea>'+
+      '<div class="actions">'+button("save-reflection","Сохранить мысль","outline",'data-id="'+id+'"')+(savedId===id?'<span class="feedback">Сохранено</span>':"")+'</div></div></details>';
+  }).join("");
+  const debate='<article class="entry debate"><h3>Где идеи спорят</h3>'+
+    '<p><strong>Декарт и Поппер.</strong> Декарт ищет несомненное основание знания, а Поппер подчёркивает, что научные теории должны оставаться открытыми критике. Это разные задачи: поиск философской достоверности и метод развития науки.</p>'+
+    '<p><strong>Спиноза и Лейбниц.</strong> Оба ищут рациональную связность мира, но Спиноза говорит о единой субстанции, а Лейбниц — о множестве простых субстанций-монад.</p>'+
+    '<p><strong>Кант и Гадамер.</strong> Кант исследует условия, делающие опыт возможным; Гадамер показывает, что понимание текста и истории всегда происходит из определённого языка и исторического горизонта.</p></article>';
+  show("journal","Записи героя","Журнал",
+    (entries||'<p>Пока искр нет. Начни с любой из первых трёх комнат.</p>')+
+    '<h3 class="journal-heading">Философский справочник</h3><p class="journal-intro">Не только ответы головоломок, но и идеи, их границы и вопросы, на которые нельзя ответить одной кнопкой.</p>'+
+    ideas+debate+
+    (finds?'<details><summary>Находки в доме · '+state.finds.length+' / '+hallFinds.length+'</summary>'+finds+'</details>':""));
+}
+function restartPrompt(returnToEnding=false) {
+  show("restart","Дом философии","Начать новую игру?",
+    '<p>Сбросятся искры, найденные предметы, ключи, открытые двери и порядок прохождения.</p>'+
+    '<p>Личные размышления в журнале сохранятся.</p><div class="actions">'+
+    button("restart","Начать заново","gold")+button(returnToEnding?"ending":"close",returnToEnding?"К концовке":"Отмена")+'</div>');
 }
 function ending() {
   if(!hasAll()||active!==5)return;
@@ -440,6 +506,7 @@ document.addEventListener("click",event=>{
   switch(target.dataset.action){
     case "play": beginMusic();walkHall();break;
     case "menu":home();break;
+    case "new-game":restartPrompt();break;
     case "settings":settings();break;
     case "exit": save();$("main-menu").hidden=true;$("exit-screen").hidden=false;syncMusic();window.close();break;
     case "restore-menu": $("exit-screen").hidden=true;$("main-menu").hidden=false;$("primary").focus();break;
@@ -468,9 +535,18 @@ document.addEventListener("click",event=>{
     case "remove":picks.splice(id,1);puzzle();break;
     case "check":check();break;
     case "journal":journal();break;
+    case "save-reflection":
+      state.reflections??={};
+      const thought=$("reflection-"+id)?.value.trim().slice(0,1200)??"";
+      if(thought)state.reflections[id]=thought;else delete state.reflections[id];
+      save();journal(id);break;
     case "ending":ending();break;
-    case "restart-question":show("restart","Дом философии","Начать новый путь?",'<p>Пять искр и порядок посещения будут сброшены.</p><div class="actions">'+button("restart","Начать заново","gold")+button("ending","К концовке")+'</div>');break;
-    case "restart": state=fresh();save();home();corridor.reset();break;
+    case "restart-question":restartPrompt(true);break;
+    case "restart":{
+      const reflections=state.reflections??{};
+      state=fresh();state.reflections=reflections;
+      save();home();corridor.reset();break;
+    }
     case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Листай реплики пробелом или кнопкой «Дальше». После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
   }
 });
