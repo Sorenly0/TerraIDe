@@ -83,9 +83,10 @@ jobs:
         run: python tools/train_augmented.py
 
       - name: Upload candidate and evaluation
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: bakery-candidate-\${{ github.run_id }}
+          name: bakery-candidate
           path: |
             project6Zemskov/models/text.npz
             project6Zemskov/models/heads_augmented.npz
