@@ -54,6 +54,11 @@ const roomStyles=[
   {base:["#293d52","#35526a","#40617b","#4d7389"],cloth:"#2b5064",trim:"#9dddff",name:"ЛАБОРАТОРИЯ"}
 ];
 
+const roomKeySpots=[
+  {id:6,x:410,y:195,hit:[426,184,18,10]},
+  {id:6,x:410,y:200,hit:[426,189,18,10]},
+  {id:6,x:430,y:200,hit:[446,187,18,10]}
+];
 function paintFinalRoom() {
   const p=housePainter(544,284);
   p.rect(0,0,544,284,"#1b1525");
@@ -73,7 +78,7 @@ function paintFinalRoom() {
   p.cabinet(245,88,50,34,["#2a2131","#a77962","#ffda97"]);
   p.text(270,105,"✷","#ffe4a9",16);
   p.rect(247,252,46,11,"#f0ba71");
-  return {art:p.art,floor:[[20,20,500,240]],blocks:[[245,88,50,34]],points:[{id:5,x:270,y:150},{id:3,x:270,y:250}],spawn:{x:270,y:230}};
+  return {art:p.art,floor:[[20,20,500,240]],blocks:[[245,88,50,34]],points:[{id:5,x:270,y:150},{id:3,x:270,y:243,wall:{x:270,y:260,turn:2}}],spawn:{x:270,y:222}};
 }
 function paintRoom(id) {
   if(id===5)return paintFinalRoom();
@@ -81,11 +86,11 @@ function paintRoom(id) {
   const p=housePainter(544,284), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
   const {base,cloth,trim,name}=roomStyles[id];
   const floor=[[20,20,500,240]],blocks=[];
-  const color=["#875070","#9aaf65","#a65a4e","#9373aa","#5b8ea9"][id];
+  const color=["#875070","#3c3440","#a65a4e","#9373aa","#5b8ea9"][id];
   const points=[
-    {id:0,x:[90,170,90,130,90][id],y:[130,170,150,150,150][id],name:"Предмет"},
-    {id:2,x:[390,410,390,410,390][id],y:[130,130,150,130,130][id],npc:true,color},
-    {id:3,x:270,y:250,name:"Выход"}
+    {id:0,x:[90,130,90,130,90][id],y:[130,170,150,150,150][id],...(id===1?{hit:[40,130,80,60]}:{})},
+    {id:2,x:[390,410,390,410,390][id],y:[130,130,150,130,130][id],npc:true,color,hair:["#382638","#241b24","#b5a4a0","#d1b4a6","#c5afa3"][id]},
+    {id:3,x:270,y:243,wall:{x:270,y:260,turn:2}}
   ];
   rect(0,0,544,284,"#1c1627");
   rect(13,11,514,253,"#241b30");rect(15,13,510,251,base[0]);
@@ -136,9 +141,9 @@ function paintRoom(id) {
     carpet(174,144,193,51,cloth,trim+"78");
   }
   for(const item of points){
-    oval(item.x,item.y+3,15,8,"#20172875");ring(item.x,item.y+2,8,trim+"8a");
+    if(!item.hit){oval(item.x,item.y+3,15,8,"#20172875");ring(item.x,item.y+2,8,trim+"8a");}
 
     if(item.id===3){rect(item.x-23,250,46,17,"#24182d");rect(item.x-19,254,38,5,trim);text(item.x,277,"В КОРИДОР",trim,8);}
   }
-  return {art:p.art,floor,blocks,points,spawn:{x:270,y:230}};
+  return {art:p.art,floor,blocks,points,spawn:{x:270,y:222}};
 }

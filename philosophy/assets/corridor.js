@@ -9,7 +9,7 @@ const hallDoors = [
   {stage:1,x:600,y:390,wall:{x:600,y:420,turn:2},room:4,name:"Лаборатория",color:"#9fc7ff"}
 ];
 const transitions=[
-  {stage:0,x:870,y:370,wall:{x:900,y:370,turn:1},to:1,name:"Дверь с замком",color:"#e5b76b"},
+  {stage:0,x:870,y:370,wall:{x:900,y:370,turn:1},to:1,name:"Дверь под ключ",color:"#e5b76b"},
   {stage:1,x:170,y:350,wall:{x:140,y:350,turn:-1},to:0,name:"К началу",color:"#a19cbe"},
   {stage:1,x:790,y:350,wall:{x:820,y:350,turn:1},to:2,name:"Дверь к финалу",color:"#ffe0a2"},
   {stage:2,x:490,y:510,wall:{x:490,y:540,turn:2},to:1,name:"Назад к проверке",color:"#a19cbe"},
@@ -67,7 +67,7 @@ function corridorArt(index) {
     light(0,10,31,door.color+"47");g.restore();
 
     // Labels sit in the hall and mark where the hero waits to enter.
-    if(door.room===undefined&&door.to>door.stage)text(door.x,door.y+16,"ЗАМОК",door.color,8);
+    if(door.stage===0&&door.to===1)text(door.x-12,door.y+25,"НУЖЕН КЛЮЧ",door.color,8);
   }
   const propColors=["#d8bd89","#adc679","#e0a2b2","#efc68c","#d9bc98","#b7cbd5","#b1a2ce","#deb893"];
   hallFinds.forEach((item,i)=>{
@@ -81,10 +81,10 @@ function corridorArt(index) {
   });
   return {art:p.art,floor:stage.floor,blocks:[],points};
 }
-function HouseCorridor(canvas, activate, report, allowed) {
+function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
   const scenes=[];
   let stage=0, position=stages[0].spawn;
-  const walker=walkingScene(canvas,activate,(x,y,item)=>{position={x,y};report(stage,item);},allowed,330);
+  const walker=walkingScene(canvas,activate,(x,y,item,anchor)=>{position={x,y};report(stage,item,anchor);},allowed,330,autoDoor);
   return {
     start(index,point){
       if(index!==stage&&!point)point=stages[index].spawn;
@@ -97,7 +97,6 @@ function HouseCorridor(canvas, activate, report, allowed) {
     pause:walker.pause,
     go:item=>item?.stage===stage&&walker.aim(item),
     use:walker.use,
-    step:walker.step,
     position:()=>position
   };
 }

@@ -6,7 +6,7 @@ const travelKeys = {
 };
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
-function walkingScene(canvas, activate, report, allowed, viewportHeight) {
+function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d"), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
@@ -48,30 +48,38 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
   function closest() {
     let nearest, best=Infinity;
     for(const point of scene.points){
-      const distance=Math.hypot(point.x-x,point.y-y);
       const wall=point.wall;
-      const isSide=wall&&Math.abs(wall.turn)===1;
-      const inThreshold=wall&&(isSide?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<27:
-        Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<27);
-      if((distance<26||inThreshold)&&distance<best){nearest=point;best=distance;}
+      const side=wall&&Math.abs(wall.turn)===1;
+      const [left,top,w,h]=point.hit??[point.x,point.y,0,0];
+      const distance=Math.hypot(x-clamp(x,left,left+w),y-clamp(y,top,top+h));
+      const inThreshold=wall&&(side?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<28:
+        Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<28);
+      if((distance<(point.hit?20:26)||inThreshold)&&distance<best){nearest=point;best=distance;}
     }
     return nearest;
   }
+  function threshold(point) {
+    if(!point?.wall||!autoDoor(point))return false;
+    const wall=point.wall, side=Math.abs(wall.turn)===1;
+    return side?Math.abs(x-wall.x)<=16&&Math.abs(y-wall.y)<23:Math.abs(y-wall.y)<=16&&Math.abs(x-wall.x)<23;
+  }
+  function doorTarget(point) {
+    if(!point?.wall||!autoDoor(point))return point;
+    const {x,y,turn}=point.wall;
+    const normal=[[0,10],[-10,0],[0,-10],[10,0]][(turn+4)%4];
+    return {x:x+normal[0],y:y+normal[1]};
+  }
+  function overlay(point) {
+    if(!point)return null;
+    const anchor=point.wall??(point.hit?{x:point.hit[0]+point.hit[2]/2,y:point.hit[1]}:point);
+    return {x:(anchor.x-Math.round(camX))/canvas.width*100,y:(anchor.y-Math.round(camY)-12)/canvas.height*100};
+  }
   function aim(itemOrPoint) {
     if(!enabled||!allowed()||!itemOrPoint)return;
-    path=route(itemOrPoint.x,itemOrPoint.y);
+    const point=doorTarget(itemOrPoint);
+    path=route(point.x,point.y);
     keys.clear();
     return path.length>0;
-  }
-  function step(dx,dy) {
-    if(!enabled||!allowed())return;
-    keys.clear();path=[];
-    let distance=0;
-    for(let n=4;n<=60;n+=4){
-      if(!canStand(x+dx*n,y+dy*n))break;
-      distance=n;
-    }
-    if(distance)path=[[x+dx*distance,y+dy*distance]];
   }
   function centerCamera(immediate,dt=0) {
     const cx=clamp(x-canvas.width/2,0,Math.max(0,scene.art.width-canvas.width));
@@ -91,7 +99,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     canvas.width=nextWidth;canvas.height=nextHeight;
     centerCamera(true);
   }
-  function drawActor(px,py,time,npc=false,color="#6d9a7e") {
+  function drawActor(px,py,time,npc=false,color="#6d9a7e",hair) {
     const direction=npc?[0,1]:heading;
     const bob=npc&&!reduced.matches?Math.round(Math.sin(time/380)*.65):0;
     const z=py+bob;
@@ -101,8 +109,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     fill(-5,0,4,4+stride,"#292239");fill(1,0,4,4-stride,"#292239");
     fill(-7,-9,14,10,color);fill(-5,-13,10,12,color);
     fill(direction[0]<0?-6:4,-7,3,4,"#e1a788");
-    fill(-6,-20,12,10,npc?"#ccb5a5":"#44303b");
-    fill(-5,-20,10,5,npc?"#e3c9aa":"#9c674e");
+    fill(-6,-20,12,10,hair??(npc?"#ccb5a5":"#44303b"));
+    fill(-5,-20,10,5,hair??(npc?"#e3c9aa":"#9c674e"));
+    if(hair){fill(-7,-16,3,10,hair);fill(4,-16,3,10,hair);}
     if(direction[1]>=0){
       fill(-4,-16,8,6,"#dca886");
       if(npc&&(!reduced.matches&&(time%4200)>4070))fill(-3,-14,6,1,"#694b4b");
@@ -138,13 +147,16 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     ctx.save();ctx.translate(-Math.round(camX),-Math.round(camY));
     ctx.drawImage(scene.art,0,0);
     const at=closest();
+    if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
     for(const p of scene.points){
-      if(p.npc)drawActor(p.x,p.y-6,time,true,p.color);
+      if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
       if(p===at) {
         ctx.strokeStyle="#ffe3a2";ctx.lineWidth=2;
         if(p.wall){
           const side=Math.abs(p.wall.turn)===1;
           ctx.strokeRect(p.wall.x-(side?11:27),p.wall.y-(side?27:11),side?22:54,side?54:22);
+        }else if(p.hit){
+          ctx.strokeRect(p.hit[0]-1,p.hit[1]-1,p.hit[2]+2,p.hit[3]+2);
         }else{
           ctx.beginPath();ctx.ellipse(p.x,p.y-9,17,10,0,0,Math.PI*2);ctx.stroke();
           ctx.fillStyle="#ffe3a2";ctx.fillRect(p.x-2,p.y-27,4,4);
@@ -152,7 +164,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
       }
     }
     drawActor(Math.round(x),Math.round(y),time);ctx.restore();
-    report?.(x,y,at);
+    report?.(x,y,at,overlay(at));
     raf=requestAnimationFrame(tick);
   }
   canvas.addEventListener("pointerdown",event=>{
@@ -164,6 +176,10 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
         const side=Math.abs(p.wall.turn)===1;
         return Math.abs(p.wall.x-px)<(side?14:26)&&Math.abs(p.wall.y-py)<(side?26:14)||
           Math.abs(p.x-px)<15&&Math.abs(p.y-py)<20;
+      }
+      if(p.hit){
+        const [left,top,w,h]=p.hit;
+        return px>=left-4&&px<=left+w+4&&py>=top-4&&py<=top+h+4;
       }
       return Math.abs(p.x-px)<19&&Math.abs(p.y-py)<30;
     });
@@ -186,26 +202,37 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight) {
     start(next,point) {
       scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
       keys.clear();path=[];
-      resize();centerCamera(true);report?.(x,y,closest());
+      resize();centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
       if(!raf)raf=requestAnimationFrame(tick);
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
     pause(){keys.clear();path=[];},
-    aim,step,
+    aim,
     use(){const item=closest();if(item)activate(item);},
     position:()=>({x,y})
   };
 }
 
-function ArchiveRoom(canvas, inspect, report, allowed) {
-  const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,284);
+function ArchiveRoom(canvas, inspect, report, allowed, showsKey) {
+  const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,284,p=>p.id===3);
   let current;
   const cache=[];
   function get(id){return cache[id]??(cache[id]=paintRoom(id));}
+  function sceneWithKey(base,id){
+    const point=roomKeySpots[id];
+    if(!point||!showsKey(id))return base;
+    const art=document.createElement("canvas");
+    art.width=base.art.width;art.height=base.art.height;
+    const g=art.getContext("2d");g.drawImage(base.art,0,0);
+    const [x,y]=point.hit;
+    g.fillStyle="#f6cf86";g.fillRect(x,y+3,13,2);g.fillRect(x+10,y+4,2,4);
+    g.strokeStyle="#fff0ac";g.strokeRect(x-2,y,6,6);
+    return {...base,art,points:[...base.points,point]};
+  }
   return {
-    enter(id) {current=get(id);walker.start(current,current.spawn);},
+    enter(id) {current=get(id);walker.start(sceneWithKey(current,id),current.spawn);},
+    refresh(id) {walker.start(sceneWithKey(current,id),walker.position());},
     background:id=>get(id).art,
-    step:walker.step,
     use:walker.use,
     stop:walker.stop,
     pause:walker.pause
