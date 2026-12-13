@@ -50,12 +50,12 @@
     "kalach": {
       "training_before": 24,
       "test_before": 1,
-      "pending_before": 27,
-      "downloaded": 5,
+      "pending_before": 32,
+      "downloaded": 0,
       "errors": [
         "Kalach na donu gerb.png: image is too small for training"
       ],
-      "discovered": 31
+      "discovered": 26
     },
     "pretzel": {
       "training_before": 26,
@@ -98,12 +98,12 @@
     "karavay": {
       "training_before": 17,
       "test_before": 2,
-      "pending_before": 21,
-      "downloaded": 1,
+      "pending_before": 22,
+      "downloaded": 0,
       "errors": [
         "Каравай испекли.jpg: image is too small for training"
       ],
-      "discovered": 11
+      "discovered": 10
     },
     "croissant": {
       "training_before": 17,
