@@ -94,19 +94,255 @@ const philosophicalNotes=[
     reflection:"Может ли человек понять текст, совсем не привнося в него собственный опыт, или понимание возникает именно во встрече разных горизонтов?"
   }
 ];
+const discussions=[
+  [
+    {
+      "prompt": "Если отражение выглядит убедительно, что ты считаешь лучшим основанием для уверенности?",
+      "options": [
+        {
+          "approach": 0,
+          "text": "Сначала усомнюсь во всём, что может обмануть.",
+          "reply": "Именно так начинается мой метод. Сомнение освобождает место для того, что нельзя отрицать."
+        },
+        {
+          "approach": 3,
+          "text": "Сравню отражение с другими наблюдениями.",
+          "reply": "Сравнение полезно, но все наблюдения всё ещё могут зависеть от чувств. Надёжность опыта тоже нуждается в обосновании."
+        },
+        {
+          "approach": 4,
+          "text": "Попробую найти случай, в котором отражение окажется ложным.",
+          "reply": "Это плодотворная проверка. Но мой вопрос ещё радикальнее: что останется достоверным, даже если проверка обманет?"
+        }
+      ]
+    },
+    {
+      "prompt": "Допустим, ты уверен, что мыслишь. Как теперь обосновывать остальные знания?",
+      "options": [
+        {
+          "approach": 0,
+          "text": "Начну с несомненного и буду проверять каждое новое утверждение.",
+          "reply": "Ты сохраняешь исходный принцип: не принимать за достоверное то, что ещё не обосновано."
+        },
+        {
+          "approach": 1,
+          "text": "Построю последовательное доказательство из ясных посылок.",
+          "reply": "Дедукция поможет двигаться от простого к сложному, если исходные посылки действительно надёжны."
+        },
+        {
+          "approach": 3,
+          "text": "Буду сопоставлять разумные выводы с опытом.",
+          "reply": "Опыт помогает исследовать мир, хотя достоверность мышления не зависит от отдельного наблюдения."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "prompt": "Что для тебя важнее всего, когда ты оцениваешь рассуждение?",
+      "options": [
+        {
+          "approach": 1,
+          "text": "Чтобы вывод строго следовал из определений и посылок.",
+          "reply": "Это основа геометрического метода: каждый переход должен быть обоснован."
+        },
+        {
+          "approach": 2,
+          "text": "Чтобы были понятны причины, по которым всё происходит.",
+          "reply": "Поиск причин близок моей философии: понять вещь — значит понять её место в необходимом порядке природы."
+        },
+        {
+          "approach": 4,
+          "text": "Чтобы аргумент можно было подвергнуть критике.",
+          "reply": "Критика полезна: она обнаруживает скрытые предпосылки. Но нужно отличать ошибку вывода от недостатка его оснований."
+        }
+      ]
+    },
+    {
+      "prompt": "Что, по-твоему, делает человека свободнее?",
+      "options": [
+        {
+          "approach": 1,
+          "text": "Понимание логических связей и необходимости происходящего.",
+          "reply": "Свобода связана с адекватным пониманием необходимости, а не с произвольным нарушением законов природы."
+        },
+        {
+          "approach": 2,
+          "text": "Понимание причин собственных желаний и поступков.",
+          "reply": "Осознание причин помогает не оставаться пассивным заложником аффектов."
+        },
+        {
+          "approach": 0,
+          "text": "Сомнение в убеждениях, которые я привык считать своими.",
+          "reply": "Это может стать началом исследования себя. Однако после сомнения необходимо стремиться к адекватному знанию."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "prompt": "Фонарь загорелся. Что ты сделаешь прежде всего?",
+      "options": [
+        {
+          "approach": 2,
+          "text": "Выясню, какие условия объясняют именно этот результат.",
+          "reply": "Это и есть поиск достаточного основания: важно объяснить, почему произошло именно это."
+        },
+        {
+          "approach": 3,
+          "text": "Запишу наблюдения и сравню их с другими случаями.",
+          "reply": "Наблюдения дают материал для объяснения, но сама регулярность ещё не раскрывает его основания."
+        },
+        {
+          "approach": 1,
+          "text": "Выведу результат из правил работы цепи.",
+          "reply": "Последовательный вывод полезен, если правила описывают действительные условия этой цепи."
+        }
+      ]
+    },
+    {
+      "prompt": "Если достаточное основание факта пока неизвестно, как следует поступить?",
+      "options": [
+        {
+          "approach": 2,
+          "text": "Продолжать искать объяснение, не объявляя событие беспричинным.",
+          "reply": "Отсутствие известного основания не равнозначно отсутствию основания вообще."
+        },
+        {
+          "approach": 4,
+          "text": "Выдвигать разные объяснения и пытаться их опровергнуть.",
+          "reply": "Так можно исключать слабые гипотезы, не выдавая предположение за найденное основание."
+        },
+        {
+          "approach": 0,
+          "text": "Воздержаться от уверенного суждения до появления оснований.",
+          "reply": "Осторожность оправданна. Наше незнание ещё не доказывает невозможность объяснения."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "prompt": "Наблюдатели видят одну звезду. Что необходимо, чтобы их записи стали знанием?",
+      "options": [
+        {
+          "approach": 3,
+          "text": "Связать наблюдения во времени и пространстве.",
+          "reply": "Да. Чувственный материал должен быть упорядочен, чтобы мы получили связный опыт."
+        },
+        {
+          "approach": 2,
+          "text": "Выяснить причину наблюдаемого движения.",
+          "reply": "Причинность важна для рассудка, но сначала нужно определить само явление во времени и пространстве."
+        },
+        {
+          "approach": 0,
+          "text": "Проверить, не вводят ли нас в заблуждение чувства.",
+          "reply": "Сомнение защищает от поспешного вывода, однако нужно также исследовать условия, при которых опыт вообще возможен."
+        }
+      ]
+    },
+    {
+      "prompt": "Можем ли мы узнать мир совершенно независимо от условий нашего познания?",
+      "options": [
+        {
+          "approach": 3,
+          "text": "Нет, знание о явлениях зависит от того, как устроено познание.",
+          "reply": "Это ключевое различие моей философии: явления доступны опыту, вещи сами по себе не даны в нём непосредственно."
+        },
+        {
+          "approach": 1,
+          "text": "Разум может установить необходимые логические связи.",
+          "reply": "Да, но следует различать логическую необходимость и возможность знания о предметах за пределами опыта."
+        },
+        {
+          "approach": 4,
+          "text": "Буду проверять выводы, помня об ограничениях наблюдения.",
+          "reply": "Критическая проверка важна, а исследование условий познания помогает понять пределы таких проверок."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "prompt": "У гипотезы много подтверждений. Что ты считаешь следующим шагом?",
+      "options": [
+        {
+          "approach": 4,
+          "text": "Постараюсь найти наблюдение, способное её опровергнуть.",
+          "reply": "Именно риск опровержения делает научную гипотезу проверяемой."
+        },
+        {
+          "approach": 3,
+          "text": "Соберу ещё наблюдения в разных условиях.",
+          "reply": "Это полезно, особенно если условия позволяют отличить предсказания конкурирующих гипотез."
+        },
+        {
+          "approach": 1,
+          "text": "Проверю логическую непротиворечивость её выводов.",
+          "reply": "Логическая согласованность необходима, но для эмпирической теории её недостаточно."
+        }
+      ]
+    },
+    {
+      "prompt": "Эксперимент не подтвердил ожидаемый результат. Что ты сделаешь?",
+      "options": [
+        {
+          "approach": 4,
+          "text": "Проверю условия опыта и пересмотрю гипотезу, если противоречие подтвердится.",
+          "reply": "Это критическая позиция: не защищать теорию любой ценой, но и не путать ошибку измерения с опровержением."
+        },
+        {
+          "approach": 2,
+          "text": "Выясню причину расхождения и проверю вспомогательные условия.",
+          "reply": "Это важно: иногда результат ставит под вопрос не саму гипотезу, а предпосылки эксперимента."
+        },
+        {
+          "approach": 0,
+          "text": "Поставлю под сомнение свою прежнюю уверенность в гипотезе.",
+          "reply": "Готовность признать ошибку необходима. Следующий шаг — конкретная проверка того, в чём она состояла."
+        }
+      ]
+    }
+  ]
+];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{}});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{}});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
 const keyRoom=()=>state.path.find(id=>foundations.includes(id));
 const keyPlaces=["на правом туалетном столике Зеркальной","на правом столе Библиотеки","на правом верстаке Часовой"];
 const hasAll=()=>state.path.length===rooms.length;
-const currentEnding=()=>{
-  if(Number.isInteger(state.endingId)&&rooms[state.endingId])return state.endingId;
+const routeEnding=()=>{
   const first=state.path.find(id=>foundations.includes(id))??0;
   const last=state.path.filter(id=>id>=3).at(-1);
   return last===4?[4,1,2][first]:first===0?0:3;
+};
+function cleanChoices(value){
+  const result={};
+  for(let roomId=0;roomId<discussions.length;roomId++){
+    const saved=value?.[roomId];
+    if(!Array.isArray(saved))continue;
+    const picks=discussions[roomId].map((q,i)=>Number.isInteger(saved[i])&&q.options[saved[i]]?saved[i]:null);
+    if(picks.some(i=>i!==null))result[roomId]=picks;
+  }
+  return result;
+}
+function choiceResult(path,choices){
+  const scores=rooms.map(()=>0), history=[];
+  for(const id of path){
+    for(let i=0;i<discussions[id].length;i++){
+      const answer=discussions[id][i].options[choices?.[id]?.[i]];
+      if(answer){scores[answer.approach]++;history.push(answer.approach);}
+    }
+  }
+  const best=Math.max(...scores);
+  return {scores,total:history.length,winner:best?history.slice().reverse().find(id=>scores[id]===best):null};
+}
+const currentEnding=()=>{
+  if(state.ending&&Number.isInteger(state.endingId)&&rooms[state.endingId])return state.endingId;
+  return choiceResult(state.path,state.choices).winner??routeEnding();
 };
 function load() {
   try {
@@ -114,6 +350,7 @@ function load() {
     if(data&&Array.isArray(data.path)&&data.path.every(id=>Number.isInteger(id)&&rooms[id])&&
       new Set(data.path).size===data.path.length&&data.variants&&typeof data.variants==="object"&&
       typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return {...data,
+      choices:cleanChoices(data.choices),
       finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
       reflections:Object.fromEntries(philosophicalNotes.map((_,i)=>[i,typeof data.reflections?.[i]==="string"?data.reflections[i].slice(0,1200):""])),
       keyFound:data.keyFound===true||data.unlocked===true||data.ending,
@@ -202,7 +439,7 @@ function landscape() {
 function renderHouse() {
   const count=state.path.length;
   $("score").textContent=count+" / 5";
-  $("new-game").hidden=!(count||state.finds.length||state.keyFound||state.ending);
+  $("new-game").hidden=!(count||state.finds.length||state.keyFound||state.ending||Object.keys(state.choices).length);
   $("key-state").hidden=!hasKey()||state.unlocked;
   $("sparks").innerHTML=rooms.map((r,i)=>'<i class="'+(i<count?"lit":"")+'"></i>').join("");
   const finalRoom=state.ending?rooms[currentEnding()]:null;
@@ -242,13 +479,13 @@ function popup(container,anchor,label,caption="") {
   el.hidden=!anchor;
   if(!anchor)return;
   const screen=el.parentElement;
-  const inset=(el.offsetWidth/2+6)/Math.max(screen.clientWidth,1)*100;
-  const top=(el.offsetHeight+8)/Math.max(screen.clientHeight,1)*100;
-  el.style.left=Math.min(100-inset,Math.max(inset,anchor.x))+"%";
-  el.style.top=Math.min(97,Math.max(top,anchor.y))+"%";
   const button=el.querySelector("button"), name=el.querySelector("span");
   if(button.textContent!==label)button.textContent=label;
   if(name.textContent!==caption)name.textContent=caption;
+  const inset=Math.min(50,(el.offsetWidth/2+6)/Math.max(screen.clientWidth,1)*100);
+  const top=(el.offsetHeight+8)/Math.max(screen.clientHeight,1)*100;
+  el.style.left=Math.min(100-inset,Math.max(inset,anchor.x))+"%";
+  el.style.top=Math.min(97,Math.max(top,anchor.y))+"%";
 }
 function roomReport(x,y,item,anchor) {
   const objectNames=["Зеркало","Карточки","Схема цепи","Звёздная карта","Образцы"];
@@ -363,23 +600,47 @@ const dialogueDetails=[
 ];
 function talk() {
   if(!rooms[active])return;
-  const r=rooms[active], done=state.path.includes(active);
+  const r=rooms[active], finished=state.ending;
   dialogueIndex=0;
-  dialogue=done?[{who:r.name,text:"Я уже рассказал тебе всё, что знаю. Загляни в журнал, если захочешь освежить это в памяти."}]:
-    [{who:r.name,text:r.intro},{who:"Ты",text:"Как мне это проверить?"},...dialogueDetails[active].map(text=>({who:r.name,text})),
-      ...(variant(active)?[{who:r.name,text:r.changed}]:[])];
-  renderDialogue(done);
+  dialogue=finished?[{who:r.name,text:"Твой путь уже завершён. Наши беседы сохранены в журнале."}]:[
+    {who:r.name,text:r.intro,question:0},
+    {who:r.name,text:"",response:true},
+    {who:r.name,text:dialogueDetails[active][0]},
+    {who:r.name,text:dialogueDetails[active][1],question:1},
+    {who:r.name,text:"",response:true},
+    {who:r.name,text:dialogueDetails[active][2]},
+    ...(variant(active)?[{who:r.name,text:r.changed}]:[])
+  ];
+  renderDialogue();
 }
-function renderDialogue(done=state.path.includes(active)) {
+function renderDialogue() {
   const r=rooms[active], line=dialogue[dialogueIndex], last=dialogueIndex===dialogue.length-1;
-  const action=done?button("close","Попрощаться","gold"):button("next-line",last?"К испытанию":"Дальше","gold");
-  show("talk",r.method,r.name,'<div class="speaker" style="--accent:'+r.color+'"><canvas id="portrait" width="45" height="47" aria-hidden="true"></canvas><div><strong>'+line.who+'</strong><p>'+line.text+'</p></div></div><div class="actions">'+action+
-    (done?"":'<span class="dialog-step">'+(dialogueIndex+1)+' / '+dialogue.length+'</span>')+'</div>');
-  portrait(line.who==="Ты"?5:active);
+  const question=line.question===undefined?null:discussions[active][line.question];
+  const choices=question?'<div class="dialog-choices"><p class="question">'+question.prompt+'</p><div class="dialog-answers">'+
+    question.options.map((option,i)=>button("dialog-answer",'<span class="answer-number">'+(i+1)+'</span><span>'+option.text+'</span>',"dialog-answer",'data-id="'+i+'"')).join("")+'</div></div>':"";
+  const action=state.ending?button("close","Попрощаться","gold"):question?"":button("next-line",last?(state.path.includes(active)?"Завершить беседу":"К испытанию"):"Дальше","gold");
+  const player=line.player?'<div class="player-reply"><strong>Ты</strong><p>'+escapeHTML(line.player)+'</p></div>':"";
+  show("talk",r.method,r.name,player+'<div class="speaker" style="--accent:'+r.color+'"><canvas id="portrait" width="45" height="47" aria-hidden="true"></canvas><div><strong>'+line.who+'</strong><p>'+line.text+'</p></div></div>'+choices+'<div class="actions">'+action+
+    (state.ending?"":'<span class="dialog-step">'+(dialogueIndex+1)+' / '+dialogue.length+'</span>')+'</div>');
+  portrait(active);
+  modal.scrollTop=0;
+}
+function chooseDialogue(id) {
+  if(view!=="talk"||!modal.open||state.ending||!rooms[active])return;
+  const line=dialogue[dialogueIndex], step=line?.question;
+  if(step===undefined||!Number.isInteger(id))return;
+  const selected=discussions[active][step].options[id];
+  if(!selected)return;
+  state.choices[active]??=[null,null];
+  state.choices[active][step]=id;
+  save();
+  dialogue[dialogueIndex+1]={who:rooms[active].name,text:selected.reply,player:selected.text};
+  dialogueIndex++;renderDialogue();
 }
 function advanceDialogue() {
-  if(view!=="talk"||!modal.open||state.path.includes(active))return;
+  if(view!=="talk"||!modal.open||state.ending||dialogue[dialogueIndex]?.question!==undefined)return;
   if(dialogueIndex+1<dialogue.length){dialogueIndex++;renderDialogue();return;}
+  if(state.path.includes(active)){modal.close();return;}
   picks=[];mirror=false;advanced=false;puzzle();
 }
 function puzzle(feedback="") {
@@ -465,6 +726,10 @@ function journal(savedId=null) {
     const r=rooms[id];
     return '<article class="entry"><div class="eyebrow">'+(i+1)+'. '+r.name+'</div><h3>'+r.reward+'</h3><p>'+(variant(id)?r.changed:r.observation)+'</p></article>';
   }).join("");
+  const conversations=state.path.map(id=>{
+    const choices=discussions[id].map((q,i)=>q.options[state.choices[id]?.[i]]).filter(Boolean);
+    return choices.length?'<article class="entry"><h3>'+rooms[id].name+'</h3>'+choices.map(a=>'<p>«'+escapeHTML(a.text)+'»</p>').join("")+'</article>':"";
+  }).join("");
   const finds=state.finds.map(i=>hallFinds[i]).map(item=>'<article class="entry"><h3>'+item.name+'</h3><p>'+item.description+'</p></article>').join("");
   const ideas=philosophicalNotes.map((note,id)=>{
     const completed=id<rooms.length&&state.path.includes(id);
@@ -482,12 +747,12 @@ function journal(savedId=null) {
   show("journal","Записи героя","Журнал",
     (entries||'<p>Пока искр нет. Начни с любой из первых трёх комнат.</p>')+
     '<h3 class="journal-heading">Философский справочник</h3><p class="journal-intro">Не только ответы головоломок, но и идеи, их границы и вопросы, на которые нельзя ответить одной кнопкой.</p>'+
-    ideas+debate+
+    (conversations?'<h3 class="journal-heading">Мои ответы философам</h3>'+conversations:"")+ideas+debate+
     (finds?'<details><summary>Находки в доме · '+state.finds.length+' / '+hallFinds.length+'</summary>'+finds+'</details>':""));
 }
 function restartPrompt(returnToEnding=false) {
   show("restart","Дом философии","Начать новую игру?",
-    '<p>Сбросятся искры, найденные предметы, ключи, открытые двери и порядок прохождения.</p>'+
+    '<p>Сбросятся искры, ответы в диалогах, найденные предметы, ключи, открытые двери и порядок прохождения.</p>'+
     '<p>Личные размышления в журнале сохранятся.</p><div class="actions">'+
     button("restart","Начать заново","gold")+button(returnToEnding?"ending":"close",returnToEnding?"К концовке":"Отмена")+'</div>');
 }
@@ -496,8 +761,11 @@ function ending() {
   state.endingId=currentEnding();state.ending=true;save();renderHouse();
   const first=rooms[state.path[0]], last=rooms[state.endingId];
   const route=state.path.map(id=>rooms[id].short).join(" → ");
+  const result=choiceResult(state.path,state.choices);
+  const reasons=["Ты искал несомненные основания и не принимал видимость за знание.","Ты предпочитал строгие посылки и логически обоснованные выводы.","Ты стремился выяснить причины и достаточные основания происходящего.","Ты обращал внимание на опыт и условия, в которых он становится знанием.","Ты выбирал критическую проверку и был готов пересматривать гипотезы."];
+  const reasoning=result.total?'<div class="ending-choices"><h3>Твой философский путь</h3><p>'+reasons[state.endingId]+'</p><p>Твои ответы: '+result.total+' из 10. Ближе всего тебе подход: <strong>'+last.method+'</strong>.</p><div class="approach-results">'+rooms.map((r,i)=>'<div class="approach-result'+(i===state.endingId?" winner":"")+'"><span>'+r.short+'</span><meter min="0" max="'+result.total+'" value="'+result.scores[i]+'"></meter><strong>'+result.scores[i]+'</strong></div>').join("")+'</div></div>':"<p>В этом сохранении ещё нет ответов в диалогах, поэтому финал определён маршрутом.</p>";
   show("ending","Просветление · 5 из 5",last.ending[0],'<div class="final-art" aria-hidden="true">'+last.symbol+'</div><p>'+first.opening+'</p><p>'+last.ending[1]+'</p><p class="result-route"><strong>Результат · 5 из 5 искр</strong><br>'+route+
-    '</p><div class="actions">'+button("journal","Открыть журнал")+button("restart-question","Начать новый путь","gold")+'</div>');
+    '</p>'+reasoning+'<div class="actions">'+button("journal","Открыть журнал")+button("restart-question","Начать новый путь","gold")+'</div>');
 }
 document.addEventListener("click",event=>{
   const target=event.target.closest("[data-action]");
@@ -529,6 +797,7 @@ document.addEventListener("click",event=>{
       break;
     case "talk":talk();break;
     case "next-line":advanceDialogue();break;
+    case "dialog-answer":chooseDialogue(id);break;
     case "puzzle":picks=[];mirror=false;advanced=false;puzzle();break;
     case "mirror":mirror=true;puzzle();break;
     case "pick":select(id);break;
@@ -547,12 +816,16 @@ document.addEventListener("click",event=>{
       state=fresh();state.reflections=reflections;
       save();home();corridor.reset();break;
     }
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Листай реплики пробелом или кнопкой «Дальше». После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
   }
 });
 document.addEventListener("keydown",event=>{
-  if(event.code!=="Space"||event.repeat||view!=="talk"||!modal.open||state.path.includes(active))return;
-  event.preventDefault();advanceDialogue();
+  if(event.repeat||view!=="talk"||!modal.open||state.ending)return;
+  if(dialogue[dialogueIndex]?.question!==undefined){
+    if(/^[123]$/.test(event.key)){event.preventDefault();chooseDialogue(Number(event.key)-1);}
+    return;
+  }
+  if(event.code==="Space"){event.preventDefault();advanceDialogue();}
 });
 document.addEventListener("change",event=>{
   if(event.target.id==="setting-music"){

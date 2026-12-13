@@ -99,7 +99,7 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
       p.light(x,pos,51,trim+"45");p.oval(x,pos,5,3,trim);
     }
   }
-  p.text(center,southEntrance?59:height-52,name,trim,11);
+  p.text(center,southEntrance?59:height-52,name,trim,17);
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
   return {
