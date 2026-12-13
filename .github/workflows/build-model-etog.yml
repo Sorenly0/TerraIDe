@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'modelEtog/generate.py.xz.b64'
+      - 'modelEtog/generate.py'
       - 'modelEtog/refine.py'
       - '.github/workflows/build-model-etog.yml'
 permissions:
@@ -25,10 +25,8 @@ jobs:
           curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
           tar -xf /tmp/blender.tar.xz -C /tmp
           echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
-      - name: Restore and syntax-check the scene generator
+      - name: Prepare and syntax-check the readable scene generator
         run: |
-          mkdir -p modelEtog
-          base64 -d modelEtog/generate.py.xz.b64 | xz -d > modelEtog/generate.py
           python - <<'PY'
           from pathlib import Path
           p = Path('modelEtog/generate.py')
