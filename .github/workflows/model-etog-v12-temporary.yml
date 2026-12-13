@@ -1,0 +1,628 @@
+name: ModelEtog clean hierarchy and remaining details
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-etog-v12-temporary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-v12
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Edit actual latest scene
+        run: |
+          cat > /tmp/edit.py <<'PY'
+          import bpy,bmesh,math,re,json
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from pathlib import Path
+          from bpy_extras.object_utils import world_to_camera_view
+          P=Path("modelEtog/ModelEtog.blend").resolve()
+          bpy.ops.wm.open_mainfile(filepath=str(P))
+          s=bpy.context.scene
+          assert s.get("hierarchy_repair_v11")
+          if s.get("hierarchy_repair_v12"):raise SystemExit(0)
+          details=bpy.data.collections.new("Временная обработка")
+          s.collection.children.link(details)
+          def collection(prefix):
+              return next(c for c in scene.collection.children if c.name.startswith(prefix + " |"))
+          
+          def get_mat(prefix, color=(0.3, 0.2, 0.1), rough=0.75, metallic=0.0):
+              found = next((m for m in bpy.data.materials if m.name.startswith(prefix)), None)
+              if found:
+                  return found
+              m = bpy.data.materials.new(prefix)
+              m.diffuse_color = (*color, 1)
+              m.use_nodes = True
+              bs = m.node_tree.nodes.get("Principled BSDF")
+              bs.inputs["Base Color"].default_value = (*color, 1)
+              bs.inputs["Roughness"].default_value = rough
+              bs.inputs["Metallic"].default_value = metallic
+              return m
+          
+          wood = get_mat("Wood | тёплый орех", (0.25, 0.105, 0.045))
+          wood_dark = get_mat("Wood | тёмные прожилки", (0.12, 0.045, 0.022))
+          wood_light = get_mat("Wood | светлая текстура", (0.48, 0.28, 0.13))
+          gold = get_mat("Gold | декоративная латунь", (0.72, 0.43, 0.12), 0.3, 0.65)
+          rope = get_mat("Rope | канаты", (0.39, 0.23, 0.10))
+          red = get_mat("Fabric | алый флаг", (0.42, 0.018, 0.025))
+          shirt = get_mat("Fabric | рубашка", (0.78, 0.73, 0.60))
+          leather = get_mat("Leather | ремни", (0.17, 0.065, 0.028))
+          skin = get_mat("Skin | лица", (0.55, 0.30, 0.17))
+          beard = get_mat("Beard | борода", (0.07, 0.032, 0.018))
+          rock_mat = get_mat("Rock | серый камень", (0.28, 0.32, 0.34), 0.92)
+          navy = get_mat("Fabric | морской синий", (0.018, 0.075, 0.13), 0.88)
+          sick_skin = get_mat("Skin | бледный моряк", (0.48, 0.43, 0.31), 0.82)
+          sick_green = get_mat("Skin | тошнота", (0.37, 0.48, 0.29), 0.85)
+          tea_paper = get_mat("Чайный пакетик | бумага", (0.56, 0.39, 0.22), 0.95)
+          tea_dark = get_mat("Чайный пакетик | шов", (0.28, 0.16, 0.08), 0.9)
+          tea_leaf = get_mat("Чайный пакетик | чай", (0.16, 0.075, 0.025), 0.95)
+          water_green = get_mat("Вода | чай", (0.10, 0.20, 0.12), 0.35)
+          
+          def move_to(obj, target_collection=details):
+              for c in list(obj.users_collection):
+                  c.objects.unlink(obj)
+              target_collection.objects.link(obj)
+              obj.hide_select = False
+              return obj
+          
+          def tag_ship(obj):
+              obj["ship_part"] = True
+              return obj
+          
+          def tag_crew(obj, sid):
+              obj["sailor_id"] = sid
+              obj["crew_scale_v2"] = True
+              obj["ship_part"] = True
+              return obj
+          
+          def add_box(name, loc, dims, material, bevel=0.008, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.dimensions = dims
+              bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              if bevel:
+                  mod = obj.modifiers.new("Скруглённые кромки", "BEVEL")
+                  mod.width = bevel
+                  mod.segments = 3
+                  mod.profile = 0.5
+                  obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_sphere(name, loc, radii, material, segments=20, rings=12, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              for p in obj.data.polygons:
+                  p.use_smooth = True
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_ico(name, loc, radii, material, subdivisions=2):
+              bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdivisions, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if material:
+                  obj.data.materials.append(material)
+              move_to(obj)
+              return obj
+          
+          def add_bar(name, a, b, radius, material, vertices=12, ship=False, crew_id=None):
+              a, b = Vector(a), Vector(b)
+              direction = b - a
+              bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=direction.length, location=(a+b)*0.5)
+              obj = bpy.context.object
+              obj.name = name
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = direction.to_track_quat("Z", "Y")
+              if material:
+                  obj.data.materials.append(material)
+              bevel = obj.modifiers.new("Мягкие края", "BEVEL")
+              bevel.width = min(radius * 0.25, 0.006)
+              bevel.segments = 2
+              obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_curve(name, points, radius, material, cyclic=False, ship=False, crew_id=None):
+              data = bpy.data.curves.new(name, "CURVE")
+              data.dimensions = "3D"
+              data.resolution_u = 16
+              data.bevel_depth = radius
+              data.bevel_resolution = 3
+              spline = data.splines.new("POLY")
+              spline.points.add(len(points)-1)
+              for p, co in zip(spline.points, points):
+                  p.co = (*Vector(co), 1)
+              spline.use_cyclic_u = cyclic
+              obj = bpy.data.objects.new(name, data)
+              details.objects.link(obj)
+              if material:
+                  data.materials.append(material)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def world_bounds(obj):
+              pts = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
+              lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+              hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+              return lo, hi
+          
+          def world_center(obj):
+              lo, hi = world_bounds(obj)
+              return (lo + hi) * 0.5
+          
+          def group_height(objects):
+              pts = [obj.matrix_world @ Vector(v) for obj in objects for v in obj.bound_box]
+              return max(p.z for p in pts) - min(p.z for p in pts)
+          
+          def fit_between(obj, a, b):
+              a, b = Vector(a), Vector(b)
+              obj.location = (a+b)*0.5
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = (b-a).to_track_quat("Z", "Y")
+              if obj.type == "MESH" and obj.data.vertices:
+                  extent = max(v.co.z for v in obj.data.vertices) - min(v.co.z for v in obj.data.vertices)
+                  if extent > 1e-7:
+                      obj.scale.z = (b-a).length / extent
+          
+          def remove_objects(objects):
+              for obj in list(objects):
+                  if obj and obj.name in bpy.data.objects:
+                      bpy.data.objects.remove(obj, do_unlink=True)
+          
+          def remove_prefixes(col, prefixes):
+              remove_objects([o for o in list(col.objects) if any(o.name.startswith(p) for p in prefixes)])
+          
+          
+          D=bpy.data.objects
+          update=bpy.context.view_layer.update
+          update()
+          def legacy(o):return str(o.get("previous_name",o.name))
+          def n(o):return legacy(o).lower()
+          def match(o,*p):return n(o).startswith(tuple(x.lower() for x in p)) or o.name.lower().startswith(tuple(x.lower() for x in p))
+          def names(*p):return [o for o in s.objects if match(o,*p)]
+          def bounds(objs):
+              a=[world_bounds(o) for o in objs]
+              return Vector(tuple(min(x[0][i] for x in a) for i in range(3))),Vector(tuple(max(x[1][i] for x in a) for i in range(3)))
+          def move(objs,d):
+              for o in objs:o.matrix_world=Matrix.Translation(Vector(d))@o.matrix_world
+              update()
+          def parent_keep(o,p):
+              w=o.matrix_world.copy();o.parent=p;o.matrix_parent_inverse=Matrix.Identity(4);o.matrix_world=w
+          def bvh(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              if not m or not m.polygons:
+                  if m:ev.to_mesh_clear()
+                  return None
+              t=BVHTree.FromPolygons([ev.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons]);ev.to_mesh_clear();return t
+          def ray(t,p,d):
+              q,no,i,dist=t.ray_cast(Vector(p),Vector(d),40)
+              return (q,no,i) if q is not None else None
+          def points(o):
+              if o.type=="CURVE":
+                  a=[]
+                  for sp in o.data.splines:
+                      a.extend(o.matrix_world@Vector(p.co[:3]) for p in sp.points)
+                      a.extend(o.matrix_world@p.co for p in sp.bezier_points)
+                  return a
+              if o.type=="MESH":
+                  return [o.matrix_world@p.co for p in o.data.vertices]
+              return []
+          def rootof(o):
+              while o.parent:o=o.parent
+              return o
+          def beneath(o,p):
+              while o:
+                  if o==p:return True
+                  o=o.parent
+              return False
+          def group(label,objs,parent,pivot=None):
+              if not objs:return None
+              if pivot is None:
+                  a,b=bounds(objs);pivot=Vector(((a.x+b.x)/2,(a.y+b.y)/2,a.z))
+              e=bpy.data.objects.new(label,None);details.objects.link(e);e.empty_display_type="PLAIN_AXES";e.empty_display_size=.10;e.location=pivot;update()
+              if parent:parent_keep(e,parent)
+              for o in objs:parent_keep(o,e)
+              update();return e
+          report={}
+          master=next(o for o in s.objects if not o.parent and o.type=="EMPTY")
+          ship=next((o for o in s.objects if o.type=="EMPTY" and match(o,"Крен корабля","Корабль") and o.parent==master),None)
+          assert ship
+          oldroll=ship.rotation_euler.copy();ship.rotation_euler=(0,0,0);update()
+          mast=next((o for o in s.objects if o.type=="MESH" and match(o,"мачта") and beneath(o,ship)),None)
+          assert mast
+          mc=world_center(mast);ml,mh=world_bounds(mast)
+          # Identify the two low transverse spars from their endpoints, not their names.
+          # They run from a point at the mast to the near-side shrouds at nearly equal height.
+          candidates=[]
+          for o in list(s.objects):
+              if o.type not in ("MESH","CURVE") or not beneath(o,ship) or o==mast:continue
+              a,b=world_bounds(o);d=b-a;c=(a+b)/2
+              if not (.67<c.z<1.38 and .22<d.xy.length<1.18 and d.z<.21 and a.x<mc.x+.12 and b.x>mc.x-.14):continue
+              if match(o,"Трап","Ступень","Кант ступени","Палубный люк","Поручень","Перила","Кормовая перекладина","Планширь","Штурвал","Корабль","Палубная доска"):continue
+              pts=points(o)
+              if len(pts)<2:continue
+              if o.type=="CURVE":p,q=pts[0],pts[-1]
+              else:
+                  p=min(pts,key=lambda v:v.y);q=max(pts,key=lambda v:v.y)
+              dm=lambda p:(p.xy-mc.xy).length
+              p,q=sorted((p,q),key=dm)
+              if dm(p)>.16 or dm(q)<.28 or abs(p.z-q.z)>.19 or q.y>mc.y-.16:continue
+              # Match the screenshot: dark-brown straight spars, not thin ropes or gold fittings.
+              mats=[m for m in getattr(o.data,"materials",[]) if m]
+              dark=any(("wood" in m.name.lower() or "дерев" in m.name.lower() or "тёмн" in m.name.lower() or "темн" in m.name.lower()) for m in mats)
+              if not dark:continue
+              candidates.append((dm(p)+abs(p.z-q.z)*.2,o,p,q))
+          candidates.sort(key=lambda t:t[0])
+          report["mast_candidates"]=[[o.name,[round(v,3) for v in p],[round(v,3) for v in q]] for _,o,p,q in candidates[:12]]
+          removed=[o for _,o,p,q in candidates[:2]]
+          report["mast_spars_removed"]=[o.name for o in removed]
+          remove_objects(removed)
+          ship.rotation_euler=oldroll;update()
+          # Remove the extra pale top brick directly over the lowest masonry step.
+          steps=[o for o in names("Каменная лестница","ступень","Тропа ступень","Тропа | ступень") if o.type=="MESH" and .65<world_center(o).x<2.10 and -5.70<world_center(o).y<-4.75]
+          brick_candidates=[]
+          for o in steps:
+              a,b=world_bounds(o);d=b-a;c=(a+b)/2
+              if not (.035<d.z<.14 and .07<d.x<.24 and .09<d.y<.36):continue
+              for base in steps:
+                  if base==o:continue
+                  l,h=world_bounds(base)
+                  if abs(a.z-h.z)>.065:continue
+                  if abs(c.x-(l.x+h.x)/2)>.07 or abs(c.y-(l.y+h.y)/2)>.085:continue
+                  if l.z>=a.z-.025:continue
+                  brick_candidates.append((c.x,o,base))
+                  break
+          if not brick_candidates:
+              for o in list(s.objects):
+                  if o.type!="MESH" or o in steps:continue
+                  a,b=world_bounds(o);d=b-a;c=(a+b)/2
+                  if not (1.55<c.x<2.22 and -5.63<c.y<-4.85 and .035<d.z<.15 and .07<d.x<.24 and .09<d.y<.36):continue
+                  if not match(o,"кирпич","плита","камень","ступень","блок"):continue
+                  for base in steps:
+                      l,h=world_bounds(base)
+                      if abs(a.z-h.z)<.06 and abs(c.x-(l.x+h.x)/2)<.07 and abs(c.y-(l.y+h.y)/2)<.085:brick_candidates.append((c.x,o,base));break
+          report["brick_removed"]=[]
+          if brick_candidates:
+              _,o,base=max(brick_candidates,key=lambda q:q[0]);report["brick_removed"]=[o.name];remove_objects([o])
+          # Correct the unilateral strip on the fused kraken by copying the clean cheek's
+          # surface in a narrow mirrored patch. Eyes and the genuine brow above them stay intact.
+          eyes=[o for o in s.objects if o.type=="MESH" and match(o,"Янтарный глаз","Кракен глаз","Кракен | глаз","глаз кальмара") and -5.4<world_center(o).x<-2 and 1.8<world_center(o).z<3.6]
+          # Some recent edits label eyes differently; pick golden eye meshes within the face.
+          if len(eyes)<2:
+              eyes=[o for o in s.objects if o.type=="MESH" and -4.5<world_center(o).x<-2.4 and 2.1<world_center(o).z<3.2 and any(m and ("amber" in m.name.lower() or "янтар" in m.name.lower()) for m in o.data.materials) and .12<(world_bounds(o)[1]-world_bounds(o)[0]).length<.7]
+          eyes=sorted(eyes,key=lambda o:world_center(o).y)
+          report["eyes"]=[[o.name,list(world_center(o))] for o in eyes[:6]]
+          fused=[o for o in s.objects if o.type=="MESH" and match(o,"кракен","кальмар","осьминог") and len(o.data.vertices)>1500]
+          fused.sort(key=lambda o:len(o.data.vertices),reverse=True)
+          report["cheek"]=[]
+          if len(eyes)>=2 and fused:
+              ec=[world_center(eyes[0]),world_center(eyes[-1])]
+              mid=(ec[0].y+ec[1].y)/2
+              for o in fused[:2]:
+                  if not (world_bounds(o)[0].z<ec[0].z<world_bounds(o)[1].z):continue
+                  t=bvh(o);inv=o.matrix_world.inverted()
+                  vs=[o.matrix_world@v.co for v in o.data.vertices]
+                  # Determine which cheek has excess surface projection, using a symmetrical
+                  # comparison at matched height and transverse position outside the eyeballs.
+                  patches=[]
+                  for side in (-1,1):
+                      eye=ec[0] if side<0 else ec[1]
+                      sel=[]
+                      for i,p in enumerate(vs):
+                          outside=(p.y-eye.y)*side
+                          if not (.15<outside<.70 and eye.z-.28<p.z<eye.z+.14 and p.x>eye.x-.65):continue
+                          q=ray(t,(eye.x+1.6,2*mid-p.y,p.z),(-1,0,0))
+                          front=ray(t,(eye.x+1.6,p.y,p.z),(-1,0,0))
+                          if not q or not front or abs(front[0].x-p.x)>.045:continue
+                          delta=p.x-q[0].x
+                          if delta>.025:sel.append((i,delta,outside,p))
+                      patches.append((sum(d*d for i,d,k,p in sel),side,sel))
+                  score,side,sel=max(patches,key=lambda v:v[0])
+                  if len(sel)<8:continue
+                  for i,d,outside,p in sel:
+                      fade=min(1,(outside-.15)/.075,(.70-outside)/.11)
+                      # Use a smooth feathered correction to avoid a new seam.
+                      fade=max(0,fade);fade=fade*fade*(3-2*fade)
+                      p.x-=max(0,d-.008)*fade
+                      o.data.vertices[i].co=inv@p
+                  o.data.update();update()
+                  # Relax the repaired patch and one surrounding ring; leave the eyes untouched.
+                  bm=bmesh.new();bm.from_mesh(o.data);bm.verts.ensure_lookup_table()
+                  chosen={bm.verts[i] for i,d,k,p in sel}
+                  for v in list(chosen):
+                      for e in v.link_edges:chosen.add(e.other_vert(v))
+                  for _ in range(9):bmesh.ops.smooth_vert(bm,verts=list(chosen),factor=.30,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+                  bm.to_mesh(o.data);bm.free();o.data.update()
+                  report["cheek"].append({"object":o.name,"side":side,"vertices":len(sel)})
+                  break
+          # If the original unwanted strip survives as a separate narrow mesh, remove just
+          # that strip (not the paired eyebrows above the eyes).
+          if len(eyes)>=2:
+              ec=[world_center(eyes[0]),world_center(eyes[-1])]
+              extras=[]
+              for o in s.objects:
+                  if o.type not in ("MESH","CURVE") or o in eyes or not match(o,"Кракен","бровь","надбров","складка","полоска"):continue
+                  a,b=world_bounds(o);d=b-a;c=(a+b)/2
+                  if not (-4.2<c.x<-2.7 and 2.1<c.z<3.2 and .24<max(d)<.95 and sorted(d)[0]<.16):continue
+                  eye=min(ec,key=lambda e:abs(e.y-c.y))
+                  if c.z<eye.z+.07 and abs(c.y-eye.y)>.15 and d.y>.24:extras.append(o)
+              if len(extras)==1:
+                  report["cheek_strip_removed"]=extras[0].name;remove_objects(extras)
+          # Relocate entire flowering plants from vertical rock slopes to grass, using
+          # terrain face material and surface normals, not just height.
+          terrain=[]
+          for o in s.objects:
+              if o.type!="MESH":continue
+              a,b=world_bounds(o);d=b-a
+              if match(o,"скала","остров","новый остров","рельеф","берег") and d.x>.48 and d.y>.45 and d.z>.16 and b.z<2.5:
+                  terrain.append(o)
+          tt=[(o,bvh(o),world_bounds(o)) for o in terrain]
+          def land(x,y):
+              hs=[]
+              for o,t,(a,b) in tt:
+                  if t and a.x<=x<=b.x and a.y<=y<=b.y:
+                      q=ray(t,(x,y,7),(0,0,-1))
+                      if q:hs.append((q[0],q[1],q[2],o))
+              return max(hs,key=lambda q:q[0].z) if hs else None
+          def grasshit(q):
+              if not q or q[1].z<.72:return False
+              o=q[3];i=q[2]
+              # Material index on evaluated geometry is more reliable than object name.
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.data
+              if i is not None and 0<=i<len(m.polygons):
+                  k=m.polygons[i].material_index
+                  if k<len(m.materials) and m.materials[k]:
+                      mat=m.materials[k];c=mat.diffuse_color;nn=mat.name.lower()
+                      return ("grass" in nn or "трав" in nn or "зел" in nn or c[1]>1.13*c[0] and c[1]>1.13*c[2])
+              return False
+          stems=[o for o in s.objects if o.type in ("MESH","CURVE") and match(o,"стебель","цветок стебель","цветок | стебель") and not match(o,"Стебель гибискуса","цветок горшка")]
+          flowerbits=[o for o in s.objects if o.type in ("MESH","CURVE") and match(o,"лепесток","сердцевина","цветок лист","лист цветка","цветок лепесток","цветок сердцевина","цветок | лист","цветок | лепесток")]
+          # New planted flora can be one mesh with leaf and flower materials; inspect bottom
+          # of the mesh on the coastal slope and move it as a unit.
+          for o in s.objects:
+              if o.type!="MESH" or o in stems:continue
+              if match(o,"цветок","растение","цветы","трава") and not match(o,"цветок кувшинки","цветок горшка"):
+                  a,b=world_bounds(o)
+                  if .09<b.z-a.z<.65 and .02<b.x-a.x<.65 and .02<b.y-a.y<.65:stems.append(o)
+          moved=[]
+          used=set()
+          for o in stems:
+              if o in used:continue
+              a,b=world_bounds(o);c=(a+b)/2
+              # Only mini islands, not the large potted flower on the table.
+              if not (.12<a.z<1.45 and -1.7<c.x<6.4 and -6.5<c.y<6.7):continue
+              q=land(c.x,c.y)
+              if grasshit(q) and abs(q[0].z-a.z)<.065:continue
+              if q is None and a.z>.9:continue
+              companions=[p for p in flowerbits if p not in used and p!=o and (world_center(p).xy-c.xy).length<.085 and a.z-.025<world_center(p).z<b.z+.085]
+              g=[o]+companions;l,h=bounds(g)
+              found=None
+              for rr in (.04,.10,.17,.25,.35,.47,.60,.78):
+                  options=[]
+                  for j in range(32):
+                      ang=j*math.tau/32;x=c.x+rr*math.cos(ang);y=c.y+rr*math.sin(ang);q=land(x,y)
+                      if not grasshit(q):continue
+                      if q[0].z<.30 or abs(q[0].z-a.z)>.65:continue
+                      if any((Vector((x,y))-v).length<.11 for v in used_positions) if 'used_positions' in locals() else False:continue
+                      options.append((abs(q[0].z-a.z)*.2,x,y,q[0].z))
+                  if options:found=min(options);break
+              if found:
+                  _,x,y,z=found;move(g,(x-c.x,y-c.y,z-l.z-.004));used.update(g)
+                  if 'used_positions' not in locals():used_positions=[]
+                  used_positions.append(Vector((x,y)));moved.append(o.name)
+          report["flowers_moved"]=moved
+          # Establish actual hierarchical visibility: a single collection containing the
+          # entire scene, with no former task collections duplicating child objects.
+          update()
+          all_objects=list(s.objects)
+          matrices={o:o.matrix_world.copy() for o in all_objects}
+          # Improve loose children by attaching themed sets rather than leaving 1600
+          # objects directly on master. Never alter existing lamp joints or nested parents.
+          def loosegroup(label,items,parent=master,pivot=None):
+              items=[o for o in items if o.parent==parent and o.type in ("MESH","CURVE","LIGHT","FONT")]
+              return group(label,items,parent,pivot) if items else None
+          # Keep existing groups and make the captain, ship, lamp, water and cup visible roots.
+          ship.name="Корабль"
+          master.name="Диорама"
+          # Identify all major island terrains, including terrain added after old grouping.
+          island_roots=[o for o in master.children if o.type=="EMPTY" and o.name.lower().startswith("остров")]
+          for o in terrain:
+              a,b=world_bounds(o);d=b-a
+              if o.parent==master and d.x>.65 and d.y>.55 and match(o,"остров","новый остров","рельеф","берег"):
+                  e=group("Остров",[o],master)
+                  island_roots.append(e)
+          def islandfor(c):
+              opts=[]
+              for e in island_roots:
+                  base=[o for o in e.children if o in terrain]
+                  if not base:continue
+                  a,b=bounds(base);dist=math.hypot(max(a.x-c.x,0,c.x-b.x),max(a.y-c.y,0,c.y-b.y))
+                  if dist<.50:opts.append((dist+.08*(Vector(((a.x+b.x)/2,(a.y+b.y)/2))-c.xy).length,e))
+              return min(opts,key=lambda x:x[0])[1] if opts else None
+          # Move previously grouped palms under their physical island where appropriate.
+          for o in list(master.children):
+              if o.type=="EMPTY" and o.name.lower().startswith(("пальма","костёр","раскопки","робинзон","каменная лестница","маяк","дом смотрителя","причал")):
+                  p=islandfor(o.matrix_world.translation)
+                  if p:parent_keep(o,p)
+          for o in list(master.children):
+              if o.type not in ("MESH","CURVE","FONT"):continue
+              if match(o,"камень","скала","куст","трава","цветок","стебель","лепесток","сердцевина","лист","колонна","капитель","руины"):
+                  p=islandfor(world_center(o))
+                  if p:parent_keep(o,p)
+          update()
+          for e in island_roots:
+              for label,prefix in (("Скалы",("камень","скала","сланец")),("Растительность",("куст","трава","цветок","стебель","лепесток","сердцевина","лист")),("Руины",("колонна","капитель","руины","арка"))):
+                  loosegroup(label,[o for o in e.children if match(o,*prefix) and o not in terrain],e)
+          for label,prefix in (("Вода",("река","вода","волна","пена","брызги","след плавника","водоворот","капля")),("Чайки",("чайка",)),("Стол",("столешница","стол ","стол |")),("Горшок с цветами",("горшок","гибискус","цветок горшка")),("Кувшинки",("лист кувшинки","цветок кувшинки"))):
+              loosegroup(label,[o for o in master.children if match(o,*prefix)])
+          # All remaining direct geometry is placed into thematic groups. For still loose
+          # items, use their former collection meaning, not the history of repair passes.
+          remaining=[o for o in master.children if o.type in ("MESH","CURVE","FONT","LIGHT","CAMERA")]
+          camera_items=[o for o in remaining if o.type=="CAMERA"]
+          if camera_items:group("Камеры",camera_items,master)
+          for label,prefix in (("Оснастка",("ванта","верёвка","канат","рей","рея","шов","парус","флаг","мачта","блок ванты","талреп")),("Корпус",("корабль","обшивка","отделка","планширь","иллюминатор","нос","форштевень","борт")),("Вооружение",("пушка","пушечный порт","правый борт")),("Палубное оснащение",("балясина","стойка","поручень","перекладина","штурвал","спица","опора","фонарь"))):
+              loosegroup(label,[o for o in ship.children if match(o,*prefix)],ship)
+          for label,parent in (("Детали корабля",ship),("Детали окружения",master)):
+              rem=[o for o in parent.children if o.type in ("MESH","CURVE","FONT","LIGHT")]
+              if rem:group(label,rem,parent)
+          update()
+          # Camera: same scene and lens perspective, but tighter portrait of the diorama.
+          # Fit the actual water, ship and mug rather than the tabletop or lamp base.
+          cam=s.camera;assert cam
+          water=next((o for o in s.objects if o.type=="MESH" and match(o,"река")),None)
+          mug=next((o for o in s.objects if o.type=="MESH" and match(o,"кружка") and (world_bounds(o)[1]-world_bounds(o)[0]).length>2),None)
+          hull=next((o for o in s.objects if o.type=="MESH" and match(o,"корабль") and (world_bounds(o)[1]-world_bounds(o)[0]).length>2),None)
+          subjects=[o for o in (water,mug,hull) if o]+terrain
+          # Use actual bounding points and exclude outlying small scenic objects.
+          pts=[]
+          for o in subjects:
+              a,b=world_bounds(o)
+              if b.x-a.x>22 or b.y-a.y>22:continue
+              pts.extend(o.matrix_world@Vector(p) for p in o.bound_box)
+          if len(pts)>8:
+              a=Vector(tuple(min(v[i] for v in pts) for i in range(3)));b=Vector(tuple(max(v[i] for v in pts) for i in range(3)))
+              target=(a+b)/2;target.z=max(1.45,min(2.1,target.z))
+              # A slightly elevated angle reveals island detail, retaining the original side of the ship.
+              direction=(cam.matrix_world.translation-target).normalized()
+              angle=.095;direction=Matrix.Rotation(angle,3,"Z")@direction
+              direction.z=max(.30,direction.z);direction.normalize()
+              dist=(cam.matrix_world.translation-target).length*.89
+              w=cam.matrix_world.copy();w.translation=target+direction*dist
+              w=(target-w.translation).to_track_quat("-Z","Y").to_matrix().to_4x4();w.translation=target+direction*dist
+              cam.matrix_world=w;update()
+              cam.data.type="PERSP";cam.data.lens=52
+              for _ in range(60):
+                  pp=[world_to_camera_view(s,cam,p) for p in pts]
+                  if all(.045<v.x<.955 and .045<v.y<.955 and v.z>0 for v in pp):break
+                  cam.data.lens*=.98
+              report["camera_subject_frame"]=[round(min(v.x for v in pp),3),round(max(v.x for v in pp),3),round(min(v.y for v in pp),3),round(max(v.y for v in pp),3)]
+          s.cycles.use_denoising=True
+          s.cycles.samples=max(s.cycles.samples,64)
+          # All objects linked to exactly one visible collection, no task collections left.
+          # This changes only organization, never combines meshes.
+          coll=bpy.data.collections.new("Модель")
+          s.collection.children.link(coll)
+          for o in list(s.objects):
+              if o.name not in coll.objects:coll.objects.link(o)
+              for c in list(o.users_collection):
+                  if c!=coll:c.objects.unlink(o)
+          for c in list(s.collection.children):
+              if c!=coll:s.collection.children.unlink(c)
+          # Remove now-empty former collections from the file (only if unreferenced).
+          for c in list(bpy.data.collections):
+              if c!=coll and not c.objects and c.users==0:bpy.data.collections.remove(c)
+          # Normalize names throughout all relevant datablocks, no pipe-delimited labels.
+          def tidy(items):
+              items=list(items);old={o:o.name for o in items}
+              groups={}
+              for o in items:
+                  # Keep meaningful semantic text, strip only separators and duplicate suffixes.
+                  name=re.sub(r"(?:\s*\(\d+\)|\.\d{3})+$","",old[o]).replace("|"," ")
+                  name=re.sub(r"^\d{2}\s+","",name)
+                  name=re.sub(r"\s+"," ",name).strip() or "Объект"
+                  groups.setdefault(name,[]).append(o)
+              for i,o in enumerate(items):o.name="__rename_tmp_"+str(i)
+              used=set()
+              for name,obs in sorted(groups.items()):
+                  for i,o in enumerate(obs):
+                      k=i
+                      while True:
+                          suf="" if not k else "("+str(k)+")"
+                          b=name
+                          while len((b+suf).encode("utf-8"))>63:b=b[:-1]
+                          out=b.rstrip()+suf
+                          if out not in used:break
+                          k+=1
+                      o.name=out;used.add(out)
+          tidy(bpy.data.objects)
+          for data in (bpy.data.collections,bpy.data.meshes,bpy.data.curves,bpy.data.materials,bpy.data.lights,bpy.data.cameras):
+              tidy(data)
+          # Outliner now has just one collection; disable display of object contents so
+          # parent-child hierarchy remains the most obvious way to browse.
+          for scr in bpy.data.screens:
+              for area in scr.areas:
+                  if area.type=="OUTLINER":
+                      area.spaces.active.display_mode="VIEW_LAYER"
+                      area.spaces.active.use_filter_object_children=True
+                      if hasattr(area.spaces.active,"use_filter_object_content"):area.spaces.active.use_filter_object_content=False
+                  if area.type=="VIEW_3D":
+                      area.spaces.active.overlay.show_relationship_lines=False
+                      area.spaces.active.overlay.show_extras=False
+          s.tool_settings.transform_pivot_point="INDIVIDUAL_ORIGINS"
+          update()
+          assert len(s.collection.children)==1
+          assert all(len(o.users_collection)==1 for o in s.objects)
+          assert len([o for o in s.objects if o.parent is None])==1
+          assert not any("|" in o.name for o in bpy.data.objects)
+          # No mesh merge: original objects except explicitly deleted bars/brick/strip exist.
+          report["objects"]=len(s.objects)
+          report["collections"]=len(s.collection.children)
+          report["top_level_objects"]=len([o for o in s.objects if not o.parent])
+          report["direct_children"]=len(master.children)
+          report["islands"]=len(island_roots)
+          s["hierarchy_repair_v12"]=True;s["v12_report"]=json.dumps(report,ensure_ascii=False)
+          print("V12_CHECKS "+json.dumps(report,ensure_ascii=False),flush=True)
+          bpy.ops.object.select_all(action="DESELECT")
+          master.select_set(True);bpy.context.view_layer.objects.active=master
+          bpy.context.preferences.filepaths.save_version=0
+          bpy.ops.wm.save_as_mainfile(filepath=str(P),compress=True)
+          
+          PY
+          python -m py_compile /tmp/edit.py
+          blender -b --factory-startup --python-exit-code 1 -P /tmp/edit.py
+      - name: Reopen and verify structure
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert s.get('hierarchy_repair_v12'); assert len(s.collection.children)==1; assert len([o for o in s.objects if o.parent is None])==1; assert all(len(o.users_collection)==1 and '|' not in o.name for o in s.objects); print('V12_SAVED',s['v12_report'])"
+      - name: Publish only blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend
+          git rm .github/workflows/model-etog-v12-temporary.yml
+          test "$(find modelEtog -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          git commit -m "Clean outliner hierarchy, repair remaining detail defects and tighten camera"
+          git pull --rebase origin main
+          git push origin HEAD:main
