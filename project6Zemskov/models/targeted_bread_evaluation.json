@@ -20,7 +20,7 @@
       "toast": 3,
       "plushka": 2,
       "darnitsky": 1,
-      "borodinsky": 1,
+      "borodinsky": 2,
       "baton": 2,
       "bublik": 1,
       "kulich": 1,
@@ -1682,11 +1682,11 @@
       },
       "new_test": {
         "baseline": {
-          "test": 36,
+          "test": 37,
           "outside_test": 30,
-          "top1": 27,
-          "top3": 32,
-          "accepted_correct": 27,
+          "top1": 28,
+          "top3": 33,
+          "accepted_correct": 28,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -1743,8 +1743,8 @@
               "correct": 1
             },
             "borodinsky": {
-              "total": 1,
-              "correct": 1
+              "total": 2,
+              "correct": 2
             },
             "baton": {
               "total": 2,
@@ -2150,8 +2150,8 @@
               "first": "saika",
               "top3": [
                 "saika",
-                "brioche",
-                "baton"
+                "baton",
+                "brioche"
               ],
               "outside_score": 0.0692,
               "rejected": false,
@@ -2283,6 +2283,20 @@
               "rejected": false,
               "darnitsky_support": 0.4178,
               "wheat_support": 0.61
+            },
+            {
+              "id": "targeted_borodinsky_gotovim",
+              "target": "borodinsky",
+              "first": "borodinsky",
+              "top3": [
+                "borodinsky",
+                "darnitsky",
+                "saika"
+              ],
+              "outside_score": 0.012,
+              "rejected": false,
+              "darnitsky_support": 0.7814,
+              "wheat_support": 0.6625
             },
             {
               "id": "80791472",
@@ -2707,11 +2721,11 @@
           ]
         },
         "refined": {
-          "test": 36,
+          "test": 37,
           "outside_test": 30,
-          "top1": 27,
-          "top3": 33,
-          "accepted_correct": 27,
+          "top1": 28,
+          "top3": 34,
+          "accepted_correct": 28,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -2768,8 +2782,8 @@
               "correct": 1
             },
             "borodinsky": {
-              "total": 1,
-              "correct": 1
+              "total": 2,
+              "correct": 2
             },
             "baton": {
               "total": 2,
@@ -3175,8 +3189,8 @@
               "first": "saika",
               "top3": [
                 "saika",
-                "brioche",
-                "baton"
+                "baton",
+                "brioche"
               ],
               "outside_score": 0.0692,
               "rejected": false,
@@ -3308,6 +3322,20 @@
               "rejected": false,
               "darnitsky_support": 0.4178,
               "wheat_support": 0.61
+            },
+            {
+              "id": "targeted_borodinsky_gotovim",
+              "target": "borodinsky",
+              "first": "borodinsky",
+              "top3": [
+                "borodinsky",
+                "darnitsky",
+                "saika"
+              ],
+              "outside_score": 0.012,
+              "rejected": false,
+              "darnitsky_support": 0.7814,
+              "wheat_support": 0.6625
             },
             {
               "id": "80791472",
@@ -3755,7 +3783,7 @@
       "toast": 3,
       "plushka": 2,
       "darnitsky": 1,
-      "borodinsky": 1,
+      "borodinsky": 2,
       "baton": 2,
       "bublik": 1,
       "kulich": 1,
@@ -5417,11 +5445,11 @@
       },
       "new_test": {
         "baseline": {
-          "test": 36,
+          "test": 37,
           "outside_test": 30,
-          "top1": 27,
-          "top3": 32,
-          "accepted_correct": 27,
+          "top1": 28,
+          "top3": 33,
+          "accepted_correct": 28,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -5478,8 +5506,8 @@
               "correct": 1
             },
             "borodinsky": {
-              "total": 1,
-              "correct": 1
+              "total": 2,
+              "correct": 2
             },
             "baton": {
               "total": 2,
@@ -5885,8 +5913,8 @@
               "first": "saika",
               "top3": [
                 "saika",
-                "brioche",
-                "baton"
+                "baton",
+                "brioche"
               ],
               "outside_score": 0.0692,
               "rejected": false,
@@ -6018,6 +6046,20 @@
               "rejected": false,
               "darnitsky_support": 0.4178,
               "wheat_support": 0.61
+            },
+            {
+              "id": "targeted_borodinsky_gotovim",
+              "target": "borodinsky",
+              "first": "borodinsky",
+              "top3": [
+                "borodinsky",
+                "darnitsky",
+                "saika"
+              ],
+              "outside_score": 0.012,
+              "rejected": false,
+              "darnitsky_support": 0.7814,
+              "wheat_support": 0.6625
             },
             {
               "id": "80791472",
@@ -6442,11 +6484,11 @@
           ]
         },
         "refined": {
-          "test": 36,
+          "test": 37,
           "outside_test": 30,
-          "top1": 27,
-          "top3": 32,
-          "accepted_correct": 27,
+          "top1": 28,
+          "top3": 33,
+          "accepted_correct": 28,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -6503,8 +6545,8 @@
               "correct": 1
             },
             "borodinsky": {
-              "total": 1,
-              "correct": 1
+              "total": 2,
+              "correct": 2
             },
             "baton": {
               "total": 2,
@@ -6910,8 +6952,8 @@
               "first": "saika",
               "top3": [
                 "saika",
-                "brioche",
-                "baton"
+                "baton",
+                "brioche"
               ],
               "outside_score": 0.0692,
               "rejected": false,
@@ -7043,6 +7085,20 @@
               "rejected": false,
               "darnitsky_support": 0.4178,
               "wheat_support": 0.61
+            },
+            {
+              "id": "targeted_borodinsky_gotovim",
+              "target": "borodinsky",
+              "first": "borodinsky",
+              "top3": [
+                "borodinsky",
+                "darnitsky",
+                "saika"
+              ],
+              "outside_score": 0.012,
+              "rejected": false,
+              "darnitsky_support": 0.7814,
+              "wheat_support": 0.6625
             },
             {
               "id": "80791472",
@@ -7477,7 +7533,7 @@
     "visual_karavay": 15,
     "visual_pirozhok": 15,
     "visual_plushka": 16,
-    "visual_poppy": 14,
+    "visual_poppy": 17,
     "visual_pretzel": 19,
     "visual_saika": 14,
     "visual_sushka": 10,
