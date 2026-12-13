@@ -25,7 +25,12 @@ data = {
 for workspace in bpy.data.workspaces:
     for mode in ("OBJECT", "EDIT_MESH", "SCULPT"):
         try:
-            tool = workspace.tools.from_space_view3d_mode(mode, create=False)
+            tool = workspace.tools.from_space_view3d_mode(mode, create=True)
+            if tool and mode == "OBJECT" and hasattr(tool, "setup"):
+                try:
+                    tool.setup("builtin.select_box")
+                except Exception as setup_error:
+                    data["workspace_tools"].append({"workspace": workspace.name, "mode": mode, "setup_error": str(setup_error)})
             data["workspace_tools"].append({
                 "workspace": workspace.name,
                 "mode": mode,
