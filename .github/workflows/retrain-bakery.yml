@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/retrain-bakery.yml'
+      - '.github/scripts/publish-bakery.sh'
       - 'project6Zemskov/classifier.py'
       - 'project6Zemskov/ring_geometry.py'
       - 'project6Zemskov/tools/check_ring_geometry.py'
@@ -91,9 +92,7 @@ jobs:
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
           if ! git diff --cached --quiet; then
             git commit -m "Save curated bakery photos before bulk import"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            bash .github/scripts/publish-bakery.sh
           fi
       - name: Expand all 24 bakery classes from licensed Commons sources
         working-directory: project6Zemskov
@@ -115,9 +114,15 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Import additional difficult bakery class photos"
           fi
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          bash .github/scripts/publish-bakery.sh
+      - name: Preserve downloaded files if publishing fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bakery-dataset-recovery
+          path: project6Zemskov/dataset/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Report bulk import failure after saving photos
         if: steps.bulk_import.outcome == 'failure'
         run: exit 1
@@ -139,6 +144,4 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Evaluate reference refinement without changing original weights"
           fi
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          bash .github/scripts/publish-bakery.sh
