@@ -1,0 +1,51 @@
+[
+  {
+    "id": "nizhegorodskiy",
+    "category": "darnitsky",
+    "title": "Дарницкий формовой, Нижегородский хлеб",
+    "source": "https://www.belprodykt.ru/collection/hleb/product/hleb-darnitskiy-formovoy-650g-nizhegorodskiy-hleb",
+    "image_url": "https://cdn.insales-shop.ru/images/products/1/953/218448825/%D0%94%D0%B0%D1%80%D0%BD%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D1%84%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D0%BE%D0%B9_650%D0%B3._%D0%9D%D0%B8%D0%B6%D0%B5%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9.jpg"
+  },
+  {
+    "id": "magnit",
+    "category": "darnitsky",
+    "title": "Дарницкий ржано-пшеничный, Магнит",
+    "source": "https://market-delivery.yandex.ru/retail/magnit_celevaya/product/cae3290a-fb51-4de5-bcd9-e57df5fa12d3",
+    "image_url": "https://avatars.mds.yandex.net/get-eda/3377781/14224387c6e45728c4116f38d4d6ff36/orig"
+  },
+  {
+    "id": "cheboksarskiy",
+    "category": "darnitsky",
+    "title": "Дарницкий формовой, Чебоксарский хлебозавод № 2",
+    "source": "https://kuper.ru/products/17822865-hleb-cheboksarskiy-hlebozavod-2-darnitskiy-formovoy-rzhano-pshenichnyy-700-g-fad563c",
+    "image_url": "https://avatars.mds.yandex.net/get-eda/3208959/03a341176dd4ae9ae75a698dcf75a4a7/orig"
+  },
+  {
+    "id": "hlebopek",
+    "category": "darnitsky",
+    "title": "Дарницкий, Хлебопек",
+    "source": "https://www.perekrestok.ru/cat/243/p/hleb-hlebopek-darnickij-upakovannyj-650g-3306046",
+    "image_url": "https://avatars.mds.yandex.net/get-eda/2394388/924a27c2ba25c314274d038cd18bd474/orig"
+  },
+  {
+    "id": "riat",
+    "category": "darnitsky",
+    "title": "Дарницкий формовой, Риат",
+    "source": "https://kuper.ru/products/328567-hleb-riat-darnitskiy-formovoy-rzhano-pshenichnyy-325-g-6744512",
+    "image_url": "https://imgproxy.kuper.ru/imgproxy/size-680-680/czM6Ly9zYi1vYnMtcHJvZC1jb250ZW50LWltYWdlczAxL3Byb2R1Y3RzLzMyODU2Ny9vcmlnaW5hbC8xLzIwMjItMDgtMjNUMTUlM0E1MCUzQTE4LjUzMTAwMCUyQjAwJTNBMDAvMzI4NTY3XzEuanBn"
+  },
+  {
+    "id": "hlebpostavka",
+    "category": "darnitsky",
+    "title": "Дарницкий формовой, ХлебПоставка",
+    "source": "https://eda.yandex.by/retail/moscow/okej_retail/product/ef164712-d70e-479e-bd0d-3164574fbe99",
+    "image_url": "https://avatars.mds.yandex.net/get-eda/3772831/860e9dc9276603a2952f8018f1a7ec95/orig"
+  },
+  {
+    "id": "volzhanka",
+    "category": "wheat",
+    "title": "Белый пшеничный формовой, Волжанка",
+    "source": "https://kuper.ru/products/227724-hleb-volzhanka-belyy-vysshiy-sort-kirpich-pshenichnyy-500-g-4901781",
+    "image_url": "https://imgproxy.kuper.ru/imgproxy/size-680-680/czM6Ly9zYi1vYnMtcHJvZC1jb250ZW50LWltYWdlczAxL3Byb2R1Y3RzLzIyNzcyNC9vcmlnaW5hbC8xLzIwMjMtMTEtMzBUMTglM0E1OSUzQTUyLjcwOTY3OCUyQjAwJTNBMDAvMjI3NzI0XzEuanBn"
+  }
+]

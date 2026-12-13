@@ -20,11 +20,13 @@ CHECKPOINTS = {
     "text": "По описаниям",
 }
 SAIKA_NEIGHBORS = frozenset({"saika", "baton", "baguette", "ciabatta", "brioche", "toast", "kalach"})
+FORM_LOAF_NEIGHBORS = frozenset({"saika", "baton", "toast"})
 RYE_NEIGHBORS = frozenset({"borodinsky", "darnitsky", "toast", "baton", "ciabatta", "focaccia"})
 # Если первые варианты из одной визуально близкой группы, нужен больший отрыв.
 SIMILAR_CLASSES = (
     SAIKA_NEIGHBORS,
     RYE_NEIGHBORS,
+    FORM_LOAF_NEIGHBORS | {"darnitsky"},
     frozenset({"bublik", "sushka", "donut", "pretzel"}),
     frozenset({"lavash", "pita", "focaccia"}),
     frozenset({"brioche", "plushka", "vatrushka", "pirozhok", "poppy", "cinnamon", "kulich"}),
@@ -89,6 +91,28 @@ class Encoder:
         return normalized(normalized(vectors).mean(axis=0))
 
 
+def darnitsky_catalog_bonus(vector, logits, references):
+    order = np.argsort(-logits)
+    leader = order[0]
+    darnitsky = KEYS.index("darnitsky")
+    if (
+        KEYS[leader] not in FORM_LOAF_NEIGHBORS
+        or darnitsky not in order[:4]
+        or logits[leader] - logits[darnitsky] > np.log(4)
+    ):
+        return 0.0
+
+    # Подтверждение по двум разным буханкам вместо совпадения с одним каталогом.
+    closest = np.sort(references["darnitsky_catalog"] @ vector)[-2:]
+    rye = float(closest.mean())
+    wheat = max(float(np.max(references[key] @ vector)) for key in (
+        "saika", "toast", "wheat_catalog",
+    ))
+    if rye < 0.90 or wheat > rye + 0.025:
+        return 0.0
+    return float(np.clip(28 * (rye - 0.875), 0, 1.5))
+
+
 def refine_bread_logits(vector, logits, references):
     leader = KEYS[int(np.argmax(logits))]
     adjusted = logits.copy()
@@ -107,6 +131,7 @@ def refine_bread_logits(vector, logits, references):
                 lead = logits[KEYS.index("toast")] - logits[KEYS.index(category)]
                 bonus = min(bonus, 0.8 * lead)
             adjusted[KEYS.index(category)] += bonus
+    adjusted[KEYS.index("darnitsky")] += darnitsky_catalog_bonus(vector, adjusted, references)
     return adjusted
 
 
@@ -116,7 +141,10 @@ def similar_classes(first, second):
 
 def load_bread_references():
     with np.load(MODELS / "bread_references.npz", allow_pickle=False) as archive:
-        return {key: archive[key] for key in ("saika", "darnitsky", "borodinsky", "toast")}
+        references = {key: archive[key] for key in ("saika", "darnitsky", "borodinsky", "toast")}
+    with np.load(MODELS / "darnitsky_catalog.npz", allow_pickle=False) as archive:
+        references.update(darnitsky_catalog=archive["darnitsky"], wheat_catalog=archive["wheat"])
+    return references
 
 
 def score(vector, checkpoint, bank, references=None):
