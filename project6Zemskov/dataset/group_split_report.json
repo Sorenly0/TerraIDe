@@ -1,0 +1,155 @@
+{
+  "moved_total": 11,
+  "moved_known": 10,
+  "moved_outside": 1,
+  "moved_by_class": {
+    "baton": {
+      "from_test": 0,
+      "from_new_test": 1,
+      "to_train_extra": 1
+    },
+    "borodinsky": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    },
+    "brioche": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    },
+    "bublik": {
+      "from_test": 2,
+      "from_new_test": 0,
+      "to_train_extra": 2
+    },
+    "ciabatta": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    },
+    "karavay": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    },
+    "kulich": {
+      "from_test": 0,
+      "from_new_test": 1,
+      "to_train_extra": 1
+    },
+    "poppy": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    },
+    "sushka": {
+      "from_test": 1,
+      "from_new_test": 0,
+      "to_train_extra": 1
+    }
+  },
+  "remaining_overlaps": [],
+  "grouping_rule": "category + normalized group/author; holdouts sharing a source with training are moved to training",
+  "moved": [
+    {
+      "id": "commons_b0392f422683672e",
+      "category": "baton",
+      "title": "Batonas.jpg",
+      "group": "bearas",
+      "from": "new_test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "16445603",
+      "category": "borodinsky",
+      "title": "Borodinoer Brot, borordinsky bread, бородинский хлеб II.jpg",
+      "group": "saboteur",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "98943304",
+      "category": "brioche",
+      "title": "Brioche de Mamie.jpg",
+      "group": "thomon",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "52960369",
+      "category": "bublik",
+      "title": "Bublik (2).jpg",
+      "group": "ural-66",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "52960362",
+      "category": "bublik",
+      "title": "Bublik (1).jpg",
+      "group": "ural-66",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "109110317",
+      "category": "ciabatta",
+      "title": "Ciabatta klasická nebo s olivou 05.jpg",
+      "group": "pohled 111",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "75278345",
+      "category": "karavay",
+      "title": "Коровай.jpg",
+      "group": "мандрівниця",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "commons_e2e052dc6a7444c6",
+      "category": "kulich",
+      "title": "Kulich20100404 08.jpg",
+      "group": "bff",
+      "from": "new_test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "77125738",
+      "category": "poppy",
+      "title": "2019-02-10 Poppyseed bun.jpg",
+      "group": "maksym kozlenko",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "52960352",
+      "category": "sushka",
+      "title": "Sushki (1).jpg",
+      "group": "ural-66",
+      "from": "test",
+      "to": "train_extra",
+      "has_image": true
+    },
+    {
+      "id": "commons_2d1ac7b6b5eb73ad",
+      "category": "outside",
+      "title": "Toilet Paper roll.jpg",
+      "group": "mrbeastrapper",
+      "from": "outside_test",
+      "to": "outside_train",
+      "has_image": true
+    }
+  ]
+}

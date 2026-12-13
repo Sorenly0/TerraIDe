@@ -151,7 +151,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/ciabatta/109110317.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "37983680",
@@ -250,7 +250,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/brioche/98943304.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "98056662",
@@ -305,7 +305,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/borodinsky/16445603.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "85607286",
@@ -481,7 +481,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/karavay/75278345.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "45733817",
@@ -680,7 +680,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/poppy/77125738.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "44913471",
@@ -966,7 +966,7 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/bublik/52960369.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "30916264",
@@ -988,7 +988,7 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/bublik/52960362.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "11926774",
@@ -1065,7 +1065,7 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/sushka/52960352.jpg",
-    "split": "test"
+    "split": "train_extra"
   },
   {
     "id": "51741782",
@@ -3419,7 +3419,7 @@
     "license": "CC BY 3.0",
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "image": "dataset/photos/baton/commons_b0392f422683672e.jpg",
-    "split": "new_test",
+    "split": "train_extra",
     "group": "Bearas",
     "commons_category": "Baton (bread)"
   },
@@ -8420,7 +8420,7 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/kulich/commons_e2e052dc6a7444c6.jpg",
-    "split": "new_test",
+    "split": "train_extra",
     "group": "Bff",
     "commons_category": "Kulich"
   },
@@ -9624,7 +9624,7 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/outside/commons_2d1ac7b6b5eb73ad.jpg",
-    "split": "outside_test",
+    "split": "outside_train",
     "group": "MrBeastRapper",
     "commons_category": "Non-bakery everyday objects: cardboard, paper, wood, textiles, plastic and electronics"
   },
@@ -10123,6 +10123,171 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Several round open vatrushka buns with visible cottage-cheese centers.",
     "image": "dataset/photos/vatrushka/web_vatrushka_chainbaker.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_saika_bonfit",
+    "category": "saika",
+    "title": "Сайка — Bonfit",
+    "source": "https://bonfit.ru/kalorii/muka-i-muchnye-izdeliya/bulochki/kalorii-sayka/",
+    "image_source_url": "https://bonfit.ru/upload/iblock/490/4900a8e86a23441df7b0fcaec209aa46.jpg",
+    "author": "Bonfit food reference catalogue",
+    "group": "bonfit-saika",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://bonfit.ru/kalorii/muka-i-muchnye-izdeliya/bulochki/kalorii-sayka/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped oval Russian saika bread from a page explicitly identifying the product as saika.",
+    "image": "dataset/photos/saika/web_saika_bonfit.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_saika_foodru",
+    "category": "saika",
+    "title": "Хрустящая домашняя сайка — Food.ru",
+    "source": "https://food.ru/recipes/141725-khrustiashchaia-domashniaia-saika-1653434349",
+    "image_source_url": "https://cdn.food.ru/unsigned/fit/640/480/ce/0/czM6Ly9tZWRpYS9waWN0dXJlcy8yMDIyMDUyNC9ZUnVDNkQuanBlZw.webp",
+    "author": "Food.ru recipe contributor",
+    "group": "foodru-saika-141725",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://food.ru/recipes/141725-khrustiashchaia-domashniaia-saika-1653434349",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped traditional Russian saika wheat loaf; the recipe page explicitly identifies the bread.",
+    "image": "dataset/photos/saika/web_saika_foodru.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_gastronom_lyalya",
+    "category": "poppy",
+    "title": "Булочки с маком — рецепт Ляли",
+    "source": "https://www.gastronom.ru/recipe/50554/bulochki-s-makom",
+    "image_source_url": "https://images.gastronom.ru/i4ksQ6MpaCokKM7T2FsaOZ49jiiXaP5Vy2Jq77p-pBg/pr%3Arecipe-cover-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzRhY2U5NzViLWUyNDYtNDNkYS1iZjg1LWM5Zjk2NjEwOWQ3NC5qcGc.webp",
+    "author": "Lyalya; Gastronom recipe contributor",
+    "group": "gastronom-poppy-lyalya-50554",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.gastronom.ru/recipe/50554/bulochki-s-makom",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped spiral poppy-seed buns with visible dark filling; recipe explicitly names poppy buns.",
+    "image": "dataset/photos/poppy/web_poppy_gastronom_lyalya.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_gastronom_glaze",
+    "category": "poppy",
+    "title": "Булочка с маком и белой глазурью",
+    "source": "https://www.gastronom.ru/recipe/58517/bulochka-s-makom-i-beloj-glazuryu",
+    "image_source_url": "https://images.gastronom.ru/dzm9uYdwlKoR1YUEGX-cMrzX-MNd4PS5wJbbG17z4y4/pr%3Arecipe-cover-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzL2VkMTY5ZmFhLWE3YjctNGUzMi1hNjc3LTE3Y2VmOGZkNjk5Zi5qcGc.webp",
+    "author": "Gastronom editorial",
+    "group": "gastronom-poppy-glaze-58517",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.gastronom.ru/recipe/58517/bulochka-s-makom-i-beloj-glazuryu",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Heart-shaped unwrapped poppy buns with visible poppy filling and white icing.",
+    "image": "dataset/photos/poppy/web_poppy_gastronom_glaze.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_sushka_foodru",
+    "category": "sushka",
+    "title": "Домашние сушки — Food.ru",
+    "source": "https://food.ru/articles/7867-kak-sdelat-sushki-doma",
+    "image_source_url": "https://cdn.food.ru/unsigned/fit/640/480/ce/0/czM6Ly9tZWRpYS9waWN0dXJlcy8yMDIzMDMwOS80UDNrUm4uanBlZw.jpg",
+    "author": "Elena Minina; Food.ru editorial",
+    "group": "foodru-sushki-7867",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://food.ru/articles/7867-kak-sdelat-sushki-doma",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Small, hard, dry Russian sushki rings in a bowl; clearly distinct from large bubliki.",
+    "image": "dataset/photos/sushka/web_sushka_foodru.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_sushka_siberianhealth",
+    "category": "sushka",
+    "title": "Сушки — Siberian Health",
+    "source": "https://ru.siberianhealth.com/ru/blogs/pitanie/soderzhanie-kaloriy-v-sushkakh/",
+    "image_source_url": "https://bbtr.siberianhealth.com/upload/iblock/7a9/shutterstock_2584569591.jpg",
+    "author": "Siberian Health editorial",
+    "group": "siberianhealth-sushki",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://ru.siberianhealth.com/ru/blogs/pitanie/soderzhanie-kaloriy-v-sushkakh/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Small plain Russian sushki rings, with individual rings and a bowl for scale.",
+    "image": "dataset/photos/sushka/web_sushka_siberianhealth.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_kulich_sidechef",
+    "category": "kulich",
+    "title": "Kulich Russian Easter Bread — SideChef",
+    "source": "https://www.sidechef.com/recipes/6361/kulich_russian_easter_bread/",
+    "image_source_url": "https://www.sidechef.com/recipe/939294a9-3a08-4b40-8222-c7609f41995e.jpg?d=1408x1120",
+    "author": "SideChef recipe contributor",
+    "group": "sidechef-kulich-6361",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.sidechef.com/recipes/6361/kulich_russian_easter_bread/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Tall cylindrical Russian Easter kulich loaf from a recipe specifically named kulich.",
+    "image": "dataset/photos/kulich/web_kulich_sidechef.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_kulich_ch1ef",
+    "category": "kulich",
+    "title": "Кулич пасхальный — CH1EF",
+    "source": "https://ch1ef.ru/recipes/69ce08321271d",
+    "image_source_url": "https://api.ch1ef.ru/v1/images?q=90&url=69ce08321271d.png&w=1200",
+    "author": "CH1EF recipe contributor",
+    "group": "ch1ef-kulich-69ce083",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://ch1ef.ru/recipes/69ce08321271d",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped tall Easter kulich with characteristic cylindrical shape and icing.",
+    "image": "dataset/photos/kulich/web_kulich_ch1ef.jpg",
+    "split": "new_test"
+  },
+  {
+    "id": "web_kulich_gastronom",
+    "category": "kulich",
+    "title": "Пасхальные куличи — Гастроном",
+    "source": "https://www.gastronom.ru/group/pashalnye-kulichi-recepty-1486",
+    "image_source_url": "https://images.gastronom.ru/CLX3UhcOJXgcKrqtLmKjlcNfaf8Yrwi02mlE0CaUaYc/pr%3Aarticle-preview-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzL2YyYTc1OGM3LTE3YTItNGNiYy05MTBmLTE5NThiY2VmOTk5ZS5qcGc.webp",
+    "author": "Gastronom editorial",
+    "group": "gastronom-kulich-easter",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.gastronom.ru/group/pashalnye-kulichi-recepty-1486",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped Russian Easter kulich loaf with a tall festive shape; no retail packaging.",
+    "image": "dataset/photos/kulich/web_kulich_gastronom.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_kalach_koval",
+    "category": "kalach",
+    "title": "Калач — Ковальская пекарня",
+    "source": "https://www.kovalbakery.ru/produktsiya/khleb",
+    "image_source_url": "https://www.kovalbakery.ru/upload/iblock/278/ucew5iq662x6coxn7srl0y2u0aksf5sl.jpg",
+    "author": "Koval Bakery",
+    "group": "koval-bakery-kalach",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.kovalbakery.ru/produktsiya/khleb",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Traditional thick ring-shaped wheat kalach from a bakery product catalogue.",
+    "image": "dataset/photos/kalach/web_kalach_koval.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_kalach_mosreg",
+    "category": "kalach",
+    "title": "Русский калач с ручкой — Московская область",
+    "source": "https://welcome.mosreg.ru/museums/vypecka-svoimi-rukami",
+    "image_source_url": "https://welcome.mosreg.ru/cache/thumbs/thumb_1280__2007033305.jpg",
+    "author": "Welcome Mosreg editorial",
+    "group": "mosreg-kalach",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://welcome.mosreg.ru/museums/vypecka-svoimi-rukami",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Traditional Russian kalach with its distinctive arched handle and thick rounded body.",
+    "image": "dataset/photos/kalach/web_kalach_mosreg.jpg",
     "split": "train_extra"
   }
 ]

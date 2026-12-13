@@ -1,78 +1,43 @@
 {
-  "web_photos_added": 25,
-  "web_photos_failed": 12,
-  "web_photos_skipped_as_duplicates": 0,
+  "web_photos_added": 11,
+  "web_photos_failed": 13,
+  "web_photos_skipped_as_duplicates": 3,
   "added_by_class": {
-    "plushka": 4,
-    "darnitsky": 3,
-    "borodinsky": 4,
-    "baton": 3,
-    "toast": 3,
-    "bublik": 6,
-    "vatrushka": 2
+    "saika": 2,
+    "poppy": 2,
+    "sushka": 2,
+    "kulich": 3,
+    "kalach": 2
   },
   "new_test_by_class": {
-    "plushka": 1,
-    "darnitsky": 1,
-    "borodinsky": 1,
-    "baton": 1,
-    "toast": 1,
-    "bublik": 1
+    "kulich": 1
   },
-  "new_test_photos": 6,
+  "new_test_photos": 1,
   "added_ids": [
-    "web_plushka_edimdoma_viktoria",
-    "web_plushka_edimdoma_galina",
-    "web_plushka_lenta",
-    "web_plushka_metro",
-    "web_darnitsky_sarapul",
-    "web_darnitsky_borschandbeyond",
-    "web_darnitsky_edimdoma_daiquiri",
-    "web_borodinsky_lenta",
-    "web_borodinsky_russianfoodusa",
-    "web_borodinsky_gastronom",
-    "web_borodinsky_varus",
-    "web_baton_delikateska",
-    "web_baton_shuba",
-    "web_baton_dobryninski",
-    "web_toast_auntmillies",
-    "web_toast_breadgal",
-    "web_toast_mandarin",
-    "web_bublik_domashniy_sesame",
-    "web_bublik_domashniy_poppy",
-    "web_bublik_metro",
-    "web_bublik_shanson",
-    "web_bublik_bonfit",
-    "web_bublik_willflyforfood",
-    "web_vatrushka_yandex",
-    "web_vatrushka_chainbaker"
+    "web_saika_bonfit",
+    "web_saika_foodru",
+    "web_poppy_gastronom_lyalya",
+    "web_poppy_gastronom_glaze",
+    "web_sushka_foodru",
+    "web_sushka_siberianhealth",
+    "web_kulich_sidechef",
+    "web_kulich_ch1ef",
+    "web_kulich_gastronom",
+    "web_kalach_koval",
+    "web_kalach_mosreg"
   ],
   "added_splits": {
-    "web_plushka_edimdoma_viktoria": "train_extra",
-    "web_plushka_edimdoma_galina": "new_test",
-    "web_plushka_lenta": "train_extra",
-    "web_plushka_metro": "train_extra",
-    "web_darnitsky_sarapul": "train_extra",
-    "web_darnitsky_borschandbeyond": "new_test",
-    "web_darnitsky_edimdoma_daiquiri": "train_extra",
-    "web_borodinsky_lenta": "train_extra",
-    "web_borodinsky_russianfoodusa": "train_extra",
-    "web_borodinsky_gastronom": "new_test",
-    "web_borodinsky_varus": "train_extra",
-    "web_baton_delikateska": "new_test",
-    "web_baton_shuba": "train_extra",
-    "web_baton_dobryninski": "train_extra",
-    "web_toast_auntmillies": "new_test",
-    "web_toast_breadgal": "train_extra",
-    "web_toast_mandarin": "train_extra",
-    "web_bublik_domashniy_sesame": "train_extra",
-    "web_bublik_domashniy_poppy": "train_extra",
-    "web_bublik_metro": "train_extra",
-    "web_bublik_shanson": "train_extra",
-    "web_bublik_bonfit": "new_test",
-    "web_bublik_willflyforfood": "train_extra",
-    "web_vatrushka_yandex": "train_extra",
-    "web_vatrushka_chainbaker": "train_extra"
+    "web_saika_bonfit": "train_extra",
+    "web_saika_foodru": "train_extra",
+    "web_poppy_gastronom_lyalya": "train_extra",
+    "web_poppy_gastronom_glaze": "train_extra",
+    "web_sushka_foodru": "train_extra",
+    "web_sushka_siberianhealth": "train_extra",
+    "web_kulich_sidechef": "train_extra",
+    "web_kulich_ch1ef": "new_test",
+    "web_kulich_gastronom": "train_extra",
+    "web_kalach_koval": "train_extra",
+    "web_kalach_mosreg": "train_extra"
   },
   "failed": [
     {
@@ -108,7 +73,7 @@
     {
       "id": "web_plushka_karamelka",
       "class_id": "plushka",
-      "error": "cannot identify image file <_io.BytesIO object at 0x7329a33eb650>"
+      "error": "cannot identify image file <_io.BytesIO object at 0x7f930b827f10>"
     },
     {
       "id": "web_vatrushka_omsk_cheese",
@@ -134,8 +99,17 @@
       "id": "web_toast_noyez",
       "class_id": "toast",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "web_kalach_rskrf",
+      "class_id": "kalach",
+      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
     }
   ],
-  "duplicates": [],
+  "duplicates": [
+    "web_saika_povar",
+    "web_poppy_megamarket",
+    "web_sushka_metro"
+  ],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }
