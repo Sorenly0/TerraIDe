@@ -1,0 +1,14 @@
+{
+  "crew_ids": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "new_island": true,
+  "lamp": "Лампа | источник света",
+  "emblems": 2,
+  "cabin_rails": 4,
+  "objects": 4090
+}
