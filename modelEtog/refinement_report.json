@@ -1,0 +1,49 @@
+{
+  "crew": {
+    "0": {
+      "parts": 34,
+      "height": 0.3771
+    },
+    "1": {
+      "parts": 34,
+      "height": 0.3855
+    },
+    "2": {
+      "parts": 27,
+      "height": 0.3959
+    },
+    "3": {
+      "parts": 32,
+      "height": 0.3642
+    },
+    "4": {
+      "parts": 20,
+      "height": 0.4918
+    },
+    "5": {
+      "parts": 26,
+      "height": 0.3902
+    }
+  },
+  "captain_at_wheel": 0.041,
+  "parrot_to_captain": 0.0677,
+  "kraken_arms": 8,
+  "new_rocks": 11,
+  "chest_ground_z": 0.4797544479370117,
+  "chest_delta": -0.3442,
+  "scroll_ground_z": 0.199462890625,
+  "scroll_delta": -0.6285,
+  "crate_ground_z": 0.6597709655761719,
+  "crate_delta": -0.0742,
+  "barrel_ground_z": 0.2604842185974121,
+  "barrel_delta": -0.4935,
+  "boat_closed_hull": true,
+  "buoys": 3,
+  "ship_list_degrees": [
+    1.0,
+    -1.4,
+    0.25
+  ],
+  "captain_tricorns": 1,
+  "tea_bag": true
+}
