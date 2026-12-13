@@ -10,6 +10,7 @@ on:
       - 'project6Zemskov/tools/train.py'
       - 'project6Zemskov/tools/train_augmented.py'
       - 'project6Zemskov/tools/promote_augmented_candidate.py'
+      - 'project6Zemskov/tools/enforce_group_disjoint_splits.py'
       - 'project6Zemskov/tools/build_outside_references.py'
       - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/tools/dataset_report.py'
@@ -63,6 +64,10 @@ jobs:
         continue-on-error: true
         run: python tools/import_unwrapped_web_photos.py
 
+      - name: Remove source-group leakage from held-out image splits
+        working-directory: project6Zemskov
+        run: python tools/enforce_group_disjoint_splits.py
+
       - name: Build non-bakery visual reference bank
         working-directory: project6Zemskov
         run: python tools/build_outside_references.py
@@ -76,6 +81,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json
+          git add project6Zemskov/dataset/group_split_report.json
           git add project6Zemskov/dataset/photos
           git add project6Zemskov/dataset/commons_import_report.json
           git add project6Zemskov/dataset/private_classroom_sources.json
@@ -106,6 +112,7 @@ jobs:
           name: bakery-image-only-training
           path: |
             project6Zemskov/dataset/dataset_quality_report.json
+            project6Zemskov/dataset/group_split_report.json
             project6Zemskov/dataset/packaging_exclusion_report.json
             project6Zemskov/dataset/web_photo_import_report.json
             project6Zemskov/dataset/commons_import_report.json
