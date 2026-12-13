@@ -11,6 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
+BUILD_ID = "ood-reject-2026-12-13-v2"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -19,6 +20,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
+        self.send_header("X-Classifier-Version", BUILD_ID)
         self.end_headers()
         self.wfile.write(body)
 
@@ -36,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
         if path in routes:
             name, mime = routes[path]
             return self.send_data(200, (WEB / name).read_bytes(), mime)
+        if path == "/api/version":
+            return self.send_json(200, {"version": BUILD_ID})
         if path == "/favicon.ico":
             return self.send_data(204, b"", "image/x-icon")
         self.send_error(404)
@@ -51,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
                 })
             photo, fmt = decode_image(self.rfile.read(length))
             result = self.server.classifier.predict(photo)
-            result.update(format=fmt, width=photo.width, height=photo.height)
+            result.update(format=fmt, width=photo.width, height=photo.height, classifier_version=BUILD_ID)
             photo.thumbnail((920, 680), Image.Resampling.LANCZOS)
             preview = BytesIO()
             photo.save(preview, format="JPEG", quality=86)
@@ -77,7 +84,7 @@ def main():
     model = Classifier()
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         server.classifier = model
-        print(f"Определитель выпечки — http://{args.host}:{args.port}/", flush=True)
+        print(f"Определитель выпечки [{BUILD_ID}] — http://{args.host}:{args.port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
