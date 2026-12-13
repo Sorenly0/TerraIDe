@@ -172,6 +172,15 @@ def summarize(result):
         "outside_count": result["outside_test"],
         "outside_rejected": result["outside_rejected"],
         "per_class": by_class,
+        "misclassified": [
+            prediction for prediction in result.get("predictions", [])
+            if prediction["target"] != "outside"
+            and (prediction["first"] != prediction["target"] or prediction["rejected"])
+        ],
+        "outside_false_accepts": [
+            prediction for prediction in result.get("predictions", [])
+            if prediction["target"] == "outside" and not prediction["rejected"]
+        ],
     }
 
 

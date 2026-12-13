@@ -34,7 +34,7 @@ def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pai
                 "darnitsky_support": round(float(rye_support), 4),
                 "wheat_support": round(float(wheat_support), 4),
             }
-        predictions.append(dict(id=row["id"], target=label, first=ordering[0],
+        predictions.append(dict(id=row["id"], target=label, first=ordering[0], top3=ordering[:3],
                                 outside_score=round(float(unknown), 4), rejected=bool(reject),
                                 **diagnostic))
         if label == "outside":
