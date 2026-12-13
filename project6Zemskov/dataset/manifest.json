@@ -11394,9 +11394,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/5876",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/poppy/targeted_poppy_iamcook5876.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_kedem",
@@ -11409,9 +11410,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.kedem.ru/recipe/pasha/bulochki-s-makom/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/poppy/targeted_poppy_kedem.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_pechenuka",
@@ -11424,9 +11426,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://pechenuka.ru/news/bulochki-s-makom-recept/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/poppy/targeted_poppy_pechenuka.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_academy",
@@ -11439,9 +11442,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://baking-academy.ru/bulochki/bulochka-s-makom-_11248/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Product photographed next to prominent ingredient packaging; excluded.",
     "image": "dataset/photos/poppy/targeted_poppy_academy.jpg",
-    "split": "pending_review"
+    "split": "excluded_packaging"
   },
   {
     "id": "targeted_borodinsky_swageda",
@@ -11454,9 +11457,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/domashniy-hleb/klassicheskiy-domashniy-borodinskiy-hleb-v-duhovke",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/borodinsky/targeted_borodinsky_swageda.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_ciabatta_iamcook1272",
@@ -11469,9 +11473,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/1272",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/ciabatta/targeted_ciabatta_iamcook1272.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_darnitsky_stranamasterov310053",
@@ -11484,9 +11489,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://stranamasterov.ru/node/310053",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_stranamasterov310053.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_borodinsky_gotovim",
@@ -11499,9 +11505,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gotovim.ru/sbs/hleborodinskiy.shtml",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/borodinsky/targeted_borodinsky_gotovim.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_borodinsky_swageda_gost",
@@ -11514,9 +11521,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/domashniy-hleb/borodinskiy-hleb-po-gost-2077-84",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
     "image": "dataset/photos/borodinsky/targeted_borodinsky_swageda_gost.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_swageda_varenem",
@@ -11529,9 +11537,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/pirozhki/vatrushki-s-varenem",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Same image as targeted_vatrushka_jam_iamcook, verified visually.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_swageda_varenem.jpg",
-    "split": "pending_review"
+    "split": "excluded_duplicate"
   },
   {
     "id": "expanded_773887d4557132db",
@@ -11668,10 +11676,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/ciabatta/expanded_52c18b82b4e6d085.jpg",
-    "split": "pending_review",
+    "split": "train_extra",
     "group": "DocteurCosmos",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "search"
+    "source_note": "Visually reviewed unwrapped finished baked product; recipe or source title confirms class.",
+    "discovery": "search",
+    "visual_review": "accepted"
   },
   {
     "id": "expanded_dcbd9e97dd3573be",
