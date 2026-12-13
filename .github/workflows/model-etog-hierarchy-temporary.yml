@@ -1,0 +1,652 @@
+name: ModelEtog geometry and editable hierarchy
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-etog-hierarchy-temporary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-hierarchy
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Edit latest model without joining geometry
+        run: |
+          cat > /tmp/edit.py <<'PY'
+          import bpy,bmesh,math,re,json
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from pathlib import Path
+          P=Path("modelEtog/ModelEtog.blend").resolve()
+          bpy.ops.wm.open_mainfile(filepath=str(P))
+          scene=bpy.context.scene
+          if scene.get("hierarchy_repair_v11"):raise SystemExit(0)
+          details=bpy.data.collections.new("25 | Геометрия и иерархия")
+          scene.collection.children.link(details)
+          def collection(prefix):
+              return next(c for c in scene.collection.children if c.name.startswith(prefix + " |"))
+          
+          def get_mat(prefix, color=(0.3, 0.2, 0.1), rough=0.75, metallic=0.0):
+              found = next((m for m in bpy.data.materials if m.name.startswith(prefix)), None)
+              if found:
+                  return found
+              m = bpy.data.materials.new(prefix)
+              m.diffuse_color = (*color, 1)
+              m.use_nodes = True
+              bs = m.node_tree.nodes.get("Principled BSDF")
+              bs.inputs["Base Color"].default_value = (*color, 1)
+              bs.inputs["Roughness"].default_value = rough
+              bs.inputs["Metallic"].default_value = metallic
+              return m
+          
+          wood = get_mat("Wood | тёплый орех", (0.25, 0.105, 0.045))
+          wood_dark = get_mat("Wood | тёмные прожилки", (0.12, 0.045, 0.022))
+          wood_light = get_mat("Wood | светлая текстура", (0.48, 0.28, 0.13))
+          gold = get_mat("Gold | декоративная латунь", (0.72, 0.43, 0.12), 0.3, 0.65)
+          rope = get_mat("Rope | канаты", (0.39, 0.23, 0.10))
+          red = get_mat("Fabric | алый флаг", (0.42, 0.018, 0.025))
+          shirt = get_mat("Fabric | рубашка", (0.78, 0.73, 0.60))
+          leather = get_mat("Leather | ремни", (0.17, 0.065, 0.028))
+          skin = get_mat("Skin | лица", (0.55, 0.30, 0.17))
+          beard = get_mat("Beard | борода", (0.07, 0.032, 0.018))
+          rock_mat = get_mat("Rock | серый камень", (0.28, 0.32, 0.34), 0.92)
+          navy = get_mat("Fabric | морской синий", (0.018, 0.075, 0.13), 0.88)
+          sick_skin = get_mat("Skin | бледный моряк", (0.48, 0.43, 0.31), 0.82)
+          sick_green = get_mat("Skin | тошнота", (0.37, 0.48, 0.29), 0.85)
+          tea_paper = get_mat("Чайный пакетик | бумага", (0.56, 0.39, 0.22), 0.95)
+          tea_dark = get_mat("Чайный пакетик | шов", (0.28, 0.16, 0.08), 0.9)
+          tea_leaf = get_mat("Чайный пакетик | чай", (0.16, 0.075, 0.025), 0.95)
+          water_green = get_mat("Вода | чай", (0.10, 0.20, 0.12), 0.35)
+          
+          def move_to(obj, target_collection=details):
+              for c in list(obj.users_collection):
+                  c.objects.unlink(obj)
+              target_collection.objects.link(obj)
+              obj.hide_select = False
+              return obj
+          
+          def tag_ship(obj):
+              obj["ship_part"] = True
+              return obj
+          
+          def tag_crew(obj, sid):
+              obj["sailor_id"] = sid
+              obj["crew_scale_v2"] = True
+              obj["ship_part"] = True
+              return obj
+          
+          def add_box(name, loc, dims, material, bevel=0.008, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.dimensions = dims
+              bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              if bevel:
+                  mod = obj.modifiers.new("Скруглённые кромки", "BEVEL")
+                  mod.width = bevel
+                  mod.segments = 3
+                  mod.profile = 0.5
+                  obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_sphere(name, loc, radii, material, segments=20, rings=12, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              for p in obj.data.polygons:
+                  p.use_smooth = True
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_ico(name, loc, radii, material, subdivisions=2):
+              bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdivisions, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if material:
+                  obj.data.materials.append(material)
+              move_to(obj)
+              return obj
+          
+          def add_bar(name, a, b, radius, material, vertices=12, ship=False, crew_id=None):
+              a, b = Vector(a), Vector(b)
+              direction = b - a
+              bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=direction.length, location=(a+b)*0.5)
+              obj = bpy.context.object
+              obj.name = name
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = direction.to_track_quat("Z", "Y")
+              if material:
+                  obj.data.materials.append(material)
+              bevel = obj.modifiers.new("Мягкие края", "BEVEL")
+              bevel.width = min(radius * 0.25, 0.006)
+              bevel.segments = 2
+              obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_curve(name, points, radius, material, cyclic=False, ship=False, crew_id=None):
+              data = bpy.data.curves.new(name, "CURVE")
+              data.dimensions = "3D"
+              data.resolution_u = 16
+              data.bevel_depth = radius
+              data.bevel_resolution = 3
+              spline = data.splines.new("POLY")
+              spline.points.add(len(points)-1)
+              for p, co in zip(spline.points, points):
+                  p.co = (*Vector(co), 1)
+              spline.use_cyclic_u = cyclic
+              obj = bpy.data.objects.new(name, data)
+              details.objects.link(obj)
+              if material:
+                  data.materials.append(material)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def world_bounds(obj):
+              pts = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
+              lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+              hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+              return lo, hi
+          
+          def world_center(obj):
+              lo, hi = world_bounds(obj)
+              return (lo + hi) * 0.5
+          
+          def group_height(objects):
+              pts = [obj.matrix_world @ Vector(v) for obj in objects for v in obj.bound_box]
+              return max(p.z for p in pts) - min(p.z for p in pts)
+          
+          def fit_between(obj, a, b):
+              a, b = Vector(a), Vector(b)
+              obj.location = (a+b)*0.5
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = (b-a).to_track_quat("Z", "Y")
+              if obj.type == "MESH" and obj.data.vertices:
+                  extent = max(v.co.z for v in obj.data.vertices) - min(v.co.z for v in obj.data.vertices)
+                  if extent > 1e-7:
+                      obj.scale.z = (b-a).length / extent
+          
+          def remove_objects(objects):
+              for obj in list(objects):
+                  if obj and obj.name in bpy.data.objects:
+                      bpy.data.objects.remove(obj, do_unlink=True)
+          
+          def remove_prefixes(col, prefixes):
+              remove_objects([o for o in list(col.objects) if any(o.name.startswith(p) for p in prefixes)])
+          
+          
+          D=bpy.data.objects
+          update=bpy.context.view_layer.update
+          update()
+          def names(*p,objs=None):
+              return [o for o in (scene.objects if objs is None else objs) if o.name.lower().startswith(tuple(x.lower() for x in p))]
+          def bounds(objs):
+              a=[world_bounds(o) for o in objs]
+              return Vector(tuple(min(x[0][i] for x in a) for i in range(3))),Vector(tuple(max(x[1][i] for x in a) for i in range(3)))
+          def move(objs,d):
+              for o in objs:o.matrix_world=Matrix.Translation(Vector(d))@o.matrix_world
+              update()
+          def parent_keep(o,p):
+              w=o.matrix_world.copy()
+              o.parent=p;o.matrix_parent_inverse=Matrix.Identity(4);o.matrix_world=w
+          def bvh(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              if not m or not m.polygons:
+                  if m:ev.to_mesh_clear()
+                  return None
+              t=BVHTree.FromPolygons([ev.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons]);ev.to_mesh_clear();return t
+          def ray(t,p,d):
+              q,n,i,dist=t.ray_cast(Vector(p),Vector(d),30)
+              return (q,n) if q is not None else None
+          def mesh(name,verts,faces,mat):
+              data=bpy.data.meshes.new(name);data.from_pydata(verts,[],faces);data.update()
+              o=bpy.data.objects.new(name,data);details.objects.link(o);data.materials.append(mat);return o
+          def isgold(o):
+              for m in getattr(o.data,"materials",[]):
+                  if m and ("gold" in m.name.lower() or "brass" in m.name.lower() or "латун" in m.name.lower()):return True
+              return False
+          def bare(o):
+              return re.sub(r"(?:\s*\(\d+\)|\.\d{3})+$","",o.name).strip().lower()
+          def near(a,b,margin=.0):
+              l,h=world_bounds(a);p,q=world_bounds(b)
+              return all(min(h[i],q[i])+margin>=max(l[i],p[i]) for i in range(3))
+          report={}
+          # Preserve user edits, including the newest fused kraken geometry.
+          shiproot=D.get("Крен корабля")
+          oldroll=shiproot.rotation_euler.copy() if shiproot else None
+          if shiproot:shiproot.rotation_euler=(0,0,0);update()
+          hull=D.get("корабль")
+          assert hull
+          ht=bvh(hull)
+          # Three misplaced free-ended brass bars: select by actual location and thin horizontal shape.
+          # Rigging blocks, rails, step trim and decorative window frames are excluded.
+          rods=[]
+          for o in list(scene.objects):
+              if o.type not in ("MESH","CURVE") or not isgold(o):continue
+              a,b=world_bounds(o);c=(a+b)/2;d=b-a
+              if not (2.90<c.x<4.13 and -2.02<c.y<-.86 and .71<c.z<1.24):continue
+              if d.z>.055 or max(d.x,d.y)<.13 or min(d.x,d.y)>.075:continue
+              n=o.name.lower()
+              if any(k in n for k in ("ступен","окно","иллюминатор","пушеч","люк","карниз","подокон","поруч","перил","ванты","лестниц","флаг","крепл","перекладина ограждения")):continue
+              # Prioritize the rods crossing the cabin doorway or jutting from its side.
+              score=(0 if "отделка" in n or "накладка" in n else 1,abs(c.x-3.23),abs(c.z-.92))
+              rods.append((score,o))
+          rods.sort(key=lambda q:q[0])
+          removed=[o.name for _,o in rods[:3]]
+          remove_objects([o for _,o in rods[:3]])
+          report["removed_rods"]=removed
+          # Rebuild the actual cabin stair handrail: keep step treads, remove old rail geometry
+          # in the stair corridor, place vertical posts directly on the treads.
+          stairs=names("Ступень трапа")
+          if len(stairs)>=3:
+              stairs.sort(key=lambda o:world_center(o).z)
+              l,h=bounds(stairs)
+              bad=[]
+              for o in names("Перила лестницы","Стойка перил","Перила трапа","Стойка трапа","Переход"):
+                  c=world_center(o)
+                  if l.x-.22<c.x<h.x+.22 and l.y-.25<c.y<h.y+.25 and l.z-.12<c.z<h.z+.30:bad.append(o)
+              remove_objects(bad)
+              for side in (-1,1):
+                  tops=[]
+                  for i in (0,len(stairs)//2,len(stairs)-1):
+                      o=stairs[i];a,b=world_bounds(o);c=(a+b)/2
+                      y=(a.y+.018) if side<0 else (b.y-.018)
+                      z=b.z
+                      p=Vector((c.x,y,z-.006));q=p+Vector((0,0,.155))
+                      post=add_bar("Трап стойка перил",p,q,.012,wood_dark,ship=True);tops.append(q)
+                      add_sphere("Трап навершие",q,(.015,)*3,gold,12,8,ship=True)
+                  for a,b in zip(tops,tops[1:]):add_bar("Трап поручень",a,b,.015,wood_light,ship=True)
+              report["stair_posts"]=6
+          # Remove only the anomalous extra brick sitting on the lowest island tread.
+          steps=names("Каменная лестница | ступень","Каменная лестница ступень")
+          if steps:
+              steps.sort(key=lambda o:world_bounds(o)[1].z)
+              low=steps[0];a,b=world_bounds(low)
+              extras=[]
+              for o in scene.objects:
+                  if o==low or o in steps or o.type!="MESH":continue
+                  l,h=world_bounds(o);c=(l+h)/2;d=h-l
+                  if abs(c.x-(a.x+b.x)/2)<.10 and abs(c.y-(a.y+b.y)/2)<.15 and b.z-.025<l.z<b.z+.06 and .035<d.z<.13 and .07<d.x<.22 and .10<d.y<.34:
+                      if any(k in o.name.lower() for k in ("ступен","кирпич","плит","камень","блок")):extras.append(o)
+              # A duplicate lowest step can itself be the extra brick.
+              for o in steps[1:]:
+                  l,h=world_bounds(o);c=(l+h)/2
+                  if abs(c.x-(a.x+b.x)/2)<.055 and abs(c.y-(a.y+b.y)/2)<.06 and l.z>=b.z-.035 and h.z-l.z<.13:extras.append(o)
+              report["removed_bricks"]=[o.name for o in set(extras)]
+              remove_objects(set(extras))
+          # Separate cargo and rope using actual deck surface, preserving the rope coil shape.
+          def shipobject(o):
+              p=o
+              while p:
+                  if p==shiproot:return True
+                  p=p.parent
+              return bool(o.get("ship_part") or any(c.name.startswith(("05 |","09 |","13 |","14 |")) for c in o.users_collection))
+          cargo=[o for o in scene.objects if shipobject(o) and o.type=="MESH" and bare(o) in ("ящик","бочка","сундук")]
+          crate=[o for o in cargo if bare(o) in ("ящик","сундук")]
+          barrels=[o for o in cargo if bare(o)=="бочка"]
+          def deckz(x,y):
+              q=ray(ht,(x,y,3),(0,0,-1))
+              return q[0].z if q else None
+          def group_crate(o):
+              c=world_center(o)
+              return [o]+[q for q in scene.objects if q!=o and shipobject(q) and q.type in ("MESH","CURVE") and (q.name.lower().startswith(("грузовой ящик","доска крышки","лента ящика","доска ящика")) or bare(q) in ("пояс сундука","замок сундука","крышка сундука")) and (world_center(q)-c).length<.28]
+          def group_barrel(o):
+              c=world_center(o)
+              return [o]+[q for q in scene.objects if q!=o and shipobject(q) and bare(q) in ("обруч","крышка") and (world_center(q).xy-c.xy).length<.11 and abs(world_center(q).z-c.z)<.23]
+          def free_deck(group,obstacles,rad=.42):
+              a,b=bounds(group);c=(a+b)/2;e=(b-a)/2
+              for radius in (.075,.12,.17,.23,.30,.40,.48):
+                  for j in range(32):
+                      ang=j*math.tau/32;x=c.x+radius*math.cos(ang);y=c.y+radius*math.sin(ang)
+                      zs=[deckz(x+dx,y+dy) for dx in (-e.x,0,e.x) for dy in (-e.y,0,e.y)]
+                      if any(z is None or z<.55 or z>.93 for z in zs) or max(zs)-min(zs)>.045:continue
+                      z=max(zs)
+                      if any((l.x-.015<x+e.x and h.x+.015>x-e.x and l.y-.015<y+e.y and h.y+.015>y-e.y and l.z<z+2*e.z-.003 and h.z>z+.015) for l,h in obstacles):continue
+                      move(group,(x-c.x,y-c.y,z-a.z+.001));return True
+              return False
+          moved=[]
+          for o in crate:
+              if any(near(o,b,.012) for b in barrels):
+                  g=group_crate(o)
+                  obs=[world_bounds(q) for q in scene.objects if q not in g and shipobject(q) and q.type in ("MESH","CURVE") and (q.get("sailor_id") is not None or q in cargo or q.name.lower().startswith(("палубный люк","мачта","стойка","балясина","перила","ступень трапа")))]
+                  if free_deck(g,obs):moved.append(o.name)
+          # Select only horizontal, low coils on deck, not rigging ropes.
+          coils=[o for o in scene.objects if shipobject(o) and o.type in ("CURVE","MESH") and any(k in o.name.lower() for k in ("бухта","виток троса","канат","верёвка","веревка")) and (lambda a,b:.08<b.x-a.x<.65 and .08<b.y-a.y<.65 and b.z-a.z<.065 and .61<a.z<.94)(*world_bounds(o))]
+          for o in list(coils):
+              if not any(near(o,c,.01) for c in crate):continue
+              c=world_center(o)
+              g=[q for q in coils if (world_center(q).xy-c.xy).length<.10]
+              obs=[world_bounds(q) for q in cargo]+[world_bounds(q) for q in scene.objects if shipobject(q) and q.type in ("MESH","CURVE") and (q.get("sailor_id") is not None or q.name.lower().startswith(("палубный люк","мачта","стойка","балясина","ступень трапа")))]
+              if free_deck(g,obs):moved.append(o.name)
+          report["deck_moved"]=moved
+          for o in details.objects:
+              if o.get("ship_part") and shiproot and o.parent is None:parent_keep(o,shiproot)
+          if shiproot:shiproot.rotation_euler=oldroll;update()
+          # Smooth the brow ridge of the latest unified kraken locally, without blurring eyes or suckers.
+          kc=next((c for c in scene.collection.children if c.name.startswith("12 |")),None)
+          brow=names("Кракен | нахмуренная бровь","Надбровная дуга",objs=kc.objects if kc else None)
+          smooth_count=0
+          for o in brow:
+              if o.type=="MESH":
+                  bm=bmesh.new();bm.from_mesh(o.data)
+                  for i in range(5):bmesh.ops.smooth_vert(bm,verts=list(bm.verts),factor=.22,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+                  bm.to_mesh(o.data);bm.free();o.data.update()
+                  for f in o.data.polygons:f.use_smooth=True
+                  smooth_count+=1
+              elif o.type=="CURVE":
+                  o.data.bevel_resolution=max(5,o.data.bevel_resolution)
+                  o.data.resolution_u=32;smooth_count+=1
+          if not brow and kc:
+              # Latest user version can have a fused body. Smooth just the red eye ridge region.
+              for o in kc.objects:
+                  if o.type!="MESH" or not any(k in o.name.lower() for k in ("кракен","кальмар","осьминог","голова","мантия")):continue
+                  bm=bmesh.new();bm.from_mesh(o.data)
+                  sel=[]
+                  for v in bm.verts:
+                      p=o.matrix_world@v.co
+                      if -3.64<p.x<-2.80 and 2.67<p.z<3.19 and -.67<p.y<.98:sel.append(v)
+                  if len(sel)>10:
+                      for i in range(7):bmesh.ops.smooth_vert(bm,verts=sel,factor=.19,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+                      bm.to_mesh(o.data);o.data.update();smooth_count+=1
+                  bm.free()
+          report["brow_smoothed"]=smooth_count
+          # Move flowers stuck into cliff faces onto grass; avoid moving lilies or mast decoration.
+          terrain=[o for o in scene.objects if o.type=="MESH" and (o.name.lower().startswith(("скала","остров | берег","новый остров | берег","остров | уступ","остров | рельеф")) or ("остров" in o.name.lower() and "рельеф" in o.name.lower()))]
+          tt=[(o,bvh(o),world_bounds(o)) for o in terrain]
+          def landhit(x,y):
+              hits=[]
+              for o,t,(l,h) in tt:
+                  if t and l.x<=x<=h.x and l.y<=y<=h.y:
+                      q=ray(t,(x,y,8),(0,0,-1))
+                      if q:hits.append((q[0],q[1],o))
+              return max(hits,key=lambda q:q[0].z) if hits else None
+          flowers=[o for o in scene.objects if o.type in ("MESH","CURVE") and (bare(o)=="цветок" or o.name.lower().startswith(("цветок |","цветок ","цветы |"))) and "кувшин" not in o.name.lower()]
+          flower_moved=[]
+          for o in flowers:
+              a,b=world_bounds(o);c=(a+b)/2
+              if c.z<.18 or c.z>1.3:continue
+              q=landhit(c.x,c.y)
+              if q is None or (q[0].z-a.z>.09 and q[0].z-a.z<.85) or (q and q[1].z<.48):
+                  companions=[v for v in scene.objects if v!=o and v.type in ("MESH","CURVE") and any(k in v.name.lower() for k in ("стебел","лепест","цветок","лист цвет")) and (world_center(v)-c).length<.085]
+                  group=[o]+companions;l,h=bounds(group)
+                  for rr in (0,.08,.15,.23,.32,.45,.6):
+                      done=False
+                      for j in range(20):
+                          ang=j*math.tau/20;x=c.x+rr*math.cos(ang);y=c.y+rr*math.sin(ang)
+                          hit=landhit(x,y)
+                          if hit and hit[0].z>.40 and hit[1].z>.77:
+                              move(group,(x-c.x,y-c.y,hit[0].z-l.z-.004));flower_moved.append(o.name);done=True;break
+                      if done:break
+          report["flowers_moved"]=flower_moved
+          # Organize without joining: retain current rig and any existing valid parenting.
+          update()
+          original=list(scene.objects)
+          before={o.name:o.matrix_world.copy() for o in original}
+          def empty(name,pos,parent=None):
+              o=bpy.data.objects.new(name,None);details.objects.link(o);o.empty_display_type="PLAIN_AXES";o.empty_display_size=.10;o.location=pos;update()
+              if parent:parent_keep(o,parent)
+              return o
+          def group(name,objs,parent=None,pivot=None):
+              objs=list(dict.fromkeys(objs))
+              if not objs:return None
+              if pivot is None:
+                  a,b=bounds(objs);pivot=Vector(((a.x+b.x)/2,(a.y+b.y)/2,a.z))
+              e=empty(name,pivot,parent)
+              for o in objs:parent_keep(o,e)
+              update();return e
+          master=empty("Диорама",(0,0,0))
+          # Keep lamp arm pivots, door hinge, buoys and existing ship roll intact.
+          if shiproot:parent_keep(shiproot,master)
+          lamp_root=next((o for o in original if o.name.startswith("Лампа | основание (корень)")),None)
+          if lamp_root:parent_keep(lamp_root,master)
+          # Island roots from the actual large terrain meshes, not every decorative rock.
+          bases=[]
+          for o in terrain:
+              a,b=world_bounds(o);d=b-a
+              if d.x>.55 and d.y>.48:bases.append(o)
+          # Avoid multiple parent groups for duplicated terrain layers: cluster nearby centers.
+          island_groups=[]
+          for o in sorted(bases,key=lambda o:-(world_bounds(o)[1]-world_bounds(o)[0]).length):
+              c=world_center(o)
+              hit=next((g for g in island_groups if (g[0].xy-c.xy).length<.44),None)
+              if hit:hit[1].append(o)
+              else:island_groups.append([c,[o],None])
+          for g in island_groups:
+              c,objs,_=g
+              e=group("Остров",objs,master,Vector((c.x,c.y,min(world_bounds(o)[0].z for o in objs))))
+              g[2]=e
+          def island_for(p):
+              if not island_groups:return None
+              def score(g):
+                  a,b=bounds(g[1]);dx=max(a.x-p.x,0,p.x-b.x);dy=max(a.y-p.y,0,p.y-b.y)
+                  return (dx*dx+dy*dy)**.5+.09*(g[0].xy-p.xy).length
+              g=min(island_groups,key=score)
+              return g[2] if score(g)<.60 else None
+          # Semantic groups for existing coherent characters, including newly added ones.
+          persons={}
+          for o in original:
+              if o.type not in ("MESH","CURVE","EMPTY"):continue
+              key=None
+              if o.get("sailor_id") is not None:key=("Моряк",str(o["sailor_id"]))
+              elif o.get("castaway"):key=("Робинзон","1")
+              elif o.get("miniature_person"):key=(str(o["miniature_person"]).strip(" |"),"1")
+              elif o.name.startswith(("Копатель 1","Копатель 2","Потерявшийся","Робинзон")):key=(o.name.split(" |")[0],"1")
+              if key:persons.setdefault(key,[]).append(o)
+          person_roots=[]
+          for (label,k),objs in persons.items():
+              # Keep existing special character parent if it is already a coherent empty.
+              a,b=bounds(objs);c=(a+b)/2
+              parent=shiproot if label=="Моряк" else island_for(c) or master
+              e=group(label,objs,parent)
+              if e:person_roots.append(e)
+          # Palm trunks: connected adjacent segments; leaves attached to the nearest canopy root.
+          trunks=[o for o in original if o.type=="MESH" and (bare(o)=="ствол" or o.name.lower().startswith(("пальма | ствол","новый остров | ствол","пальма ствол")))]
+          leaves=[o for o in original if o.type in ("MESH","CURVE") and (bare(o)=="лист" or o.name.lower().startswith(("пальма | перистый лист","новый остров | лист пальмы","пальма лист"))) and "кувшин" not in o.name.lower()]
+          # Build trunk components using proximity between consecutive segment bounds.
+          unseen=set(trunks);palms=[]
+          while unseen:
+              first=unseen.pop();comp=[first];front=[first]
+              while front:
+                  a=front.pop();al,ah=world_bounds(a);ac=(al+ah)/2
+                  conn=[]
+                  for b in unseen:
+                      bl,bh=world_bounds(b);bc=(bl+bh)/2
+                      if (ac.xy-bc.xy).length<.095 and min(abs(ah.z-bl.z),abs(bh.z-al.z))<.055:conn.append(b)
+                  for b in conn:unseen.remove(b);comp.append(b);front.append(b)
+              a,b=bounds(comp);top=max(comp,key=lambda o:world_bounds(o)[1].z)
+              tc=world_center(top);tc.z=world_bounds(top)[1].z
+              palms.append([comp,tc,Vector(((a.x+b.x)/2,(a.y+b.y)/2,a.z))])
+          for o in leaves:
+              if not palms:break
+              a,b=world_bounds(o)
+              # Leaf root normally touches canopy center; distance to AABB, not leaf midpoint.
+              def dist(p):
+                  t=p[1];return sum(max(a[i]-t[i],0,t[i]-b[i])**2 for i in range(3))**.5+.1*(world_center(o)-t).length
+              p=min(palms,key=dist)
+              if dist(p)<.29:p[0].append(o)
+          for objs,top,pivot in palms:
+              group("Пальма",objs,island_for(pivot) or master,pivot)
+          # Nested cargo groups. Use each barrel's actual location for its hoops and lids.
+          for o in [q for q in original if q.type=="MESH" and bare(q) in ("бочка","ящик","сундук")]:
+              if any(o in g for g in persons.values()):continue
+              c=world_center(o);label=bare(o).capitalize()
+              if label=="Бочка":
+                  parts=[o]+[q for q in original if q!=o and q.type in ("MESH","CURVE") and bare(q) in ("обруч","крышка") and (world_center(q).xy-c.xy).length<.105 and abs(world_center(q).z-c.z)<.25]
+              elif label=="Сундук":
+                  parts=[o]+[q for q in original if q!=o and q.name.lower().startswith(("крышка сундука","пояс сундука","замок сундука")) and (world_center(q)-c).length<.35]
+              else:
+                  parts=[o]+[q for q in original if q!=o and q.name.lower().startswith(("грузовой ящик","лента ящика","доска ящика","доска крышки")) and (world_center(q)-c).length<.30]
+              group(label,parts,shiproot if shipobject(o) else island_for(c) or master)
+          # Structures with reliable semantic names and proximity. Existing child hierarchies stay intact.
+          def loose(o):
+              return o.parent is None or o.parent==master or o.parent==shiproot or o.parent in [g[2] for g in island_groups]
+          def structure(label,prefixes,anchor=None,radius=99,parent=None):
+              obs=[o for o in original if o.type in ("MESH","CURVE","LIGHT") and loose(o) and o.name.lower().startswith(tuple(x.lower() for x in prefixes)) and (anchor is None or (world_center(o).xy-Vector(anchor)).length<radius)]
+              if obs:return group(label,obs,parent or island_for(world_center(obs[0])) or master)
+          structure("Каюта капитана",("Каюта |","Окно |","Вход в каюту |","Карта |","Карта сокровищ | лист","Штурманский стол","Ножка стола","Корма |","Транец","Стойка каюты","Переборка","Пол каюты","Палубная доска"),parent=shiproot)
+          structure("Трап",("Трап ","Ступень трапа","Кант ступени","Тетива трапа"),parent=shiproot)
+          structure("Палубный люк",("Палубный люк",),parent=shiproot)
+          structure("Маяк",("маяк","фонарная комната","сигнальная полоса"),(4.89,2.28),.75)
+          structure("Дом смотрителя",("Дом смотрителя","домик смотрителя"),(4.35,1.98),.75)
+          structure("Причал",("Причал |","Тропа к маяку"))
+          structure("Лодка",("лодка","днище лодки","скамья","весло","уключина","швартовочное кольцо"))
+          structure("Костёр",("Очаг |","Костёр |"))
+          structure("Раскопки",("Раскопки |",))
+          structure("Каменная лестница",("Каменная лестница",))
+          structure("Переходник",("Переходник |",),parent=master)
+          # Preserve joint hierarchy and group unparented rest of each thematic collection.
+          for prefix,label in (("12","Кракен"),("08","Акулы"),("10","Сигнальный остров")):
+              col=next((c for c in scene.collection.children if c.name.startswith(prefix+" |")),None)
+              if col:
+                  obs=[o for o in col.objects if loose(o) and o.type in ("MESH","CURVE","LIGHT") and not o.get("sailor_id")]
+                  if obs:
+                      parent=island_for(world_center(obs[0])) if prefix=="10" else master
+                      group(label,obs,parent or master)
+          # Tea cup, birds, stream: coherent assemblies, rather than global origins.
+          structure("Кружка",("кружка","золочёный ободок","ручка кружки","чайный пакетик","чай |","нитка чайного пакетика","ярлык чая","шов чайного пакетика"),parent=master)
+          # Attach all remaining parentless objects to their proper island, ship or overall model.
+          for o in original:
+              if o.parent is not None or o in (master,shiproot,lamp_root):continue
+              if o.type in ("CAMERA","LIGHT"):
+                  parent_keep(o,master);continue
+              if shipobject(o) and shiproot:parent_keep(o,shiproot);continue
+              if o.type in ("MESH","CURVE"):
+                  c=world_center(o)
+                  p=island_for(c) if c.z<2.8 and not o.name.lower().startswith(("река","вода","волна","пена","брызги","столешница","лампа")) else None
+                  parent_keep(o,p or master)
+              else:parent_keep(o,master)
+          update()
+          # Fix pivots on actual geometry. Shift mesh/curve coordinates and compensate
+          # matrix_world exactly. Keep authored mechanical pivots and all Empty transforms.
+          # Store child world transforms and restore them after parent geometry origins move.
+          geo=[o for o in scene.objects if o.type in ("MESH","CURVE") and o.data is not None]
+          worlds={o:o.matrix_world.copy() for o in scene.objects}
+          centers={o:world_center(o) for o in geo}
+          shifted=0
+          for o in geo:
+              w=worlds[o]
+              if abs(w.determinant())<1e-10:continue
+              c=w.inverted()@centers[o]
+              if c.length<.0001:continue
+              if o.data.users>1:o.data=o.data.copy()
+              try:
+                  o.data.transform(Matrix.Translation(-c))
+              except (AttributeError,RuntimeError):continue
+              worlds[o]=w@Matrix.Translation(c);shifted+=1
+          # Restore in parent-first order, independent of collection order.
+          def level(o):
+              n=0;p=o.parent
+              while p:n+=1;p=p.parent
+              return n
+          for o in sorted(worlds,key=level):
+              o.matrix_world=worlds[o]
+              update()
+          # Check geometry centers are unchanged after both hierarchy and origin edits.
+          errors=[(world_center(o)-centers[o]).length for o in geo]
+          report["origin_changes"]=shifted
+          report["max_center_shift"]=round(max(errors,default=0),7)
+          assert max(errors,default=0)<.002,report
+          # Select individual origins by default. Keep Empty helpers small and disable clutter.
+          scene.tool_settings.transform_pivot_point="INDIVIDUAL_ORIGINS"
+          for screen in bpy.data.screens:
+              for area in screen.areas:
+                  if area.type=="VIEW_3D":
+                      area.spaces.active.overlay.show_relationship_lines=False
+                      area.spaces.active.overlay.show_extras=False
+          # Normalize duplicate suffixes across all scene objects, preserving understandable
+          # full names and recording legacy names for further edits. No joining or deletion.
+          objs=list(scene.objects)
+          oldnames={o:o.name for o in objs}
+          def clean(n):
+              n=re.sub(r"(?:\s*\(\d+\)|\.\d{3})+$","",n).strip()
+              n=n.replace(" | "," ").replace("|"," ")
+              return re.sub(r"\s+"," ",n).strip() or "Объект"
+          labels={}
+          for o in objs:labels.setdefault(clean(oldnames[o]),[]).append(o)
+          for i,o in enumerate(objs):
+              o["previous_name"]=oldnames[o]
+              o.name="__temp_hierarchy_"+str(i)
+          used=set()
+          for name,items in sorted(labels.items()):
+              for i,o in enumerate(items):
+                  k=0 if i==0 else i
+                  suffix="" if k==0 else "("+str(k)+")"
+                  # Blender object names are limited to 63 UTF-8 bytes.
+                  def fit(base,suf):
+                      while len((base+suf).encode("utf-8"))>63:base=base[:-1]
+                      return base.rstrip()+suf
+                  out=fit(name,suffix)
+                  while out in used:
+                      k+=1;out=fit(name,"("+str(k)+")")
+                  o.name=out;used.add(o.name)
+          report["objects"]=len(objs)
+          report["islands"]=len(island_groups)
+          report["palms"]=len(palms)
+          report["people_groups"]=len(person_roots)
+          report["root_children"]=len(master.children)
+          report["parentless"]=[o.name for o in scene.objects if not o.parent]
+          assert len(scene.objects)==len(objs) and master.parent is None
+          assert len(set(o.name for o in scene.objects))==len(scene.objects)
+          assert all(o.parent for o in scene.objects if o!=master)
+          scene["hierarchy_repair_v11"]=True
+          scene["hierarchy_report"]=json.dumps(report,ensure_ascii=False)
+          print("HIERARCHY_CHECKS "+json.dumps(report,ensure_ascii=False),flush=True)
+          bpy.ops.object.select_all(action="DESELECT")
+          bpy.context.preferences.filepaths.save_version=0
+          bpy.ops.wm.save_as_mainfile(filepath=str(P),compress=True)
+          
+          PY
+          python -m py_compile /tmp/edit.py
+          blender -b --factory-startup --python-exit-code 1 -P /tmp/edit.py
+      - name: Reopen and verify hierarchy
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; r=json.loads(s['hierarchy_report']); assert s.get('hierarchy_repair_v11'); assert r['max_center_shift']<.002; assert len([o for o in s.objects if o.parent is None])==1; assert s.tool_settings.transform_pivot_point=='INDIVIDUAL_ORIGINS'; print('SAVED',r)"
+      - name: Publish only blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend
+          git rm .github/workflows/model-etog-hierarchy-temporary.yml
+          test "$(find modelEtog -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          git commit -m "Fix miniature geometry and organize editable object hierarchy and pivots"
+          git pull --rebase origin main
+          git push origin HEAD:main
