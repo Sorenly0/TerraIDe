@@ -163,6 +163,7 @@ def main():
     model = Classifier()
     encoder = model.encoder.encode
     x, y = [], []
+    validation_photos = {}
     verified = np.array([r["split"] in TRAIN for r in train])
     mask = grouped_validation(train)
     validation_groups = {(r["category"],group(r)) for r,v in zip(train,mask) if v}
@@ -171,6 +172,7 @@ def main():
     for i,r in enumerate(train):
         photo,_ = decode_image((ROOT/r["image"]).read_bytes())
         x.append(encoder(photo)); y.append(KEYS.index(r["category"]))
+        if mask[i]: validation_photos[i] = photo
         if verified[i]:
             mirrored[i] = encoder(ImageOps.mirror(photo))
         if i%50==0: print("Encoded",i,"/",len(train),flush=True)
@@ -202,11 +204,79 @@ def main():
                     for rate in (.006,.012):
                         _,_,h = fit(xf,yf,w0,b0,80,(x[mask],y[mask],fresh_val),wf,rate,preserve,margin_weight)
                         hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment,fresh_weight=fresh_weight,preserve=preserve,margin_weight=margin_weight) for v in h)
-    selected = min(hist,key=lambda h:(.65*h["fresh_loss"]+.35*h["loss"],-h["macro_accuracy"],-h["correct"]))
+    def config(h):
+        return tuple(h[k] for k in ("weak_weight","augment","fresh_weight","learning_rate","preserve","margin_weight"))
+
+    shortlist = []
+    used = set()
+    for rank in (
+        lambda h:(.65*h["fresh_loss"]+.35*h["loss"],-h["macro_accuracy"]),
+        lambda h:(-h["macro_accuracy"],h["fresh_loss"]),
+        lambda h:(h["fresh_loss"],h["loss"]),
+        lambda h:(h["loss"],h["fresh_loss"]),
+    ):
+        added = 0
+        for h in sorted(hist,key=rank):
+            key = config(h)
+            if key in used: continue
+            used.add(key)
+            shortlist.append(h)
+            added += 1
+            if added == 2: break
+
+    val_indices = np.flatnonzero(mask)
+    fresh_indices = {i for i in val_indices if train[i].get("manual_review_batch") == "visual_62_v2"}
+    reader = model.label_reader.read
+    ocr_cache = {}
+    def cached_read(photo):
+        key = id(photo)
+        if key not in ocr_cache: ocr_cache[key] = reader(photo)
+        return ocr_cache[key]
+    model.label_reader.read = cached_read
+
+    def pipeline_validation(bank):
+        model.bank = bank
+        by_class, fresh_by_class = defaultdict(list), defaultdict(list)
+        accepted, rejected = 0, 0
+        for i in val_indices:
+            model.encoder.encode = lambda image, vector=x[i]: vector
+            result = model.predict(validation_photos[i], "trained")
+            target = train[i]["category"]
+            good = result["ranking"][0]["id"] == target
+            by_class[target].append(good)
+            if i in fresh_indices: fresh_by_class[target].append(good)
+            accepted += int(good and result["status"] == "known")
+            rejected += int(result["status"] == "outside")
+        macro = float(np.mean([np.mean(v) for v in by_class.values()]))
+        fresh_macro = float(np.mean([np.mean(v) for v in fresh_by_class.values()])) if fresh_by_class else macro
+        return {"macro":macro,"fresh_macro":fresh_macro,"correct":sum(sum(v) for v in by_class.values()),
+                "accepted":accepted,"rejected":rejected,"per_class":{k:sum(v) for k,v in by_class.items()}}
+
+    old_validation = pipeline_validation(baseline)
+    pipeline_trials = []
+    for h in shortlist:
+        xf,yf,wf = training_views(fit_mask,h["weak_weight"],h["augment"],h["fresh_weight"])
+        wv,bv,_ = fit(xf,yf,w0,b0,h["epoch"],weights=wf,learning_rate=h["learning_rate"],
+                      preserve=h["preserve"],margin_weight=h["margin_weight"])
+        for blend in (.35,.65,1.0):
+            bank = dict(baseline,linear_w=(w0+blend*(wv-w0)).astype(np.float32),
+                        linear_b=(b0+blend*(bv-b0)).astype(np.float32))
+            v = pipeline_validation(bank)
+            lost = sum(max(0,n-v["per_class"].get(k,0)) for k,n in old_validation["per_class"].items())
+            pipeline_trials.append(dict(h,blend=blend,pipeline=v,validation_regressions=lost))
+    model.label_reader.read = reader
+    model.encoder.encode = encoder
+    def pipeline_rank(h):
+        v=h["pipeline"]
+        return (.65*v["fresh_macro"]+.35*v["macro"]-.015*h["validation_regressions"],
+                v["accepted"],-v["rejected"],v["correct"],-h["fresh_loss"])
+    selected = max(pipeline_trials,key=pipeline_rank)
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])
     w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"],
                 preserve=selected["preserve"],margin_weight=selected["margin_weight"])
-    candidate = dict(baseline,linear_w=w,linear_b=b)
+    blend=selected["blend"]
+    candidate = dict(baseline,linear_w=(w0+blend*(w-w0)).astype(np.float32),
+                     linear_b=(b0+blend*(b-b0)).astype(np.float32))
     images,vectors = {},{}
     for r in test:
         images[r["id"]],_ = decode_image((ROOT/r["image"]).read_bytes())
@@ -229,7 +299,8 @@ def main():
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
                "validation_choice":selected,"validation_history":hist,
-               "selection_metric":"group-disjoint validation loss, 65% newly reviewed examples and 35% all validation examples",
+               "selection_metric":"actual application prediction on group-disjoint validation; fresh and overall macro accuracy with regression penalty",
+               "baseline_pipeline_validation":old_validation,"pipeline_trials":pipeline_trials,
                "fresh_validation":int(fresh_val.sum()),
                "training_views":len(xa),"group_weighting":"inverse square root of source group size"}
     report = {"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
