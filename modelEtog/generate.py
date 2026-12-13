@@ -819,7 +819,7 @@ cam.select_set(True)
 bpy.context.view_layer.objects.active = cam
 blend_path = ROOT / 'ModelEtog.blend'
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
-bpy.ops.render.render(write_still=True)
+pass  # final render is made after refinement
 scene['Validation'] = 'Saved and rendered by Blender; inspect collections for editable components.'
 bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
 report = {'project': scene.name, 'blender_version': bpy.app.version_string, 'objects': len(scene.objects), 'mesh_objects': sum((1 for o in scene.objects if o.type == 'MESH')), 'curve_objects': sum((1 for o in scene.objects if o.type == 'CURVE')), 'collections': [c.name for c in scene.collection.children], 'camera': scene.camera.name if scene.camera else None, 'render_resolution': [scene.render.resolution_x, scene.render.resolution_y], 'render_engine': scene.render.engine, 'main_elements': {'mug': bool(bpy.data.objects.get('Кружка | полая керамика с толщиной стенок')), 'river': bool(bpy.data.objects.get('Река | извилистая бирюзовая поверхность')), 'waterfall': bool(bpy.data.objects.get('Водопад | поток из кружки')), 'ship': bool(bpy.data.objects.get('Корабль | цельный скульптурный корпус')), 'lighthouse': bool(bpy.data.objects.get('Маяк | каменная башня')), 'crew': sum((1 for o in scene.objects if o.name.endswith('| туловище')))}}

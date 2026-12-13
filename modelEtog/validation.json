@@ -1,11 +1,10 @@
 {
   "project": "Игра масштабов | Мир в кружке",
   "blender_version": "5.0.1",
-  "objects": 1158,
-  "mesh_objects": 875,
+  "objects": 1173,
+  "mesh_objects": 890,
   "curve_objects": 275,
   "collections": [
-    "Collection",
     "00 | Стол и окружение",
     "01 | Керамическая кружка",
     "02 | Внутренний мир кружки",
@@ -22,6 +21,7 @@
   "render_engine": "CYCLES",
   "main_elements": {
     "mug": true,
+    "interior_world": 48,
     "river": true,
     "waterfall": true,
     "ship": true,
