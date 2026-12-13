@@ -3,10 +3,10 @@
   "checks": {
     "test_top1_not_worse": true,
     "test_top3_not_worse": true,
-    "accepted_correct_not_worse": false,
-    "known_rejection_not_worse": false,
+    "accepted_correct_not_worse": true,
+    "known_rejection_not_worse": true,
     "outside_rejection_not_worse": true,
-    "new_test_known_rejection_not_worse": false,
+    "new_test_known_rejection_not_worse": true,
     "new_test_outside_rejection_not_worse": true,
     "new_test_top1_not_worse": false,
     "all_test_classes_not_worse": false,
@@ -15,7 +15,7 @@
   "improvements": {
     "test_top1": true,
     "test_top3": false,
-    "accepted_correct": false,
+    "accepted_correct": true,
     "new_test_top1": false,
     "darnitsky": true,
     "plushka": false,
@@ -342,8 +342,8 @@
       "outside_test": 31,
       "top1": 37,
       "top3": 41,
-      "accepted_correct": 28,
-      "known_rejected": 11,
+      "accepted_correct": 36,
+      "known_rejected": 1,
       "outside_rejected": 31,
       "by_class": {
         "baguette": {
@@ -444,7 +444,7 @@
           "id": "10754956",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.0459,
+          "outside_score": 0.0071,
           "rejected": false,
           "darnitsky_support": 0.7654,
           "wheat_support": 0.87
@@ -453,7 +453,7 @@
           "id": "150590680",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1798,
+          "outside_score": 0.0739,
           "rejected": false,
           "darnitsky_support": 0.5673,
           "wheat_support": 0.5712
@@ -462,7 +462,7 @@
           "id": "109110317",
           "target": "ciabatta",
           "first": "baguette",
-          "outside_score": 0.1657,
+          "outside_score": 0.0478,
           "rejected": false,
           "darnitsky_support": 0.584,
           "wheat_support": 0.7167
@@ -471,8 +471,8 @@
           "id": "117145020",
           "target": "ciabatta",
           "first": "baguette",
-          "outside_score": 0.1801,
-          "rejected": true,
+          "outside_score": 0.0464,
+          "rejected": false,
           "darnitsky_support": 0.5093,
           "wheat_support": 0.5316
         },
@@ -480,8 +480,8 @@
           "id": "98943304",
           "target": "brioche",
           "first": "brioche",
-          "outside_score": 0.3489,
-          "rejected": true,
+          "outside_score": 0.1726,
+          "rejected": false,
           "darnitsky_support": 0.7157,
           "wheat_support": 0.7984
         },
@@ -489,7 +489,7 @@
           "id": "98056662",
           "target": "brioche",
           "first": "baguette",
-          "outside_score": 0.0421,
+          "outside_score": 0.1601,
           "rejected": false,
           "darnitsky_support": 0.6417,
           "wheat_support": 0.7888
@@ -498,8 +498,8 @@
           "id": "16445603",
           "target": "borodinsky",
           "first": "borodinsky",
-          "outside_score": 0.5982,
-          "rejected": true,
+          "outside_score": 0.0288,
+          "rejected": false,
           "darnitsky_support": 0.8391,
           "wheat_support": 0.8275
         },
@@ -507,7 +507,7 @@
           "id": "161346763",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.0005,
+          "outside_score": 0.0122,
           "rejected": false,
           "darnitsky_support": 0.582,
           "wheat_support": 0.6508
@@ -516,8 +516,8 @@
           "id": "75278345",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.4336,
-          "rejected": true,
+          "outside_score": 0.041,
+          "rejected": false,
           "darnitsky_support": 0.4313,
           "wheat_support": 0.5068
         },
@@ -525,8 +525,8 @@
           "id": "132394780",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.4402,
-          "rejected": true,
+          "outside_score": 0.1942,
+          "rejected": false,
           "darnitsky_support": 0.4244,
           "wheat_support": 0.5971
         },
@@ -534,8 +534,8 @@
           "id": "136174858",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.5176,
-          "rejected": true,
+          "outside_score": 0.0192,
+          "rejected": false,
           "darnitsky_support": 0.5193,
           "wheat_support": 0.6693
         },
@@ -543,7 +543,7 @@
           "id": "18494752",
           "target": "vatrushka",
           "first": "vatrushka",
-          "outside_score": 0.006,
+          "outside_score": 0.0141,
           "rejected": false,
           "darnitsky_support": 0.6012,
           "wheat_support": 0.7295
@@ -552,7 +552,7 @@
           "id": "19556940",
           "target": "pirozhok",
           "first": "pirozhok",
-          "outside_score": 0.1091,
+          "outside_score": 0.1547,
           "rejected": false,
           "darnitsky_support": 0.5338,
           "wheat_support": 0.7727
@@ -561,7 +561,7 @@
           "id": "77125738",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.046,
+          "outside_score": 0.1734,
           "rejected": false,
           "darnitsky_support": 0.5888,
           "wheat_support": 0.7666
@@ -570,7 +570,7 @@
           "id": "10301429",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.1584,
+          "outside_score": 0.0305,
           "rejected": false,
           "darnitsky_support": 0.5316,
           "wheat_support": 0.5463
@@ -579,7 +579,7 @@
           "id": "83514001",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.017,
+          "outside_score": 0.0323,
           "rejected": false,
           "darnitsky_support": 0.597,
           "wheat_support": 0.6931
@@ -588,8 +588,8 @@
           "id": "52960369",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.5974,
-          "rejected": true,
+          "outside_score": 0.0295,
+          "rejected": false,
           "darnitsky_support": 0.667,
           "wheat_support": 0.7223
         },
@@ -597,8 +597,8 @@
           "id": "52960362",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.8172,
-          "rejected": true,
+          "outside_score": 0.0093,
+          "rejected": false,
           "darnitsky_support": 0.6072,
           "wheat_support": 0.597
         },
@@ -606,7 +606,7 @@
           "id": "52960352",
           "target": "sushka",
           "first": "donut",
-          "outside_score": 0.0049,
+          "outside_score": 0.0276,
           "rejected": false,
           "darnitsky_support": 0.4568,
           "wheat_support": 0.515
@@ -615,7 +615,7 @@
           "id": "103533989",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0013,
+          "outside_score": 0.016,
           "rejected": false,
           "darnitsky_support": 0.4809,
           "wheat_support": 0.62
@@ -624,7 +624,7 @@
           "id": "24501386",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0416,
+          "outside_score": 0.0194,
           "rejected": false,
           "darnitsky_support": 0.5361,
           "wheat_support": 0.6659
@@ -633,7 +633,7 @@
           "id": "39563079",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.0955,
+          "outside_score": 0.0112,
           "rejected": false,
           "darnitsky_support": 0.5541,
           "wheat_support": 0.5529
@@ -642,7 +642,7 @@
           "id": "107910767",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1292,
+          "outside_score": 0.0229,
           "rejected": false,
           "darnitsky_support": 0.5289,
           "wheat_support": 0.5266
@@ -651,7 +651,7 @@
           "id": "77249626",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.159,
+          "outside_score": 0.0144,
           "rejected": false,
           "darnitsky_support": 0.5701,
           "wheat_support": 0.6248
@@ -660,7 +660,7 @@
           "id": "155916798",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1757,
+          "outside_score": 0.2013,
           "rejected": false,
           "darnitsky_support": 0.473,
           "wheat_support": 0.5168
@@ -669,7 +669,7 @@
           "id": "72229629",
           "target": "lavash",
           "first": "lavash",
-          "outside_score": 0.1789,
+          "outside_score": 0.0196,
           "rejected": false,
           "darnitsky_support": 0.4754,
           "wheat_support": 0.5355
@@ -678,7 +678,7 @@
           "id": "12062818",
           "target": "pita",
           "first": "pita",
-          "outside_score": 0.1799,
+          "outside_score": 0.0888,
           "rejected": false,
           "darnitsky_support": 0.5497,
           "wheat_support": 0.6456
@@ -687,7 +687,7 @@
           "id": "152559917",
           "target": "pita",
           "first": "pita",
-          "outside_score": 0.1629,
+          "outside_score": 0.0329,
           "rejected": false,
           "darnitsky_support": 0.6145,
           "wheat_support": 0.7097
@@ -696,7 +696,7 @@
           "id": "114927832",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.953,
+          "outside_score": 0.9799,
           "rejected": true,
           "darnitsky_support": 0.3874,
           "wheat_support": 0.5261
@@ -705,7 +705,7 @@
           "id": "31118236",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.0268,
+          "outside_score": 0.0249,
           "rejected": false,
           "darnitsky_support": 0.7378,
           "wheat_support": 0.7644
@@ -714,8 +714,8 @@
           "id": "199670050",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.7573,
-          "rejected": true,
+          "outside_score": 0.0846,
+          "rejected": false,
           "darnitsky_support": 0.5231,
           "wheat_support": 0.6588
         },
@@ -723,7 +723,7 @@
           "id": "off2000000133957",
           "target": "toast",
           "first": "toast",
-          "outside_score": 0.179,
+          "outside_score": 0.0427,
           "rejected": false,
           "darnitsky_support": 0.8684,
           "wheat_support": 0.8664
@@ -732,7 +732,7 @@
           "id": "recipe127942",
           "target": "saika",
           "first": "saika",
-          "outside_score": 0.1543,
+          "outside_score": 0.0943,
           "rejected": false,
           "darnitsky_support": 0.7693,
           "wheat_support": 0.8839
@@ -741,7 +741,7 @@
           "id": "recipe116040",
           "target": "kalach",
           "first": "donut",
-          "outside_score": 0.071,
+          "outside_score": 0.0425,
           "rejected": false,
           "darnitsky_support": 0.5799,
           "wheat_support": 0.6871
@@ -750,8 +750,8 @@
           "id": "recipe183606",
           "target": "darnitsky",
           "first": "focaccia",
-          "outside_score": 0.8523,
-          "rejected": true,
+          "outside_score": 0.3691,
+          "rejected": false,
           "darnitsky_support": 0.7182,
           "wheat_support": 0.6293
         },
@@ -759,7 +759,7 @@
           "id": "recipe65550",
           "target": "borodinsky",
           "first": "borodinsky",
-          "outside_score": 0.1646,
+          "outside_score": 0.0268,
           "rejected": false,
           "darnitsky_support": 0.8521,
           "wheat_support": 0.7707
@@ -768,7 +768,7 @@
           "id": "recipe120918",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.0013,
+          "outside_score": 0.075,
           "rejected": false,
           "darnitsky_support": 0.5791,
           "wheat_support": 0.6658
@@ -777,7 +777,7 @@
           "id": "recipe139968",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.0164,
+          "outside_score": 0.1216,
           "rejected": false,
           "darnitsky_support": 0.5319,
           "wheat_support": 0.7104
@@ -786,7 +786,7 @@
           "id": "recipe96906",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.1205,
+          "outside_score": 0.0311,
           "rejected": false,
           "darnitsky_support": 0.765,
           "wheat_support": 0.8632
@@ -795,7 +795,7 @@
           "id": "recipe145616",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.1775,
+          "outside_score": 0.0422,
           "rejected": false,
           "darnitsky_support": 0.7773,
           "wheat_support": 0.8566
@@ -804,7 +804,7 @@
           "id": "recipe105954",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0493,
+          "outside_score": 0.0788,
           "rejected": false,
           "darnitsky_support": 0.6298,
           "wheat_support": 0.5238
@@ -813,7 +813,7 @@
           "id": "recipe74604",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0032,
+          "outside_score": 0.0793,
           "rejected": false,
           "darnitsky_support": 0.6211,
           "wheat_support": 0.6172
@@ -822,7 +822,7 @@
           "id": "recipe137201",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0014,
+          "outside_score": 0.0715,
           "rejected": false,
           "darnitsky_support": 0.526,
           "wheat_support": 0.566
@@ -831,7 +831,7 @@
           "id": "80791472",
           "target": "outside",
           "first": "saika",
-          "outside_score": 0.2,
+          "outside_score": 0.93,
           "rejected": true,
           "darnitsky_support": 0.222,
           "wheat_support": 0.2384
@@ -840,7 +840,7 @@
           "id": "76252576",
           "target": "outside",
           "first": "saika",
-          "outside_score": 0.2,
+          "outside_score": 0.9034,
           "rejected": true,
           "darnitsky_support": 0.271,
           "wheat_support": 0.2795
@@ -849,7 +849,7 @@
           "id": "97169491",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.2499,
+          "outside_score": 0.9389,
           "rejected": true,
           "darnitsky_support": 0.1989,
           "wheat_support": 0.2464
@@ -858,7 +858,7 @@
           "id": "144635525",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1809,
+          "outside_score": 0.95,
           "rejected": true,
           "darnitsky_support": 0.1403,
           "wheat_support": 0.1896
@@ -867,7 +867,7 @@
           "id": "96409277",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.988,
           "rejected": true,
           "darnitsky_support": 0.2968,
           "wheat_support": 0.3135
@@ -876,7 +876,7 @@
           "id": "148157074",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1808,
+          "outside_score": 0.9189,
           "rejected": true,
           "darnitsky_support": 0.1262,
           "wheat_support": 0.1841
@@ -885,7 +885,7 @@
           "id": "18365873",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8926,
           "rejected": true,
           "darnitsky_support": 0.4178,
           "wheat_support": 0.4103
@@ -894,7 +894,7 @@
           "id": "164959",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8734,
           "rejected": true,
           "darnitsky_support": 0.4055,
           "wheat_support": 0.4552
@@ -903,7 +903,7 @@
           "id": "98469414",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9368,
           "rejected": true,
           "darnitsky_support": 0.394,
           "wheat_support": 0.3857
@@ -912,7 +912,7 @@
           "id": "83154603",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9077,
           "rejected": true,
           "darnitsky_support": 0.515,
           "wheat_support": 0.4674
@@ -921,7 +921,7 @@
           "id": "10260993",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9022,
           "rejected": true,
           "darnitsky_support": 0.3239,
           "wheat_support": 0.3504
@@ -930,7 +930,7 @@
           "id": "68875096",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8671,
           "rejected": true,
           "darnitsky_support": 0.3861,
           "wheat_support": 0.4397
@@ -939,7 +939,7 @@
           "id": "163223138",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 1.0,
+          "outside_score": 0.7455,
           "rejected": true,
           "darnitsky_support": 0.4296,
           "wheat_support": 0.4704
@@ -948,7 +948,7 @@
           "id": "33078923",
           "target": "outside",
           "first": "ciabatta",
-          "outside_score": 0.9999,
+          "outside_score": 0.9097,
           "rejected": true,
           "darnitsky_support": 0.3522,
           "wheat_support": 0.3676
@@ -957,7 +957,7 @@
           "id": "84717270",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 1.0,
+          "outside_score": 0.755,
           "rejected": true,
           "darnitsky_support": 0.469,
           "wheat_support": 0.4637
@@ -966,7 +966,7 @@
           "id": "189462449",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9857,
+          "outside_score": 0.7386,
           "rejected": true,
           "darnitsky_support": 0.5254,
           "wheat_support": 0.3758
@@ -975,7 +975,7 @@
           "id": "95619801",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.8661,
           "rejected": true,
           "darnitsky_support": 0.4418,
           "wheat_support": 0.4155
@@ -984,7 +984,7 @@
           "id": "95619732",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.844,
           "rejected": true,
           "darnitsky_support": 0.5016,
           "wheat_support": 0.4195
@@ -993,7 +993,7 @@
           "id": "100303227",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9366,
+          "outside_score": 0.9876,
           "rejected": true,
           "darnitsky_support": 0.4433,
           "wheat_support": 0.502
@@ -1002,7 +1002,7 @@
           "id": "105918958",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9032,
+          "outside_score": 0.9759,
           "rejected": true,
           "darnitsky_support": 0.3753,
           "wheat_support": 0.4712
@@ -1011,7 +1011,7 @@
           "id": "17252637",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9792,
+          "outside_score": 0.9988,
           "rejected": true,
           "darnitsky_support": 0.3201,
           "wheat_support": 0.4098
@@ -1020,7 +1020,7 @@
           "id": "137706460",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.8008,
+          "outside_score": 0.5679,
           "rejected": true,
           "darnitsky_support": 0.337,
           "wheat_support": 0.4232
@@ -1029,7 +1029,7 @@
           "id": "commons_1d0f8e2882bdab1b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.884,
           "rejected": true,
           "darnitsky_support": 0.3086,
           "wheat_support": 0.3285
@@ -1038,7 +1038,7 @@
           "id": "commons_3af12231ee371f95",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.2826,
           "wheat_support": 0.3855
@@ -1047,7 +1047,7 @@
           "id": "commons_4c85f99b3736b29a",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9999,
           "rejected": true,
           "darnitsky_support": 0.4049,
           "wheat_support": 0.4306
@@ -1056,7 +1056,7 @@
           "id": "commons_f68d4835b688ac30",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.6877,
           "rejected": true,
           "darnitsky_support": 0.3984,
           "wheat_support": 0.5037
@@ -1065,7 +1065,7 @@
           "id": "commons_eff9cb6e624eaf25",
           "target": "outside",
           "first": "vatrushka",
-          "outside_score": 0.36,
+          "outside_score": 0.7366,
           "rejected": true,
           "darnitsky_support": 0.1888,
           "wheat_support": 0.2322
@@ -1074,7 +1074,7 @@
           "id": "commons_bb1fbe0c137c6247",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.9829,
           "rejected": true,
           "darnitsky_support": 0.311,
           "wheat_support": 0.3248
@@ -1082,8 +1082,8 @@
         {
           "id": "commons_2d1ac7b6b5eb73ad",
           "target": "outside",
-          "first": "baton",
-          "outside_score": 1.0,
+          "first": "cinnamon",
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.3123,
           "wheat_support": 0.3634
@@ -1092,7 +1092,7 @@
           "id": "commons_6691b7e39af56a0b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9937,
           "rejected": true,
           "darnitsky_support": 0.4393,
           "wheat_support": 0.4709
@@ -1101,7 +1101,7 @@
           "id": "commons_b36f2f0f7f8bbb9d",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9969,
           "rejected": true,
           "darnitsky_support": 0.2783,
           "wheat_support": 0.2731
@@ -1113,8 +1113,8 @@
       "outside_test": 31,
       "top1": 35,
       "top3": 41,
-      "accepted_correct": 25,
-      "known_rejected": 13,
+      "accepted_correct": 35,
+      "known_rejected": 0,
       "outside_rejected": 31,
       "by_class": {
         "baton": {
@@ -1207,7 +1207,7 @@
           "id": "recipe169904",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.061,
+          "outside_score": 0.0704,
           "rejected": false,
           "darnitsky_support": 0.7639,
           "wheat_support": 0.8644
@@ -1216,7 +1216,7 @@
           "id": "recipe154444",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.0672,
+          "outside_score": 0.0223,
           "rejected": false,
           "darnitsky_support": 0.8453,
           "wheat_support": 0.9042
@@ -1225,7 +1225,7 @@
           "id": "recipe56943",
           "target": "baguette",
           "first": "ciabatta",
-          "outside_score": 0.0206,
+          "outside_score": 0.0444,
           "rejected": false,
           "darnitsky_support": 0.749,
           "wheat_support": 0.8086
@@ -1234,7 +1234,7 @@
           "id": "recipe29155",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1521,
+          "outside_score": 0.0683,
           "rejected": false,
           "darnitsky_support": 0.6195,
           "wheat_support": 0.7267
@@ -1243,8 +1243,8 @@
           "id": "recipe8314",
           "target": "ciabatta",
           "first": "saika",
-          "outside_score": 0.1989,
-          "rejected": true,
+          "outside_score": 0.0515,
+          "rejected": false,
           "darnitsky_support": 0.7341,
           "wheat_support": 0.8006
         },
@@ -1252,8 +1252,8 @@
           "id": "recipe25379",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 0.999,
-          "rejected": true,
+          "outside_score": 0.1198,
+          "rejected": false,
           "darnitsky_support": 0.5357,
           "wheat_support": 0.6329
         },
@@ -1261,7 +1261,7 @@
           "id": "recipe16306",
           "target": "brioche",
           "first": "saika",
-          "outside_score": 0.1128,
+          "outside_score": 0.1129,
           "rejected": false,
           "darnitsky_support": 0.655,
           "wheat_support": 0.8192
@@ -1270,7 +1270,7 @@
           "id": "recipe135372",
           "target": "borodinsky",
           "first": "borodinsky",
-          "outside_score": 0.0019,
+          "outside_score": 0.0044,
           "rejected": false,
           "darnitsky_support": 0.8762,
           "wheat_support": 0.8142
@@ -1279,7 +1279,7 @@
           "id": "recipe161375",
           "target": "toast",
           "first": "saika",
-          "outside_score": 0.0038,
+          "outside_score": 0.0247,
           "rejected": false,
           "darnitsky_support": 0.7818,
           "wheat_support": 0.81
@@ -1288,7 +1288,7 @@
           "id": "recipe89565",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.0014,
+          "outside_score": 0.0507,
           "rejected": false,
           "darnitsky_support": 0.5636,
           "wheat_support": 0.6888
@@ -1297,7 +1297,7 @@
           "id": "recipe89837",
           "target": "croissant",
           "first": "pirozhok",
-          "outside_score": 0.0344,
+          "outside_score": 0.0757,
           "rejected": false,
           "darnitsky_support": 0.5449,
           "wheat_support": 0.7241
@@ -1306,7 +1306,7 @@
           "id": "recipe35006",
           "target": "plushka",
           "first": "plushka",
-          "outside_score": 0.0041,
+          "outside_score": 0.0219,
           "rejected": false,
           "darnitsky_support": 0.5338,
           "wheat_support": 0.626
@@ -1315,7 +1315,7 @@
           "id": "recipe148221",
           "target": "vatrushka",
           "first": "vatrushka",
-          "outside_score": 0.0001,
+          "outside_score": 0.0147,
           "rejected": false,
           "darnitsky_support": 0.4824,
           "wheat_support": 0.6771
@@ -1324,7 +1324,7 @@
           "id": "recipe152693",
           "target": "pirozhok",
           "first": "saika",
-          "outside_score": 0.0021,
+          "outside_score": 0.0607,
           "rejected": false,
           "darnitsky_support": 0.586,
           "wheat_support": 0.6978
@@ -1333,7 +1333,7 @@
           "id": "recipe155607",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.1226,
+          "outside_score": 0.0701,
           "rejected": false,
           "darnitsky_support": 0.519,
           "wheat_support": 0.5954
@@ -1342,8 +1342,8 @@
           "id": "recipe182378",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.7482,
-          "rejected": true,
+          "outside_score": 0.4443,
+          "rejected": false,
           "darnitsky_support": 0.443,
           "wheat_support": 0.532
         },
@@ -1351,7 +1351,7 @@
           "id": "recipe129163",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.0036,
+          "outside_score": 0.0066,
           "rejected": false,
           "darnitsky_support": 0.5287,
           "wheat_support": 0.691
@@ -1360,8 +1360,8 @@
           "id": "recipe36924",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.5135,
-          "rejected": true,
+          "outside_score": 0.0192,
+          "rejected": false,
           "darnitsky_support": 0.5758,
           "wheat_support": 0.6992
         },
@@ -1369,8 +1369,8 @@
           "id": "recipe33806",
           "target": "bublik",
           "first": "sushka",
-          "outside_score": 0.293,
-          "rejected": true,
+          "outside_score": 0.0487,
+          "rejected": false,
           "darnitsky_support": 0.6207,
           "wheat_support": 0.7297
         },
@@ -1378,7 +1378,7 @@
           "id": "recipe90108",
           "target": "sushka",
           "first": "sushka",
-          "outside_score": 0.032,
+          "outside_score": 0.028,
           "rejected": false,
           "darnitsky_support": 0.463,
           "wheat_support": 0.5283
@@ -1387,7 +1387,7 @@
           "id": "recipe24929",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0132,
+          "outside_score": 0.0572,
           "rejected": false,
           "darnitsky_support": 0.5246,
           "wheat_support": 0.7285
@@ -1396,7 +1396,7 @@
           "id": "recipe42527",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.0058,
+          "outside_score": 0.0592,
           "rejected": false,
           "darnitsky_support": 0.4874,
           "wheat_support": 0.5566
@@ -1405,7 +1405,7 @@
           "id": "recipe54267",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.016,
+          "outside_score": 0.1017,
           "rejected": false,
           "darnitsky_support": 0.445,
           "wheat_support": 0.5511
@@ -1414,7 +1414,7 @@
           "id": "recipe164352",
           "target": "lavash",
           "first": "lavash",
-          "outside_score": 0.1798,
+          "outside_score": 0.0534,
           "rejected": false,
           "darnitsky_support": 0.4729,
           "wheat_support": 0.5371
@@ -1423,7 +1423,7 @@
           "id": "recipe120592",
           "target": "pita",
           "first": "saika",
-          "outside_score": 0.052,
+          "outside_score": 0.0598,
           "rejected": false,
           "darnitsky_support": 0.6389,
           "wheat_support": 0.775
@@ -1432,7 +1432,7 @@
           "id": "recipe37548",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.0004,
+          "outside_score": 0.057,
           "rejected": false,
           "darnitsky_support": 0.5276,
           "wheat_support": 0.6995
@@ -1441,8 +1441,8 @@
           "id": "recipe103410",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.9785,
-          "rejected": true,
+          "outside_score": 0.205,
+          "rejected": false,
           "darnitsky_support": 0.5337,
           "wheat_support": 0.6032
         },
@@ -1450,7 +1450,7 @@
           "id": "recipe157314",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0003,
+          "outside_score": 0.0206,
           "rejected": false,
           "darnitsky_support": 0.499,
           "wheat_support": 0.448
@@ -1459,8 +1459,8 @@
           "id": "recipe24102",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.9863,
-          "rejected": true,
+          "outside_score": 0.2114,
+          "rejected": false,
           "darnitsky_support": 0.5152,
           "wheat_support": 0.5366
         },
@@ -1468,7 +1468,7 @@
           "id": "commons_b0392f422683672e",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.1799,
+          "outside_score": 0.0161,
           "rejected": false,
           "darnitsky_support": 0.79,
           "wheat_support": 0.8505
@@ -1477,8 +1477,8 @@
           "id": "commons_9952855a79a54c31",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 1.0,
-          "rejected": true,
+          "outside_score": 0.0545,
+          "rejected": false,
           "darnitsky_support": 0.6995,
           "wheat_support": 0.7662
         },
@@ -1486,7 +1486,7 @@
           "id": "commons_37ed2160d0f85187",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.1114,
+          "outside_score": 0.0858,
           "rejected": false,
           "darnitsky_support": 0.4151,
           "wheat_support": 0.4425
@@ -1495,7 +1495,7 @@
           "id": "commons_def4ea1c222c7db5",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.0016,
+          "outside_score": 0.0068,
           "rejected": false,
           "darnitsky_support": 0.5396,
           "wheat_support": 0.5623
@@ -1504,8 +1504,8 @@
           "id": "commons_fd27c189ffc1b554",
           "target": "pretzel",
           "first": "sushka",
-          "outside_score": 0.3589,
-          "rejected": true,
+          "outside_score": 0.0895,
+          "rejected": false,
           "darnitsky_support": 0.3091,
           "wheat_support": 0.3655
         },
@@ -1513,7 +1513,7 @@
           "id": "commons_2f42a5dfaf307d01",
           "target": "toast",
           "first": "toast",
-          "outside_score": 0.1758,
+          "outside_score": 0.0653,
           "rejected": false,
           "darnitsky_support": 0.8355,
           "wheat_support": 0.8554
@@ -1522,7 +1522,7 @@
           "id": "commons_a1921a6356bfbbec",
           "target": "pirozhok",
           "first": "pirozhok",
-          "outside_score": 0.0517,
+          "outside_score": 0.1984,
           "rejected": false,
           "darnitsky_support": 0.4561,
           "wheat_support": 0.668
@@ -1531,7 +1531,7 @@
           "id": "commons_ba24bcebd6df7e12",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1759,
+          "outside_score": 0.0125,
           "rejected": false,
           "darnitsky_support": 0.6585,
           "wheat_support": 0.7895
@@ -1540,7 +1540,7 @@
           "id": "commons_56d1cb876f3f3656",
           "target": "brioche",
           "first": "vatrushka",
-          "outside_score": 0.0021,
+          "outside_score": 0.05,
           "rejected": false,
           "darnitsky_support": 0.3641,
           "wheat_support": 0.4249
@@ -1549,8 +1549,8 @@
           "id": "commons_86b66482867da628",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.5744,
-          "rejected": true,
+          "outside_score": 0.0163,
+          "rejected": false,
           "darnitsky_support": 0.5737,
           "wheat_support": 0.658
         },
@@ -1558,7 +1558,7 @@
           "id": "commons_ff61348de63115d4",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0448,
+          "outside_score": 0.0072,
           "rejected": false,
           "darnitsky_support": 0.4952,
           "wheat_support": 0.6556
@@ -1567,8 +1567,8 @@
           "id": "commons_5a3b7b186a9f2db1",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.8472,
-          "rejected": true,
+          "outside_score": 0.2029,
+          "rejected": false,
           "darnitsky_support": 0.4305,
           "wheat_support": 0.5085
         },
@@ -1576,8 +1576,8 @@
           "id": "commons_e2e052dc6a7444c6",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.9115,
-          "rejected": true,
+          "outside_score": 0.1213,
+          "rejected": false,
           "darnitsky_support": 0.506,
           "wheat_support": 0.5666
         },
@@ -1585,7 +1585,7 @@
           "id": "commons_4207316ddd449a05",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1263,
+          "outside_score": 0.1376,
           "rejected": false,
           "darnitsky_support": 0.3616,
           "wheat_support": 0.4364
@@ -1594,7 +1594,7 @@
           "id": "commons_c9ebdcb60aa17c2c",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1224,
+          "outside_score": 0.0149,
           "rejected": false,
           "darnitsky_support": 0.725,
           "wheat_support": 0.7991
@@ -1603,8 +1603,8 @@
           "id": "commons_d32c9d66ef8dd468",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 0.9489,
-          "rejected": true,
+          "outside_score": 0.0214,
+          "rejected": false,
           "darnitsky_support": 0.8063,
           "wheat_support": 0.871
         },
@@ -1612,7 +1612,7 @@
           "id": "80791472",
           "target": "outside",
           "first": "saika",
-          "outside_score": 0.2,
+          "outside_score": 0.93,
           "rejected": true,
           "darnitsky_support": 0.222,
           "wheat_support": 0.2384
@@ -1621,7 +1621,7 @@
           "id": "76252576",
           "target": "outside",
           "first": "saika",
-          "outside_score": 0.2,
+          "outside_score": 0.9034,
           "rejected": true,
           "darnitsky_support": 0.271,
           "wheat_support": 0.2795
@@ -1630,7 +1630,7 @@
           "id": "97169491",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.2499,
+          "outside_score": 0.9389,
           "rejected": true,
           "darnitsky_support": 0.1989,
           "wheat_support": 0.2464
@@ -1639,7 +1639,7 @@
           "id": "144635525",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1809,
+          "outside_score": 0.95,
           "rejected": true,
           "darnitsky_support": 0.1403,
           "wheat_support": 0.1896
@@ -1648,7 +1648,7 @@
           "id": "96409277",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.988,
           "rejected": true,
           "darnitsky_support": 0.2968,
           "wheat_support": 0.3135
@@ -1657,7 +1657,7 @@
           "id": "148157074",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1808,
+          "outside_score": 0.9189,
           "rejected": true,
           "darnitsky_support": 0.1262,
           "wheat_support": 0.1841
@@ -1666,7 +1666,7 @@
           "id": "18365873",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8926,
           "rejected": true,
           "darnitsky_support": 0.4178,
           "wheat_support": 0.4103
@@ -1675,7 +1675,7 @@
           "id": "164959",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8734,
           "rejected": true,
           "darnitsky_support": 0.4055,
           "wheat_support": 0.4552
@@ -1684,7 +1684,7 @@
           "id": "98469414",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9368,
           "rejected": true,
           "darnitsky_support": 0.394,
           "wheat_support": 0.3857
@@ -1693,7 +1693,7 @@
           "id": "83154603",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9077,
           "rejected": true,
           "darnitsky_support": 0.515,
           "wheat_support": 0.4674
@@ -1702,7 +1702,7 @@
           "id": "10260993",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9022,
           "rejected": true,
           "darnitsky_support": 0.3239,
           "wheat_support": 0.3504
@@ -1711,7 +1711,7 @@
           "id": "68875096",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8671,
           "rejected": true,
           "darnitsky_support": 0.3861,
           "wheat_support": 0.4397
@@ -1720,7 +1720,7 @@
           "id": "163223138",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 1.0,
+          "outside_score": 0.7455,
           "rejected": true,
           "darnitsky_support": 0.4296,
           "wheat_support": 0.4704
@@ -1729,7 +1729,7 @@
           "id": "33078923",
           "target": "outside",
           "first": "ciabatta",
-          "outside_score": 0.9999,
+          "outside_score": 0.9097,
           "rejected": true,
           "darnitsky_support": 0.3522,
           "wheat_support": 0.3676
@@ -1738,7 +1738,7 @@
           "id": "84717270",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 1.0,
+          "outside_score": 0.755,
           "rejected": true,
           "darnitsky_support": 0.469,
           "wheat_support": 0.4637
@@ -1747,7 +1747,7 @@
           "id": "189462449",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9857,
+          "outside_score": 0.7386,
           "rejected": true,
           "darnitsky_support": 0.5254,
           "wheat_support": 0.3758
@@ -1756,7 +1756,7 @@
           "id": "95619801",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.8661,
           "rejected": true,
           "darnitsky_support": 0.4418,
           "wheat_support": 0.4155
@@ -1765,7 +1765,7 @@
           "id": "95619732",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.844,
           "rejected": true,
           "darnitsky_support": 0.5016,
           "wheat_support": 0.4195
@@ -1774,7 +1774,7 @@
           "id": "100303227",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9366,
+          "outside_score": 0.9876,
           "rejected": true,
           "darnitsky_support": 0.4433,
           "wheat_support": 0.502
@@ -1783,7 +1783,7 @@
           "id": "105918958",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9032,
+          "outside_score": 0.9759,
           "rejected": true,
           "darnitsky_support": 0.3753,
           "wheat_support": 0.4712
@@ -1792,7 +1792,7 @@
           "id": "17252637",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9792,
+          "outside_score": 0.9988,
           "rejected": true,
           "darnitsky_support": 0.3201,
           "wheat_support": 0.4098
@@ -1801,7 +1801,7 @@
           "id": "137706460",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.8008,
+          "outside_score": 0.5679,
           "rejected": true,
           "darnitsky_support": 0.337,
           "wheat_support": 0.4232
@@ -1810,7 +1810,7 @@
           "id": "commons_1d0f8e2882bdab1b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.884,
           "rejected": true,
           "darnitsky_support": 0.3086,
           "wheat_support": 0.3285
@@ -1819,7 +1819,7 @@
           "id": "commons_3af12231ee371f95",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.2826,
           "wheat_support": 0.3855
@@ -1828,7 +1828,7 @@
           "id": "commons_4c85f99b3736b29a",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9999,
           "rejected": true,
           "darnitsky_support": 0.4049,
           "wheat_support": 0.4306
@@ -1837,7 +1837,7 @@
           "id": "commons_f68d4835b688ac30",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.6877,
           "rejected": true,
           "darnitsky_support": 0.3984,
           "wheat_support": 0.5037
@@ -1846,7 +1846,7 @@
           "id": "commons_eff9cb6e624eaf25",
           "target": "outside",
           "first": "vatrushka",
-          "outside_score": 0.36,
+          "outside_score": 0.7366,
           "rejected": true,
           "darnitsky_support": 0.1888,
           "wheat_support": 0.2322
@@ -1855,7 +1855,7 @@
           "id": "commons_bb1fbe0c137c6247",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.9829,
           "rejected": true,
           "darnitsky_support": 0.311,
           "wheat_support": 0.3248
@@ -1863,8 +1863,8 @@
         {
           "id": "commons_2d1ac7b6b5eb73ad",
           "target": "outside",
-          "first": "baton",
-          "outside_score": 1.0,
+          "first": "cinnamon",
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.3123,
           "wheat_support": 0.3634
@@ -1873,7 +1873,7 @@
           "id": "commons_6691b7e39af56a0b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9937,
           "rejected": true,
           "darnitsky_support": 0.4393,
           "wheat_support": 0.4709
@@ -1882,7 +1882,7 @@
           "id": "commons_b36f2f0f7f8bbb9d",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9969,
           "rejected": true,
           "darnitsky_support": 0.2783,
           "wheat_support": 0.2731
@@ -1896,8 +1896,8 @@
       "outside_test": 31,
       "top1": 38,
       "top3": 41,
-      "accepted_correct": 27,
-      "known_rejected": 12,
+      "accepted_correct": 37,
+      "known_rejected": 1,
       "outside_rejected": 31,
       "by_class": {
         "baguette": {
@@ -1998,7 +1998,7 @@
           "id": "10754956",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.0491,
+          "outside_score": 0.0071,
           "rejected": false,
           "darnitsky_support": 0.7654,
           "wheat_support": 0.87
@@ -2007,7 +2007,7 @@
           "id": "150590680",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1797,
+          "outside_score": 0.0739,
           "rejected": false,
           "darnitsky_support": 0.5673,
           "wheat_support": 0.5712
@@ -2016,8 +2016,8 @@
           "id": "109110317",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 0.7786,
-          "rejected": true,
+          "outside_score": 0.0478,
+          "rejected": false,
           "darnitsky_support": 0.584,
           "wheat_support": 0.7167
         },
@@ -2025,8 +2025,8 @@
           "id": "117145020",
           "target": "ciabatta",
           "first": "baguette",
-          "outside_score": 0.1801,
-          "rejected": true,
+          "outside_score": 0.0464,
+          "rejected": false,
           "darnitsky_support": 0.5093,
           "wheat_support": 0.5316
         },
@@ -2034,8 +2034,8 @@
           "id": "98943304",
           "target": "brioche",
           "first": "brioche",
-          "outside_score": 0.2389,
-          "rejected": true,
+          "outside_score": 0.1726,
+          "rejected": false,
           "darnitsky_support": 0.7157,
           "wheat_support": 0.7984
         },
@@ -2043,7 +2043,7 @@
           "id": "98056662",
           "target": "brioche",
           "first": "baguette",
-          "outside_score": 0.04,
+          "outside_score": 0.1601,
           "rejected": false,
           "darnitsky_support": 0.6417,
           "wheat_support": 0.7888
@@ -2052,8 +2052,8 @@
           "id": "16445603",
           "target": "borodinsky",
           "first": "borodinsky",
-          "outside_score": 0.2223,
-          "rejected": true,
+          "outside_score": 0.0288,
+          "rejected": false,
           "darnitsky_support": 0.8391,
           "wheat_support": 0.8275
         },
@@ -2061,7 +2061,7 @@
           "id": "161346763",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.0005,
+          "outside_score": 0.0122,
           "rejected": false,
           "darnitsky_support": 0.582,
           "wheat_support": 0.6508
@@ -2070,8 +2070,8 @@
           "id": "75278345",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.3936,
-          "rejected": true,
+          "outside_score": 0.041,
+          "rejected": false,
           "darnitsky_support": 0.4313,
           "wheat_support": 0.5068
         },
@@ -2079,8 +2079,8 @@
           "id": "132394780",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.512,
-          "rejected": true,
+          "outside_score": 0.1942,
+          "rejected": false,
           "darnitsky_support": 0.4244,
           "wheat_support": 0.5971
         },
@@ -2088,8 +2088,8 @@
           "id": "136174858",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.5455,
-          "rejected": true,
+          "outside_score": 0.0192,
+          "rejected": false,
           "darnitsky_support": 0.5193,
           "wheat_support": 0.6693
         },
@@ -2097,7 +2097,7 @@
           "id": "18494752",
           "target": "vatrushka",
           "first": "vatrushka",
-          "outside_score": 0.0037,
+          "outside_score": 0.0141,
           "rejected": false,
           "darnitsky_support": 0.6012,
           "wheat_support": 0.7295
@@ -2106,7 +2106,7 @@
           "id": "19556940",
           "target": "pirozhok",
           "first": "pirozhok",
-          "outside_score": 0.0799,
+          "outside_score": 0.1547,
           "rejected": false,
           "darnitsky_support": 0.5338,
           "wheat_support": 0.7727
@@ -2115,7 +2115,7 @@
           "id": "77125738",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.0512,
+          "outside_score": 0.1734,
           "rejected": false,
           "darnitsky_support": 0.5888,
           "wheat_support": 0.7666
@@ -2124,7 +2124,7 @@
           "id": "10301429",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.1584,
+          "outside_score": 0.0305,
           "rejected": false,
           "darnitsky_support": 0.5316,
           "wheat_support": 0.5463
@@ -2133,7 +2133,7 @@
           "id": "83514001",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.017,
+          "outside_score": 0.0323,
           "rejected": false,
           "darnitsky_support": 0.597,
           "wheat_support": 0.6931
@@ -2142,8 +2142,8 @@
           "id": "52960369",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.5974,
-          "rejected": true,
+          "outside_score": 0.0295,
+          "rejected": false,
           "darnitsky_support": 0.667,
           "wheat_support": 0.7223
         },
@@ -2151,8 +2151,8 @@
           "id": "52960362",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.8172,
-          "rejected": true,
+          "outside_score": 0.0093,
+          "rejected": false,
           "darnitsky_support": 0.6072,
           "wheat_support": 0.597
         },
@@ -2160,7 +2160,7 @@
           "id": "52960352",
           "target": "sushka",
           "first": "donut",
-          "outside_score": 0.0062,
+          "outside_score": 0.0276,
           "rejected": false,
           "darnitsky_support": 0.4568,
           "wheat_support": 0.515
@@ -2169,7 +2169,7 @@
           "id": "103533989",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0012,
+          "outside_score": 0.016,
           "rejected": false,
           "darnitsky_support": 0.4809,
           "wheat_support": 0.62
@@ -2178,7 +2178,7 @@
           "id": "24501386",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0485,
+          "outside_score": 0.0194,
           "rejected": false,
           "darnitsky_support": 0.5361,
           "wheat_support": 0.6659
@@ -2187,7 +2187,7 @@
           "id": "39563079",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1093,
+          "outside_score": 0.0112,
           "rejected": false,
           "darnitsky_support": 0.5541,
           "wheat_support": 0.5529
@@ -2196,7 +2196,7 @@
           "id": "107910767",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1275,
+          "outside_score": 0.0229,
           "rejected": false,
           "darnitsky_support": 0.5289,
           "wheat_support": 0.5266
@@ -2205,7 +2205,7 @@
           "id": "77249626",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1633,
+          "outside_score": 0.0144,
           "rejected": false,
           "darnitsky_support": 0.5701,
           "wheat_support": 0.6248
@@ -2214,7 +2214,7 @@
           "id": "155916798",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.1747,
+          "outside_score": 0.2013,
           "rejected": false,
           "darnitsky_support": 0.473,
           "wheat_support": 0.5168
@@ -2223,7 +2223,7 @@
           "id": "72229629",
           "target": "lavash",
           "first": "lavash",
-          "outside_score": 0.1787,
+          "outside_score": 0.0196,
           "rejected": false,
           "darnitsky_support": 0.4754,
           "wheat_support": 0.5355
@@ -2232,7 +2232,7 @@
           "id": "12062818",
           "target": "pita",
           "first": "pita",
-          "outside_score": 0.18,
+          "outside_score": 0.0888,
           "rejected": false,
           "darnitsky_support": 0.5497,
           "wheat_support": 0.6456
@@ -2241,7 +2241,7 @@
           "id": "152559917",
           "target": "pita",
           "first": "pita",
-          "outside_score": 0.1609,
+          "outside_score": 0.0329,
           "rejected": false,
           "darnitsky_support": 0.6145,
           "wheat_support": 0.7097
@@ -2250,7 +2250,7 @@
           "id": "114927832",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.9056,
+          "outside_score": 0.9799,
           "rejected": true,
           "darnitsky_support": 0.3874,
           "wheat_support": 0.5261
@@ -2259,7 +2259,7 @@
           "id": "31118236",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.0256,
+          "outside_score": 0.0249,
           "rejected": false,
           "darnitsky_support": 0.7378,
           "wheat_support": 0.7644
@@ -2268,8 +2268,8 @@
           "id": "199670050",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.5375,
-          "rejected": true,
+          "outside_score": 0.0846,
+          "rejected": false,
           "darnitsky_support": 0.5231,
           "wheat_support": 0.6588
         },
@@ -2277,7 +2277,7 @@
           "id": "off2000000133957",
           "target": "toast",
           "first": "toast",
-          "outside_score": 0.1762,
+          "outside_score": 0.0427,
           "rejected": false,
           "darnitsky_support": 0.8684,
           "wheat_support": 0.8664
@@ -2286,7 +2286,7 @@
           "id": "recipe127942",
           "target": "saika",
           "first": "saika",
-          "outside_score": 0.1543,
+          "outside_score": 0.0943,
           "rejected": false,
           "darnitsky_support": 0.7693,
           "wheat_support": 0.8839
@@ -2295,7 +2295,7 @@
           "id": "recipe116040",
           "target": "kalach",
           "first": "donut",
-          "outside_score": 0.071,
+          "outside_score": 0.0425,
           "rejected": false,
           "darnitsky_support": 0.5799,
           "wheat_support": 0.6871
@@ -2304,8 +2304,8 @@
           "id": "recipe183606",
           "target": "darnitsky",
           "first": "darnitsky",
-          "outside_score": 0.9148,
-          "rejected": true,
+          "outside_score": 0.3691,
+          "rejected": false,
           "darnitsky_support": 0.7182,
           "wheat_support": 0.6293
         },
@@ -2313,7 +2313,7 @@
           "id": "recipe65550",
           "target": "borodinsky",
           "first": "borodinsky",
-          "outside_score": 0.027,
+          "outside_score": 0.0268,
           "rejected": false,
           "darnitsky_support": 0.8521,
           "wheat_support": 0.7707
@@ -2322,7 +2322,7 @@
           "id": "recipe120918",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.0016,
+          "outside_score": 0.075,
           "rejected": false,
           "darnitsky_support": 0.5791,
           "wheat_support": 0.6658
@@ -2331,7 +2331,7 @@
           "id": "recipe139968",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.0144,
+          "outside_score": 0.1216,
           "rejected": false,
           "darnitsky_support": 0.5319,
           "wheat_support": 0.7104
@@ -2340,7 +2340,7 @@
           "id": "recipe96906",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.1184,
+          "outside_score": 0.0311,
           "rejected": false,
           "darnitsky_support": 0.765,
           "wheat_support": 0.8632
@@ -2349,7 +2349,7 @@
           "id": "recipe145616",
           "target": "baton",
           "first": "toast",
-          "outside_score": 0.1782,
+          "outside_score": 0.0422,
           "rejected": false,
           "darnitsky_support": 0.7773,
           "wheat_support": 0.8566
@@ -2358,7 +2358,7 @@
           "id": "recipe105954",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0525,
+          "outside_score": 0.0788,
           "rejected": false,
           "darnitsky_support": 0.6298,
           "wheat_support": 0.5238
@@ -2367,7 +2367,7 @@
           "id": "recipe74604",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0037,
+          "outside_score": 0.0793,
           "rejected": false,
           "darnitsky_support": 0.6211,
           "wheat_support": 0.6172
@@ -2376,7 +2376,7 @@
           "id": "recipe137201",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0013,
+          "outside_score": 0.0715,
           "rejected": false,
           "darnitsky_support": 0.526,
           "wheat_support": 0.566
@@ -2385,7 +2385,7 @@
           "id": "80791472",
           "target": "outside",
           "first": "baguette",
-          "outside_score": 0.1801,
+          "outside_score": 0.93,
           "rejected": true,
           "darnitsky_support": 0.222,
           "wheat_support": 0.2384
@@ -2394,7 +2394,7 @@
           "id": "76252576",
           "target": "outside",
           "first": "poppy",
-          "outside_score": 0.9999,
+          "outside_score": 0.9034,
           "rejected": true,
           "darnitsky_support": 0.271,
           "wheat_support": 0.2795
@@ -2403,7 +2403,7 @@
           "id": "97169491",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.2499,
+          "outside_score": 0.9389,
           "rejected": true,
           "darnitsky_support": 0.1989,
           "wheat_support": 0.2464
@@ -2412,7 +2412,7 @@
           "id": "144635525",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1809,
+          "outside_score": 0.95,
           "rejected": true,
           "darnitsky_support": 0.1403,
           "wheat_support": 0.1896
@@ -2421,7 +2421,7 @@
           "id": "96409277",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.988,
           "rejected": true,
           "darnitsky_support": 0.2968,
           "wheat_support": 0.3135
@@ -2430,7 +2430,7 @@
           "id": "148157074",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1808,
+          "outside_score": 0.9189,
           "rejected": true,
           "darnitsky_support": 0.1262,
           "wheat_support": 0.1841
@@ -2439,7 +2439,7 @@
           "id": "18365873",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8926,
           "rejected": true,
           "darnitsky_support": 0.4178,
           "wheat_support": 0.4103
@@ -2448,7 +2448,7 @@
           "id": "164959",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8734,
           "rejected": true,
           "darnitsky_support": 0.4055,
           "wheat_support": 0.4552
@@ -2457,7 +2457,7 @@
           "id": "98469414",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9368,
           "rejected": true,
           "darnitsky_support": 0.394,
           "wheat_support": 0.3857
@@ -2466,7 +2466,7 @@
           "id": "83154603",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9077,
           "rejected": true,
           "darnitsky_support": 0.515,
           "wheat_support": 0.4674
@@ -2475,7 +2475,7 @@
           "id": "10260993",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9022,
           "rejected": true,
           "darnitsky_support": 0.3239,
           "wheat_support": 0.3504
@@ -2484,7 +2484,7 @@
           "id": "68875096",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8671,
           "rejected": true,
           "darnitsky_support": 0.3861,
           "wheat_support": 0.4397
@@ -2493,7 +2493,7 @@
           "id": "163223138",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.7455,
           "rejected": true,
           "darnitsky_support": 0.4296,
           "wheat_support": 0.4704
@@ -2502,7 +2502,7 @@
           "id": "33078923",
           "target": "outside",
           "first": "ciabatta",
-          "outside_score": 0.9999,
+          "outside_score": 0.9097,
           "rejected": true,
           "darnitsky_support": 0.3522,
           "wheat_support": 0.3676
@@ -2511,7 +2511,7 @@
           "id": "84717270",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 1.0,
+          "outside_score": 0.755,
           "rejected": true,
           "darnitsky_support": 0.469,
           "wheat_support": 0.4637
@@ -2520,7 +2520,7 @@
           "id": "189462449",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.984,
+          "outside_score": 0.7386,
           "rejected": true,
           "darnitsky_support": 0.5254,
           "wheat_support": 0.3758
@@ -2529,7 +2529,7 @@
           "id": "95619801",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.8661,
           "rejected": true,
           "darnitsky_support": 0.4418,
           "wheat_support": 0.4155
@@ -2538,7 +2538,7 @@
           "id": "95619732",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.844,
           "rejected": true,
           "darnitsky_support": 0.5016,
           "wheat_support": 0.4195
@@ -2547,7 +2547,7 @@
           "id": "100303227",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.8572,
+          "outside_score": 0.9876,
           "rejected": true,
           "darnitsky_support": 0.4433,
           "wheat_support": 0.502
@@ -2556,7 +2556,7 @@
           "id": "105918958",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.7778,
+          "outside_score": 0.9759,
           "rejected": true,
           "darnitsky_support": 0.3753,
           "wheat_support": 0.4712
@@ -2565,7 +2565,7 @@
           "id": "17252637",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9459,
+          "outside_score": 0.9988,
           "rejected": true,
           "darnitsky_support": 0.3201,
           "wheat_support": 0.4098
@@ -2574,7 +2574,7 @@
           "id": "137706460",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.7069,
+          "outside_score": 0.5679,
           "rejected": true,
           "darnitsky_support": 0.337,
           "wheat_support": 0.4232
@@ -2583,7 +2583,7 @@
           "id": "commons_1d0f8e2882bdab1b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.884,
           "rejected": true,
           "darnitsky_support": 0.3086,
           "wheat_support": 0.3285
@@ -2592,7 +2592,7 @@
           "id": "commons_3af12231ee371f95",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.2826,
           "wheat_support": 0.3855
@@ -2601,7 +2601,7 @@
           "id": "commons_4c85f99b3736b29a",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9999,
           "rejected": true,
           "darnitsky_support": 0.4049,
           "wheat_support": 0.4306
@@ -2610,7 +2610,7 @@
           "id": "commons_f68d4835b688ac30",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.6877,
           "rejected": true,
           "darnitsky_support": 0.3984,
           "wheat_support": 0.5037
@@ -2619,7 +2619,7 @@
           "id": "commons_eff9cb6e624eaf25",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.7366,
           "rejected": true,
           "darnitsky_support": 0.1888,
           "wheat_support": 0.2322
@@ -2628,7 +2628,7 @@
           "id": "commons_bb1fbe0c137c6247",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9829,
           "rejected": true,
           "darnitsky_support": 0.311,
           "wheat_support": 0.3248
@@ -2636,8 +2636,8 @@
         {
           "id": "commons_2d1ac7b6b5eb73ad",
           "target": "outside",
-          "first": "baton",
-          "outside_score": 1.0,
+          "first": "cinnamon",
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.3123,
           "wheat_support": 0.3634
@@ -2646,7 +2646,7 @@
           "id": "commons_6691b7e39af56a0b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9937,
           "rejected": true,
           "darnitsky_support": 0.4393,
           "wheat_support": 0.4709
@@ -2655,7 +2655,7 @@
           "id": "commons_b36f2f0f7f8bbb9d",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9969,
           "rejected": true,
           "darnitsky_support": 0.2783,
           "wheat_support": 0.2731
@@ -2667,8 +2667,8 @@
       "outside_test": 31,
       "top1": 33,
       "top3": 43,
-      "accepted_correct": 23,
-      "known_rejected": 14,
+      "accepted_correct": 33,
+      "known_rejected": 0,
       "outside_rejected": 31,
       "by_class": {
         "baton": {
@@ -2761,7 +2761,7 @@
           "id": "recipe169904",
           "target": "baton",
           "first": "baton",
-          "outside_score": 0.053,
+          "outside_score": 0.0704,
           "rejected": false,
           "darnitsky_support": 0.7639,
           "wheat_support": 0.8644
@@ -2770,8 +2770,8 @@
           "id": "recipe154444",
           "target": "baton",
           "first": "darnitsky",
-          "outside_score": 0.3683,
-          "rejected": true,
+          "outside_score": 0.0223,
+          "rejected": false,
           "darnitsky_support": 0.8453,
           "wheat_support": 0.9042
         },
@@ -2779,7 +2779,7 @@
           "id": "recipe56943",
           "target": "baguette",
           "first": "ciabatta",
-          "outside_score": 0.023,
+          "outside_score": 0.0444,
           "rejected": false,
           "darnitsky_support": 0.749,
           "wheat_support": 0.8086
@@ -2788,7 +2788,7 @@
           "id": "recipe29155",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1442,
+          "outside_score": 0.0683,
           "rejected": false,
           "darnitsky_support": 0.6195,
           "wheat_support": 0.7267
@@ -2797,8 +2797,8 @@
           "id": "recipe8314",
           "target": "ciabatta",
           "first": "saika",
-          "outside_score": 0.1989,
-          "rejected": true,
+          "outside_score": 0.0515,
+          "rejected": false,
           "darnitsky_support": 0.7341,
           "wheat_support": 0.8006
         },
@@ -2806,8 +2806,8 @@
           "id": "recipe25379",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 0.9984,
-          "rejected": true,
+          "outside_score": 0.1198,
+          "rejected": false,
           "darnitsky_support": 0.5357,
           "wheat_support": 0.6329
         },
@@ -2815,8 +2815,8 @@
           "id": "recipe16306",
           "target": "brioche",
           "first": "brioche",
-          "outside_score": 0.5516,
-          "rejected": true,
+          "outside_score": 0.1129,
+          "rejected": false,
           "darnitsky_support": 0.655,
           "wheat_support": 0.8192
         },
@@ -2824,7 +2824,7 @@
           "id": "recipe135372",
           "target": "borodinsky",
           "first": "darnitsky",
-          "outside_score": 0.0007,
+          "outside_score": 0.0044,
           "rejected": false,
           "darnitsky_support": 0.8762,
           "wheat_support": 0.8142
@@ -2833,7 +2833,7 @@
           "id": "recipe161375",
           "target": "toast",
           "first": "saika",
-          "outside_score": 0.0053,
+          "outside_score": 0.0247,
           "rejected": false,
           "darnitsky_support": 0.7818,
           "wheat_support": 0.81
@@ -2842,7 +2842,7 @@
           "id": "recipe89565",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.0016,
+          "outside_score": 0.0507,
           "rejected": false,
           "darnitsky_support": 0.5636,
           "wheat_support": 0.6888
@@ -2851,7 +2851,7 @@
           "id": "recipe89837",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.1182,
+          "outside_score": 0.0757,
           "rejected": false,
           "darnitsky_support": 0.5449,
           "wheat_support": 0.7241
@@ -2860,7 +2860,7 @@
           "id": "recipe35006",
           "target": "plushka",
           "first": "plushka",
-          "outside_score": 0.0017,
+          "outside_score": 0.0219,
           "rejected": false,
           "darnitsky_support": 0.5338,
           "wheat_support": 0.626
@@ -2869,7 +2869,7 @@
           "id": "recipe148221",
           "target": "vatrushka",
           "first": "vatrushka",
-          "outside_score": 0.0,
+          "outside_score": 0.0147,
           "rejected": false,
           "darnitsky_support": 0.4824,
           "wheat_support": 0.6771
@@ -2878,7 +2878,7 @@
           "id": "recipe152693",
           "target": "pirozhok",
           "first": "vatrushka",
-          "outside_score": 0.0022,
+          "outside_score": 0.0607,
           "rejected": false,
           "darnitsky_support": 0.586,
           "wheat_support": 0.6978
@@ -2887,7 +2887,7 @@
           "id": "recipe155607",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.1226,
+          "outside_score": 0.0701,
           "rejected": false,
           "darnitsky_support": 0.519,
           "wheat_support": 0.5954
@@ -2896,8 +2896,8 @@
           "id": "recipe182378",
           "target": "poppy",
           "first": "poppy",
-          "outside_score": 0.7482,
-          "rejected": true,
+          "outside_score": 0.4443,
+          "rejected": false,
           "darnitsky_support": 0.443,
           "wheat_support": 0.532
         },
@@ -2905,7 +2905,7 @@
           "id": "recipe129163",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.0036,
+          "outside_score": 0.0066,
           "rejected": false,
           "darnitsky_support": 0.5287,
           "wheat_support": 0.691
@@ -2914,8 +2914,8 @@
           "id": "recipe36924",
           "target": "bublik",
           "first": "bublik",
-          "outside_score": 0.5135,
-          "rejected": true,
+          "outside_score": 0.0192,
+          "rejected": false,
           "darnitsky_support": 0.5758,
           "wheat_support": 0.6992
         },
@@ -2923,8 +2923,8 @@
           "id": "recipe33806",
           "target": "bublik",
           "first": "sushka",
-          "outside_score": 0.293,
-          "rejected": true,
+          "outside_score": 0.0487,
+          "rejected": false,
           "darnitsky_support": 0.6207,
           "wheat_support": 0.7297
         },
@@ -2932,7 +2932,7 @@
           "id": "recipe90108",
           "target": "sushka",
           "first": "sushka",
-          "outside_score": 0.0263,
+          "outside_score": 0.028,
           "rejected": false,
           "darnitsky_support": 0.463,
           "wheat_support": 0.5283
@@ -2941,7 +2941,7 @@
           "id": "recipe24929",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.014,
+          "outside_score": 0.0572,
           "rejected": false,
           "darnitsky_support": 0.5246,
           "wheat_support": 0.7285
@@ -2950,7 +2950,7 @@
           "id": "recipe42527",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.0077,
+          "outside_score": 0.0592,
           "rejected": false,
           "darnitsky_support": 0.4874,
           "wheat_support": 0.5566
@@ -2959,7 +2959,7 @@
           "id": "recipe54267",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.019,
+          "outside_score": 0.1017,
           "rejected": false,
           "darnitsky_support": 0.445,
           "wheat_support": 0.5511
@@ -2968,7 +2968,7 @@
           "id": "recipe164352",
           "target": "lavash",
           "first": "lavash",
-          "outside_score": 0.1797,
+          "outside_score": 0.0534,
           "rejected": false,
           "darnitsky_support": 0.4729,
           "wheat_support": 0.5371
@@ -2977,7 +2977,7 @@
           "id": "recipe120592",
           "target": "pita",
           "first": "saika",
-          "outside_score": 0.056,
+          "outside_score": 0.0598,
           "rejected": false,
           "darnitsky_support": 0.6389,
           "wheat_support": 0.775
@@ -2986,7 +2986,7 @@
           "id": "recipe37548",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.0006,
+          "outside_score": 0.057,
           "rejected": false,
           "darnitsky_support": 0.5276,
           "wheat_support": 0.6995
@@ -2995,8 +2995,8 @@
           "id": "recipe103410",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.9827,
-          "rejected": true,
+          "outside_score": 0.205,
+          "rejected": false,
           "darnitsky_support": 0.5337,
           "wheat_support": 0.6032
         },
@@ -3004,7 +3004,7 @@
           "id": "recipe157314",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.0003,
+          "outside_score": 0.0206,
           "rejected": false,
           "darnitsky_support": 0.499,
           "wheat_support": 0.448
@@ -3013,8 +3013,8 @@
           "id": "recipe24102",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.9836,
-          "rejected": true,
+          "outside_score": 0.2114,
+          "rejected": false,
           "darnitsky_support": 0.5152,
           "wheat_support": 0.5366
         },
@@ -3022,7 +3022,7 @@
           "id": "commons_b0392f422683672e",
           "target": "baton",
           "first": "toast",
-          "outside_score": 0.1799,
+          "outside_score": 0.0161,
           "rejected": false,
           "darnitsky_support": 0.79,
           "wheat_support": 0.8505
@@ -3031,8 +3031,8 @@
           "id": "commons_9952855a79a54c31",
           "target": "ciabatta",
           "first": "ciabatta",
-          "outside_score": 1.0,
-          "rejected": true,
+          "outside_score": 0.0545,
+          "rejected": false,
           "darnitsky_support": 0.6995,
           "wheat_support": 0.7662
         },
@@ -3040,7 +3040,7 @@
           "id": "commons_37ed2160d0f85187",
           "target": "karavay",
           "first": "karavay",
-          "outside_score": 0.0758,
+          "outside_score": 0.0858,
           "rejected": false,
           "darnitsky_support": 0.4151,
           "wheat_support": 0.4425
@@ -3049,7 +3049,7 @@
           "id": "commons_def4ea1c222c7db5",
           "target": "cinnamon",
           "first": "cinnamon",
-          "outside_score": 0.0016,
+          "outside_score": 0.0068,
           "rejected": false,
           "darnitsky_support": 0.5396,
           "wheat_support": 0.5623
@@ -3058,8 +3058,8 @@
           "id": "commons_fd27c189ffc1b554",
           "target": "pretzel",
           "first": "sushka",
-          "outside_score": 0.3589,
-          "rejected": true,
+          "outside_score": 0.0895,
+          "rejected": false,
           "darnitsky_support": 0.3091,
           "wheat_support": 0.3655
         },
@@ -3067,7 +3067,7 @@
           "id": "commons_2f42a5dfaf307d01",
           "target": "toast",
           "first": "toast",
-          "outside_score": 0.1551,
+          "outside_score": 0.0653,
           "rejected": false,
           "darnitsky_support": 0.8355,
           "wheat_support": 0.8554
@@ -3076,7 +3076,7 @@
           "id": "commons_a1921a6356bfbbec",
           "target": "pirozhok",
           "first": "pirozhok",
-          "outside_score": 0.0619,
+          "outside_score": 0.1984,
           "rejected": false,
           "darnitsky_support": 0.4561,
           "wheat_support": 0.668
@@ -3085,7 +3085,7 @@
           "id": "commons_ba24bcebd6df7e12",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1765,
+          "outside_score": 0.0125,
           "rejected": false,
           "darnitsky_support": 0.6585,
           "wheat_support": 0.7895
@@ -3094,7 +3094,7 @@
           "id": "commons_56d1cb876f3f3656",
           "target": "brioche",
           "first": "vatrushka",
-          "outside_score": 0.0021,
+          "outside_score": 0.05,
           "rejected": false,
           "darnitsky_support": 0.3641,
           "wheat_support": 0.4249
@@ -3103,8 +3103,8 @@
           "id": "commons_86b66482867da628",
           "target": "croissant",
           "first": "croissant",
-          "outside_score": 0.582,
-          "rejected": true,
+          "outside_score": 0.0163,
+          "rejected": false,
           "darnitsky_support": 0.5737,
           "wheat_support": 0.658
         },
@@ -3112,7 +3112,7 @@
           "id": "commons_ff61348de63115d4",
           "target": "pretzel",
           "first": "pretzel",
-          "outside_score": 0.0382,
+          "outside_score": 0.0072,
           "rejected": false,
           "darnitsky_support": 0.4952,
           "wheat_support": 0.6556
@@ -3121,8 +3121,8 @@
           "id": "commons_5a3b7b186a9f2db1",
           "target": "focaccia",
           "first": "focaccia",
-          "outside_score": 0.7119,
-          "rejected": true,
+          "outside_score": 0.2029,
+          "rejected": false,
           "darnitsky_support": 0.4305,
           "wheat_support": 0.5085
         },
@@ -3130,8 +3130,8 @@
           "id": "commons_e2e052dc6a7444c6",
           "target": "kulich",
           "first": "kulich",
-          "outside_score": 0.9192,
-          "rejected": true,
+          "outside_score": 0.1213,
+          "rejected": false,
           "darnitsky_support": 0.506,
           "wheat_support": 0.5666
         },
@@ -3139,7 +3139,7 @@
           "id": "commons_4207316ddd449a05",
           "target": "donut",
           "first": "donut",
-          "outside_score": 0.0902,
+          "outside_score": 0.1376,
           "rejected": false,
           "darnitsky_support": 0.3616,
           "wheat_support": 0.4364
@@ -3148,7 +3148,7 @@
           "id": "commons_c9ebdcb60aa17c2c",
           "target": "baguette",
           "first": "baguette",
-          "outside_score": 0.1144,
+          "outside_score": 0.0149,
           "rejected": false,
           "darnitsky_support": 0.725,
           "wheat_support": 0.7991
@@ -3157,7 +3157,7 @@
           "id": "commons_d32c9d66ef8dd468",
           "target": "ciabatta",
           "first": "baguette",
-          "outside_score": 0.1683,
+          "outside_score": 0.0214,
           "rejected": false,
           "darnitsky_support": 0.8063,
           "wheat_support": 0.871
@@ -3166,7 +3166,7 @@
           "id": "80791472",
           "target": "outside",
           "first": "baguette",
-          "outside_score": 0.1801,
+          "outside_score": 0.93,
           "rejected": true,
           "darnitsky_support": 0.222,
           "wheat_support": 0.2384
@@ -3175,7 +3175,7 @@
           "id": "76252576",
           "target": "outside",
           "first": "poppy",
-          "outside_score": 0.9999,
+          "outside_score": 0.9034,
           "rejected": true,
           "darnitsky_support": 0.271,
           "wheat_support": 0.2795
@@ -3184,7 +3184,7 @@
           "id": "97169491",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.2499,
+          "outside_score": 0.9389,
           "rejected": true,
           "darnitsky_support": 0.1989,
           "wheat_support": 0.2464
@@ -3193,7 +3193,7 @@
           "id": "144635525",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1809,
+          "outside_score": 0.95,
           "rejected": true,
           "darnitsky_support": 0.1403,
           "wheat_support": 0.1896
@@ -3202,7 +3202,7 @@
           "id": "96409277",
           "target": "outside",
           "first": "donut",
-          "outside_score": 0.1837,
+          "outside_score": 0.988,
           "rejected": true,
           "darnitsky_support": 0.2968,
           "wheat_support": 0.3135
@@ -3211,7 +3211,7 @@
           "id": "148157074",
           "target": "outside",
           "first": "toast",
-          "outside_score": 0.1808,
+          "outside_score": 0.9189,
           "rejected": true,
           "darnitsky_support": 0.1262,
           "wheat_support": 0.1841
@@ -3220,7 +3220,7 @@
           "id": "18365873",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8926,
           "rejected": true,
           "darnitsky_support": 0.4178,
           "wheat_support": 0.4103
@@ -3229,7 +3229,7 @@
           "id": "164959",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.8734,
           "rejected": true,
           "darnitsky_support": 0.4055,
           "wheat_support": 0.4552
@@ -3238,7 +3238,7 @@
           "id": "98469414",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9368,
           "rejected": true,
           "darnitsky_support": 0.394,
           "wheat_support": 0.3857
@@ -3247,7 +3247,7 @@
           "id": "83154603",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9077,
           "rejected": true,
           "darnitsky_support": 0.515,
           "wheat_support": 0.4674
@@ -3256,7 +3256,7 @@
           "id": "10260993",
           "target": "outside",
           "first": "sushka",
-          "outside_score": 0.36,
+          "outside_score": 0.9022,
           "rejected": true,
           "darnitsky_support": 0.3239,
           "wheat_support": 0.3504
@@ -3265,7 +3265,7 @@
           "id": "68875096",
           "target": "outside",
           "first": "pirozhok",
-          "outside_score": 0.25,
+          "outside_score": 0.8671,
           "rejected": true,
           "darnitsky_support": 0.3861,
           "wheat_support": 0.4397
@@ -3274,7 +3274,7 @@
           "id": "163223138",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.7455,
           "rejected": true,
           "darnitsky_support": 0.4296,
           "wheat_support": 0.4704
@@ -3283,7 +3283,7 @@
           "id": "33078923",
           "target": "outside",
           "first": "ciabatta",
-          "outside_score": 0.9999,
+          "outside_score": 0.9097,
           "rejected": true,
           "darnitsky_support": 0.3522,
           "wheat_support": 0.3676
@@ -3292,7 +3292,7 @@
           "id": "84717270",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 1.0,
+          "outside_score": 0.755,
           "rejected": true,
           "darnitsky_support": 0.469,
           "wheat_support": 0.4637
@@ -3301,7 +3301,7 @@
           "id": "189462449",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.984,
+          "outside_score": 0.7386,
           "rejected": true,
           "darnitsky_support": 0.5254,
           "wheat_support": 0.3758
@@ -3310,7 +3310,7 @@
           "id": "95619801",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.8661,
           "rejected": true,
           "darnitsky_support": 0.4418,
           "wheat_support": 0.4155
@@ -3319,7 +3319,7 @@
           "id": "95619732",
           "target": "outside",
           "first": "kulich",
-          "outside_score": 0.9999,
+          "outside_score": 0.844,
           "rejected": true,
           "darnitsky_support": 0.5016,
           "wheat_support": 0.4195
@@ -3328,7 +3328,7 @@
           "id": "100303227",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.8572,
+          "outside_score": 0.9876,
           "rejected": true,
           "darnitsky_support": 0.4433,
           "wheat_support": 0.502
@@ -3337,7 +3337,7 @@
           "id": "105918958",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.7778,
+          "outside_score": 0.9759,
           "rejected": true,
           "darnitsky_support": 0.3753,
           "wheat_support": 0.4712
@@ -3346,7 +3346,7 @@
           "id": "17252637",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.9459,
+          "outside_score": 0.9988,
           "rejected": true,
           "darnitsky_support": 0.3201,
           "wheat_support": 0.4098
@@ -3355,7 +3355,7 @@
           "id": "137706460",
           "target": "outside",
           "first": "focaccia",
-          "outside_score": 0.7069,
+          "outside_score": 0.5679,
           "rejected": true,
           "darnitsky_support": 0.337,
           "wheat_support": 0.4232
@@ -3364,7 +3364,7 @@
           "id": "commons_1d0f8e2882bdab1b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.884,
           "rejected": true,
           "darnitsky_support": 0.3086,
           "wheat_support": 0.3285
@@ -3373,7 +3373,7 @@
           "id": "commons_3af12231ee371f95",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.2826,
           "wheat_support": 0.3855
@@ -3382,7 +3382,7 @@
           "id": "commons_4c85f99b3736b29a",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9999,
           "rejected": true,
           "darnitsky_support": 0.4049,
           "wheat_support": 0.4306
@@ -3391,7 +3391,7 @@
           "id": "commons_f68d4835b688ac30",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.6877,
           "rejected": true,
           "darnitsky_support": 0.3984,
           "wheat_support": 0.5037
@@ -3400,7 +3400,7 @@
           "id": "commons_eff9cb6e624eaf25",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.7366,
           "rejected": true,
           "darnitsky_support": 0.1888,
           "wheat_support": 0.2322
@@ -3409,7 +3409,7 @@
           "id": "commons_bb1fbe0c137c6247",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9829,
           "rejected": true,
           "darnitsky_support": 0.311,
           "wheat_support": 0.3248
@@ -3417,8 +3417,8 @@
         {
           "id": "commons_2d1ac7b6b5eb73ad",
           "target": "outside",
-          "first": "baton",
-          "outside_score": 1.0,
+          "first": "cinnamon",
+          "outside_score": 0.9998,
           "rejected": true,
           "darnitsky_support": 0.3123,
           "wheat_support": 0.3634
@@ -3427,7 +3427,7 @@
           "id": "commons_6691b7e39af56a0b",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9937,
           "rejected": true,
           "darnitsky_support": 0.4393,
           "wheat_support": 0.4709
@@ -3436,7 +3436,7 @@
           "id": "commons_b36f2f0f7f8bbb9d",
           "target": "outside",
           "first": "lavash",
-          "outside_score": 0.1801,
+          "outside_score": 0.9969,
           "rejected": true,
           "darnitsky_support": 0.2783,
           "wheat_support": 0.2731
