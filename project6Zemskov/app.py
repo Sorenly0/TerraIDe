@@ -5,13 +5,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 import json
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, parse_qs
 
 from PIL import Image
-from classifier import Classifier, MAX_BYTES, ROOT, decode_image
+from classifier import Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
-BUILD_ID = "original-head-ring-geometry-2026-12-13-v12"
+BUILD_ID = "original-head-checkpoints-2026-12-13-v13"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -41,6 +41,27 @@ class Handler(BaseHTTPRequestHandler):
         if path in routes:
             name, mime = routes[path]
             return self.send_data(200, (WEB / name).read_bytes(), mime)
+        if path == "/api/model":
+            report = json.loads((ROOT / "models/evaluation.json").read_text(encoding="utf-8"))
+            fit = report.get("fit", {})
+            candidate = report.get("candidate", {})
+            def metrics(group, key):
+                data = group.get(key, {})
+                return {k: data.get(k) for k in ("test", "top1", "top3") }
+            modes = {}
+            for key, name in CHECKPOINTS.items():
+                modes[key] = {"name": name,
+                              "test": metrics(candidate.get("checkpoints", {}), key),
+                              "fresh": metrics(candidate.get("fresh", {}), key)}
+            return self.send_json(200, {
+                "encoder": report.get("encoder", "MobileCLIP-S2"),
+                "features": report.get("features", 512),
+                "image_size": report.get("image_size", 256),
+                "classes": 24, "version": BUILD_ID, "modes": modes,
+                "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice")},
+                "recipe_features": report.get("recipe_features"),
+                "training_rows": report.get("training_rows")
+            })
         if path == "/api/version":
             return self.send_json(200, {"version": BUILD_ID})
         if path == "/favicon.ico":
@@ -56,8 +77,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(413, {
                     "error": "Выберите непустое изображение размером до 20 МБ."
                 })
+            checkpoint = parse_qs(urlsplit(self.path).query).get("checkpoint", ["trained"])[0]
+            if checkpoint not in CHECKPOINTS:
+                raise ValueError("Неизвестный чекпоинт.")
             photo, fmt = decode_image(self.rfile.read(length))
-            result = self.server.classifier.predict(photo)
+            result = self.server.classifier.predict(photo, checkpoint)
             result.update(format=fmt, width=photo.width, height=photo.height, classifier_version=BUILD_ID)
             photo.thumbnail((920, 680), Image.Resampling.LANCZOS)
             preview = BytesIO()

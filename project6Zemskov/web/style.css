@@ -256,3 +256,12 @@ small { display: block; color: var(--muted); font-size: 11px; }
   .result-placeholder { min-height: 190px; }
   .result { padding: 20px; }
 }
+
+.model-controls { margin: 0 0 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 11px; background: #fffcf6; font-size: 14px; }
+.model-controls label { font-weight: 650; margin-right: 12px; }
+.model-controls select { max-width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
+.model-details { margin-top: 12px; }
+.model-details summary { cursor: pointer; color: var(--warm); }
+.model-details dl { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: 5px 16px; }
+.model-details dt { color: var(--muted); }
+.model-details dd { margin: 0; overflow-wrap: anywhere; }

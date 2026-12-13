@@ -8,6 +8,8 @@ const pct = (value) =>
   value.toLocaleString("ru-RU", { maximumFractionDigits: 1 }) + " %";
 
 let sequence = 0;
+let lastFile = null;
+let modelInfo = null;
 
 function rankLine(row, index) {
   const width = Math.max(0, Math.min(100, row.percent));
@@ -64,7 +66,7 @@ async function classify(file, label, ticket) {
 
   $("feedback").textContent = "Распознаём изображение…";
   try {
-    const response = await fetch("/api/predict", {
+    const response = await fetch("/api/predict?checkpoint=" + encodeURIComponent($("checkpoint").value), {
       method: "POST",
       body: file
     });
@@ -92,10 +94,55 @@ async function classify(file, label, ticket) {
 }
 
 function take(file) {
-  if (file) classify(file, file.name || "Изображение из буфера", ++sequence);
+  if (file) {
+    lastFile = file;
+    classify(file, file.name || "Изображение из буфера", ++sequence);
+  }
 }
 
+function renderModelInfo() {
+  if (!modelInfo) return;
+  const m = modelInfo, mode = $("checkpoint").value, fit = m.fit;
+  const data = m.modes[mode];
+  const lines = [
+    ["Энкодер", m.encoder + " (замороженные веса)"],
+    ["Размер входа", m.image_size + " × " + m.image_size],
+    ["Размер эмбеддинга", m.features],
+    ["Классы", m.classes],
+    ["Режим", data.name],
+    ["Файл весов", "heads.npz"],
+    ["Версия", m.version]
+  ];
+  if (mode === "trained") {
+    lines.push(["Эпохи обучения головы", fit.epochs],
+      ["Оптимизатор", fit.optimization], ["Функция потерь", fit.loss],
+      ["Обучающие записи (исторический отчёт)", fit.training],
+      ["Валидация", fit.validation],
+      ["Потери на выбранной эпохе", fit.validation_choice?.loss]);
+  } else {
+    lines.push(["Обучение линейной головы", "В этом режиме не используется"]);
+  }
+  for (const [label, metrics] of [["Основной тест", data.test], ["Дополнительный тест", data.fresh]]) {
+    if (metrics?.test) lines.push([label + " (архивный отчёт)", metrics.top1 + "/" + metrics.test + " · " + pct(100 * metrics.top1 / metrics.test)]);
+  }
+  $("model-info").innerHTML = "<dl>" + lines.map(([k,v]) => "<dt>"+esc(k)+"</dt><dd>"+esc(v ?? "—")+"</dd>").join("") + "</dl>";
+}
+async function loadModelInfo() {
+  try {
+    const response = await fetch("/api/model");
+    if (!response.ok) throw new Error();
+    modelInfo = await response.json();
+    renderModelInfo();
+  } catch {
+    $("model-info").textContent = "Не удалось загрузить сведения о модели.";
+  }
+}
 function init() {
+  loadModelInfo();
+  $("checkpoint").addEventListener("change", () => {
+    renderModelInfo();
+    if (lastFile) take(lastFile);
+  });
   document.querySelectorAll("[data-pick]").forEach((button) => {
     button.addEventListener("click", () => $("file").click());
   });

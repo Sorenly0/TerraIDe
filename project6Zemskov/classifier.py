@@ -239,9 +239,11 @@ class Classifier:
         self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
         self.label_reader = BreadLabelReader()
 
-    def predict(self, image):
+    def predict(self, image, checkpoint="trained"):
+        if checkpoint not in CHECKPOINTS:
+            raise ValueError("Неизвестный чекпоинт.")
         vector = self.encoder.encode(image)
-        probabilities, outside = score(vector, "trained", self.bank, self.references, self.outside_references)
+        probabilities, outside = score(vector, checkpoint, self.bank, self.references, self.outside_references)
         # Уверенность в конкретном изделии оценивается внутри каталога.
         # Проценты в ответе снова учитывают долю «Вне каталога».
         known_mass = 1 - outside
@@ -249,7 +251,7 @@ class Classifier:
         pair_uncertain = False
         shape_confirms = False
         label_text = None
-        if outside < OUTSIDE_THRESHOLD:
+        if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD:
             probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
             probabilities, shape_confirms = refine_ring_shape(image, probabilities, KEYS)
             probabilities, label_text = refine_with_label(
@@ -275,6 +277,7 @@ class Classifier:
         if status == "uncertain" and {first_id, second_id} == {"kalach", "pretzel"}:
             review_pair = ("kalach", "pretzel")
         return {
+            "checkpoint": checkpoint,
             "status": status,
             "label_text": label_text,
             "similar_pair": status == "uncertain" and bool(close_pair or pair_uncertain or ring_disputed),

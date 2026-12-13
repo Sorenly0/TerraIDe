@@ -16,6 +16,19 @@
       <h1>Определитель выпечки</h1>
     </header>
 
+    <section class="model-controls" aria-label="Настройки модели">
+      <label for="checkpoint">Чекпоинт модели</label>
+      <select id="checkpoint">
+        <option value="trained">Дообученная модель (основная)</option>
+        <option value="adapted">По описаниям и фотографиям</option>
+        <option value="text">По описаниям</option>
+      </select>
+      <details class="model-details">
+        <summary>Информация о модели и обучении</summary>
+        <div id="model-info" aria-live="polite">Загрузка сведений…</div>
+      </details>
+    </section>
+
     <section class="workbench" aria-label="Определитель хлебобулочных изделий">
       <div id="dropbox" class="upload">
         <div id="empty">
