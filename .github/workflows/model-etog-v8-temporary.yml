@@ -1,0 +1,503 @@
+name: ModelEtog repair unintended contacts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-etog-v8-temporary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-v8
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Fix existing scene and check geometry
+        run: |
+          cat > /tmp/edit.py <<'PY'
+          import bpy,bmesh,math,json
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from pathlib import Path
+          BLEND=Path("modelEtog/ModelEtog.blend").resolve()
+          bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+          scene=bpy.context.scene
+          assert scene.get("refined_v7")
+          if scene.get("refined_v8"):raise SystemExit(0)
+          details=bpy.data.collections.new("22 | Контакты и геометрия")
+          scene.collection.children.link(details)
+          def collection(prefix):
+              return next(c for c in scene.collection.children if c.name.startswith(prefix + " |"))
+          
+          def get_mat(prefix, color=(0.3, 0.2, 0.1), rough=0.75, metallic=0.0):
+              found = next((m for m in bpy.data.materials if m.name.startswith(prefix)), None)
+              if found:
+                  return found
+              m = bpy.data.materials.new(prefix)
+              m.diffuse_color = (*color, 1)
+              m.use_nodes = True
+              bs = m.node_tree.nodes.get("Principled BSDF")
+              bs.inputs["Base Color"].default_value = (*color, 1)
+              bs.inputs["Roughness"].default_value = rough
+              bs.inputs["Metallic"].default_value = metallic
+              return m
+          
+          wood = get_mat("Wood | тёплый орех", (0.25, 0.105, 0.045))
+          wood_dark = get_mat("Wood | тёмные прожилки", (0.12, 0.045, 0.022))
+          wood_light = get_mat("Wood | светлая текстура", (0.48, 0.28, 0.13))
+          gold = get_mat("Gold | декоративная латунь", (0.72, 0.43, 0.12), 0.3, 0.65)
+          rope = get_mat("Rope | канаты", (0.39, 0.23, 0.10))
+          red = get_mat("Fabric | алый флаг", (0.42, 0.018, 0.025))
+          shirt = get_mat("Fabric | рубашка", (0.78, 0.73, 0.60))
+          leather = get_mat("Leather | ремни", (0.17, 0.065, 0.028))
+          skin = get_mat("Skin | лица", (0.55, 0.30, 0.17))
+          beard = get_mat("Beard | борода", (0.07, 0.032, 0.018))
+          rock_mat = get_mat("Rock | серый камень", (0.28, 0.32, 0.34), 0.92)
+          navy = get_mat("Fabric | морской синий", (0.018, 0.075, 0.13), 0.88)
+          sick_skin = get_mat("Skin | бледный моряк", (0.48, 0.43, 0.31), 0.82)
+          sick_green = get_mat("Skin | тошнота", (0.37, 0.48, 0.29), 0.85)
+          tea_paper = get_mat("Чайный пакетик | бумага", (0.56, 0.39, 0.22), 0.95)
+          tea_dark = get_mat("Чайный пакетик | шов", (0.28, 0.16, 0.08), 0.9)
+          tea_leaf = get_mat("Чайный пакетик | чай", (0.16, 0.075, 0.025), 0.95)
+          water_green = get_mat("Вода | чай", (0.10, 0.20, 0.12), 0.35)
+          
+          def move_to(obj, target_collection=details):
+              for c in list(obj.users_collection):
+                  c.objects.unlink(obj)
+              target_collection.objects.link(obj)
+              obj.hide_select = False
+              return obj
+          
+          def tag_ship(obj):
+              obj["ship_part"] = True
+              return obj
+          
+          def tag_crew(obj, sid):
+              obj["sailor_id"] = sid
+              obj["crew_scale_v2"] = True
+              obj["ship_part"] = True
+              return obj
+          
+          def add_box(name, loc, dims, material, bevel=0.008, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.dimensions = dims
+              bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              if bevel:
+                  mod = obj.modifiers.new("Скруглённые кромки", "BEVEL")
+                  mod.width = bevel
+                  mod.segments = 3
+                  mod.profile = 0.5
+                  obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_sphere(name, loc, radii, material, segments=20, rings=12, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              for p in obj.data.polygons:
+                  p.use_smooth = True
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_ico(name, loc, radii, material, subdivisions=2):
+              bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdivisions, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if material:
+                  obj.data.materials.append(material)
+              move_to(obj)
+              return obj
+          
+          def add_bar(name, a, b, radius, material, vertices=12, ship=False, crew_id=None):
+              a, b = Vector(a), Vector(b)
+              direction = b - a
+              bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=direction.length, location=(a+b)*0.5)
+              obj = bpy.context.object
+              obj.name = name
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = direction.to_track_quat("Z", "Y")
+              if material:
+                  obj.data.materials.append(material)
+              bevel = obj.modifiers.new("Мягкие края", "BEVEL")
+              bevel.width = min(radius * 0.25, 0.006)
+              bevel.segments = 2
+              obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_curve(name, points, radius, material, cyclic=False, ship=False, crew_id=None):
+              data = bpy.data.curves.new(name, "CURVE")
+              data.dimensions = "3D"
+              data.resolution_u = 16
+              data.bevel_depth = radius
+              data.bevel_resolution = 3
+              spline = data.splines.new("POLY")
+              spline.points.add(len(points)-1)
+              for p, co in zip(spline.points, points):
+                  p.co = (*Vector(co), 1)
+              spline.use_cyclic_u = cyclic
+              obj = bpy.data.objects.new(name, data)
+              details.objects.link(obj)
+              if material:
+                  data.materials.append(material)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def world_bounds(obj):
+              pts = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
+              lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+              hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+              return lo, hi
+          
+          def world_center(obj):
+              lo, hi = world_bounds(obj)
+              return (lo + hi) * 0.5
+          
+          def group_height(objects):
+              pts = [obj.matrix_world @ Vector(v) for obj in objects for v in obj.bound_box]
+              return max(p.z for p in pts) - min(p.z for p in pts)
+          
+          def fit_between(obj, a, b):
+              a, b = Vector(a), Vector(b)
+              obj.location = (a+b)*0.5
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = (b-a).to_track_quat("Z", "Y")
+              if obj.type == "MESH" and obj.data.vertices:
+                  extent = max(v.co.z for v in obj.data.vertices) - min(v.co.z for v in obj.data.vertices)
+                  if extent > 1e-7:
+                      obj.scale.z = (b-a).length / extent
+          
+          def remove_objects(objects):
+              for obj in list(objects):
+                  if obj and obj.name in bpy.data.objects:
+                      bpy.data.objects.remove(obj, do_unlink=True)
+          
+          def remove_prefixes(col, prefixes):
+              remove_objects([o for o in list(col.objects) if any(o.name.startswith(p) for p in prefixes)])
+          
+          
+          D=bpy.data.objects
+          update=bpy.context.view_layer.update
+          update()
+          def names(*p,objs=None):
+              return [o for o in (scene.objects if objs is None else objs) if o.name.lower().startswith(tuple(x.lower() for x in p))]
+          def move(objs,d):
+              for o in objs:o.matrix_world=Matrix.Translation(Vector(d))@o.matrix_world
+              update()
+          def bounds(objs):
+              a=[world_bounds(o) for o in objs]
+              return Vector(tuple(min(x[0][i] for x in a) for i in range(3))),Vector(tuple(max(x[1][i] for x in a) for i in range(3)))
+          def bvh(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              if not m or not m.polygons:
+                  if m:ev.to_mesh_clear()
+                  return None
+              t=BVHTree.FromPolygons([ev.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons])
+              ev.to_mesh_clear();return t
+          def overlaps(a,b):
+              l,h=world_bounds(a);p,q=world_bounds(b)
+              if any(min(h[i],q[i])<max(l[i],p[i]) for i in range(3)):return False
+              t,u=bvh(a),bvh(b)
+              return bool(t and u and t.overlap(u))
+          def ray(t,x,y,z=8):
+              p,n,i,d=t.ray_cast(Vector((x,y,z)),Vector((0,0,-1)),16)
+              return p.z if p is not None else None
+          terrain=[o for o in scene.objects if o.type=="MESH" and o.name.startswith(("скала","Остров | береговая линия","Новый остров | берег"))]
+          tt=[(o,bvh(o),world_bounds(o)) for o in terrain]
+          def ground(x,y):
+              hs=[ray(t,x,y) for o,t,(l,h) in tt if t and l.x<=x<=h.x and l.y<=y<=h.y]
+              return max((z for z in hs if z is not None),default=None)
+          def ground_patch(x,y,rx,ry):
+              return [ground(x+dx,y+dy) for dx in (-rx,0,rx) for dy in (-ry,0,ry)]
+          report={}
+          # Island stairs and pier approach: support is allowed to be embedded, walking surface must remain clear.
+          stone=get_mat("Stone",(.68,.62,.49))
+          steps=names("Каменная лестница | ступень")
+          assert len(steps)==10
+          centers=sorted([world_center(o) for o in steps],key=lambda v:v.x)
+          # A smooth monotone stair profile above the actual terrain across the entire tread.
+          tops=[]
+          for p in centers:
+              hs=ground_patch(p.x,p.y,.055,.11)
+              tops.append(max([h+.023 for h in hs if h is not None]+[.14]))
+          for i in range(len(tops)-2,-1,-1):tops[i]=max(tops[i],tops[i+1]+.045)
+          for i in range(1,len(tops)):tops[i]=max(tops[i],tops[i-1]-.095)
+          remove_objects(steps)
+          new_steps=[]
+          for i,p in enumerate(centers):
+              top=tops[i];hs=ground_patch(p.x,p.y,.055,.11)
+              # Continuous solid masonry from below the surrounding ground up to each tread.
+              low=max(.008,min([h-.035 for h in hs if h is not None]+[top-.11]))
+              new_steps.append(add_box("Каменная лестница | ступень",(p.x,p.y,(top+low)/2),(.13,.25,top-low),stone,.006))
+          report["stairs_top"]=[round(z,3) for z in tops]
+          # The six disconnected slabs are replaced by a connected small stair path from dock to cottage.
+          slabs=[o for o in collection("04").objects if o.name.lower().startswith("плита") and 3.65<world_center(o).x<4.4 and 1.4<world_center(o).y<2.1]
+          if len(slabs)<6:slabs=[o for o in names("плита") if 3.65<world_center(o).x<4.4 and 1.4<world_center(o).y<2.1]
+          assert slabs
+          remove_objects(slabs)
+          dock=names("Причал | доска")
+          assert dock
+          update()
+          land=max(dock,key=lambda o:world_center(o).x)
+          p=world_center(land);docktop=world_bounds(land)[1].z
+          house=D["Дом смотрителя | фундамент"]
+          hc=world_center(house);hz=world_bounds(house)[1].z
+          start=Vector((p.x+.055,p.y+.035,0));end=Vector((hc.x,hc.y-.21,0))
+          direction=(end-start).normalized();angle=math.atan2(direction.y,direction.x)
+          new_path=[]
+          for i in range(8):
+              t=(i+1)/8
+              q=start.lerp(end,t)
+              hs=ground_patch(q.x,q.y,.047,.07)
+              top=max([docktop+(hz-docktop)*t]+[h+.018 for h in hs if h is not None])
+              low=max(.006,min([h-.025 for h in hs if h is not None]+[top-.075]))
+              new_path.append(add_box("Тропа к маяку | ступень",(q.x,q.y,(top+low)/2),(.103,.178,top-low),stone,.004,rotation=(0,0,angle)))
+          report["path_steps"]=len(new_path)
+          # Set arch plinths into terrain using individual support blocks, leaving the complete arch aligned.
+          arch_cols=names("колонна",objs=collection("04").objects)
+          arch_cols=[o for o in arch_cols if (world_center(o).xy-Vector((.18,-5.08))).length<.45]
+          for o in arch_cols:
+              p=world_center(o);l,h=world_bounds(o)
+              cap=[q for q in names("капитель",objs=collection("04").objects) if (world_center(q).xy-p.xy).length<.04 and world_center(q).z<p.z]
+              base=min([world_bounds(q)[0].z for q in cap]+[l.z])
+              hs=ground_patch(p.x,p.y,.07,.07)
+              g=min((z for z in hs if z is not None),default=base-.08)
+              if base-g>.006:
+                  add_box("Арка | каменный цоколь",(p.x,p.y,(base+g-.018)/2),(.17,.17,base-g+.018),stone,.006)
+          report["arch_supports"]=len(arch_cols)
+          # Small surface rocks that intrude into usable props. Move the rocks rather than erase
+          # landscape. Large rocks are retained and locally carved below the tread / foundation.
+          rocks=[o for o in scene.objects if o.type=="MESH" and o not in terrain and o.name.lower().startswith(("камень","скала","сланец","куст","новый остров | скала","новый остров | куст"))]
+          chest=names("сундук","крышка сундука","пояс сундука","замок сундука")
+          scroll=names("свиток","лента свитка")
+          crate=names("ящик(1)","доска ящика",objs=collection("07").objects)
+          barrel=names("бочка(2)")
+          if barrel:
+              c=world_center(barrel[0]);barrel+= [o for o in collection("07").objects if o.name.lower().startswith(("обруч","крышка")) and (world_center(o).xy-c.xy).length<.095 and abs(world_center(o).z-c.z)<.20]
+          props=chest+scroll+crate+barrel+names("Дом смотрителя | стены","стойка сети","столбик",objs=None)
+          walk=new_steps+new_path+dock
+          foundations=names("Дом смотрителя | фундамент")
+          update()
+          # Relocate crate only if it actually cuts through the fence. Search flat safe land.
+          fences=names("столбик","перила",objs=collection("07").objects)
+          if crate and any(overlaps(a,b) for a in crate for b in fences):
+              l,h=bounds(crate);c=(l+h)/2;ext=(h-l)/2
+              options=[]
+              other=[o for o in props if o not in crate]+fences+walk
+              for i in range(17):
+                  for j in range(17):
+                      x=c.x+(i-8)*.055;y=c.y+(j-8)*.055
+                      hs=ground_patch(x,y,ext.x*.8,ext.y*.8)
+                      if any(z is None or z<.54 for z in hs) or max(hs)-min(hs)>.065:continue
+                      z=max(hs)
+                      if any((lambda a,b:a.x<x+ext.x+.015 and b.x>x-ext.x-.015 and a.y<y+ext.y+.015 and b.y>y-ext.y-.015 and b.z>z+.018 and a.z<z+2*ext.z)(*world_bounds(o)) for o in other):continue
+                      options.append(((x-c.x)**2+(y-c.y)**2,x,y,z))
+              if options:
+                  _,x,y,z=min(options);move(crate,(x-c.x,y-c.y,z-l.z-.006));report["crate_moved"]=True
+          # Only carve areas above the object's base for props, and above walkable surface for
+          # paths; foundations and piers may remain embedded on the bottom.
+          def cut_rock(rock,lo,hi):
+              if min(hi-lo)<.002:return False
+              cutter=add_box("Временная форма",(lo+hi)/2,hi-lo,None,0)
+              mod=rock.modifiers.new("Свободный проход","BOOLEAN");mod.operation="DIFFERENCE";mod.solver="EXACT";mod.object=cutter
+              bpy.ops.object.select_all(action="DESELECT");rock.select_set(True);bpy.context.view_layer.objects.active=rock
+              try:bpy.ops.object.modifier_apply(modifier=mod.name)
+              except RuntimeError:
+                  if mod.name in rock.modifiers:rock.modifiers.remove(mod)
+                  remove_objects([cutter]);return False
+              remove_objects([cutter]);update()
+              if not rock.data.polygons:remove_objects([rock])
+              return True
+          # For low-poly decorative rocks, prefer moving them into nearby free area at same ground height.
+          def free_place(rock,avoid):
+              l,h=world_bounds(rock);c=(l+h)/2;ext=(h-l)/2
+              for rr in (.10,.18,.27,.39,.52,.68):
+                  for j in range(20):
+                      a=j*math.tau/20;x=c.x+rr*math.cos(a);y=c.y+rr*math.sin(a)
+                      z=ground(x,y)
+                      if z is None or z<.15:continue
+                      if any((lambda lo,hi:lo.x<x+ext.x+.015 and hi.x>x-ext.x-.015 and lo.y<y+ext.y+.015 and hi.y>y-ext.y-.015 and hi.z>z+.014 and lo.z<z+2*ext.z)(*world_bounds(o)) for o in avoid):continue
+                      move([rock],(x-c.x,y-c.y,z-l.z-.018));return True
+              return False
+          moved=[];carved=[]
+          for rock in list(rocks):
+              if rock.name not in D:continue
+              l,h=world_bounds(rock)
+              intr=[]
+              for o in props+walk+foundations:
+                  a,b=world_bounds(o)
+                  if l.x>b.x+.008 or h.x<a.x-.008 or l.y>b.y+.008 or h.y<a.y-.008:continue
+                  # Rock below a tread or under a foundation is legitimate support.
+                  threshold=b.z-.006 if o in walk else (b.z-.005 if o in foundations else a.z+.008)
+                  if h.z<=threshold or l.z>=b.z+.025 and o not in walk:continue
+                  if overlaps(rock,o) or (o in walk and a.x<=world_center(rock).x<=b.x and a.y<=world_center(rock).y<=b.y and h.z>b.z):intr.append((o,threshold))
+              if not intr:continue
+              if max(h-l)<.44 and free_place(rock,props+walk+foundations):
+                  moved.append(rock.name);continue
+              for o,threshold in intr:
+                  if rock.name not in D:break
+                  a,b=world_bounds(o);rl,rh=world_bounds(rock)
+                  low=Vector((a.x-.012,a.y-.012,threshold))
+                  high=Vector((b.x+.012,b.y+.012,max(rh.z+.015,b.z+.02) if o in walk+foundations else b.z+.02))
+                  n=rock.name
+                  if cut_rock(rock,low,high):carved.append(n)
+          report["rocks_moved"]=len(moved);report["rock_cuts"]=len(carved)
+          # Ensure ground contact for campfire ring without forcing it to cut the underlying surface.
+          for o in names("Очаг | камень"):
+              p=world_center(o);g=ground(p.x,p.y)
+              if g is not None:
+                  dz=g-world_bounds(o)[0].z-.006
+                  if abs(dz)>.018:move([o],(0,0,dz))
+          # Sick sailor: only move the offending legs/hand as much as needed to clear the deck;
+          # the whole seated figure can move up slightly to preserve the coherent pose.
+          root=D["Крен корабля"];old=root.rotation_euler.copy();root.rotation_euler=(0,0,0);update()
+          hull=D["корабль"];ht=bvh(hull)
+          sick=[o for o in scene.objects if o.get("sailor_id")==2]
+          feet=names("Сидящий | сапог","Сидящий | ботинок","Сидящий | ладонь",objs=sick)
+          def penetration(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              worst=0
+              if m:
+                  for v in m.vertices:
+                      p=ev.matrix_world@v.co;z=ray(ht,p.x,p.y)
+                      if z is not None:worst=max(worst,z-p.z)
+                  ev.to_mesh_clear()
+              return worst
+          raise_z=max([penetration(o) for o in feet]+[0])
+          if raise_z>0:move(sick,(0,0,raise_z+.003))
+          report["sick_lift"]=round(raise_z+.003 if raise_z>0 else 0,4)
+          # Keep chair contact at the seat, but move the back just behind the captain's coat.
+          captain=[o for o in scene.objects if o.get("sailor_id")==0]
+          back=names("Каюта | спинка кресла")
+          for k in range(12):
+              if not any(overlaps(a,b) for a in captain for b in back):break
+              move(back,(-.003,0,0))
+          # Restore ship roll.
+          root.rotation_euler=old;update()
+          # Repair only the arm that physically intersects the mug. Smooth radial remapping
+          # keeps the rest of the arm connected, and applies the same deformation to suckers.
+          mug=D["кружка"];mt=bvh(mug)
+          arms=[o for o in scene.objects if o.get("arm")]
+          changed=[]
+          for arm in arms:
+              at=bvh(arm)
+              if not mt.overlap(at):continue
+              aid=arm["arm"]
+              suckers=[o for o in scene.objects if o.get("arm_sucker_for")==aid]
+              # If old suckers lack an arm id, associate using the nearest original arm surface.
+              arm_trees=[(a,bvh(a)) for a in arms]
+              for o in names("Венчик присоски","Сердцевина присоски"):
+                  if o.get("arm_sucker_for") is not None:continue
+                  c=world_center(o)
+                  d,a=min(((t.find_nearest(c)[3] if t.find_nearest(c)[0] is not None else 999,q) for q,t in arm_trees),key=lambda q:q[0])
+                  if a==arm and d<.09:suckers.append(o)
+              # Compress only the peripheral section into the inner radius of the cup.
+              def remap(p,limit):
+                  p=Vector(p);r=Vector((p.y-.55,p.z-2.54))
+                  if r.length>limit:
+                      r=r.normalized()*limit;p.y=.55+r.x;p.z=2.54+r.y
+                  return p
+              # Geometric test using the real ceramic surface; choose the smallest safe change.
+              original=[arm.matrix_world@v.co for v in arm.data.vertices];inv=arm.matrix_world.inverted()
+              chosen=None
+              for limit in (2.31,2.27,2.23,2.18,2.10,2.0):
+                  for v,p in zip(arm.data.vertices,original):v.co=inv@remap(p,limit)
+                  arm.data.update();update()
+                  if not mt.overlap(bvh(arm)):chosen=limit;break
+              if chosen is None:
+                  for v,p in zip(arm.data.vertices,original):v.co=inv@p
+                  arm.data.update();update()
+                  report["unresolved_arm"]=arm.name
+                  continue
+              for o in suckers:
+                  if o.type=="MESH":
+                      inv=o.matrix_world.inverted()
+                      for v in o.data.vertices:v.co=inv@remap(o.matrix_world@v.co,chosen)
+                      o.data.update()
+                  elif o.type=="CURVE":
+                      inv=o.matrix_world.inverted()
+                      for sp in o.data.splines:
+                          for p in sp.points:p.co=(*(inv@remap(o.matrix_world@Vector(p.co[:3]),chosen)),1)
+              update();changed.append([arm.name,aid,chosen])
+          report["tentacles_fixed"]=changed
+          report["remaining_arm_mug"]=[o.name for o in arms if mt.overlap(bvh(o))]
+          # Final focused checks distinguish surface intrusions from legitimate structural embedding.
+          root.rotation_euler=(0,0,0);update()
+          report["remaining_sick_hull"]=[o.name for o in feet if overlaps(o,hull)]
+          root.rotation_euler=old;update()
+          report["remaining_prop_rock"]=[]
+          for rock in rocks:
+              if rock.name not in D:continue
+              for o in props:
+                  if overlaps(rock,o):
+                      a,b=world_bounds(o);l,h=world_bounds(rock)
+                      if h.z>a.z+.018:report["remaining_prop_rock"].append([o.name,rock.name])
+          report["remaining_walk_obstruction"]=[]
+          for o in walk:
+              a,b=world_bounds(o)
+              for rock in rocks:
+                  if rock.name not in D:continue
+                  l,h=world_bounds(rock)
+                  if h.z>b.z+.012 and overlaps(o,rock):report["remaining_walk_obstruction"].append([o.name,rock.name])
+          scene["refined_v8"]=True
+          scene["v8_checks"]=json.dumps(report,ensure_ascii=False)
+          print("V8_CHECKS "+json.dumps(report,ensure_ascii=False),flush=True)
+          bpy.ops.object.select_all(action="DESELECT")
+          bpy.context.preferences.filepaths.save_version=0
+          bpy.ops.wm.save_as_mainfile(filepath=str(BLEND),compress=True)
+          
+          PY
+          python -m py_compile /tmp/edit.py
+          blender -b --factory-startup --python-exit-code 1 -P /tmp/edit.py
+      - name: Verify saved scene
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert s.get('refined_v8'); assert len([o for o in s.objects if o.get('arm')])==8; assert s.get('refined_v7'); print('V8_SAVED',s['v8_checks'])"
+      - name: Publish only blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend
+          git rm .github/workflows/model-etog-v8-temporary.yml
+          test "$(find modelEtog -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          git commit -m "Repair illogical intersections while retaining structural contacts"
+          git pull --rebase origin main
+          git push origin HEAD:main
