@@ -1,31 +1,59 @@
 {
- "pirozhok": [
-  "a Russian baked pirozhok filled with cherry jam, one whole smooth oval bun and a half showing red fruit filling, white background",
-  "small baked Russian piroshki with potato filling inside the pastry, one whole oval bun and one cut in half showing its cross section",
-  "a golden baked pirozhok bun completely enclosing its cabbage filling, cut in two"
- ],
- "vatrushka": [
-  "traditional Russian vatrushka, round open-faced sweet bun with a visible pool of cottage cheese in the centre and a raised golden border",
-  "circular baked Eastern European vatrushka pastries with exposed white curd in the middle, seen from above"
- ],
- "saika": [
-  "plain white wheat bread roll without any filling called Russian saika, traditional golden brown yeast buns baked together and torn apart",
-  "Russian saika white bread with a clean white crumb and joined tops, unfilled"
- ],
- "poppy": [
-  "sweet poppy seed roll or poppy seed bun with tightly coiled dark ground poppy seed filling and swirls in sliced crumb",
-  "sweet baked poppy seed bun with a dense black poppy seed paste filling in the cross section"
- ],
- "brioche": [
-  "plain French brioche enriched egg bread with golden crust and soft pale yellow unfilled crumb"
- ],
- "lavash": [
-  "thin round Armenian lavash unleavened flatbread with dark scattered charred blister spots cooked in a hot pan, flat paper-thin sheet",
-  "traditional Armenian lavash, a thin flat flexible sheet of bread with browned spots, stack or folds"
- ],
- "pita": [
-  "a round thick and puffy pita bread with a hollow pocket visible inside the cut edge",
-  "round Middle Eastern pocket pita bread, puffed balloon shape and pale thick bready crust",
-  "pita flatbread on a plate, thick porous soft and pale flatbread pockets cut into wedges"
- ]
+  "pirozhok": [
+    "a Russian baked pirozhok filled with cherry jam, one whole smooth oval bun and a half showing red fruit filling, white background",
+    "small baked Russian piroshki with potato filling inside the pastry, one whole oval bun and one cut in half showing its cross section",
+    "a golden baked pirozhok bun completely enclosing its cabbage filling, cut in two"
+  ],
+  "vatrushka": [
+    "traditional Russian vatrushka, round open-faced sweet bun with a visible pool of cottage cheese in the centre and a raised golden border",
+    "circular baked Eastern European vatrushka pastries with exposed white curd in the middle, seen from above"
+  ],
+  "saika": [
+    "plain white wheat bread roll without any filling called Russian saika, traditional golden brown yeast buns baked together and torn apart",
+    "Russian saika white bread with a clean white crumb and joined tops, unfilled"
+  ],
+  "poppy": [
+    "sweet poppy seed roll or poppy seed bun with tightly coiled dark ground poppy seed filling and swirls in sliced crumb",
+    "sweet baked poppy seed bun with a dense black poppy seed paste filling in the cross section"
+  ],
+  "brioche": [
+    "plain French brioche enriched egg bread with golden crust and soft pale yellow unfilled crumb"
+  ],
+  "lavash": [
+    "thin round Armenian lavash unleavened flatbread with dark scattered charred blister spots cooked in a hot pan, flat paper-thin sheet",
+    "traditional Armenian lavash, a thin flat flexible sheet of bread with browned spots, stack or folds"
+  ],
+  "pita": [
+    "a round thick and puffy pita bread with a hollow pocket visible inside the cut edge",
+    "round Middle Eastern pocket pita bread, puffed balloon shape and pale thick bready crust",
+    "pita flatbread on a plate, thick porous soft and pale flatbread pockets cut into wedges"
+  ],
+  "loaf_baguette": [
+    "French baguette, a thin long narrow loaf of crusty bread with tapered pointed ends and diagonal slash marks",
+    "French garlic baguette, a slim baguette loaf sliced lengthwise and baked with chopped green herbs and melted cheese, long narrow piece of bread with pointed ends",
+    "small slender oval baguette split lengthwise, a crunchy crusty garlic bread boat filled with melted cheese and parsley",
+    "French bread baguette whole, long and narrow with a golden crust and pointed tips"
+  ],
+  "loaf_baton": [
+    "Russian baton wheat loaf of bread, oval rounded wide loaf with a few broad diagonal slashes on a glossy crust and soft even white crumb",
+    "a whole golden Russian baton bread with broad rounded ends, domed top, sliced pieces of soft white bread"
+  ],
+  "loaf_focaccia": [
+    "Italian focaccia, flat sheet of bread baked in a rectangular pan with finger dimples in the top, olive oil and green herbs",
+    "Italian focaccia baked in a flat pan, cut into a square slab with a porous crumb, rosemary, melted cheese and herbs",
+    "round flat Italian focaccia bread with evenly distributed dimples in the surface and olive oil"
+  ],
+  "round_saika": [
+    "Russian saika classic round wheat bread rolls, three smooth unfilled dark glossy round buns on a white background with one bun cut in half showing plain white crumb",
+    "traditional Russian saika plain wheat dinner buns smooth round domed shiny chestnut crust and a bright white crumb",
+    "saika bread, Russian wheat rolls without decoration, round low dome and simple flat base"
+  ],
+  "round_brioche": [
+    "French brioche rolls, golden enriched bread made with butter and eggs with a pale yellow soft crumb and a rounded rich egg washed crust",
+    "French brioche à tête buns with a small raised ball of dough on top of each golden fluted base",
+    "brioche hamburger bun, smooth puffy egg washed round bun with buttery light yellow crumb"
+  ],
+  "round_vatrushka": [
+    "Russian vatrushka, an open pastry with a round depression of exposed white cottage cheese filling in the middle and a rim of baked dough"
+  ]
 }

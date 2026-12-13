@@ -1,0 +1,19 @@
+[
+  {
+    "id": "goryachiy_hleb_saika",
+    "category": "saika",
+    "title": "Горячий Хлеб. Булочка «Сайка», 200 г",
+    "source": "https://megamarket.ru/catalog/details/bulochka-goryachiy-hleb-sayka-200-g-100074193023/",
+    "image_url": "https://main-cdn.sbermegamarket.ru/big1/hlr-system/-31/856/702/432/115/3/100074193023b0.jpg"
+  },
+  {
+    "id": "web_saika_perekrestok_cut",
+    "category": "saika",
+    "image": "dataset/photos/saika/web_saika_perekrestok_cut.jpg"
+  },
+  {
+    "id": "web_saika_zelenodolsk",
+    "category": "saika",
+    "image": "dataset/photos/saika/web_saika_zelenodolsk.jpg"
+  }
+]

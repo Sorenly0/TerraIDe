@@ -5,6 +5,7 @@ from threading import Lock
 import unicodedata
 
 import numpy as np
+from PIL import Image
 
 OCR_MODELS = Path(__file__).resolve().parent / "models" / "ocr"
 
@@ -18,7 +19,7 @@ LABEL_NAMES = {
     "kalach": ("калач", "kalach"),
     "borodinsky": ("бородинский", "borodinsky", "borodinskiy", "borodinski"),
     "darnitsky": ("дарницкий", "darnitsky", "darnitskiy", "darnitskii"),
-    "toast": ("тостовый хлеб", "toast bread", "sandwich bread", "pain de mie"),
+    "toast": ("хлеб тостовый", "тостовый хлеб", "тостовый", "toast bread", "sandwich bread", "pain de mie"),
     "karavay": ("каравай", "karavay", "korovai"),
     "croissant": ("круассан", "круассаны", "croissant", "croissants"),
     "plushka": ("плюшка", "плюшки", "plushka", "plyushka"),
@@ -66,6 +67,11 @@ class BreadLabelReader:
             reduced = image.copy()
             reduced.thumbnail((1200, 1200))
             result, _ = self.engine(np.asarray(reduced)[:, :, ::-1].copy())
+            if min(reduced.size) < 240 and max(reduced.size) <= 480:
+                scale = min(3, 1200 / max(reduced.size))
+                enlarged = reduced.resize(tuple(round(size * scale) for size in reduced.size), Image.Resampling.BICUBIC)
+                larger_result, _ = self.engine(np.asarray(enlarged)[:, :, ::-1].copy())
+                result = (result or []) + (larger_result or [])
         return [(text, confidence) for _, text, confidence in result or []]
 
 
