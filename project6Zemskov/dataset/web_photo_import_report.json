@@ -1,143 +1,64 @@
 {
-  "web_photos_added": 21,
-  "web_photos_failed": 13,
-  "web_photos_skipped_as_duplicates": 4,
+  "web_photos_added": 17,
+  "web_photos_failed": 1,
+  "web_photos_skipped_as_duplicates": 0,
   "added_by_class": {
-    "plushka": 2,
-    "vatrushka": 4,
-    "pita": 3,
-    "lavash": 3,
-    "baton": 3,
-    "ciabatta": 3,
-    "brioche": 3
+    "vatrushka": 8,
+    "kalach": 3,
+    "pretzel": 4,
+    "pirozhok": 2
   },
   "new_test_by_class": {
     "vatrushka": 1,
-    "pita": 1,
-    "lavash": 1,
-    "baton": 1,
-    "ciabatta": 1,
-    "brioche": 1
+    "kalach": 1,
+    "pretzel": 1
   },
-  "new_test_photos": 6,
+  "new_test_photos": 3,
   "added_ids": [
-    "web_plushka_swageda_2026",
-    "web_plushka_lesaffre_2021",
-    "web_vatrushka_djurenko_2011",
-    "web_vatrushka_edimdoma_56070",
-    "web_vatrushka_gastronom_38377",
-    "web_vatrushka_sloosh_46906",
-    "web_pita_gastronom_48831",
-    "web_pita_krealikum_2018",
-    "web_pita_servedfromscratch_2015",
-    "web_lavash_vkusnyashka_189",
-    "web_lavash_liverecept_232",
-    "web_lavash_edimdoma_15463",
-    "web_baton_edimdoma_14165",
-    "web_baton_edimdoma_152830",
-    "web_baton_vkusvill_2026",
-    "web_ciabatta_practical_kitchen_394",
-    "web_ciabatta_kingarthur_5999",
-    "web_ciabatta_pixabay_284345",
-    "web_brioche_catalantable_bertinet",
-    "web_brioche_pexels_33541425",
-    "web_brioche_artesane_1001"
+    "targeted_vatrushka_jam_iamcook",
+    "targeted_vatrushka_raspberry_iamcook",
+    "targeted_vatrushka_apple_gastronom",
+    "targeted_vatrushka_berries_gastronom",
+    "targeted_vatrushka_raspberry_gastronom",
+    "targeted_vatrushka_jam_foodru",
+    "targeted_vatrushka_jam_lifehacker",
+    "targeted_vatrushka_jam_tvcook",
+    "targeted_kalach_sesame_povar",
+    "targeted_kalach_christmas_russianfood",
+    "targeted_kalach_sesame_tutknow",
+    "targeted_pretzel_gastronom_19060",
+    "targeted_pretzel_gastronom_38632",
+    "targeted_pretzel_openkitchen_salt",
+    "targeted_pretzel_grandkulinar_soft",
+    "targeted_pirozhok_cherry_pechenuka",
+    "targeted_pirozhok_cherry_gastronom"
   ],
   "added_splits": {
-    "web_plushka_swageda_2026": "train_extra",
-    "web_plushka_lesaffre_2021": "train_extra",
-    "web_vatrushka_djurenko_2011": "new_test",
-    "web_vatrushka_edimdoma_56070": "train_extra",
-    "web_vatrushka_gastronom_38377": "train_extra",
-    "web_vatrushka_sloosh_46906": "train_extra",
-    "web_pita_gastronom_48831": "new_test",
-    "web_pita_krealikum_2018": "train_extra",
-    "web_pita_servedfromscratch_2015": "train_extra",
-    "web_lavash_vkusnyashka_189": "train_extra",
-    "web_lavash_liverecept_232": "train_extra",
-    "web_lavash_edimdoma_15463": "new_test",
-    "web_baton_edimdoma_14165": "new_test",
-    "web_baton_edimdoma_152830": "train_extra",
-    "web_baton_vkusvill_2026": "train_extra",
-    "web_ciabatta_practical_kitchen_394": "train_extra",
-    "web_ciabatta_kingarthur_5999": "new_test",
-    "web_ciabatta_pixabay_284345": "train_extra",
-    "web_brioche_catalantable_bertinet": "train_extra",
-    "web_brioche_pexels_33541425": "train_extra",
-    "web_brioche_artesane_1001": "new_test"
+    "targeted_vatrushka_jam_iamcook": "train_extra",
+    "targeted_vatrushka_raspberry_iamcook": "train_extra",
+    "targeted_vatrushka_apple_gastronom": "new_test",
+    "targeted_vatrushka_berries_gastronom": "train_extra",
+    "targeted_vatrushka_raspberry_gastronom": "train_extra",
+    "targeted_vatrushka_jam_foodru": "train_extra",
+    "targeted_vatrushka_jam_lifehacker": "train_extra",
+    "targeted_vatrushka_jam_tvcook": "train_extra",
+    "targeted_kalach_sesame_povar": "train_extra",
+    "targeted_kalach_christmas_russianfood": "new_test",
+    "targeted_kalach_sesame_tutknow": "train_extra",
+    "targeted_pretzel_gastronom_19060": "new_test",
+    "targeted_pretzel_gastronom_38632": "train_extra",
+    "targeted_pretzel_openkitchen_salt": "train_extra",
+    "targeted_pretzel_grandkulinar_soft": "train_extra",
+    "targeted_pirozhok_cherry_pechenuka": "train_extra",
+    "targeted_pirozhok_cherry_gastronom": "train_extra"
   },
   "failed": [
     {
-      "id": "web_darnitsky_mondaydelights",
-      "class_id": "darnitsky",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1018)>"
-    },
-    {
-      "id": "web_darnitsky_gastronom",
-      "class_id": "darnitsky",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "web_darnitsky_finecooking",
-      "class_id": "darnitsky",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "id": "web_darnitsky_hozoboz",
-      "class_id": "darnitsky",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "id": "web_plushka_b2b",
-      "class_id": "plushka",
-      "error": "<urlopen error [Errno -2] Name or service not known>"
-    },
-    {
-      "id": "web_plushka_askania",
-      "class_id": "plushka",
-      "error": "'latin-1' codec can't encode characters in position 9-11: ordinal not in range(256)"
-    },
-    {
-      "id": "web_plushka_karamelka",
-      "class_id": "plushka",
-      "error": "cannot identify image file <_io.BytesIO object at 0x790eeba0b560>"
-    },
-    {
-      "id": "web_vatrushka_omsk_cheese",
-      "class_id": "vatrushka",
-      "error": "image too small: (235, 145)"
-    },
-    {
-      "id": "web_vatrushka_omsk_jam",
-      "class_id": "vatrushka",
-      "error": "image too small: (235, 145)"
-    },
-    {
-      "id": "web_baton_foodcity",
-      "class_id": "baton",
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)>"
-    },
-    {
-      "id": "web_baton_afina",
-      "class_id": "baton",
-      "error": "HTTP Error 404: Not Found"
-    },
-    {
-      "id": "web_toast_noyez",
-      "class_id": "toast",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "id": "web_kalach_rskrf",
-      "class_id": "kalach",
-      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
+      "id": "targeted_pretzel_gring",
+      "class_id": "pretzel",
+      "error": "cannot identify image file <_io.BytesIO object at 0x6ffeb3501170>"
     }
   ],
-  "duplicates": [
-    "web_saika_povar",
-    "web_poppy_megamarket",
-    "web_sushka_metro",
-    "web_plushka_gastronom_56927"
-  ],
+  "duplicates": [],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }

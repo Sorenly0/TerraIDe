@@ -1,0 +1,27 @@
+{
+  "candidate_pages": 23,
+  "resolved": 18,
+  "already_present": 0,
+  "failed": [
+    {
+      "page": "https://vkusnyashka.org/torty_vypechka/116/",
+      "error": "no main image metadata"
+    },
+    {
+      "page": "https://knife-shishulin.ru/vatryshki-s-povidlom",
+      "error": "no main image metadata"
+    },
+    {
+      "page": "https://bakinskiybulvar.ru/kalaciki/",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "page": "https://www.gotovim.ru/recepts/bake/kalach/41066.shtml",
+      "error": "no main image metadata"
+    },
+    {
+      "page": "https://hot-chocolate.ru/recipes/pechyonye-pirozhki-s-vishnej/",
+      "error": "<urlopen error timed out>"
+    }
+  ]
+}
