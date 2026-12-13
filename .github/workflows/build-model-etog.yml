@@ -1,0 +1,52 @@
+name: Build and verify ModelEtog Blender scene
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'modelEtog/generate.py.xz.b64'
+      - '.github/workflows/build-model-etog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-blender-main
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Restore the readable scene generator
+        run: |
+          mkdir -p modelEtog
+          base64 -d modelEtog/generate.py.xz.b64 | xz -d > modelEtog/generate.py
+          python -m py_compile modelEtog/generate.py
+      - name: Generate the editable Blender project and hero render
+        run: blender -b --python-exit-code 1 --python modelEtog/generate.py
+      - name: Reopen and validate the saved .blend
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; names={o.name for o in s.objects}; required=['Кружка | полая керамика с толщиной стенок','Река | извилистая бирюзовая поверхность','Водопад | поток из кружки','Корабль | цельный скульптурный корпус','Маяк | каменная башня','Camera | северо-восточный ракурс диорамы']; missing=[n for n in required if n not in names]; assert not missing,missing; assert s.camera and s.world and s.world.use_nodes; assert len(s.objects)>250,len(s.objects); assert sum(1 for o in s.objects if o.name.endswith('| туловище'))>=4; print(json.dumps({'blender':bpy.app.version_string,'objects':len(s.objects),'meshes':sum(o.type=='MESH' for o in s.objects),'curves':sum(o.type=='CURVE' for o in s.objects)},ensure_ascii=False))"
+      - name: Publish the verified project to GitHub
+        run: |
+          rm modelEtog/generate.py.xz.b64
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A modelEtog/
+          git diff --cached --quiet || git commit -m "Add detailed world-in-a-mug Blender scene"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-Blender-project
+          path: |
+            modelEtog/ModelEtog.blend
+            modelEtog/Preview.png
+            modelEtog/generate.py
+            modelEtog/validation.json
