@@ -1,6 +1,7 @@
 """Локальное приложение для классификации хлебобулочных изделий."""
 import argparse
 import base64
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 import json
@@ -11,7 +12,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
-BUILD_ID = "original-head-audit-2026-12-13-v14"
+BUILD_ID = "bakery-app-v15"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -53,7 +54,12 @@ class Handler(BaseHTTPRequestHandler):
                 modes[key] = {"name": name,
                               "test": metrics(candidate.get("checkpoints", {}), key),
                               "fresh": metrics(candidate.get("fresh", {}), key)}
+            latest_path = ROOT / "models/finetune_evaluation.json"
+            latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.exists() else {}
+            latest_test = latest.get("candidate", {}).get("fresh", {}).get("trained", {})
             return self.send_json(200, {
+                "active_weights_sha": self.server.active_weights_sha,
+                "last_attempt": {"promoted": latest.get("promoted"), "training": latest.get("training_images"), "top1": latest_test.get("top1"), "test": latest_test.get("test")},
                 "encoder": report.get("encoder", "MobileCLIP-S2"),
                 "features": report.get("features", 512),
                 "image_size": report.get("image_size", 256),
@@ -109,6 +115,7 @@ def main():
     model = Classifier()
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         server.classifier = model
+        server.active_weights_sha = hashlib.sha256((ROOT / "models/heads.npz").read_bytes()).hexdigest()
         print(f"Определитель выпечки [{BUILD_ID}] — http://{args.host}:{args.port}/", flush=True)
         try:
             server.serve_forever()

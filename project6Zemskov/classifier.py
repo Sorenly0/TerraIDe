@@ -190,7 +190,12 @@ def load_outside_references():
     return references
 
 
+def refinement_flags(bank):
+    return int(np.asarray(bank.get("refinement_flags", 31)).item())
+
+
 def score(vector, checkpoint, bank, references=None, outside_references=None):
+    flags = refinement_flags(bank)
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
     outside = outside_score(vector, float(known.max()), other, outside_references)
@@ -203,17 +208,17 @@ def score(vector, checkpoint, bank, references=None, outside_references=None):
         if checkpoint == "trained"
         else 55 * scores
     )
-    if checkpoint == "trained" and references is not None:
+    if checkpoint == "trained" and references is not None and flags & 1:
         logits = refine_bread_logits(vector, logits, references)
     exp = np.exp(logits - logits.max())
     probabilities = (1 - outside) * exp / exp.sum()
-    if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD and references and "shape_text" in references:
+    if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD and references and "shape_text" in references and flags & 2:
         probabilities = refine_with_shape(vector, probabilities, KEYS, references["shape_text"])
         if "round_saika" in references:
             probabilities = refine_loaf_shape(
                 vector, probabilities, KEYS, references["shape_text"], references["round_saika"],
             )
-    if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD and references and "targeted" in references:
+    if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD and references and "targeted" in references and flags & 4:
         probabilities = refine_targeted(vector, probabilities, KEYS, references["targeted"])
     return probabilities, outside
 
@@ -233,6 +238,8 @@ class Classifier:
                     "linear_w", "linear_b", "linear_centers",
                 )
             }
+            if "refinement_flags" in archive:
+                self.bank["refinement_flags"] = archive["refinement_flags"]
 
         self.references = load_bread_references()
         self.outside_references = load_outside_references()
@@ -252,8 +259,11 @@ class Classifier:
         shape_confirms = False
         label_text = None
         if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD:
-            probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
-            probabilities, shape_confirms = refine_ring_shape(image, probabilities, KEYS)
+            flags = refinement_flags(self.bank)
+            if flags & 8:
+                probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
+            if flags & 16:
+                probabilities, shape_confirms = refine_ring_shape(image, probabilities, KEYS)
             probabilities, label_text = refine_with_label(
                 image, probabilities, KEYS, self.label_reader, pair_uncertain=pair_uncertain,
             )

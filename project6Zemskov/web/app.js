@@ -111,7 +111,8 @@ function renderModelInfo() {
     ["Классы", m.classes],
     ["Режим", data.name],
     ["Файл весов", "heads.npz"],
-    ["Версия", m.version]
+    ["Версия приложения", m.version],
+    ["Активные веса (SHA-256)", m.active_weights_sha?.slice(0,16)]
   ];
   if (mode === "trained") {
     lines.push(["Эпохи обучения головы", fit.epochs],
@@ -126,6 +127,12 @@ function renderModelInfo() {
   }
   for (const [label, metrics] of [["Основной тест", data.test], ["Дополнительный тест", data.fresh]]) {
     if (metrics?.test) lines.push([label + (m.evaluation_kind ? " (актуальная проверка)" : " (архивный отчёт)"), metrics.top1 + "/" + metrics.test + " · " + pct(100 * metrics.top1 / metrics.test)]);
+  }
+  if (mode === "trained" && m.last_attempt?.test) {
+    const a = m.last_attempt;
+    lines.push(["Последняя попытка обучения", a.promoted ? "Веса приняты" : "Веса не заменены"],
+      ["Тест кандидата (не обязательно активного)", a.top1 + "/" + a.test + " · " + pct(100*a.top1/a.test)],
+      ["Записей при последней попытке", a.training]);
   }
   $("model-info").innerHTML = "<dl>" + lines.map(([k,v]) => "<dt>"+esc(k)+"</dt><dd>"+esc(v ?? "—")+"</dd>").join("") + "</dl>";
 }

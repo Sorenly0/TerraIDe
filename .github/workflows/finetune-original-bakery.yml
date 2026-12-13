@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'project6Zemskov/tools/finetune_original.py'
+      - 'project6Zemskov/tools/import_fresh_sources.py'
       - 'project6Zemskov/tools/audit_all_photos.py'
       - 'project6Zemskov/tools/check_application.py'
       - 'project6Zemskov/dataset/manifest.json'
@@ -30,6 +31,9 @@ jobs:
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'transformers==4.49.0' 'huggingface_hub<1'
+      - name: Import fresh source photos for screening
+        working-directory: project6Zemskov
+        run: python tools/import_fresh_sources.py
       - name: Audit every downloaded candidate and separate weak labels
         working-directory: project6Zemskov
         run: python tools/audit_all_photos.py
@@ -46,7 +50,7 @@ jobs:
           git diff --exit-code -- project6Zemskov/models/vision.onnx
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/models/application_check.json
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/dataset/fresh_web_import.json project6Zemskov/dataset/photos project6Zemskov/models/application_check.json
           if [ -f project6Zemskov/models/heads_before_finetune.npz ]; then git add project6Zemskov/models/heads_before_finetune.npz; fi
           git add project6Zemskov/models/heads.npz project6Zemskov/models/evaluation.json project6Zemskov/models/finetune_evaluation.json
           if ! git diff --cached --quiet; then

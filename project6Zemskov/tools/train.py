@@ -61,10 +61,13 @@ def load_bank(path):
     with np.load(path, allow_pickle=False) as saved:
         if list(saved["ids"]) != KEYS:
             raise ValueError(f"Class order in {path.name} does not match classes.json")
-        return {
+        bank = {
             key: saved[key]
             for key in ("labels", "centers", "other", "linear_w", "linear_b", "linear_centers")
         }
+        if "refinement_flags" in saved:
+            bank["refinement_flags"] = saved["refinement_flags"]
+        return bank
 
 
 def evaluate_all(rows, vectors, bank, references, pair_heads, outside_references):

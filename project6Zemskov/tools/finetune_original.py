@@ -271,12 +271,27 @@ def main():
         return (.65*v["fresh_macro"]+.35*v["macro"]-.015*h["validation_regressions"],
                 v["accepted"],-v["rejected"],v["correct"],-h["fresh_loss"])
     selected = max(pipeline_trials,key=pipeline_rank)
+    base_flags=int(np.asarray(baseline.get("refinement_flags",31)).item())
+    xf,yf,wf = training_views(fit_mask,selected["weak_weight"],selected["augment"],selected["fresh_weight"])
+    vw,vb,_=fit(xf,yf,w0,b0,selected["epoch"],weights=wf,learning_rate=selected["learning_rate"],preserve=selected["preserve"],margin_weight=selected["margin_weight"])
+    blend=selected["blend"]
+    validation_bank=dict(baseline,linear_w=(w0+blend*(vw-w0)).astype(np.float32),linear_b=(b0+blend*(vb-b0)).astype(np.float32))
+    model.label_reader.read=cached_read
+    ablations=[]
+    for use_trained,bank in ((False,baseline),(True,validation_bank)):
+        for flags in sorted({base_flags,0,base_flags & ~1,base_flags & ~2,base_flags & ~4,base_flags & ~8,base_flags & ~16}):
+            v=pipeline_validation(dict(bank,refinement_flags=np.asarray(flags,dtype=np.int32)))
+            lost=sum(max(0,n-v["per_class"].get(k,0)) for k,n in old_validation["per_class"].items())
+            ablations.append(dict(selected,blend=blend if use_trained else 0.0,refinement_flags=flags,pipeline=v,validation_regressions=lost))
+    selected=max(ablations,key=pipeline_rank)
+    model.label_reader.read=reader
+    model.encoder.encode=encoder
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])
     w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"],
                 preserve=selected["preserve"],margin_weight=selected["margin_weight"])
     blend=selected["blend"]
     candidate = dict(baseline,linear_w=(w0+blend*(w-w0)).astype(np.float32),
-                     linear_b=(b0+blend*(b-b0)).astype(np.float32))
+                     linear_b=(b0+blend*(b-b0)).astype(np.float32),refinement_flags=np.asarray(selected["refinement_flags"],dtype=np.int32))
     images,vectors = {},{}
     for r in test:
         images[r["id"]],_ = decode_image((ROOT/r["image"]).read_bytes())
@@ -300,7 +315,7 @@ def main():
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
                "validation_choice":selected,"validation_history":hist,
                "selection_metric":"actual application prediction on group-disjoint validation; fresh and overall macro accuracy with regression penalty",
-               "baseline_pipeline_validation":old_validation,"pipeline_trials":pipeline_trials,
+               "baseline_pipeline_validation":old_validation,"pipeline_trials":pipeline_trials,"refinement_ablation":ablations,
                "fresh_validation":int(fresh_val.sum()),
                "training_views":len(xa),"group_weighting":"inverse square root of source group size"}
     report = {"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
