@@ -1,0 +1,52 @@
+name: Refine current ModelEtog scene
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'modelEtog/refine_scene.py'
+      - '.github/workflows/refine-current-model-etog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: refine-current-model-etog
+  cancel-in-progress: true
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Apply refinement to the current blend
+        run: |
+          python -m py_compile modelEtog/refine_scene.py
+          blender -b --factory-startup --python-exit-code 1 -P modelEtog/refine_scene.py
+      - name: Reopen and verify the saved scene
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,bmesh; s=bpy.context.scene; assert s.get('refined_v2'); assert s.camera; assert len([o for o in s.objects if o.get('arm')])==8; assert len([o for o in s.objects if o.get('buoy_group') is not None])==3; assert s.objects.get('Крен корабля'); assert s.objects.get('Чайный пакетик'); assert all(any(o.get('sailor_id')==i for o in s.objects) for i in range(6)); b=bmesh.new(); b.from_mesh(s.objects['лодка'].data); assert all(e.is_manifold for e in b.edges); b.free(); print('ModelEtog verified',len(s.objects))"
+      - name: Render updated overview
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.resolution_percentage=65; s.cycles.samples=16; s.render.filepath='//Preview.png'; bpy.ops.render.render(write_still=True)"
+      - name: Publish verified scene without overwriting concurrent model edits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend modelEtog/Preview.png modelEtog/refinement_report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Apply verified pirate diorama geometry fixes"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-refined
+          path: |
+            modelEtog/ModelEtog.blend
+            modelEtog/Preview.png
+            modelEtog/refinement_report.json
