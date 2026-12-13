@@ -1,8 +1,12 @@
 {
-  "candidate_pages": 23,
-  "resolved": 18,
-  "already_present": 0,
+  "candidate_pages": 48,
+  "resolved": 24,
+  "already_present": 17,
   "failed": [
+    {
+      "page": "https://rv-a.ru/vatryshki-s-povidlom.html",
+      "error": "no main image metadata"
+    },
     {
       "page": "https://vkusnyashka.org/torty_vypechka/116/",
       "error": "no main image metadata"
@@ -21,7 +25,7 @@
     },
     {
       "page": "https://hot-chocolate.ru/recipes/pechyonye-pirozhki-s-vishnej/",
-      "error": "<urlopen error timed out>"
+      "error": "no main image metadata"
     }
   ]
 }

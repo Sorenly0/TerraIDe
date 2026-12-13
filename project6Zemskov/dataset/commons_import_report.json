@@ -1,6 +1,6 @@
 {
   "source": "Wikimedia Commons",
-  "target_training_photos_per_class": 15,
+  "target_training_photos_per_class": 25,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
     "baton": {
@@ -21,6 +21,72 @@
         }
       ]
     },
+    "ciabatta": {
+      "added": [
+        {
+          "title": "Black bread ciabatta.jpg",
+          "id": "commons_313868cb81db4848",
+          "license": "CC BY-SA 4.0",
+          "author": "Qirille",
+          "image": "dataset/photos/ciabatta/commons_313868cb81db4848.jpg"
+        },
+        {
+          "title": "Ciabatta klasická nebo s olivou na řezu 09.jpg",
+          "id": "commons_819fc1a4c709fc13",
+          "license": "CC BY-SA 4.0",
+          "author": "Pohled 111",
+          "image": "dataset/photos/ciabatta/commons_819fc1a4c709fc13.jpg"
+        },
+        {
+          "title": "Ciabattaport.jpg",
+          "id": "commons_c4d74be110bb2161",
+          "license": "CC BY-SA 3.0",
+          "author": "Gtassis",
+          "image": "dataset/photos/ciabatta/commons_c4d74be110bb2161.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "brioche": {
+      "added": [
+        {
+          "title": "Brioche (Joel Robuchon at The Mansion in the MGM Grand).jpg",
+          "id": "commons_cb49b6f050c21b8f",
+          "license": "CC BY-SA 2.0",
+          "author": "stu_spivack",
+          "image": "dataset/photos/brioche/commons_cb49b6f050c21b8f.jpg"
+        },
+        {
+          "title": "Brioches Danesi.jpg",
+          "id": "commons_b0697f6c699a0a48",
+          "license": "CC BY-SA 4.0",
+          "author": "DinaBenedettoFerrandina",
+          "image": "dataset/photos/brioche/commons_b0697f6c699a0a48.jpg"
+        },
+        {
+          "title": "Briochette (half-eaten) - Julien Plumart 2025-05-22.jpg",
+          "id": "commons_b8f0c20c791109d6",
+          "license": "CC0",
+          "author": "Andy Li",
+          "image": "dataset/photos/brioche/commons_b8f0c20c791109d6.jpg"
+        },
+        {
+          "title": "Briochette - Julien Plumart 2025-05-22.jpg",
+          "id": "commons_99fb5bf431567156",
+          "license": "CC0",
+          "author": "Andy Li",
+          "image": "dataset/photos/brioche/commons_99fb5bf431567156.jpg"
+        },
+        {
+          "title": "Briochepolonaise hk jp.jpg",
+          "id": "commons_536cf13d044454e9",
+          "license": "CC BY-SA 4.0",
+          "author": "SUBARUsti2020hk",
+          "image": "dataset/photos/brioche/commons_536cf13d044454e9.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "toast": {
       "added": [],
       "skipped": [
@@ -40,6 +106,53 @@
         }
       ]
     },
+    "pretzel": {
+      "added": [
+        {
+          "title": "Auntie Anne's Pretzel 2 (16658708714).jpg",
+          "id": "commons_392d3da48de6ccd7",
+          "license": "CC BY-SA 2.0",
+          "author": "Willis Lam",
+          "image": "dataset/photos/pretzel/commons_392d3da48de6ccd7.jpg"
+        },
+        {
+          "title": "Bairisch \"BREZE\".jpg",
+          "id": "commons_5f8050b17c9ec96f",
+          "license": "CC0",
+          "author": "Hammerwerfer 1",
+          "image": "dataset/photos/pretzel/commons_5f8050b17c9ec96f.jpg"
+        },
+        {
+          "title": "Bretzels aux graines.jpg",
+          "id": "commons_7e7205a1cf830e21",
+          "license": "CC BY-SA 4.0",
+          "author": "Thomon",
+          "image": "dataset/photos/pretzel/commons_7e7205a1cf830e21.jpg"
+        },
+        {
+          "title": "Brezen fatti in casa.jpg",
+          "id": "commons_98f0f6c852164683",
+          "license": "CC BY-SA 4.0",
+          "author": "Archeolucia",
+          "image": "dataset/photos/pretzel/commons_98f0f6c852164683.jpg"
+        },
+        {
+          "title": "Brezen.jpg",
+          "id": "commons_22fa5a91a2718bae",
+          "license": "CC BY-SA 4.0",
+          "author": "Archeolucia",
+          "image": "dataset/photos/pretzel/commons_22fa5a91a2718bae.jpg"
+        },
+        {
+          "title": "Pretzels.jpg",
+          "id": "commons_119220512f535109",
+          "license": "CC BY-SA 3.0",
+          "author": "ProjectManhattan",
+          "image": "dataset/photos/pretzel/commons_119220512f535109.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "lavash": {
       "added": [],
       "skipped": [
@@ -57,6 +170,32 @@
           "reason": "near-duplicate image"
         }
       ]
+    },
+    "kalach": {
+      "added": [
+        {
+          "title": "Kolacz-muromski.png",
+          "id": "commons_4184f958c700d99e",
+          "license": "CC BY-SA 4.0",
+          "author": "Joanna Kośmider",
+          "image": "dataset/photos/kalach/commons_4184f958c700d99e.jpg"
+        },
+        {
+          "title": "Калачи, кафе.jpg",
+          "id": "commons_614a200852d30075",
+          "license": "CC BY-SA 4.0",
+          "author": "К.Артём.1",
+          "image": "dataset/photos/kalach/commons_614a200852d30075.jpg"
+        },
+        {
+          "title": "Kolach.jpg",
+          "id": "commons_51cb43c0feaf2a7f",
+          "license": "CC BY-SA 4.0",
+          "author": "Pfief08",
+          "image": "dataset/photos/kalach/commons_51cb43c0feaf2a7f.jpg"
+        }
+      ],
+      "skipped": []
     },
     "outside": {
       "added": [],
@@ -82,11 +221,11 @@
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 0,
+    "downloaded": 17,
     "rejected": 1,
     "duplicates": 3,
     "errors": 5,
-    "new_test_holdout": 0,
+    "new_test_holdout": 2,
     "outside_train": 31,
     "outside_test": 30
   },
@@ -102,55 +241,55 @@
     "karavay": 17,
     "croissant": 17,
     "plushka": 12,
-    "vatrushka": 15,
-    "pirozhok": 17,
+    "vatrushka": 21,
+    "pirozhok": 18,
     "poppy": 17,
     "cinnamon": 14,
     "bublik": 17,
     "sushka": 16,
-    "pretzel": 18,
+    "pretzel": 21,
     "donut": 20,
     "lavash": 15,
     "pita": 14,
     "focaccia": 18,
     "kulich": 25,
-    "kalach": 19
+    "kalach": 20
   },
   "training_counts_after": {
     "baton": 16,
     "baguette": 21,
-    "ciabatta": 24,
+    "ciabatta": 27,
     "saika": 18,
-    "brioche": 21,
+    "brioche": 25,
     "borodinsky": 14,
     "darnitsky": 14,
     "toast": 16,
     "karavay": 17,
     "croissant": 17,
     "plushka": 12,
-    "vatrushka": 15,
-    "pirozhok": 17,
+    "vatrushka": 21,
+    "pirozhok": 18,
     "poppy": 17,
     "cinnamon": 14,
     "bublik": 17,
     "sushka": 16,
-    "pretzel": 18,
+    "pretzel": 26,
     "donut": 20,
     "lavash": 15,
     "pita": 14,
     "focaccia": 18,
     "kulich": 25,
-    "kalach": 19
+    "kalach": 23
   },
   "new_test_counts_after": {
     "ciabatta": 3,
     "karavay": 1,
     "cinnamon": 1,
-    "pretzel": 2,
+    "pretzel": 4,
     "toast": 2,
-    "pirozhok": 1,
+    "pirozhok": 2,
     "baguette": 2,
-    "brioche": 2,
+    "brioche": 3,
     "croissant": 1,
     "focaccia": 1,
     "donut": 1,
@@ -160,15 +299,31 @@
     "baton": 2,
     "bublik": 1,
     "kulich": 1,
-    "vatrushka": 1,
+    "vatrushka": 3,
     "pita": 1,
-    "lavash": 1
+    "lavash": 1,
+    "kalach": 1
   },
   "below_target_after_import": {
-    "borodinsky": 1,
-    "cinnamon": 1,
-    "darnitsky": 1,
-    "pita": 1,
-    "plushka": 3
+    "baguette": 4,
+    "baton": 9,
+    "borodinsky": 11,
+    "bublik": 8,
+    "cinnamon": 11,
+    "croissant": 8,
+    "darnitsky": 11,
+    "donut": 5,
+    "focaccia": 7,
+    "kalach": 2,
+    "karavay": 8,
+    "lavash": 10,
+    "pirozhok": 7,
+    "pita": 11,
+    "plushka": 13,
+    "poppy": 8,
+    "saika": 7,
+    "sushka": 9,
+    "toast": 9,
+    "vatrushka": 4
   }
 }
