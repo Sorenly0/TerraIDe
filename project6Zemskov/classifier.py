@@ -164,19 +164,22 @@ def load_bread_references():
 
 
 def load_outside_references():
+    references = {}
     path = MODELS / "outside_references.npz"
-    if not path.is_file():
-        return None
-    with np.load(path, allow_pickle=False) as archive:
-        if "known" not in archive:
-            return None
-        return {key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")}
+    if path.is_file():
+        with np.load(path, allow_pickle=False) as archive:
+            if "known" in archive:
+                references.update({
+                    key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")
+                })
+    references["lookalikes"] = np.load(MODELS / "outside_lookalikes.npy", allow_pickle=False)
+    return references
 
 
 def score(vector, checkpoint, bank, references=None, outside_references=None):
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
-    outside = outside_score(vector, float(known.max()) - other, outside_references)
+    outside = outside_score(vector, float(known.max()), other, outside_references)
     scores = known
     if checkpoint in ("adapted", "trained"):
         centers = bank["centers"] if checkpoint == "adapted" else bank["linear_centers"]
@@ -225,16 +228,20 @@ class Classifier:
         label_text = None
         if outside < OUTSIDE_THRESHOLD:
             probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
-            probabilities, label_text = refine_with_label(image, probabilities, KEYS, self.label_reader)
+            probabilities, label_text = refine_with_label(
+                image, probabilities, KEYS, self.label_reader, pair_uncertain=pair_uncertain,
+            )
         order = np.argsort(-probabilities)
         best, second = probabilities[order[:2]]
         first_id, second_id = (KEYS[index] for index in order[:2])
         same_rye_family = {first_id, second_id} <= {"darnitsky", "borodinsky", "toast"}
         minimum_gap = 0.20 if same_rye_family else 0.16
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
+        label_confirms = label_text is not None and best >= 0.32 and best - second >= 0.06
+        visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
         status = (
             "outside" if outside >= OUTSIDE_THRESHOLD
-            else "uncertain" if outside >= 0.35 or best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
+            else "uncertain" if outside >= 0.35 or (visually_uncertain and not label_confirms)
             else "known"
         )
         review_pair = next(

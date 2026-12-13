@@ -1,9 +1,12 @@
 """Читаемая маркировка уточняет близкие визуальные варианты."""
 import re
+from pathlib import Path
 from threading import Lock
 import unicodedata
 
 import numpy as np
+
+OCR_MODELS = Path(__file__).resolve().parent / "models" / "ocr"
 
 # Слова вроде «хлеб», «булочка» и «ржаной» характеризуют сразу несколько классов.
 LABEL_NAMES = {
@@ -54,7 +57,12 @@ class BreadLabelReader:
                 except ImportError:
                     self.available = False
                     return []
-                self.engine = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+                self.engine = RapidOCR(
+                    rec_model_path=str(OCR_MODELS / "cyrillic.onnx"),
+                    rec_keys_path=str(OCR_MODELS / "cyrillic.txt"),
+                    intra_op_num_threads=2,
+                    inter_op_num_threads=1,
+                )
             reduced = image.copy()
             reduced.thumbnail((1200, 1200))
             result, _ = self.engine(np.asarray(reduced)[:, :, ::-1].copy())
@@ -64,9 +72,10 @@ class BreadLabelReader:
 def supported_label(lines, supported):
     matches = {}
     for text, confidence in lines:
-        if confidence < 0.88:
-            continue
         clean = re.sub(r"[^\w]+", " ", unicodedata.normalize("NFKC", text).casefold())
+        minimum_confidence = 0.82 if re.search("[а-яё]", clean) else 0.88
+        if confidence < minimum_confidence:
+            continue
         for key, pattern in LABEL_PATTERNS.items():
             if pattern.search(clean) and key not in matches:
                 matches[key] = text.strip()
@@ -77,12 +86,14 @@ def supported_label(lines, supported):
     return None, None
 
 
-def refine_with_label(image, probabilities, keys, reader):
+def refine_with_label(image, probabilities, keys, reader, *, pair_uncertain=False):
     if min(image.size) < 32:
         return probabilities, None
     ranked = np.argsort(-probabilities)
     first, second = ranked[:2]
-    if probabilities[first] > 0.60 or probabilities[first] - probabilities[second] > 0.22:
+    if probabilities[first] > 0.60:
+        return probabilities, None
+    if probabilities[first] - probabilities[second] > 0.22 and not pair_uncertain:
         return probabilities, None
     candidates = {
         keys[index] for index in ranked[:3]
@@ -91,8 +102,10 @@ def refine_with_label(image, probabilities, keys, reader):
     if len(candidates) < 2:
         return probabilities, None
     key, text = supported_label(reader.read(image), candidates)
-    if key is None or key == keys[first]:
+    if key is None:
         return probabilities, None
+    if key == keys[first]:
+        return probabilities, text
 
     updated = probabilities.copy()
     updated[keys.index(key)] *= 2.5

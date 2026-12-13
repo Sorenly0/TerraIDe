@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
-BUILD_ID = "ood-comparable-evidence-2026-12-13-v6"
+BUILD_ID = "cyrillic-labels-and-lookalikes-2026-12-13-v7"
 
 
 class Handler(BaseHTTPRequestHandler):

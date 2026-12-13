@@ -32,6 +32,8 @@ def main():
     negatives = json.loads((MODELS / "outside_prompts.json").read_text(encoding="utf-8"))
     other = np.vstack([encode(["a photo of " + t for t in negatives[i:i+8]]) for i in range(0, len(negatives), 8)])
     np.savez_compressed(MODELS / "text.npz", ids=np.array(KEYS), labels=labels, other=other)
+    lookalikes = json.loads((MODELS / "outside_lookalikes.json").read_text(encoding="utf-8"))
+    np.save(MODELS / "outside_lookalikes.npy", encode(lookalikes))
 
 
 if __name__ == "__main__":
