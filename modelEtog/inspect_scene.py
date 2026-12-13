@@ -39,7 +39,7 @@ def item(o):
         "props": props,
     }
 
-wanted = ("05 |", "07 |", "08 |", "09 |", "10 |", "11 |", "12 |", "13 |", "14 |")
+wanted = ("04 |", "05 |", "07 |", "08 |", "09 |", "10 |", "11 |", "12 |", "13 |", "14 |")
 collections = {}
 for col in scene.collection.children:
     if col.name.startswith(wanted):
