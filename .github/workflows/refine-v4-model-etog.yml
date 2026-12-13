@@ -1,0 +1,52 @@
+name: Articulate ModelEtog lamp and fix scene contacts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'modelEtog/refine_v4.py'
+      - '.github/workflows/refine-v4-model-etog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: refine-v4-model-etog
+  cancel-in-progress: true
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Apply refinement to the current blend
+        run: |
+          python -m py_compile modelEtog/refine_v4.py
+          blender -b --factory-startup --python-exit-code 1 -P modelEtog/refine_v4.py
+      - name: Reopen and verify the saved scene
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert s.get('refined_v4'); assert s.camera; l=s.objects['Лампа | источник света']; assert l.parent.name=='Лампа | шарнир плафона Y'; assert l.parent.parent.name=='Лампа | локтевой шарнир Y'; assert len(json.load(open('modelEtog/refinement_v4.json',encoding='utf-8'))['hinge_tests'])==4; assert len([o for o in s.objects if o.name.startswith('Ванты | верёвочная лестница')])==2; print('ModelEtog verified',len(s.objects))"
+      - name: Render updated overview
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.resolution_percentage=65; s.cycles.samples=16; s.render.filepath='//Preview.png'; bpy.ops.render.render(write_still=True)"
+      - name: Publish verified scene without overwriting concurrent model edits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend modelEtog/Preview.png modelEtog/refinement_v4.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish articulated lamp and corrected miniature harbour"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-refined-v4
+          path: |
+            modelEtog/ModelEtog.blend
+            modelEtog/Preview.png
+            modelEtog/refinement_v4.json
