@@ -34,6 +34,8 @@ def main():
     np.savez_compressed(MODELS / "text.npz", ids=np.array(KEYS), labels=labels, other=other)
     lookalikes = json.loads((MODELS / "outside_lookalikes.json").read_text(encoding="utf-8"))
     np.save(MODELS / "outside_lookalikes.npy", encode(lookalikes))
+    shapes = json.loads((MODELS / "bread_shape_prompts.json").read_text(encoding="utf-8"))
+    np.savez_compressed(MODELS / "bread_shape_text.npz", **{key: encode(texts) for key, texts in shapes.items()})
 
 
 if __name__ == "__main__":
