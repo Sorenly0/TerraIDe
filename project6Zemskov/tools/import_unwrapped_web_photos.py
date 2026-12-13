@@ -1,5 +1,5 @@
 """Import manually reviewed unwrapped bakery photos for the private classroom demo."""
-from collections import Counter
+from collections import Counter, defaultdict
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -78,6 +78,34 @@ SOURCES = [
     {"id":"web_ciabatta_wolt","class_id":"ciabatta","title":"Ciabatta loaf","url":"https://imageproxy.wolt.com/assets/6915cda297dc9b47c0937ace","page":"https://wolt.com/","author":"Wolt restaurant catalogue","group":"wolt-ciabatta","note":"Finished ciabatta loaf; no retail packaging visible."},
     {"id":"web_croissant_moss","class_id":"croissant","title":"Butter croissant","url":"https://baeckerei-moss.de/app/uploads/2024/02/29-1024x1024.jpg","page":"https://baeckerei-moss.de/","author":"Bäckerei Moss","group":"baeckerei-moss-croissant","note":"Finished plain croissant from bakery photo; no packaging."},
     {"id":"web_sushka_tdpve","class_id":"sushka","title":"Сушка посольская","url":"https://tdpve.ru/assets/cache_image/sushki/%D0%A1%D1%83%D1%88%D0%BA%D0%B0%20%D0%9F%D0%BE%D1%81%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_480x500_671.jpg","page":"https://tdpve.ru/","author":"TDPVE product catalogue","group":"tdpve-sushka","note":"Standalone sushka product photo; packaging not visible in preview."},
+    # Additional reviewed photos for visually close and underrepresented classes.
+    {"id":"web_plushka_edimdoma_viktoria","class_id":"plushka","title":"Плюшка Московская — домашняя выпечка","url":"https://e3.edimdoma.ru/data/recipe_steps/0063/5074/635074-ed4_wide.jpg?1581859468=","page":"https://www.edimdoma.ru/retsepty/55030-plyushka-moskovskaya","author":"Viktoria; EdimDoma recipe contributor","group":"edimdoma-plushka-viktoria-55030","note":"Heart-shaped Moscow sugar buns from a recipe specifically titled Moscow plushka; no retail packaging."},
+    {"id":"web_plushka_edimdoma_galina","class_id":"plushka","title":"Плюшка Московская — сахарная булочка","url":"https://e3.edimdoma.ru/data/recipes/0013/5392/135392-ed4_big_wide.jpg?1759211214=","page":"https://www.edimdoma.ru/retsepty/135392-plyushka-moskovskaya","author":"Galina; EdimDoma recipe contributor","group":"edimdoma-plushka-galina-135392","note":"Moscow plushka buns with the characteristic folded heart form and sugar; no retail packaging."},
+    {"id":"web_plushka_lenta","class_id":"plushka","title":"Плюшка Московская ЛЕНТА FRESH","url":"https://cdn.api.lenta.com/resample/webp/0x0/photo/197194/catalog-image/8da279b4-d5b4-48d2-8586-4f99f1fee170.png","page":"https://lenta.com/product/plyushka-moskovskaya-sp-rossiya-200g-197194/","author":"Lenta Fresh bakery catalogue","group":"lenta-plushka-197194","note":"Unwrapped Moscow plushka product photograph; the product page identifies the bun as a traditional sugar-sprinkled plushka."},
+    {"id":"web_plushka_metro","class_id":"plushka","title":"Плюшка Московская Владимирский хлебокомбинат","url":"https://cdn.metro-cc.ru/ru/ru_pim_412953001001_01.png","page":"https://online.metro-cc.ru/products/plyushka-moskovskaya-vladimirskij-hlebokombinat-150g","author":"Vladimirsky Bread Factory; Metro product catalogue","group":"metro-plushka-vladimirsky-150g","note":"Unwrapped Moscow plushka product photograph from a bakery product page."},
+    {"id":"web_darnitsky_sarapul","class_id":"darnitsky","title":"Дарницкий хлеб — Сарапульский хлебозавод","url":"https://sarapulhk.ru/images/catalog/tgassfg0xdwtu6m4vs44.jpg","page":"https://sarapulhk.ru/products/hleb-darnitskiy-91","author":"Sarapul Bread Factory","group":"sarapul-darnitsky-91","note":"Unwrapped Darnitsky rye-wheat loaf from the manufacturer's product page."},
+    {"id":"web_darnitsky_borschandbeyond","class_id":"darnitsky","title":"Hlibprom Agrola Darnitsky Rye Bread","url":"https://borschandbeyond.com/cdn/shop/files/HLIBPROM-AGROLADarnitskyBread_450g.png?v=1753232591&width=1920","page":"https://borschandbeyond.com/products/hlibprom-agrola-darnitsky-bread-450g","author":"Borsch and Beyond product catalogue","group":"borschandbeyond-darnitsky-450g","note":"Unwrapped Darnitsky rye-wheat loaves on a plain background; the product page names the bread."},
+    {"id":"web_darnitsky_edimdoma_daiquiri","class_id":"darnitsky","title":"Дарницкий хлеб на закваске","url":"https://e3.edimdoma.ru/data/recipes/0013/2899/132899-ed4_big_wide.jpg?1759212953=","page":"https://www.edimdoma.ru/retsepty/132899-darnitskiy-hleb-na-zakvaske","author":"daiquiri; EdimDoma recipe contributor","group":"edimdoma-darnitsky-daiquiri-132899","note":"Finished Darnitsky rye-wheat loaf from a recipe with rye and wheat flour; visible crumb and crust."},
+    {"id":"web_borodinsky_lenta","class_id":"borodinsky","title":"Хлеб Трусовский Бородинский","url":"https://cdn.api.lenta.com/resample/webp/900x900/photo/521627/521627_3.png","page":"https://lenta.com/product/hleb-hz-trusovskijj-borodinskijj-bezdrozhzhevojj-rossiya-400g-521627/","author":"Lenta product catalogue; Trusovsky bakery","group":"lenta-borodinsky-trusovsky-521627","note":"Unwrapped Borodinsky loaf with characteristic coriander seeds on the crust."},
+    {"id":"web_borodinsky_russianfoodusa","class_id":"borodinsky","title":"Borodinsky Bread 500 g","url":"https://www.russianfoodusa.com/images/T/xctmplx3nG9.webp","page":"https://www.russianfoodusa.com/Borodinsky-Bread-500g-17.63oz/","author":"RussianFoodUSA product catalogue","group":"russianfoodusa-borodinsky-500g","note":"Unwrapped Borodinsky rye loaves and cut crumb from a product page specifically naming Borodinsky bread."},
+    {"id":"web_borodinsky_gastronom","class_id":"borodinsky","title":"Бородинский хлеб — буханка с кориандром","url":"https://images.gastronom.ru/XRvhg1_PrdjsSlD1Hr9vWl2fUTRerWRubSdAFr8MiwY/pr%3Aarticle-cover-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzc0N2QwYWVhLWY2MzMtNGVkNS1iYTM3LTRhNDBmMjZlOWIxOS5qcGc.webp","page":"https://www.gastronom.ru/text/istoriya-borodinskogo-hleba-1019172","author":"Gastronom editorial","group":"gastronom-borodinsky-1019172","note":"Unwrapped dark Borodinsky loaf with a clear coriander-seed topping."},
+    {"id":"web_borodinsky_varus","class_id":"borodinsky","title":"Riga Хліб Бородинівський житньо-пшеничний","url":"https://varus.ua/img/carousel/1140/1140/2628665/1?t=1758742078","page":"https://varus.ua/hlib-riga-hlib-borodinivskij-zhitno-pshenichnij-bezdrizhdzhovij-nariznij-300-g","author":"VARUS product catalogue; Riga Khlib","group":"varus-borodinsky-riga-2628665","note":"Unwrapped pre-sliced Borodinsky rye-wheat loaf; the product page confirms coriander and rye-wheat composition."},
+    {"id":"web_baton_delikateska","class_id":"baton","title":"Батон нарезной Деликатеска","url":"https://storage.delikateska.ru/cache/0/3/e670ae81-7535-4a7e-b7ad-9d02cc957009.jpg/w400h400qq.jpg","page":"https://www.delikateska.ru/product/17143","author":"Delikateska product catalogue","group":"delikateska-baton-17143","note":"Unwrapped sliced white Russian baton with rounded ends and visible crumb."},
+    {"id":"web_baton_shuba","class_id":"baton","title":"Батон нарезной — домашняя выпечка","url":"https://shuba.life/static/content/thumbs/1200x630/3/9c/hlytaq---c1999x1049x0sx102s-up--3a8333934e829df1cb0c9b555135e9c3.jpg","page":"https://shuba.life/recipes/972-z-rumyanoyu-skorinkoyu-yak-spekti-baton-vdoma","author":"SHUBA recipe editorial","group":"shuba-baton-972","note":"Unwrapped oval white baton with a cut face and slices; recipe page explicitly names baton."},
+    {"id":"web_baton_dobryninski","class_id":"baton","title":"Батон нарезной Добрынинский","url":"https://dobryninski.ru/upload/iblock/2ea/8c8ijn8h1e7ryy5c2vebzbnnukc3o4yi.jpg","page":"https://dobryninski.ru/catalog/khleb_vypechka/khleb/baton-nareznoy-narezka-330-g/","author":"Dobryninski bakery product catalogue","group":"dobryninski-baton-330","note":"Unwrapped sliced baton photographed on a board; product page identifies it as baton."},
+    {"id":"web_baton_afina","class_id":"baton","title":"Батон Серёдинский нарезной","url":"https://www.afina-market.ru/upload/iblock/891/k76qpfa0wh20a6rgqw1uftxh2ztk5mqz.jpeg","page":"https://www.afina-market.ru/catalog/khlebobulochnye_izdeliya/baton_seredinskiy_nareznoy_300g/","author":"Afina Market product catalogue","group":"afina-baton-seredinskiy-300","note":"Unwrapped white baton product photograph from a page explicitly naming the baton."},
+    {"id":"web_toast_auntmillies","class_id":"toast","title":"White Pullman Toast Bread","url":"https://big.nyc3.digitaloceanspaces.com/aunt-millies/uploads/products/Brd-Loaf-Pullman-White-9518.jpg","page":"https://auntmilliesbakehouse.com/products/white-pullman-bread-1-2-12-22oz","author":"Aunt Millie's bakery product catalogue","group":"aunt-millies-pullman-white","note":"Unwrapped rectangular Pullman sandwich loaf; straight sides and fine white crumb."},
+    {"id":"web_toast_breadgal","class_id":"toast","title":"White Artisan Pullman Loaf","url":"https://www.thebreadgal.com/cdn/shop/products/breadgaljuly1_1200x1200.jpg?v=1595344170","page":"https://www.thebreadgal.com/products/white-pullman-loaf","author":"The Bread Gal Bakery","group":"breadgal-white-pullman","note":"Unwrapped white Pullman loaf with square sandwich-bread form."},
+    {"id":"web_toast_noyez","class_id":"toast","title":"White Panesco Toast Bread","url":"https://www.noyezsnacks.be/web/image/product.template/6460/image_1024?unique=3ab1856","page":"https://www.noyezsnacks.be/en/shop/8558-1008-toastbrood-wit-panesco-10-x-800-gr-6460","author":"Panesco; Noyez product catalogue","group":"noyez-panesco-toast-6460","note":"Unwrapped white toast loaf from a product page explicitly titled toast bread."},
+    {"id":"web_toast_mandarin","class_id":"toast","title":"White Toast Square","url":"https://cdn.shopify.com/s/files/1/0048/0926/1125/products/Toast-Whitesquare_1200x1200.png?v=1592481657","page":"https://bangkok.mandarinorientalshop.com/products/white-toast-square","author":"Mandarin Oriental bakery shop","group":"mandarin-oriental-white-toast","note":"Unwrapped square white toast loaf with straight sides and uniform crumb."},
+    {"id":"web_bublik_domashniy_sesame","class_id":"bublik","title":"Бублик з кунжутом — Домашній Хліб Поділля","url":"https://domhlibpodillia.com.ua/cdn/shop/products/103_1200x1200.png?v=1640545977","page":"https://domhlibpodillia.com.ua/products/copy-of-%D0%B1%D1%83%D0%B1%D0%BB%D0%B8%D0%BA-%D0%B7-%D0%BC%D0%B0%D0%BA%D0%BE%D0%BC","author":"Domashniy Khlib Podillia bakery","group":"domhlibpodillia-bublik","note":"Single unwrapped glossy Ukrainian bublik with sesame seeds."},
+    {"id":"web_bublik_domashniy_poppy","class_id":"bublik","title":"Бублик з маком — Домашній Хліб Поділля","url":"https://domhlibpodillia.com.ua/cdn/shop/products/102_1200x1200.png?v=1640545926","page":"https://domhlibpodillia.com.ua/products/%D0%B1%D1%83%D0%B1%D0%BB%D0%B8%D0%BA","author":"Domashniy Khlib Podillia bakery","group":"domhlibpodillia-bublik","note":"Single unwrapped glossy Ukrainian bublik with poppy seeds."},
+    {"id":"web_bublik_metro","class_id":"bublik","title":"Бублик Налпек с кунжутом","url":"https://cdn.metro-cc.ru/ru/ru_pim_242889001001_01.png","page":"https://online.metro-cc.ru/products/bublik-nalpek-s-kunzhutom-120g","author":"Metro product catalogue; Nalpek bakery","group":"metro-bublik-nalpek-120","note":"Single unwrapped large glossy bublik with sesame seeds."},
+    {"id":"web_bublik_shanson","class_id":"bublik","title":"Бублик — традиционная выпечка","url":"https://www.shanson.org/sites/default/files/inline/images/bublik-komb.jpg","page":"https://www.shanson.org/articles/istoria-bublikov","author":"Shanson editorial","group":"shanson-bublik","note":"Traditional bublik photo from an article specifically about bubliki."},
+    {"id":"web_bublik_bonfit","class_id":"bublik","title":"Бублик простой","url":"https://bonfit.ru/upload/iblock/e8e/e8e3553adc119f965a3c417cb914edd8.jpg","page":"https://bonfit.ru/kalorii/muka-i-muchnye-izdeliya/bubliki-i-sushki/kalorii-bubliki-prostye/","author":"Bonfit food reference catalogue","group":"bonfit-bublik","note":"Single plain glossy bublik photographed against a white background."},
+    {"id":"web_bublik_willflyforfood","class_id":"bublik","title":"Ukrainian Bublik Bread Rolls","url":"https://www.willflyforfood.net/wp-content/uploads/2021/08/ukranian-food-bublik.jpg.webp","page":"https://www.willflyforfood.net/food-in-ukraine/","author":"Will Fly for Food editorial","group":"willflyforfood-bublik","note":"Two traditional Ukrainian bubliki with poppy and sesame seeds; no packaging."},
+    {"id":"web_vatrushka_yandex","class_id":"vatrushka","title":"Ватрушки с творогом — Открытая кухня","url":"https://avatars.mds.yandex.net/get-vertis-journal/4469561/32d00695-9ff6-4327-93dd-08dc506d911b.jpg/1600x1600","page":"https://openkitchen.eda.yandex/article/dishes/recipes/vatrushki-s-tvorogom-poshagoviy-retsept","author":"Yandex OpenKitchen editorial","group":"yandex-openkitchen-vatrushka","note":"Several open Russian vatrushka buns with visible cottage-cheese centers."},
+    {"id":"web_vatrushka_chainbaker","class_id":"vatrushka","title":"Vatrushka Sweet Russian Cottage Cheese Buns","url":"https://www.chainbaker.com/wp-content/uploads/2021/02/IMG_5708.jpg","page":"https://www.chainbaker.com/vatrushka-sweet-russian-cottage-cheese-bun-recipe/","author":"ChainBaker","group":"chainbaker-vatrushka","note":"Several round open vatrushka buns with visible cottage-cheese centers."},
 ]
 
 
@@ -144,6 +172,8 @@ def main():
     existing_hashes = load_existing_hashes()
     seen_batch = []
     added, failed, duplicates = [], [], []
+    new_by_class = defaultdict(list)
+    report_items_by_id = {}
     report = json.loads(SOURCE_REPORT.read_text(encoding="utf-8")) if SOURCE_REPORT.exists() else {
         "purpose": "Private, non-commercial classroom demonstration only.",
         "rights_note": RIGHTS_NOTE,
@@ -154,6 +184,7 @@ def main():
 
     for source in SOURCES:
         item = dict(source)
+        report_items_by_id[source["id"]] = item
         item["rights_status"] = RIGHTS_STATUS
         item["rights_note"] = RIGHTS_NOTE
         item["image_path"] = None
@@ -192,7 +223,9 @@ def main():
                 "split": "train_extra",
             }
             rows.append(row)
-            added.append({"id": source["id"], "category": source["class_id"], "sha256": digest})
+            existing_ids.add(source["id"])
+            new_by_class[source["class_id"]].append(row)
+            added.append({"id": source["id"], "category": source["class_id"], "sha256": digest, "split": "train_extra"})
             seen_batch.append(h)
             item["image_path"] = relative
             item["original_dimensions"] = list(dimensions)
@@ -207,11 +240,35 @@ def main():
             report["sources"].append(item)
             time.sleep(0.5)
 
-    if len(added) < 8:
-        raise RuntimeError(
-            f"Only {len(added)} unwrapped web photos downloaded; at least 8 are required. "
-            f"Failures: {json.dumps(failed, ensure_ascii=False)}"
+    # Keep one independent source group as a fresh image-only holdout when enough
+    # new, separately sourced photos are available. The remaining photos train the model.
+    new_test_by_class = {}
+    added_by_id = {item["id"]: item for item in added}
+    for class_id, new_rows in new_by_class.items():
+        groups = defaultdict(list)
+        for row in new_rows:
+            group = str(row.get("group") or row.get("author") or row["id"]).strip().casefold()
+            groups[group].append(row)
+        if len(new_rows) < 3 or len(groups) < 3:
+            continue
+        trainable_total = sum(
+            1 for row in rows
+            if row["category"] == class_id
+            and row.get("image")
+            and row["split"] in ("train", "train_extra")
         )
+        heldout_group = min(groups, key=lambda group: (len(groups[group]), group))
+        heldout_rows = groups[heldout_group]
+        if trainable_total - len(heldout_rows) < 10:
+            continue
+        for row in heldout_rows:
+            row["split"] = "new_test"
+            report_items_by_id[row["id"]]["split"] = "new_test"
+            added_by_id[row["id"]]["split"] = "new_test"
+        new_test_by_class[class_id] = len(heldout_rows)
+
+    if len(added) < 8:
+        print(f"Warning: only {len(added)} new web photos downloaded; saving all valid additions.")
 
     MANIFEST_PATH.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     counts = Counter(item["category"] for item in added)
@@ -220,7 +277,10 @@ def main():
         "web_photos_failed": len(failed),
         "web_photos_skipped_as_duplicates": len(duplicates),
         "added_by_class": dict(counts),
+        "new_test_by_class": new_test_by_class,
+        "new_test_photos": sum(new_test_by_class.values()),
         "added_ids": [item["id"] for item in added],
+        "added_splits": {item["id"]: item["split"] for item in added},
         "failed": failed,
         "duplicates": duplicates,
         "rights_status": RIGHTS_STATUS,
