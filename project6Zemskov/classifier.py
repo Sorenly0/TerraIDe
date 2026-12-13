@@ -108,26 +108,40 @@ class Encoder:
         return normalized(normalized(vectors).mean(axis=0))
 
 
+def darnitsky_catalog_scores(vector, references):
+    """Compare against several independent rye-loaf references and wheat controls."""
+    def top_two_mean(matrix):
+        similarities = matrix @ vector
+        count = min(2, len(similarities))
+        return float(np.sort(similarities)[-count:].mean())
+
+    rye = max(
+        top_two_mean(references["darnitsky_catalog"]),
+        top_two_mean(references["darnitsky"]),
+    )
+    wheat = max(float(np.max(references[key] @ vector)) for key in (
+        "saika", "toast", "wheat_catalog",
+    ))
+    return rye, wheat
+
+
 def darnitsky_catalog_bonus(vector, logits, references):
     order = np.argsort(-logits)
     leader = order[0]
     darnitsky = KEYS.index("darnitsky")
+    rye, wheat = darnitsky_catalog_scores(vector, references)
     if (
-        KEYS[leader] not in FORM_LOAF_NEIGHBORS
-        or darnitsky not in order[:4]
-        or logits[leader] - logits[darnitsky] > np.log(4)
+        KEYS[leader] not in (FORM_LOAF_NEIGHBORS | RYE_NEIGHBORS)
+        or (darnitsky not in order[:4] and rye < 0.92)
+        or logits[leader] - logits[darnitsky] > np.log(8)
     ):
         return 0.0
 
-    # Подтверждение по двум разным буханкам вместо совпадения с одним каталогом.
-    closest = np.sort(references["darnitsky_catalog"] @ vector)[-2:]
-    rye = float(closest.mean())
-    wheat = max(float(np.max(references[key] @ vector)) for key in (
-        "saika", "toast", "wheat_catalog",
-    ))
-    if rye < 0.90 or wheat > rye + 0.025:
+    # Два независимых визуальных образца должны подтверждать ржано-пшеничный хлеб,
+    # а белый пшеничный контроль не должен совпадать с ним сильнее.
+    if rye < 0.88 or wheat > rye + 0.025:
         return 0.0
-    return float(np.clip(28 * (rye - 0.875), 0, 1.5))
+    return float(np.clip(34 * (rye - 0.86), 0, 2.0))
 
 
 def refine_bread_logits(vector, logits, references):
@@ -204,12 +218,16 @@ def score(vector, checkpoint, bank, references=None, outside_references=None):
         if checkpoint == "trained"
         else 55 * scores
     )
+    if checkpoint == "trained" and references is not None:
+        # Refine class logits before OOD rejection. A real rye loaf can have weak
+        # zero-shot evidence even when several independent Darnitsky references agree.
+        logits = refine_bread_logits(vector, logits, references)
+        rye_support, wheat_support = darnitsky_catalog_scores(vector, references)
+        if rye_support >= 0.88 and wheat_support <= rye_support + 0.025:
+            raw_outside = min(raw_outside, OUTSIDE_THRESHOLD * 0.75)
+
     predicted = KEYS[int(np.argmax(logits))]
     class_threshold = CLASS_OUTSIDE_THRESHOLDS.get(predicted, OUTSIDE_THRESHOLD)
-    if checkpoint == "trained" and references is not None and raw_outside < class_threshold:
-        logits = refine_bread_logits(vector, logits, references)
-        predicted = KEYS[int(np.argmax(logits))]
-        class_threshold = CLASS_OUTSIDE_THRESHOLDS.get(predicted, OUTSIDE_THRESHOLD)
 
     # Convert the class-calibrated cutoff back to the common UI threshold.
     # For classes with a clean validation gap, this prevents a single negative
