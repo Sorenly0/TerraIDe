@@ -10616,9 +10616,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/8661",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_iamcook.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_raspberry_iamcook",
@@ -10631,9 +10632,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/40520",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_raspberry_iamcook.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_apple_gastronom",
@@ -10646,9 +10648,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/61013/vatrushki-s-povidlom",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_apple_gastronom.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_berries_gastronom",
@@ -10661,9 +10664,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/24053/vatrushki-s-jagodami",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_berries_gastronom.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_raspberry_gastronom",
@@ -10676,9 +10680,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/66749/vatrushki-s-malinoj",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_raspberry_gastronom.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_jam_foodru",
@@ -10691,9 +10696,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://food.ru/recipes/50297-vatrushki-s-varenem",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_foodru.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_jam_lifehacker",
@@ -10706,9 +10712,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://lifehacker.ru/recipe/vatrushki-s-povidlom/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_lifehacker.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_jam_tvcook",
@@ -10721,9 +10728,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.tvcook.ru/old/recipes/vipechka/pirozhki/vatrushki-s-povidlom.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_tvcook.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_kalach_sesame_povar",
@@ -10736,9 +10744,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://povar.ru/recipes/kalach-64427.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/kalach/targeted_kalach_sesame_povar.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_kalach_christmas_russianfood",
@@ -10751,9 +10760,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.russianfood.com/recipes/recipe.php?rid=160435",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/kalach/targeted_kalach_christmas_russianfood.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_kalach_sesame_tutknow",
@@ -10781,9 +10791,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/19060/breceli",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pretzel/targeted_pretzel_gastronom_19060.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_pretzel_gastronom_38632",
@@ -10796,9 +10807,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/38632/brecel",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pretzel/targeted_pretzel_gastronom_38632.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_pretzel_openkitchen_salt",
@@ -10811,9 +10823,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://openkitchen.eda.yandex/article/dishes/recipes/bretseli-s-solyu",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pretzel/targeted_pretzel_openkitchen_salt.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_pretzel_grandkulinar_soft",
@@ -10826,9 +10839,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://grandkulinar.ru/16325-myagkie-solenye-breceli.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pretzel/targeted_pretzel_grandkulinar_soft.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_pirozhok_cherry_pechenuka",
@@ -10841,9 +10855,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://pechenuka.ru/news/duxovye-pirozhki-s-vishnej-recept/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pirozhok/targeted_pirozhok_cherry_pechenuka.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_pirozhok_cherry_gastronom",
@@ -10856,8 +10871,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/4544/pirozhki-s-vishnyami",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished unwrapped product; category supported by recipe title and photograph.",
     "image": "dataset/photos/pirozhok/targeted_pirozhok_cherry_gastronom.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   }
 ]
