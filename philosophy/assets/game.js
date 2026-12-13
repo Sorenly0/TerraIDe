@@ -562,10 +562,11 @@ function show(kind,kicker,title,body) {
   if(!modal.open){room.pause();corridor.pause();modal.showModal();}
   $("modal-title").focus({preventScroll:true});
 }
-function portrait(id) {
-  const canvas=$("portrait");
+function portrait(id,canvasId="portrait") {
+  const canvas=$(canvasId);
+  if(!canvas)return;
   const ctx=canvas.getContext("2d");
-  const hair=["#463138","#2d2531","#c4aa9f","#e1c6b0","#d4c6b9","#543647"][id];
+  const hair=["#463138","#2d2531","#c4aa9f","#e1c6b0","#d4c6b9","#44303b"][id];
   const coat=["#57405a","#657b49","#944b48","#7d5386","#476188","#6d9a7e"][id];
   const paper=["#7e535b","#61744f","#8e524b","#64446d","#425d87","#3e5262"][id];
   const fill=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
@@ -619,10 +620,11 @@ function renderDialogue() {
   const choices=question?'<div class="dialog-choices"><p class="question">'+question.prompt+'</p><div class="dialog-answers">'+
     question.options.map((option,i)=>button("dialog-answer",'<span class="answer-number">'+(i+1)+'</span><span>'+option.text+'</span>',"dialog-answer",'data-id="'+i+'"')).join("")+'</div></div>':"";
   const action=state.ending?button("close","Попрощаться","gold"):question?"":button("next-line",last?(state.path.includes(active)?"Завершить беседу":"К испытанию"):"Дальше","gold");
-  const player=line.player?'<div class="player-reply"><strong>Ты</strong><p>'+escapeHTML(line.player)+'</p></div>':"";
-  show("talk",r.method,r.name,player+'<div class="speaker" style="--accent:'+r.color+'"><canvas id="portrait" width="45" height="47" aria-hidden="true"></canvas><div><strong>'+line.who+'</strong><p>'+line.text+'</p></div></div>'+choices+'<div class="actions">'+action+
+  const player=line.player?'<div class="conversation-row player-turn"><div class="player-reply speaker" style="--accent:#a9d8b5"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>'+escapeHTML(line.player)+'</p></div></div></div>':"";
+  show("talk",r.method,r.name,player+'<div class="conversation-row philosopher-turn"><div class="speaker" style="--accent:'+r.color+'"><canvas id="portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>'+line.who+'</strong><p>'+line.text+'</p></div></div></div>'+choices+'<div class="actions">'+action+
     (state.ending?"":'<span class="dialog-step">'+(dialogueIndex+1)+' / '+dialogue.length+'</span>')+'</div>');
   portrait(active);
+  if(line.player)portrait(5,"player-portrait");
   modal.scrollTop=0;
 }
 function chooseDialogue(id) {

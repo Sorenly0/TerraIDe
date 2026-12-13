@@ -118,10 +118,62 @@ function bedsideLights(p) {
     p.oval(x,190,3,2,"#ffe5a2");
   }
 }
+
+function decorateChamber(p,scene,id,size,trim,base) {
+  const {width:w,height:h}=size;
+  const {rect,oval,ring,line,light,carpet,cabinet,g}=p;
+  const accent=["#c68b67","#a4bf80","#d8a36e","#c0a3de","#84bfd4","#e8bd7d"][id];
+  const wood=["#352737",base[2],trim];
+  function stand(x,y,bw,bh){cabinet(x,y,bw,bh,wood);scene.blocks.push([x,y,bw,bh]);}
+  function plant(x,y) {
+    oval(x+2,y+5,16,10,"#21182980");oval(x,y+3,11,8,"#a16a51");oval(x,y,10,6,"#60433e");
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7,lx=x+Math.cos(a)*10,ly=y-9+Math.sin(a)*8;line(x,y,lx,ly,"#6b9561");oval(lx,ly,5,3,i%2?"#789c6b":"#9dba79");}
+    scene.blocks.push([x-12,y-17,24,29]);
+  }
+  function candle(x,y){oval(x,y+4,6,3,"#a87d58");rect(x-2,y-6,4,10,"#e8c99e");light(x,y-8,25,"#ffc87945");oval(x,y-8,2,4,"#ffe7a0");}
+  function book(x,y,color){rect(x,y,14,9,"#291f2b");rect(x+1,y+1,12,7,color);rect(x+10,y+2,3,5,"#e2ca9c");}
+  function gear(x,y,r){oval(x,y,r,r,"#735440");ring(x,y,r,accent);ring(x,y,r*.54,"#e5bf80");for(let i=0;i<10;i++){const a=i*Math.PI/5;oval(x+Math.cos(a)*r,y+Math.sin(a)*r,2,2,accent);}oval(x,y,3,3,base[0]);}
+  function star(x,y,r){line(x-r,y,x+r,y,accent);line(x,y-r,x,y+r,accent);oval(x,y,2,2,"#f7e3b2");}
+  function display(x,y) {
+    stand(x,y,54,38);
+    if(id===0){oval(x+27,y+18,18,14,"#70495c");oval(x+27,y+18,15,11,"#c0a2b3");line(x+15,y+20,x+33,y+10,"#fbe1d6");line(x+21,y+25,x+36,y+17,"#e4c4ca");}
+    else if(id===1){for(let i=0;i<6;i++)rect(x+5+i*7,y+6,5,24,["#c89568","#a7b67c","#bd7b78","#9997b4"][i%4]);line(x+4,y+29,x+50,y+29,accent);}
+    else if(id===2){gear(x+18,y+18,10);gear(x+37,y+23,8);}
+    else if(id===3){rect(x+5,y+5,44,28,"#28263b");ring(x+27,y+19,10,accent);for(const [dx,dy] of [[10,9],[18,26],[28,11],[43,19]])star(x+dx,y+dy,3);line(x+10,y+9,x+28,y+11,accent);line(x+28,y+11,x+43,y+19,accent);}
+    else if(id===4){for(let i=0;i<3;i++){const px=x+12+i*15;rect(px-3,y+8,6,12,"#d4e4cb");oval(px,y+23,6,7,["#6bb7c1","#b293c6","#a7be80"][i]);oval(px,y+19,4,3,"#f3e8c0");}rect(x+5,y+31,44,3,"#c7ab8a");}
+    else{oval(x+27,y+21,13,11,"#b78d59");oval(x+27,y+17,8,7,"#ffdf9a");light(x+27,y+15,34,"#ffd18459");}
+  }
+  const rugColor=["#693c51","#364b3c","#66403b","#40345e","#304a60","#634350"][id];
+  for(const x of [75,w-119])carpet(x,Math.round(h*.32),44,Math.round(h*.36),rugColor,trim+"70");
+  for(const x of [60,w-114])for(const y of [62,h-112])display(x,y);
+  for(const x of [60,w-60]){plant(x,Math.round(h*.45));plant(x,Math.round(h*.67));}
+  for(const cx of [Math.round(w*.29),Math.round(w*.71)]) {
+    const x=cx-38,y=43;stand(x,y,76,34);
+    if(id===2){gear(x+20,y+17,10);gear(x+43,y+17,12);candle(x+65,y+21);}
+    else if(id===3){rect(x+5,y+5,66,24,"#242438");for(let j=0;j<7;j++)star(x+9+j*9,y+8+(j*13)%18,3);ring(x+37,y+17,10,accent);}
+    else if(id===4){for(let j=0;j<4;j++){rect(x+8+j*15,y+7,5,18,"#c8d6d3");rect(x+8+j*15,y+18,5,7,["#90d9d3","#cfa5b7","#9dc88a"][j%3]);}line(x+5,y+26,x+70,y+26,accent);}
+    else{book(x+7,y+8,accent);book(x+25,y+15,"#ac7965");book(x+44,y+7,"#8e9b9d");candle(x+66,y+23);}
+  }
+  for(const cx of [Math.round(w*.29),Math.round(w*.71)]) {
+    const x=cx-35,y=h-84;stand(x,y,70,29);candle(x+12,y+16);candle(x+58,y+16);
+    if(id===0){oval(x+35,y+15,13,9,"#ceafbb");ring(x+35,y+15,10,accent);}
+    else if(id===2)gear(x+35,y+14,9);
+    else if(id===3)star(x+35,y+14,8);
+    else if(id===4){oval(x+35,y+15,9,7,"#9ed0c8");rect(x+32,y+4,6,9,"#c9e6d7");}
+    else book(x+28,y+11,accent);
+  }
+  for(const x of [Math.round(w*.18),Math.round(w*.82)])for(const y of [Math.round(h*.28),Math.round(h*.72)]) {
+    g.save();g.globalAlpha=.6;ring(x,y,12,accent);ring(x,y,17,accent);
+    for(let j=0;j<4;j++){const a=j*Math.PI/2;line(x+Math.cos(a)*5,y+Math.sin(a)*5,x+Math.cos(a)*16,y+Math.sin(a)*16,accent);}g.restore();
+  }
+}
+
 function paintFinalRoom() {
   const {size,offset}=chamberMetrics(5);
   const p=housePainter(size.width,size.height);
-  const scene=chamberShell(p,["#493a35","#685141","#795c4a","#86654f"],"#f0ba71","ЗАЛ ПРОСВЕТЛЕНИЯ",true,size);
+  const base=["#493a35","#685141","#795c4a","#86654f"];
+  const scene=chamberShell(p,base,"#f0ba71","ЗАЛ ПРОСВЕТЛЕНИЯ",true,size);
+  decorateChamber(p,scene,5,size,"#f0ba71",base);
   p.g.save();p.g.translate(offset.x,offset.y);
   p.carpet(140,62,260,170,"#624050","#c0986e");
   for(const x of [70,474])for(const y of [63,122,182,231]){
@@ -148,6 +200,7 @@ function paintRoom(id) {
   const p=housePainter(size.width,size.height), {g,rect,oval,ring,light,line,text,boards,carpet,cabinet}=p;
   const {base,cloth,trim,name}=roomStyles[id];
   const scene=chamberShell(p,base,trim,name,id!==4,size);
+  decorateChamber(p,scene,id,size,trim,base);
   const blocks=scene.blocks;
   g.save();g.translate(offset.x,offset.y);
   const color=["#875070","#3c3440","#a65a4e","#9373aa","#5b8ea9"][id];
