@@ -10,13 +10,13 @@
     5.1
   ],
   "mug_contents": [
-    "Водопад | поток из кружки",
-    "Поток | кромка.001"
+    "вода(1)",
+    "водопад"
   ],
   "closed_mesh_faces": {
-    "Кружка | полая керамика с толщиной стенок": 13570,
-    "Река | извилистая бирюзовая поверхность": 115202,
-    "Корабль | цельный скульптурный корпус": 4594
+    "кружка": 13570,
+    "река": 115202,
+    "корабль": 4594
   },
   "mesh_faces": 293754,
   "project": "Игра масштабов | Мир в кружке",
@@ -32,7 +32,7 @@
     "05 | Пиратский корабль",
     "06 | Свет и камера"
   ],
-  "camera": "Камера | Над волнами",
+  "camera": "камера",
   "render_resolution": [
     1920,
     1080
@@ -45,5 +45,59 @@
     "ship": true,
     "lighthouse": true,
     "crew": 5
-  }
+  },
+  "viewports": [
+    {
+      "screen": "Animation",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Animation",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Geometry Nodes",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Layout",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Modeling",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Scripting",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Sculpting",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Shading",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "Texture Paint",
+      "grid": true,
+      "selection_outline": true
+    },
+    {
+      "screen": "UV Editing",
+      "grid": true,
+      "selection_outline": true
+    }
+  ],
+  "selectable_objects": 2158,
+  "selectable_collections": 6
 }
