@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bread_pairs import load_pair_heads, refine_pair
 from linear_head import train_linear
-from classifier import CHECKPOINTS, OUTSIDE_THRESHOLD, Encoder, KEYS, MODELS, ROOT, decode_image, load_bread_references, load_outside_references, normalized, score
+from classifier import CHECKPOINTS, OUTSIDE_THRESHOLD, Encoder, KEYS, MODELS, ROOT, darnitsky_catalog_scores, decode_image, load_bread_references, load_outside_references, normalized, score
 
 
 def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pair_heads=None, outside_references=None):
@@ -27,8 +27,16 @@ def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pai
         ordering = [KEYS[i] for i in np.argsort(-probs)]
         label = row["category"]
         reject = unknown >= OUTSIDE_THRESHOLD
+        diagnostic = {}
+        if references is not None:
+            rye_support, wheat_support = darnitsky_catalog_scores(vectors[row["id"]], references)
+            diagnostic = {
+                "darnitsky_support": round(float(rye_support), 4),
+                "wheat_support": round(float(wheat_support), 4),
+            }
         predictions.append(dict(id=row["id"], target=label, first=ordering[0],
-                                outside_score=round(float(unknown), 4), rejected=bool(reject)))
+                                outside_score=round(float(unknown), 4), rejected=bool(reject),
+                                **diagnostic))
         if label == "outside":
             counts["outside_rejected"] += int(reject)
             continue
