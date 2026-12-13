@@ -1,0 +1,38 @@
+name: Inspect remaining ModelEtog details
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-etog-inspect-temporary.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/b.tar.xz
+          tar -xf /tmp/b.tar.xz -C /tmp
+          cat >/tmp/inspect.py <<'PY'
+          import bpy,json,math
+          from mathutils import Vector
+          s=bpy.context.scene
+          def box(o):
+              p=[o.matrix_world@Vector(v) for v in o.bound_box]
+              a=[min(v[i] for v in p) for i in range(3)]
+              b=[max(v[i] for v in p) for i in range(3)]
+              return a,b,[(x+y)/2 for x,y in zip(a,b)]
+          def desc(o):
+              a,b,c=box(o)
+              return [o.name,o.get("previous_name",""),[round(v,3) for v in c],[round(y-x,3) for x,y in zip(a,b)],len(o.data.vertices) if o.type=="MESH" else 0,[m.name for m in getattr(o.data,"materials",[]) if m],o.parent.name if o.parent else ""]
+          def out(k,v):print("INSPECT "+k+" "+json.dumps(v,ensure_ascii=False),flush=True)
+          g=[o for o in s.objects if o.type in ("MESH","CURVE")]
+          out("roots",[(o.name,len(o.children)) for o in s.objects if o.type=="EMPTY" and (not o.parent or o.parent.parent is None)])
+          out("kraken",[desc(o) for o in g if (lambda a,b,c:-5.5<c[0]<-2.0 and 1.8<c[2]<3.6)(*box(o)) and (len(o.data.vertices)>1000 if o.type=="MESH" else True)][:80])
+          out("eyes",[desc(o) for o in g if (lambda a,b,c:-5.5<c[0]<-2.0 and 2.0<c[2]<3.6 and .08<b[2]-a[2]<.8)(*box(o)) and any(m and (m.diffuse_color[0]>.4 and m.diffuse_color[1]>.15 or "глаз" in m.name.lower()) for m in getattr(o.data,"materials",[]))][:80])
+          out("steps",[desc(o) for o in g if (lambda a,b,c:.5<c[0]<2.5 and -6<c[1]<-4.5 and .03<b[2]-a[2]<.7 and .07<b[0]-a[0]<.35 and .10<b[1]-a[1]<.5)(*box(o))][:120])
+          out("flora",[desc(o) for o in g if any(k in (o.name+" "+str(o.get("previous_name",""))).lower() for k in ("цвет","растен","стеб","трава","куст","лепест")) and (lambda a,b,c:-2<c[0]<7 and -6.5<c[1]<6.7 and .1<a[2]<1.4)(*box(o))][:180])
+          out("terrain",[desc(o) for o in g if (lambda a,b,c:b[0]-a[0]>.65 and b[1]-a[1]>.5 and .18<b[2]-a[2]<1.8 and -.1<a[2]<.8)(*box(o))][:70])
+          
+          PY
+          /tmp/blender-5.0.1-linux-x64/blender -b modelEtog/ModelEtog.blend --python-exit-code 1 -P /tmp/inspect.py
