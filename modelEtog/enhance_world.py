@@ -305,10 +305,12 @@ anchors = {
 crew_prefixes = (
     "сапог", "ботинок", "бриджи", "манжета", "туловище", "камзол", "кушак",
     "пряжка", "лацкан", "рукав", "плечо", "обшлаг", "кисть", "локоть",
-    "шея", "лицо", "волосы", "глаз", "нос", "борода", "шляпа",
+    "шея", "лицо", "волосы", "глаз", "борода", "шляпа",
     "поле шляпы", "галун", "бандана", "косынка", "труба", "объектив",
 )
-def is_crew_piece(name):
+def is_crew_piece(name, center):
+    if name == "нос" or name.startswith("нос("):
+        return center.z < 1.75
     return any(name == prefix or name.startswith(prefix + "(") for prefix in crew_prefixes)
 
 def bounds_points(obj):
@@ -329,9 +331,11 @@ crew_groups = defaultdict(list)
 crew_part_report = defaultdict(list)
 scale_factor = 0.62
 for obj in list(scene.objects):
-    if obj.get("crew_scale_v2") or not is_crew_piece(obj.name):
+    if obj.get("crew_scale_v2"):
         continue
     center = bbox_center(obj)
+    if not is_crew_piece(obj.name, center):
+        continue
     sailor_name, anchor = min(
         anchors.items(),
         key=lambda item: (center.x - item[1].x) ** 2 + (center.y - item[1].y) ** 2
@@ -361,9 +365,6 @@ for sailor_name, objects in crew_groups.items():
     crew_report[sailor_name] = {
         "parts": len(objects),
         "height_after": round(z_extent(objects)[1] - z_extent(objects)[0], 4),
-        "z_range": [round(v, 4) for v in z_extent(objects)],
-        "tallest_parts": sorted(crew_part_report[sailor_name], key=lambda p: p["height_after"], reverse=True)[:6],
-        "all_parts": crew_part_report[sailor_name] if sailor_name == "боцман" else [],
     }
 if set(crew_groups) != set(anchors):
     raise RuntimeError("Not all five sailors were scaled: " + repr({k: len(v) for k, v in crew_groups.items()}))
