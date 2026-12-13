@@ -586,7 +586,7 @@ jobs:
                   if area.type=="OUTLINER":
                       area.spaces.active.display_mode="VIEW_LAYER"
                       if hasattr(area.spaces.active,'use_filter_object_children'):area.spaces.active.use_filter_object_children=True
-            if hasattr(area.spaces.active,'use_filter_children'):area.spaces.active.use_filter_children=True
+                      if hasattr(area.spaces.active,'use_filter_children'):area.spaces.active.use_filter_children=True
                       if hasattr(area.spaces.active,"use_filter_object_content"):area.spaces.active.use_filter_object_content=False
                   if area.type=="VIEW_3D":
                       area.spaces.active.overlay.show_relationship_lines=False
