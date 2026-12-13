@@ -59,57 +59,7 @@
       ]
     },
     "outside": {
-      "added": [
-        {
-          "title": "Toilet Paper roll.jpg",
-          "id": "commons_2d1ac7b6b5eb73ad",
-          "license": "CC BY-SA 4.0",
-          "author": "MrBeastRapper",
-          "image": "dataset/photos/outside/commons_2d1ac7b6b5eb73ad.jpg"
-        },
-        {
-          "title": "Roll of Toilet Paper.JPG",
-          "id": "commons_cfd38842fa5a1bca",
-          "license": "CC BY-SA 4.0",
-          "author": "TeWeBs",
-          "image": "dataset/photos/outside/commons_cfd38842fa5a1bca.jpg"
-        },
-        {
-          "title": "A Roll of Toilet Paper.JPG",
-          "id": "commons_0eaeeb2d8811a44b",
-          "license": "CC BY 3.0",
-          "author": "Dwight Burdette",
-          "image": "dataset/photos/outside/commons_0eaeeb2d8811a44b.jpg"
-        },
-        {
-          "title": "Half a white toilet paper roll.jpg",
-          "id": "commons_a4b3eb826c00ac2e",
-          "license": "CC BY-SA 3.0",
-          "author": "Lewis Ronald",
-          "image": "dataset/photos/outside/commons_a4b3eb826c00ac2e.jpg"
-        },
-        {
-          "title": "Toiletpaper01.jpg",
-          "id": "commons_d6834f6b5c6264b0",
-          "license": "CC BY-SA 2.5",
-          "author": "User:Dantadd",
-          "image": "dataset/photos/outside/commons_d6834f6b5c6264b0.jpg"
-        },
-        {
-          "title": "Paper towel.png",
-          "id": "commons_6691b7e39af56a0b",
-          "license": "CC BY-SA 3.0",
-          "author": "Mets501",
-          "image": "dataset/photos/outside/commons_6691b7e39af56a0b.jpg"
-        },
-        {
-          "title": "HK SWCC public toilet white paper tissue roll October 2023 R12S 01.jpg",
-          "id": "commons_b36f2f0f7f8bbb9d",
-          "license": "CC BY-SA 4.0",
-          "author": "GOA Cheam Bpanegu",
-          "image": "dataset/photos/outside/commons_b36f2f0f7f8bbb9d.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Cardboard All Flutes Labeled.jpg",
@@ -122,14 +72,6 @@
         {
           "title": "Cardbord box sw 001.jpg",
           "reason": "near-duplicate image"
-        },
-        {
-          "title": "Toilet paper roll.jpg",
-          "reason": "already in manifest"
-        },
-        {
-          "title": "Toilet Paper Roll.jpg",
-          "reason": "already in manifest"
         }
       ]
     }
@@ -140,7 +82,7 @@
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 7,
+    "downloaded": 0,
     "rejected": 1,
     "duplicates": 3,
     "errors": 5,
