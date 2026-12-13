@@ -1,0 +1,160 @@
+name: Audit ModelEtog geometry
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-etog-audit-temporary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Inspect exact scene geometry without saving changes
+        run: |
+          cat > /tmp/audit.py <<'PY'
+          import bpy,math,json
+          from mathutils import Vector
+          from mathutils.bvhtree import BVHTree
+          from itertools import combinations
+          s=bpy.context.scene
+          assert s.get("refined_v7"),"Audit latest V7"
+          root=s.objects["Крен корабля"]
+          root.rotation_euler=(0,0,0)
+          bpy.context.view_layer.update()
+          deps=bpy.context.evaluated_depsgraph_get()
+          objects=[o for o in s.objects if o.type in ("MESH","CURVE") and not o.hide_render]
+          def bounds(o):
+              p=[o.matrix_world@Vector(v) for v in o.bound_box]
+              return (Vector(tuple(min(q[i] for q in p) for i in range(3))),Vector(tuple(max(q[i] for q in p) for i in range(3))))
+          bb={o.name:bounds(o) for o in objects}
+          def center(o):
+              a,b=bb[o.name];return (a+b)/2
+          def col(o):return ",".join(c.name for c in o.users_collection)
+          def has(o,*p):return o.name.lower().startswith(tuple(x.lower() for x in p))
+          def describe(o):return [o.name,[round(v,3) for v in center(o)],col(o)]
+          def emit(tag,data):print("AUDIT "+tag+" "+json.dumps(data,ensure_ascii=False),flush=True)
+          emit("scene",{"objects":len(objects),"collections":{c.name:len(c.objects) for c in s.collection.children},"v7":json.loads(s["v7_checks"])})
+          # Evaluate actual surfaces in world coordinates, not only object bounding boxes.
+          trees={}
+          def tree(o):
+              if o.name in trees:return trees[o.name]
+              ev=o.evaluated_get(deps)
+              me=ev.to_mesh()
+              if not me or not me.polygons:
+                  if me:ev.to_mesh_clear()
+                  trees[o.name]=None;return None
+              verts=[ev.matrix_world@v.co for v in me.vertices]
+              faces=[tuple(p.vertices) for p in me.polygons]
+              t=BVHTree.FromPolygons(verts,faces,all_triangles=False)
+              ev.to_mesh_clear()
+              trees[o.name]=t
+              return t
+          def depth(a,b):
+              x,y=bb[a.name];u,v=bb[b.name]
+              return min(min(y[i],v[i])-max(x[i],u[i]) for i in range(3))
+          def intersects(a,b,threshold=.003):
+              if depth(a,b)<threshold:return 0
+              ta,tb=tree(a),tree(b)
+              return len(ta.overlap(tb)) if ta and tb else 0
+          def pairs(A,B,threshold=.006,limit=60,skip=lambda a,b:False):
+              rows=[];seen=set()
+              for a in A:
+                  for b in B:
+                      if a==b or skip(a,b):continue
+                      k=tuple(sorted((a.name,b.name)))
+                      if k in seen:continue
+                      seen.add(k)
+                      n=intersects(a,b,threshold)
+                      if n:rows.append([a.name,b.name,round(depth(a,b),4),n])
+              rows.sort(key=lambda r:r[2],reverse=True)
+              return {"count":len(rows),"pairs":rows[:limit]}
+          def iscrew(o):return o.get("sailor_id") is not None or o.get("castaway")
+          crew=[o for o in objects if iscrew(o)]
+          groups={}
+          for o in crew:groups.setdefault("castaway" if o.get("castaway") else str(o["sailor_id"]),[]).append(o)
+          for k,g in groups.items():
+              a=Vector(tuple(min(bb[o.name][0][i] for o in g) for i in range(3)))
+              b=Vector(tuple(max(bb[o.name][1][i] for o in g) for i in range(3)))
+              emit("crew_bounds",[k,len(g),[round(v,3) for v in a],[round(v,3) for v in b]])
+          hull=s.objects["корабль"];mug=s.objects["кружка"];water=s.objects["река"]
+          cabin=[o for o in objects if has(o,"Каюта |","Окно |","Палубная доска","Переборка","Транец","Вход в каюту |","Стойка каюты") and not has(o,"Окно | стекло","Каюта | половиц","Каюта | сиденье","Каюта | ножка кресла","Каюта | спинка кресла","Каюта | журнал","Каюта | перо","Каюта | свиток")]
+          emit("captain_structure",pairs(groups.get("0",[]),cabin,.004,40))
+          desk=[o for o in objects if has(o,"Штурманский стол","Ножка стола","Карта сокровищ | лист","Компас","Каюта | сиденье","Каюта | спинка кресла")]
+          emit("captain_furniture",pairs(groups.get("0",[]),desk,.006,30))
+          rails=[o for o in objects if has(o,"Поручень","Перекладина ограждения","Кормовая перекладина","Стойка кормы","Кормовой леер","балясина","Перила","Планширь","Тетива","Ступень трапа","Ванты |")]
+          emit("crew_rail",pairs(crew,rails,.007,50,lambda a,b:a.get("sailor_id")==5 and ("марс" in b.name.lower() or "ванты" in b.name.lower())))
+          emit("crew_crew",pairs(crew,crew,.007,40,lambda a,b:("castaway" if a.get("castaway") else a.get("sailor_id"))==("castaway" if b.get("castaway") else b.get("sailor_id"))))
+          emit("crew_hull",pairs(crew,[hull],.009,35,lambda a,b:a.get("sailor_id")==0))
+          sail=s.objects["парус"]
+          ladder=[o for o in objects if has(o,"Ванты | верёвочная","Ванты | перекладина","Ванты | крепление","Ванты | узел","Флаг | вымпел")]
+          emit("ladder_sail",pairs(ladder,[sail],.001,40))
+          hatch=[o for o in objects if has(o,"Палубный люк |")]
+          furniture=[o for o in objects if has(o,"бочка","ящик","Штурманский стол","мачта","Виток троса","Вход в каюту |","Ступень трапа")]+crew
+          emit("hatch_obstacles",pairs(hatch,furniture,.004,35))
+          emit("unparented_ship", [describe(o) for o in objects if o.parent!=root and (o.get("ship_part") or o.get("sailor_id") is not None or any(c.name.startswith(("05 |","09 |","13 |","14 |")) for c in o.users_collection)) and not o.get("castaway")][:70])
+          # Ceramic collision: tentacles, suckers, thread and tag. Actual surface overlaps.
+          kraken=[o for o in objects if o.get("arm") or has(o,"Венчик присоски","Сердцевина присоски")]
+          tea=[o for o in objects if has(o,"Чайный пакетик","Нитка чайного пакетика","Ярлык чая","Шов чайного пакетика","Чай | верхний шов")]
+          emit("mug_tea",pairs(tea,[mug],.0001,30))
+          emit("mug_kraken",pairs(kraken,[mug],.001,35))
+          emit("tea_kraken",pairs(tea,kraken,.003,30))
+          # Terrain and water: exact support heights via raycast. Broad terrain bases only,
+          # separate scenic rocks/foliage to identify incidental visual intersections.
+          terrain=[o for o in objects if o.type=="MESH" and has(o,"скала","Остров | береговая линия","Новый остров | берег")]
+          def height(x,y,obs):
+              heights=[]
+              for o in obs:
+                  a,b=bb[o.name]
+                  if not (a.x<=x<=b.x and a.y<=y<=b.y):continue
+                  t=tree(o)
+                  if t:
+                      p,n,i,d=t.ray_cast(Vector((x,y,8)),Vector((0,0,-1)),16)
+                      if p is not None:heights.append((p.z,o.name))
+              return max(heights,default=(None,None),key=lambda q:q[0] if q[0] is not None else -100)
+          landprops=[o for o in objects if has(o,"бочка","сундук","свиток","ящик","стойка сети","столбик","Дом смотрителя | фундамент","Каменная лестница | ступень","Очаг | камень","колонна","капитель","Робинзон | мешок","плита","бревно") and o.parent!=root and -2.0<center(o).x<7 and -6.5<center(o).y<6.0]
+          contacts=[]
+          for o in landprops:
+              a,b=bb[o.name];c=center(o)
+              z,name=height(c.x,c.y,terrain)
+              if z is None:contacts.append([o.name,"NO_TERRAIN",[round(v,3) for v in c],round(a.z,3),None])
+              else:
+                  delta=a.z-z
+                  if abs(delta)>.055:contacts.append([o.name,"FLOAT" if delta>0 else "SUNK",[round(v,3) for v in c],round(delta,3),name])
+          emit("land_contact_candidates",contacts[:100])
+          rocks=[o for o in objects if has(o,"камень","скала","сланец","Новый остров | скала","куст","Новый остров | куст") and o not in terrain]
+          buildings=[o for o in objects if has(o,"Дом смотрителя |","стойка сети","перекладина сети","столбик","ящик","бочка","Причал | доска","свиток","сундук","Каменная лестница | ступень") and o.parent!=root]
+          emit("props_rocks",pairs(buildings,rocks,.018,65))
+          emit("props_props",pairs(buildings,buildings,.014,45,lambda a,b:(has(a,"Дом смотрителя |") and has(b,"Дом смотрителя |")) or (has(a,"Причал | доска") and has(b,"Причал | доска")) or (has(a,"Каменная лестница | ступень") and has(b,"Каменная лестница | ступень")) or (has(a,"стойка сети","перекладина сети") and has(b,"стойка сети","перекладина сети"))))
+          swimmers=[o for o in objects if o.get("shark_id") or has(o,"Акула |","буй","лодка","днище лодки")]
+          emit("water_terrain",pairs(swimmers,terrain,.008,50))
+          emit("boat_rocks",pairs([o for o in swimmers if has(o,"лодка","днище лодки")],rocks,.009,30))
+          for o in swimmers:
+              if not (o.get("shark_id") or has(o,"буй","лодка")):continue
+              a,b=bb[o.name];c=center(o);z,_=height(c.x,c.y,[water])
+              emit("water_contact",[o.name,[round(v,3) for v in c],round(a.z,3),None if z is None else round(z,3),None if z is None else round(a.z-z,3)])
+          # Lamp: inspect unintended collisions between moving arm sections and other scene objects.
+          lamp=[o for o in objects if has(o,"Лампа |") and not has(o,"Лампа | сетевой кабель")]
+          scene_large=[mug,hull,sail]+[o for o in objects if has(o,"Маяк","Новый остров | берег","Флаг | вымпел")]
+          emit("lamp_scene",pairs(lamp,scene_large,.018,20))
+          emit("complete",True)
+          
+          PY
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 -P /tmp/audit.py
+      - name: Remove temporary audit workflow
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/model-etog-audit-temporary.yml
+          git commit -m "Remove temporary read-only ModelEtog audit"
+          git pull --rebase origin main
+          git push origin HEAD:main
