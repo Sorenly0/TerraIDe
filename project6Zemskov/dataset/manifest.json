@@ -812,7 +812,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601787007327.jpg",
-    "split": "test"
+    "split": "excluded_packaging",
+    "previous_split": "test",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607092635668",
@@ -823,7 +825,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4607092635668.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4631137040230",
@@ -834,7 +838,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4631137040230.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4604089002106",
@@ -845,7 +851,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4604089002106.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607019820900",
@@ -856,7 +864,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4607019820900.jpg",
-    "split": "test"
+    "split": "excluded_packaging",
+    "previous_split": "test",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347009280",
@@ -867,7 +877,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601347009280.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347001796",
@@ -878,7 +890,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601347001796.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4627107393581",
@@ -889,7 +903,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4627107393581.jpg",
-    "split": "test"
+    "split": "excluded_packaging",
+    "previous_split": "test",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4602701302443",
@@ -900,7 +916,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4602701302443.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4680328003752",
@@ -911,7 +929,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4680328003752.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4620757855966",
@@ -922,7 +942,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/poppy/off4620757855966.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "30909625",
@@ -1606,7 +1628,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/baton/off4601347009273.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2112407713921",
@@ -1617,7 +1641,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/baton/off2112407713921.jpg",
-    "split": "test"
+    "split": "excluded_packaging",
+    "previous_split": "test",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2000000132958",
@@ -1628,7 +1654,8 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/baton/off2000000132958.jpg",
-    "split": "train"
+    "split": "train",
+    "visual_audit": "bare baked product; no retail packaging visible"
   },
   {
     "id": "off4601347001888",
@@ -1639,7 +1666,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4601347001888.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4640010205444",
@@ -1650,7 +1679,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4640010205444.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2000000133953",
@@ -1661,7 +1692,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off2000000133953.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4610203180513",
@@ -1672,7 +1705,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/poppy/off4610203180513.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2100100727345",
@@ -1683,7 +1718,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/poppy/off2100100727345.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607177745688",
@@ -1694,7 +1731,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4607177745688.jpg",
-    "split": "train"
+    "split": "excluded_packaging",
+    "previous_split": "train",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2000000133957",
@@ -1705,7 +1744,8 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off2000000133957.jpg",
-    "split": "test"
+    "split": "test",
+    "visual_audit": "bare baked product; no retail packaging visible"
   },
   {
     "id": "926703",
@@ -4198,9 +4238,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/sushka/commons_3dae09de528aec73.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "Spacekid",
-    "commons_category": "Sushki"
+    "commons_category": "Sushki",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Retail display photo; not a clean standalone product image."
   },
   {
     "id": "commons_2207cec56b591bb9",
@@ -4926,10 +4968,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601347010316.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:коломенский",
     "openfoodfacts_code": "4601347010316",
-    "brand": "Коломенский"
+    "brand": "Коломенский",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601388003735",
@@ -4940,10 +4984,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601388003735.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:щелковохлеб",
     "openfoodfacts_code": "4601388003735",
-    "brand": "ЩелковоХлеб"
+    "brand": "ЩелковоХлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607177745619",
@@ -4954,10 +5000,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4607177745619.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:пекарня марии",
     "openfoodfacts_code": "4607177745619",
-    "brand": "Пекарня Марии"
+    "brand": "Пекарня Марии",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4640010204515",
@@ -4968,10 +5016,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4640010204515.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:д",
     "openfoodfacts_code": "4640010204515",
-    "brand": "Д"
+    "brand": "Д",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4602391001183",
@@ -4982,10 +5032,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4602391001183.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:риат",
     "openfoodfacts_code": "4602391001183",
-    "brand": "Риат"
+    "brand": "Риат",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607164998653",
@@ -4996,10 +5048,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4607164998653.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:моя цена",
     "openfoodfacts_code": "4607164998653",
-    "brand": "Моя цена"
+    "brand": "Моя цена",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4610053930115",
@@ -5010,10 +5064,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4610053930115.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:фурманов хлеб",
     "openfoodfacts_code": "4610053930115",
-    "brand": "Фурманов Хлеб"
+    "brand": "Фурманов Хлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4606038078552",
@@ -5024,10 +5080,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4606038078552.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:щедрый год",
     "openfoodfacts_code": "4606038078552",
-    "brand": "Щедрый год"
+    "brand": "Щедрый год",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347004179",
@@ -5038,10 +5096,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4601347004179.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:коломенский",
     "openfoodfacts_code": "4601347004179",
-    "brand": "Коломенский"
+    "brand": "Коломенский",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607136442559",
@@ -5052,10 +5112,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4607136442559.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "product:4607136442559",
     "openfoodfacts_code": "4607136442559",
-    "brand": ""
+    "brand": "",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4610082800571",
@@ -5066,10 +5128,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4610082800571.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:семь печей",
     "openfoodfacts_code": "4610082800571",
-    "brand": "Семь печей"
+    "brand": "Семь печей",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347011016",
@@ -5080,10 +5144,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4601347011016.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:маркет перекрёсток",
     "openfoodfacts_code": "4601347011016",
-    "brand": "Маркет Перекрёсток"
+    "brand": "Маркет Перекрёсток",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607177745602",
@@ -5094,10 +5160,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4607177745602.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:пекарня марии",
     "openfoodfacts_code": "4607177745602",
-    "brand": "Пекарня Марии"
+    "brand": "Пекарня Марии",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2821067800017",
@@ -5108,10 +5176,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off2821067800017.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:перекресток",
     "openfoodfacts_code": "2821067800017",
-    "brand": "Перекресток"
+    "brand": "Перекресток",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2000000133959",
@@ -5122,10 +5192,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off2000000133959.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:50",
     "openfoodfacts_code": "2000000133959",
-    "brand": "50"
+    "brand": "50",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2100100066116",
@@ -5136,10 +5208,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off2100100066116.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:вкусвилл",
     "openfoodfacts_code": "2100100066116",
-    "brand": "ВкусВилл"
+    "brand": "ВкусВилл",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4660017813459",
@@ -5150,10 +5224,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4660017813459.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:царь хлеб",
     "openfoodfacts_code": "4660017813459",
-    "brand": "Царь Хлеб"
+    "brand": "Царь Хлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601712019807",
@@ -5164,10 +5240,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4601712019807.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:зеленоград хлеб",
     "openfoodfacts_code": "4601712019807",
-    "brand": "Зеленоград хлеб"
+    "brand": "Зеленоград хлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601388000192",
@@ -5178,10 +5256,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4601388000192.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:щелковохлеб",
     "openfoodfacts_code": "4601388000192",
-    "brand": "ЩелковоХлеб"
+    "brand": "ЩелковоХлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601787006665",
@@ -5192,10 +5272,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4601787006665.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:черёмушки",
     "openfoodfacts_code": "4601787006665",
-    "brand": "Черёмушки"
+    "brand": "Черёмушки",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4850009060033",
@@ -5206,10 +5288,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4850009060033.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:ооо &quot;имэкс&quot;",
     "openfoodfacts_code": "4850009060033",
-    "brand": "ООО &quot;ИМЭКС&quot;"
+    "brand": "ООО &quot;ИМЭКС&quot;",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4620021165937",
@@ -5220,10 +5304,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4620021165937.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:селяночка",
     "openfoodfacts_code": "4620021165937",
-    "brand": "Селяночка"
+    "brand": "Селяночка",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4630112950458",
@@ -5234,10 +5320,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4630112950458.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:щедрый год",
     "openfoodfacts_code": "4630112950458",
-    "brand": "Щедрый год"
+    "brand": "Щедрый год",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0835856007534",
@@ -5248,10 +5336,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off0835856007534.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:zip international group llc",
     "openfoodfacts_code": "0835856007534",
-    "brand": "Zip International Group LLC"
+    "brand": "Zip International Group LLC",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4870001373122",
@@ -5262,10 +5352,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off4870001373122.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:vitalnan",
     "openfoodfacts_code": "4870001373122",
-    "brand": "Vitalnan"
+    "brand": "Vitalnan",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601388005630",
@@ -5276,10 +5368,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off4601388005630.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:щелковохлеб",
     "openfoodfacts_code": "4601388005630",
-    "brand": "щелковоХлеб"
+    "brand": "щелковоХлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4680163462721",
@@ -5290,10 +5384,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off4680163462721.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:хлебный альянс",
     "openfoodfacts_code": "4680163462721",
-    "brand": "ХЛЕБНЫЙ АЛЬЯНС"
+    "brand": "ХЛЕБНЫЙ АЛЬЯНС",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347011351",
@@ -5304,10 +5400,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/darnitsky/off4601347011351.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "product:4601347011351",
     "openfoodfacts_code": "4601347011351",
-    "brand": ""
+    "brand": "",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4612755220303",
@@ -5318,10 +5416,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4612755220303.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:галичский хлеб",
     "openfoodfacts_code": "4612755220303",
-    "brand": "Галичский хлеб"
+    "brand": "Галичский хлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347013348",
@@ -5332,10 +5432,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4601347013348.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:вкусно и просто",
     "openfoodfacts_code": "4601347013348",
-    "brand": "Вкусно и просто"
+    "brand": "Вкусно и просто",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607042005664",
@@ -5346,10 +5448,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4607042005664.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:хлебная семейка",
     "openfoodfacts_code": "4607042005664",
-    "brand": "Хлебная семейка"
+    "brand": "Хлебная семейка",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4811007007659",
@@ -5360,10 +5464,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4811007007659.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:brown's bakery",
     "openfoodfacts_code": "4811007007659",
-    "brand": "Brown's Bakery"
+    "brand": "Brown's Bakery",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4600631009913",
@@ -5374,10 +5480,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4600631009913.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:каравай",
     "openfoodfacts_code": "4600631009913",
-    "brand": "Каравай"
+    "brand": "Каравай",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4606038093418",
@@ -5388,10 +5496,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4606038093418.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:ооо &quot;хлебный дом&quot;",
     "openfoodfacts_code": "4606038093418",
-    "brand": "ООО &quot;Хлебный дом&quot;"
+    "brand": "ООО &quot;Хлебный дом&quot;",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2412431000005",
@@ -5402,10 +5512,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off2412431000005.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:spar",
     "openfoodfacts_code": "2412431000005",
-    "brand": "Spar"
+    "brand": "Spar",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off02153121",
@@ -5416,10 +5528,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off02153121.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:соседи",
     "openfoodfacts_code": "02153121",
-    "brand": "Соседи"
+    "brand": "Соседи",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off00051122",
@@ -5430,10 +5544,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off00051122.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:baker street",
     "openfoodfacts_code": "00051122",
-    "brand": "Baker Street"
+    "brand": "Baker Street",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off00051123",
@@ -5444,10 +5560,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off00051123.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:baker street",
     "openfoodfacts_code": "00051123",
-    "brand": "Baker Street"
+    "brand": "Baker Street",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4640021070239",
@@ -5458,10 +5576,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4640021070239.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:сурский каравай",
     "openfoodfacts_code": "4640021070239",
-    "brand": "Сурский каравай"
+    "brand": "Сурский каравай",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4811007007611",
@@ -5472,10 +5592,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4811007007611.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:brown's bakery",
     "openfoodfacts_code": "4811007007611",
-    "brand": "Brown's Bakery"
+    "brand": "Brown's Bakery",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607060343175",
@@ -5486,10 +5608,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4607060343175.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:авангард",
     "openfoodfacts_code": "4607060343175",
-    "brand": "Авангард"
+    "brand": "Авангард",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347011924",
@@ -5500,10 +5624,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4601347011924.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:коломенский",
     "openfoodfacts_code": "4601347011924",
-    "brand": "Коломенский"
+    "brand": "Коломенский",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4816413223839",
@@ -5514,10 +5640,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4816413223839.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:green kitchen",
     "openfoodfacts_code": "4816413223839",
-    "brand": "Green Kitchen"
+    "brand": "Green Kitchen",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857001378",
@@ -5528,10 +5656,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3228857001378.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857001378",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3587222521508",
@@ -5542,10 +5672,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3587222521508.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la fournée dorée",
     "openfoodfacts_code": "3587222521508",
-    "brand": "La Fournée Dorée"
+    "brand": "La Fournée Dorée",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857001323",
@@ -5556,10 +5688,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3228857001323.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857001323",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3256549999870",
@@ -5570,10 +5704,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3256549999870.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:pasquier",
     "openfoodfacts_code": "3256549999870",
-    "brand": "Pasquier"
+    "brand": "Pasquier",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3256540001794",
@@ -5584,10 +5720,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3256540001794.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:pasquier",
     "openfoodfacts_code": "3256540001794",
-    "brand": "Pasquier"
+    "brand": "Pasquier",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off20840273",
@@ -5598,10 +5736,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off20840273.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:maître jean pierre",
     "openfoodfacts_code": "20840273",
-    "brand": "Maître Jean Pierre"
+    "brand": "Maître Jean Pierre",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3270190207924",
@@ -5612,10 +5752,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3270190207924.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:carrefour",
     "openfoodfacts_code": "3270190207924",
-    "brand": "Carrefour"
+    "brand": "Carrefour",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3256549999405",
@@ -5626,10 +5768,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3256549999405.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:pitch",
     "openfoodfacts_code": "3256549999405",
-    "brand": "PITCH"
+    "brand": "PITCH",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3256540035119",
@@ -5640,10 +5784,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3256540035119.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:pasquier",
     "openfoodfacts_code": "3256540035119",
-    "brand": "Pasquier"
+    "brand": "Pasquier",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3279840003091",
@@ -5654,10 +5800,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3279840003091.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:brioche fonteneau",
     "openfoodfacts_code": "3279840003091",
-    "brand": "Brioche Fonteneau"
+    "brand": "Brioche Fonteneau",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857001613",
@@ -5668,10 +5816,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3228857001613.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857001613",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857000661",
@@ -5682,10 +5832,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3228857000661.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harris",
     "openfoodfacts_code": "3228857000661",
-    "brand": "Harris"
+    "brand": "Harris",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4056489040552",
@@ -5696,10 +5848,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off4056489040552.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:maître jean pierre",
     "openfoodfacts_code": "4056489040552",
-    "brand": "Maître Jean Pierre"
+    "brand": "Maître Jean Pierre",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3279840001882",
@@ -5710,10 +5864,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3279840001882.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:brioches fonteneau",
     "openfoodfacts_code": "3279840001882",
-    "brand": "Brioches Fonteneau"
+    "brand": "Brioches Fonteneau",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3560071266806",
@@ -5724,10 +5880,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3560071266806.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:reflets de france",
     "openfoodfacts_code": "3560071266806",
-    "brand": "Reflets de France"
+    "brand": "Reflets de France",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3700679600347",
@@ -5738,10 +5896,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3700679600347.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:bien",
     "openfoodfacts_code": "3700679600347",
-    "brand": "Bien"
+    "brand": "Bien",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857001606",
@@ -5752,10 +5912,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3228857001606.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857001606",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049799392",
@@ -5766,10 +5928,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/brioche/off3760049799392.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049799392",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4680320012240",
@@ -5780,10 +5944,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4680320012240.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:любимые традиции",
     "openfoodfacts_code": "4680320012240",
-    "brand": "Любимые традиции"
+    "brand": "Любимые традиции",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4606038078514",
@@ -5794,10 +5960,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4606038078514.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:карусели сладкий сказ",
     "openfoodfacts_code": "4606038078514",
-    "brand": "Карусели сладкий сказ"
+    "brand": "Карусели сладкий сказ",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4820174300203",
@@ -5808,10 +5976,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4820174300203.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:кулиничи",
     "openfoodfacts_code": "4820174300203",
-    "brand": "Кулиничи"
+    "brand": "Кулиничи",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4605538003590",
@@ -5822,10 +5992,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4605538003590.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:вкусный хлеб",
     "openfoodfacts_code": "4605538003590",
-    "brand": "Вкусный Хлеб"
+    "brand": "Вкусный Хлеб",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347011818",
@@ -5836,10 +6008,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off4601347011818.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:коломенский",
     "openfoodfacts_code": "4601347011818",
-    "brand": "Коломенский"
+    "brand": "Коломенский",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2100100641351",
@@ -5850,10 +6024,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/plushka/off2100100641351.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:вкусвилл",
     "openfoodfacts_code": "2100100641351",
-    "brand": "ВкусВилл"
+    "brand": "ВкусВилл",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601712004988",
@@ -5864,10 +6040,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off4601712004988.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:хлебозавод 28",
     "openfoodfacts_code": "4601712004988",
-    "brand": "Хлебозавод 28"
+    "brand": "Хлебозавод 28",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2801973100012",
@@ -5878,10 +6056,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off2801973100012.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:перекресток",
     "openfoodfacts_code": "2801973100012",
-    "brand": "Перекресток"
+    "brand": "Перекресток",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off2310000044354",
@@ -5892,10 +6072,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off2310000044354.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:ооо &quot;лира&quot;",
     "openfoodfacts_code": "2310000044354",
-    "brand": "ООО &quot;Лира&quot;"
+    "brand": "ООО &quot;Лира&quot;",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4607019821037",
@@ -5906,10 +6088,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off4607019821037.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:каравай",
     "openfoodfacts_code": "4607019821037",
-    "brand": "Каравай"
+    "brand": "Каравай",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4601347005831",
@@ -5920,10 +6104,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off4601347005831.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:коломенский",
     "openfoodfacts_code": "4601347005831",
-    "brand": "Коломенский"
+    "brand": "Коломенский",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4606038110849",
@@ -5934,10 +6120,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/vatrushka/off4606038110849.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:карусели",
     "openfoodfacts_code": "4606038110849",
-    "brand": "Карусели"
+    "brand": "Карусели",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "commons_b1199031b3356067",
@@ -5961,10 +6149,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off0701010203206.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:standard ii inc.",
     "openfoodfacts_code": "0701010203206",
-    "brand": "Standard II Inc."
+    "brand": "Standard II Inc.",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off5292918000165",
@@ -5975,10 +6165,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off5292918000165.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:mavrangelides",
     "openfoodfacts_code": "5292918000165",
-    "brand": "Mavrangelides"
+    "brand": "Mavrangelides",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off6295199200445",
@@ -5989,10 +6181,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off6295199200445.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:katrina",
     "openfoodfacts_code": "6295199200445",
-    "brand": "Katrina"
+    "brand": "Katrina",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0094922639264",
@@ -6003,10 +6197,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/borodinsky/off0094922639264.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:fairy tale bakery",
     "openfoodfacts_code": "0094922639264",
-    "brand": "Fairy Tale Bakery"
+    "brand": "Fairy Tale Bakery",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4056489007166",
@@ -6017,10 +6213,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4056489007166.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:lidl",
     "openfoodfacts_code": "4056489007166",
-    "brand": "Lidl"
+    "brand": "Lidl",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off5201673001034",
@@ -6031,10 +6229,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off5201673001034.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:καραμολεγκοσ",
     "openfoodfacts_code": "5201673001034",
-    "brand": "Καραμολεγκος"
+    "brand": "Καραμολεγκος",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off7613404249895",
@@ -6045,10 +6245,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off7613404249895.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:migros",
     "openfoodfacts_code": "7613404249895",
-    "brand": "Migros"
+    "brand": "Migros",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4311501450512",
@@ -6059,10 +6261,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4311501450512.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:gut&günstig",
     "openfoodfacts_code": "4311501450512",
-    "brand": "GUT&GÜNSTIG"
+    "brand": "GUT&GÜNSTIG",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off7623186244032",
@@ -6073,10 +6277,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off7623186244032.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:migros bio",
     "openfoodfacts_code": "7623186244032",
-    "brand": "Migros BIO"
+    "brand": "Migros BIO",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off7627535717260",
@@ -6087,10 +6293,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off7627535717260.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:prix garantie",
     "openfoodfacts_code": "7627535717260",
-    "brand": "Prix Garantie"
+    "brand": "Prix Garantie",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off6134602000015",
@@ -6101,10 +6309,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off6134602000015.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:arruapan",
     "openfoodfacts_code": "6134602000015",
-    "brand": "Arruapan"
+    "brand": "Arruapan",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4099200009827",
@@ -6115,10 +6325,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4099200009827.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:american",
     "openfoodfacts_code": "4099200009827",
-    "brand": "American"
+    "brand": "American",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049790214",
@@ -6129,10 +6341,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049790214.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049790214",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049798609",
@@ -6143,10 +6357,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049798609.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049798609",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857002344",
@@ -6157,10 +6373,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3228857002344.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857002344",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049794298",
@@ -6171,10 +6389,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049794298.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049794298",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857002245",
@@ -6185,10 +6405,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3228857002245.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857002245",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049790252",
@@ -6199,10 +6421,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049790252.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049790252",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049798869",
@@ -6213,10 +6437,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049798869.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049798869",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049795479",
@@ -6227,10 +6453,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049795479.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049795479",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049798845",
@@ -6241,10 +6469,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049798845.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049798845",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4056489235798",
@@ -6255,10 +6485,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4056489235798.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:maître jean pierre",
     "openfoodfacts_code": "4056489235798",
-    "brand": "Maître Jean Pierre"
+    "brand": "Maître Jean Pierre",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3560071232719",
@@ -6269,10 +6501,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3560071232719.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:carrefour bio",
     "openfoodfacts_code": "3560071232719",
-    "brand": "Carrefour BIO"
+    "brand": "Carrefour BIO",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8008698005576",
@@ -6283,10 +6517,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8008698005576.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:schär",
     "openfoodfacts_code": "8008698005576",
-    "brand": "Schär"
+    "brand": "Schär",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off6111246910023",
@@ -6297,10 +6533,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off6111246910023.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:ekmek",
     "openfoodfacts_code": "6111246910023",
-    "brand": "Ekmek"
+    "brand": "Ekmek",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857001507",
@@ -6311,10 +6549,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3228857001507.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857001507",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049794380",
@@ -6325,10 +6565,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049794380.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:bien",
     "openfoodfacts_code": "3760049794380",
-    "brand": "Bien"
+    "brand": "Bien",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3596710473625",
@@ -6339,10 +6581,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3596710473625.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:auchan",
     "openfoodfacts_code": "3596710473625",
-    "brand": "Auchan"
+    "brand": "Auchan",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049791174",
@@ -6353,10 +6597,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049791174.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049791174",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0078742012285",
@@ -6367,10 +6613,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off0078742012285.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:great value",
     "openfoodfacts_code": "0078742012285",
-    "brand": "Great Value"
+    "brand": "Great Value",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off00519861",
@@ -6381,10 +6629,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off00519861.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:trader joe's",
     "openfoodfacts_code": "00519861",
-    "brand": "Trader Joe's"
+    "brand": "Trader Joe's",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8906049252481",
@@ -6395,10 +6645,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8906049252481.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:ajit",
     "openfoodfacts_code": "8906049252481",
-    "brand": "Ajit"
+    "brand": "Ajit",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off9339423004809",
@@ -6409,10 +6661,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off9339423004809.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:tip top",
     "openfoodfacts_code": "9339423004809",
-    "brand": "Tip Top"
+    "brand": "Tip Top",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0099482449605",
@@ -6423,10 +6677,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off0099482449605.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:365",
     "openfoodfacts_code": "0099482449605",
-    "brand": "365"
+    "brand": "365",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0085239011393",
@@ -6437,10 +6693,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off0085239011393.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:market pantry",
     "openfoodfacts_code": "0085239011393",
-    "brand": "Market Pantry"
+    "brand": "Market Pantry",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8901063344129",
@@ -6451,10 +6709,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8901063344129.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:britannia",
     "openfoodfacts_code": "8901063344129",
-    "brand": "Britannia"
+    "brand": "Britannia",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0099482473921",
@@ -6465,10 +6725,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off0099482473921.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:365",
     "openfoodfacts_code": "0099482473921",
-    "brand": "365"
+    "brand": "365",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off0014100071143",
@@ -6479,10 +6741,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off0014100071143.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:pepperidge farm",
     "openfoodfacts_code": "0014100071143",
-    "brand": "Pepperidge Farm"
+    "brand": "Pepperidge Farm",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8901063342934",
@@ -6493,10 +6757,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8901063342934.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:britannia",
     "openfoodfacts_code": "8901063342934",
-    "brand": "Britannia"
+    "brand": "Britannia",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8051886090663",
@@ -6507,10 +6773,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8051886090663.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:blumenfelder mühle",
     "openfoodfacts_code": "8051886090663",
-    "brand": "Blumenfelder Mühle"
+    "brand": "Blumenfelder Mühle",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4009249001010",
@@ -6521,10 +6789,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4009249001010.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:golden toast",
     "openfoodfacts_code": "4009249001010",
-    "brand": "Golden Toast"
+    "brand": "Golden Toast",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4009249039822",
@@ -6535,10 +6805,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4009249039822.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:golden toast",
     "openfoodfacts_code": "4009249039822",
-    "brand": "Golden Toast"
+    "brand": "Golden Toast",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4061458045742",
@@ -6549,10 +6821,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4061458045742.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:mühlen gold",
     "openfoodfacts_code": "4061458045742",
-    "brand": "Mühlen Gold"
+    "brand": "Mühlen Gold",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4000446015541",
@@ -6563,10 +6837,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4000446015541.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:mestemacher",
     "openfoodfacts_code": "4000446015541",
-    "brand": "Mestemacher"
+    "brand": "Mestemacher",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4009249001126",
@@ -6577,10 +6853,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4009249001126.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:golden toast",
     "openfoodfacts_code": "4009249001126",
-    "brand": "Golden Toast"
+    "brand": "Golden Toast",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4335619457430",
@@ -6591,10 +6869,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4335619457430.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:grafschafter",
     "openfoodfacts_code": "4335619457430",
-    "brand": "Grafschafter"
+    "brand": "Grafschafter",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off7610829640115",
@@ -6605,10 +6885,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off7610829640115.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:naturaplan",
     "openfoodfacts_code": "7610829640115",
-    "brand": "Naturaplan"
+    "brand": "Naturaplan",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564707148450",
@@ -6619,10 +6901,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564707148450.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:bio village",
     "openfoodfacts_code": "3564707148450",
-    "brand": "Bio Village"
+    "brand": "Bio Village",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3250390272007",
@@ -6633,10 +6917,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3250390272007.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:chabrior",
     "openfoodfacts_code": "3250390272007",
-    "brand": "Chabrior"
+    "brand": "Chabrior",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off6111245460345",
@@ -6647,10 +6933,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off6111245460345.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:joyfood",
     "openfoodfacts_code": "6111245460345",
-    "brand": "joyfood"
+    "brand": "joyfood",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564700596968",
@@ -6661,10 +6949,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564700596968.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:marque repère",
     "openfoodfacts_code": "3564700596968",
-    "brand": "Marque Repère"
+    "brand": "Marque Repère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564700288450",
@@ -6675,10 +6965,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564700288450.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:marque repère",
     "openfoodfacts_code": "3564700288450",
-    "brand": "Marque Repère"
+    "brand": "Marque Repère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564700883563",
@@ -6689,10 +6981,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564700883563.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:marque repère",
     "openfoodfacts_code": "3564700883563",
-    "brand": "Marque Repère"
+    "brand": "Marque Repère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049790023",
@@ -6703,10 +6997,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049790023.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049790023",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off4056489007173",
@@ -6717,10 +7013,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off4056489007173.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:maître jean pierre",
     "openfoodfacts_code": "4056489007173",
-    "brand": "Maître Jean Pierre"
+    "brand": "Maître Jean Pierre",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off8410087414874",
@@ -6731,10 +7029,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off8410087414874.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:dulcesol",
     "openfoodfacts_code": "8410087414874",
-    "brand": "Dulcesol"
+    "brand": "Dulcesol",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3029330067047",
@@ -6745,10 +7045,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3029330067047.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:jacquet",
     "openfoodfacts_code": "3029330067047",
-    "brand": "Jacquet"
+    "brand": "Jacquet",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3760049796018",
@@ -6759,10 +7061,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3760049796018.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3760049796018",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off6111245460086",
@@ -6773,10 +7077,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off6111245460086.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:assylor",
     "openfoodfacts_code": "6111245460086",
-    "brand": "Assylor"
+    "brand": "Assylor",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3580280748726",
@@ -6787,10 +7093,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3580280748726.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:agidra",
     "openfoodfacts_code": "3580280748726",
-    "brand": "Agidra"
+    "brand": "Agidra",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564706576940",
@@ -6801,10 +7109,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564706576940.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:epid'or",
     "openfoodfacts_code": "3564706576940",
-    "brand": "epid'or"
+    "brand": "epid'or",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3029330071273",
@@ -6815,10 +7125,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3029330071273.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:jacquet",
     "openfoodfacts_code": "3029330071273",
-    "brand": "Jacquet"
+    "brand": "Jacquet",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3564700596975",
@@ -6829,10 +7141,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3564700596975.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:épi d'or",
     "openfoodfacts_code": "3564700596975",
-    "brand": "Épi d'Or"
+    "brand": "Épi d'Or",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3700679611206",
@@ -6843,10 +7157,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3700679611206.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:la boulangère",
     "openfoodfacts_code": "3700679611206",
-    "brand": "La Boulangère"
+    "brand": "La Boulangère",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3560071478865",
@@ -6857,10 +7173,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3560071478865.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:carrefour",
     "openfoodfacts_code": "3560071478865",
-    "brand": "Carrefour"
+    "brand": "Carrefour",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3228857002238",
@@ -6871,10 +7189,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3228857002238.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:harrys",
     "openfoodfacts_code": "3228857002238",
-    "brand": "Harrys"
+    "brand": "Harrys",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "off3350033857018",
@@ -6885,10 +7205,12 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/toast/off3350033857018.jpg",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "group": "brand:monoprix",
     "openfoodfacts_code": "3350033857018",
-    "brand": "Monoprix"
+    "brand": "Monoprix",
+    "previous_split": "train_extra",
+    "exclusion_reason": "Open Food Facts product-front photo: retail packaging is visible or cannot be reliably ruled out. Kept for provenance, excluded from training/evaluation."
   },
   {
     "id": "openverse_kalach_flickr_24283679085",
@@ -7242,6 +7564,1535 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Included only in the user's private, non-commercial classroom demonstration; no public redistribution.",
     "source_note": "Editorial page about kalach; image depicts traditional ring-shaped kalachi with handles.",
     "image": "dataset/photos/kalach/web_kalach_rambler_eda.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "commons_65ed68c1152c8db4",
+    "category": "baton",
+    "title": "Batonas 1.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Batonas_1.JPG",
+    "author": "Bearas",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/baton/commons_65ed68c1152c8db4.jpg",
+    "split": "train_extra",
+    "group": "Bearas",
+    "commons_category": "Baton (bread)"
+  },
+  {
+    "id": "commons_079916f437b7c13d",
+    "category": "baton",
+    "title": "Dukraitės batonas, Baltasis pyragas.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Dukrait%C4%97s_batonas,_Baltasis_pyragas.JPG",
+    "author": "Bearas",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/baton/commons_079916f437b7c13d.jpg",
+    "split": "train_extra",
+    "group": "Bearas",
+    "commons_category": "Baton (bread)"
+  },
+  {
+    "id": "commons_67c026750d8ce2ff",
+    "category": "baguette",
+    "title": "9457French bagette 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:9457French_bagette_01.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/baguette/commons_67c026750d8ce2ff.jpg",
+    "split": "train_extra",
+    "group": "Judgefloro",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_f1a3c55cdf4b1334",
+    "category": "baguette",
+    "title": "9457French bagette 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:9457French_bagette_02.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/baguette/commons_f1a3c55cdf4b1334.jpg",
+    "split": "train_extra",
+    "group": "Judgefloro",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_0c6f6095bec5c397",
+    "category": "baguette",
+    "title": "9457French bagette 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:9457French_bagette_03.jpg",
+    "author": "Judgefloro",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/baguette/commons_0c6f6095bec5c397.jpg",
+    "split": "train_extra",
+    "group": "Judgefloro",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_452ba8b72def762c",
+    "category": "baguette",
+    "title": "Baguette 003.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguette_003.jpg",
+    "author": "Stacy Spensley",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/baguette/commons_452ba8b72def762c.jpg",
+    "split": "train_extra",
+    "group": "Stacy Spensley",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_1bc3331bcdaa878c",
+    "category": "baguette",
+    "title": "Baguette 3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguette_3.jpg",
+    "author": "lazy fri13th",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/baguette/commons_1bc3331bcdaa878c.jpg",
+    "split": "train_extra",
+    "group": "lazy fri13th",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_3c81e64110c194a1",
+    "category": "baguette",
+    "title": "Baguette interior.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguette_interior.jpg",
+    "author": "Valereee",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/baguette/commons_3c81e64110c194a1.jpg",
+    "split": "train_extra",
+    "group": "Valereee",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_ba24bcebd6df7e12",
+    "category": "baguette",
+    "title": "Baguette-177858.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baguette-177858.jpg",
+    "author": "heiteu",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/baguette/commons_ba24bcebd6df7e12.jpg",
+    "split": "new_test",
+    "group": "heiteu",
+    "commons_category": "Baguettes"
+  },
+  {
+    "id": "commons_36e772ab8b80fc52",
+    "category": "ciabatta",
+    "title": "Boulangerie de Saint-Maurice-de-Beynost (Ain, France) - Ciabatta.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Boulangerie_de_Saint-Maurice-de-Beynost_(Ain,_France)_-_Ciabatta.JPG",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/ciabatta/commons_36e772ab8b80fc52.jpg",
+    "split": "train_extra",
+    "group": "Benoît Prieur",
+    "commons_category": "Ciabatta"
+  },
+  {
+    "id": "commons_1b436e228d7e2728",
+    "category": "ciabatta",
+    "title": "Ciabatta klasická nebo s olivou 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ciabatta_klasick%C3%A1_nebo_s_olivou_01.jpg",
+    "author": "Pohled 111",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/ciabatta/commons_1b436e228d7e2728.jpg",
+    "split": "train_extra",
+    "group": "Pohled 111",
+    "commons_category": "Ciabatta"
+  },
+  {
+    "id": "commons_e313216e81f7ff2d",
+    "category": "ciabatta",
+    "title": "Ciabatta klasická nebo s olivou 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ciabatta_klasick%C3%A1_nebo_s_olivou_02.jpg",
+    "author": "Pohled 111",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/ciabatta/commons_e313216e81f7ff2d.jpg",
+    "split": "train_extra",
+    "group": "Pohled 111",
+    "commons_category": "Ciabatta"
+  },
+  {
+    "id": "commons_82252ac803528126",
+    "category": "ciabatta",
+    "title": "Ciabatta.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ciabatta.jpg",
+    "author": "Laurent van Roy",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "image": "dataset/photos/ciabatta/commons_82252ac803528126.jpg",
+    "split": "train_extra",
+    "group": "Laurent van Roy",
+    "commons_category": "Ciabatta"
+  },
+  {
+    "id": "commons_83bb5c7430bf097a",
+    "category": "ciabatta",
+    "title": "Homemade ciabatta loaves.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_ciabatta_loaves.jpg",
+    "author": "Gordon Joly",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/ciabatta/commons_83bb5c7430bf097a.jpg",
+    "split": "train_extra",
+    "group": "Gordon Joly",
+    "commons_category": "Ciabatta"
+  },
+  {
+    "id": "commons_13c5bca03673eec8",
+    "category": "brioche",
+    "title": "Brioche with raisins 2 Aux Merveilleux de Fred.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioche_with_raisins_2_Aux_Merveilleux_de_Fred.jpg",
+    "author": "Hortensja Bukietowa",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/brioche/commons_13c5bca03673eec8.jpg",
+    "split": "train_extra",
+    "group": "Hortensja Bukietowa",
+    "commons_category": "Brioche"
+  },
+  {
+    "id": "commons_7067eaf7f8c98b4f",
+    "category": "brioche",
+    "title": "Brioche with sugar Aux Merveilleux de Fred.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioche_with_sugar_Aux_Merveilleux_de_Fred.jpg",
+    "author": "Hortensja Bukietowa",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/brioche/commons_7067eaf7f8c98b4f.jpg",
+    "split": "train_extra",
+    "group": "Hortensja Bukietowa",
+    "commons_category": "Brioche"
+  },
+  {
+    "id": "commons_7fca274fc5c1c167",
+    "category": "brioche",
+    "title": "Brioche-sans-oeuf-sans-beurre-vegane-vegetalienne.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioche-sans-oeuf-sans-beurre-vegane-vegetalienne.jpg",
+    "author": "ElodiV",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/brioche/commons_7fca274fc5c1c167.jpg",
+    "split": "train_extra",
+    "group": "ElodiV",
+    "commons_category": "Brioche"
+  },
+  {
+    "id": "commons_912608048aa8378a",
+    "category": "brioche",
+    "title": "Brioches (8690964077).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioches_(8690964077).jpg",
+    "author": "Frédéric BISSON from Rouen, France",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/brioche/commons_912608048aa8378a.jpg",
+    "split": "train_extra",
+    "group": "Frédéric BISSON from Rouen, France",
+    "commons_category": "Brioche"
+  },
+  {
+    "id": "commons_56d1cb876f3f3656",
+    "category": "brioche",
+    "title": "Brioches au sucre de Provence.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brioches_au_sucre_de_Provence.jpg",
+    "author": "ADT 04",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/brioche/commons_56d1cb876f3f3656.jpg",
+    "split": "new_test",
+    "group": "ADT 04",
+    "commons_category": "Brioche"
+  },
+  {
+    "id": "commons_ea211d5799e3ca9e",
+    "category": "toast",
+    "title": "Хліб - 20250419 082913.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BB%D1%96%D0%B1_-_20250419_082913.jpg",
+    "author": "Микола Василечко",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/toast/commons_ea211d5799e3ca9e.jpg",
+    "split": "train_extra",
+    "group": "Микола Василечко",
+    "commons_category": "Sandwich bread"
+  },
+  {
+    "id": "commons_fca89551e4072656",
+    "category": "toast",
+    "title": "Хліб - 20250927 071800.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BB%D1%96%D0%B1_-_20250927_071800.jpg",
+    "author": "Микола Василечко",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/toast/commons_fca89551e4072656.jpg",
+    "split": "train_extra",
+    "group": "Микола Василечко",
+    "commons_category": "Sandwich bread"
+  },
+  {
+    "id": "commons_03805e2ff678cba0",
+    "category": "toast",
+    "title": "Хліб - 20251105 103735.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BB%D1%96%D0%B1_-_20251105_103735.jpg",
+    "author": "Микола Василечко",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/toast/commons_03805e2ff678cba0.jpg",
+    "split": "train_extra",
+    "group": "Микола Василечко",
+    "commons_category": "Sandwich bread"
+  },
+  {
+    "id": "commons_3f91bbe7a9266edb",
+    "category": "toast",
+    "title": "Хліб - 20251105 103745.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BB%D1%96%D0%B1_-_20251105_103745.jpg",
+    "author": "Микола Василечко",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/toast/commons_3f91bbe7a9266edb.jpg",
+    "split": "train_extra",
+    "group": "Микола Василечко",
+    "commons_category": "Sandwich bread"
+  },
+  {
+    "id": "commons_4f0abce59f4fa1ab",
+    "category": "karavay",
+    "title": "Korovai Wedding.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Korovai_Wedding.jpg",
+    "author": "Pkravchenko",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/karavay/commons_4f0abce59f4fa1ab.jpg",
+    "split": "train_extra",
+    "group": "Pkravchenko",
+    "commons_category": "Korovai"
+  },
+  {
+    "id": "commons_61a4ea0db5a98e65",
+    "category": "karavay",
+    "title": "Korovai, Ukrainian wedding bread White Springs, Florida.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Korovai,_Ukrainian_wedding_bread_White_Springs,_Florida.jpg",
+    "author": "Florida Memory",
+    "license": "Public domain",
+    "license_url": "",
+    "image": "dataset/photos/karavay/commons_61a4ea0db5a98e65.jpg",
+    "split": "train_extra",
+    "group": "Florida Memory",
+    "commons_category": "Korovai"
+  },
+  {
+    "id": "commons_599222c48c4ee37c",
+    "category": "karavay",
+    "title": "Ukrainian Korovai.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_Korovai.jpg",
+    "author": "AMartiniouk",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/karavay/commons_599222c48c4ee37c.jpg",
+    "split": "train_extra",
+    "group": "AMartiniouk",
+    "commons_category": "Korovai"
+  },
+  {
+    "id": "commons_bd31d07ed7b8f092",
+    "category": "croissant",
+    "title": "APileOfCroissants2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:APileOfCroissants2.jpg",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/croissant/commons_bd31d07ed7b8f092.jpg",
+    "split": "train_extra",
+    "group": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_c1bcf389cb008591",
+    "category": "croissant",
+    "title": "APileOfCroissants3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:APileOfCroissants3.jpg",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/croissant/commons_c1bcf389cb008591.jpg",
+    "split": "train_extra",
+    "group": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_d1a5bb580364b7af",
+    "category": "croissant",
+    "title": "Croissant (238010371).jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_(238010371).jpeg",
+    "author": "Ondřej Šmejkal",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "image": "dataset/photos/croissant/commons_d1a5bb580364b7af.jpg",
+    "split": "train_extra",
+    "group": "Ondřej Šmejkal",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_86b66482867da628",
+    "category": "croissant",
+    "title": "Croissant (52332513223).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_(52332513223).jpg",
+    "author": "Choo Yut Shing from Singapore, Singapore",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/croissant/commons_86b66482867da628.jpg",
+    "split": "new_test",
+    "group": "Choo Yut Shing from Singapore, Singapore",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_c6043b2eaa4b66f1",
+    "category": "croissant",
+    "title": "Croissant 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_1.jpg",
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/croissant/commons_c6043b2eaa4b66f1.jpg",
+    "split": "train_extra",
+    "group": "Gaurav Dhwaj Khadka",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_2b94b82dedd7b8d8",
+    "category": "croissant",
+    "title": "Croissant 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissant_2.jpg",
+    "author": "Tiia Monto",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/croissant/commons_2b94b82dedd7b8d8.jpg",
+    "split": "train_extra",
+    "group": "Tiia Monto",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_2c0648f9a539ab26",
+    "category": "croissant",
+    "title": "Croissants-2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Croissants-2.jpg",
+    "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+    "license": "Public domain",
+    "license_url": "",
+    "image": "dataset/photos/croissant/commons_2c0648f9a539ab26.jpg",
+    "split": "train_extra",
+    "group": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+    "commons_category": "Croissants"
+  },
+  {
+    "id": "commons_aff31c06efcc14dd",
+    "category": "pirozhok",
+    "title": "Pies 02.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pies_02.jpg",
+    "author": "Yurii-mr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pirozhok/commons_aff31c06efcc14dd.jpg",
+    "split": "train_extra",
+    "group": "Yurii-mr",
+    "commons_category": "Pirozhki"
+  },
+  {
+    "id": "commons_2c2b9161529eb255",
+    "category": "pirozhok",
+    "title": "Pies 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pies_03.jpg",
+    "author": "Yurii-mr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pirozhok/commons_2c2b9161529eb255.jpg",
+    "split": "train_extra",
+    "group": "Yurii-mr",
+    "commons_category": "Pirozhki"
+  },
+  {
+    "id": "commons_9d304302ca331764",
+    "category": "pirozhok",
+    "title": "Pies 04.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pies_04.jpg",
+    "author": "Yurii-mr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pirozhok/commons_9d304302ca331764.jpg",
+    "split": "train_extra",
+    "group": "Yurii-mr",
+    "commons_category": "Pirozhki"
+  },
+  {
+    "id": "commons_4e443ab301eaf363",
+    "category": "pirozhok",
+    "title": "Pies 05.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pies_05.jpg",
+    "author": "Yurii-mr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pirozhok/commons_4e443ab301eaf363.jpg",
+    "split": "train_extra",
+    "group": "Yurii-mr",
+    "commons_category": "Pirozhki"
+  },
+  {
+    "id": "commons_42ba048a8c8aa141",
+    "category": "pirozhok",
+    "title": "Russische Piroggen.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Russische_Piroggen.JPG",
+    "author": "Dr. Bernd Gross",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pirozhok/commons_42ba048a8c8aa141.jpg",
+    "split": "train_extra",
+    "group": "Dr. Bernd Gross",
+    "commons_category": "Pirozhki"
+  },
+  {
+    "id": "commons_62a0c42e96445616",
+    "category": "poppy",
+    "title": "Rogalik.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rogalik.jpg",
+    "author": "Author not stated; uploaded by unknown uploader",
+    "license": "Public domain",
+    "license_url": "",
+    "image": "dataset/photos/poppy/commons_62a0c42e96445616.jpg",
+    "split": "train_extra",
+    "group": "Author not stated; uploaded by unknown uploader",
+    "commons_category": "Poppy seed breads"
+  },
+  {
+    "id": "commons_5414dce53996e5bf",
+    "category": "sushka",
+    "title": "Баранки и сушки к чаю.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D1%80%D0%B0%D0%BD%D0%BA%D0%B8_%D0%B8_%D1%81%D1%83%D1%88%D0%BA%D0%B8_%D0%BA_%D1%87%D0%B0%D1%8E.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "image": "dataset/photos/sushka/commons_5414dce53996e5bf.jpg",
+    "split": "train_extra",
+    "group": "Unknown author Unknown author",
+    "commons_category": "Sushki"
+  },
+  {
+    "id": "commons_bf79e285e3a83faa",
+    "category": "sushka",
+    "title": "Русские сушки и бублики..2H1A1598WI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5_%D1%81%D1%83%D1%88%D0%BA%D0%B8_%D0%B8_%D0%B1%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8..2H1A1598WI.jpg",
+    "author": "Kora27",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/sushka/commons_bf79e285e3a83faa.jpg",
+    "split": "train_extra",
+    "group": "Kora27",
+    "commons_category": "Sushki"
+  },
+  {
+    "id": "commons_772cf459d9b2c75b",
+    "category": "sushka",
+    "title": "Русские сушки и бублики..2H1A1629WI.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B5_%D1%81%D1%83%D1%88%D0%BA%D0%B8_%D0%B8_%D0%B1%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8..2H1A1629WI.jpg",
+    "author": "Kora27",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/sushka/commons_772cf459d9b2c75b.jpg",
+    "split": "train_extra",
+    "group": "Kora27",
+    "commons_category": "Sushki"
+  },
+  {
+    "id": "commons_aba51d95d34e7eb5",
+    "category": "pretzel",
+    "title": "BrezelnSalz02 (cropped).JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:BrezelnSalz02_(cropped).JPG",
+    "author": "Sundar1",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/pretzel/commons_aba51d95d34e7eb5.jpg",
+    "split": "train_extra",
+    "group": "Sundar1",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_e4fc0d4452e38e58",
+    "category": "pretzel",
+    "title": "Bretzel 01.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bretzel_01.JPG",
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pretzel/commons_e4fc0d4452e38e58.jpg",
+    "split": "train_extra",
+    "group": "Arnaud 25",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_aa3894c3ad79ccd8",
+    "category": "pretzel",
+    "title": "Bretzel 02.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bretzel_02.JPG",
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pretzel/commons_aa3894c3ad79ccd8.jpg",
+    "split": "train_extra",
+    "group": "Arnaud 25",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_18d5a3ad10ab1bb4",
+    "category": "pretzel",
+    "title": "Bretzel 03.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bretzel_03.JPG",
+    "author": "Arnaud 25",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pretzel/commons_18d5a3ad10ab1bb4.jpg",
+    "split": "train_extra",
+    "group": "Arnaud 25",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_98fc7b6ea6f37720",
+    "category": "pretzel",
+    "title": "Bretzels sucrés.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bretzels_sucr%C3%A9s.jpg",
+    "author": "Thomon",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pretzel/commons_98fc7b6ea6f37720.jpg",
+    "split": "train_extra",
+    "group": "Thomon",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_ff61348de63115d4",
+    "category": "pretzel",
+    "title": "Brezn (1938556787).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brezn_(1938556787).jpg",
+    "author": "David Pursehouse from Kawasaki, Japan",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/pretzel/commons_ff61348de63115d4.jpg",
+    "split": "new_test",
+    "group": "David Pursehouse from Kawasaki, Japan",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_020719a2ee4f4245",
+    "category": "pretzel",
+    "title": "Bavarian pretzels🥨.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bavarian_pretzels%F0%9F%A5%A8.jpg",
+    "author": "Fumikas Sagisavas",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image": "dataset/photos/pretzel/commons_020719a2ee4f4245.jpg",
+    "split": "train_extra",
+    "group": "Fumikas Sagisavas",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_38b5cb79e413bad6",
+    "category": "pretzel",
+    "title": "Dinkelbrezelchen.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinkelbrezelchen.jpg",
+    "author": "Gmhofmann",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/pretzel/commons_38b5cb79e413bad6.jpg",
+    "split": "train_extra",
+    "group": "Gmhofmann",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_dc6bc200854e53c8",
+    "category": "pretzel",
+    "title": "Bretzels Colmar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bretzels_Colmar.jpg",
+    "author": "JJ Georges",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/pretzel/commons_dc6bc200854e53c8.jpg",
+    "split": "train_extra",
+    "group": "JJ Georges",
+    "commons_category": "Pretzels"
+  },
+  {
+    "id": "commons_f2dea5391edd19a1",
+    "category": "lavash",
+    "title": "Lavash, Temple Fortune, London (4444275978).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavash,_Temple_Fortune,_London_(4444275978).jpg",
+    "author": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "dataset/photos/lavash/commons_f2dea5391edd19a1.jpg",
+    "split": "train_extra",
+    "group": "Ewan Munro from London, UK",
+    "commons_category": "Lavash"
+  },
+  {
+    "id": "commons_7c1753d5591b5236",
+    "category": "lavash",
+    "title": "Lavash, Temple Fortune, London (4444279086).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lavash,_Temple_Fortune,_London_(4444279086).jpg",
+    "author": "Ewan Munro from London, UK",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "dataset/photos/lavash/commons_7c1753d5591b5236.jpg",
+    "split": "train_extra",
+    "group": "Ewan Munro from London, UK",
+    "commons_category": "Lavash"
+  },
+  {
+    "id": "commons_b21ccbbd78254f1a",
+    "category": "pita",
+    "title": "Homemade pitas (3870590713).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Homemade_pitas_(3870590713).jpg",
+    "author": "Karen and Brad Emerson",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/pita/commons_b21ccbbd78254f1a.jpg",
+    "split": "train_extra",
+    "group": "Karen and Brad Emerson",
+    "commons_category": "Pita"
+  },
+  {
+    "id": "commons_40d69c190b09eeb4",
+    "category": "focaccia",
+    "title": "Bergamo focaccia 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergamo_focaccia_1.jpg",
+    "author": "Andrzej Otrębski",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_40d69c190b09eeb4.jpg",
+    "split": "train_extra",
+    "group": "Andrzej Otrębski",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_586e2cd998dc86a6",
+    "category": "focaccia",
+    "title": "Bergamo focaccia 2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergamo_focaccia_2.jpg",
+    "author": "Andrzej Otrębski",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_586e2cd998dc86a6.jpg",
+    "split": "train_extra",
+    "group": "Andrzej Otrębski",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_5299afcb41783ef9",
+    "category": "focaccia",
+    "title": "Bergamo focaccia 3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bergamo_focaccia_3.jpg",
+    "author": "Andrzej Otrębski",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_5299afcb41783ef9.jpg",
+    "split": "train_extra",
+    "group": "Andrzej Otrębski",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_5a3b7b186a9f2db1",
+    "category": "focaccia",
+    "title": "Focaccia (52558790721).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Focaccia_(52558790721).jpg",
+    "author": "Amanda Coutinho from São Paulo, Brasil",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/focaccia/commons_5a3b7b186a9f2db1.jpg",
+    "split": "new_test",
+    "group": "Amanda Coutinho from São Paulo, Brasil",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_985147590309791c",
+    "category": "focaccia",
+    "title": "Focaccia Barese.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Focaccia_Barese.jpg",
+    "author": "Simona.IT",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_985147590309791c.jpg",
+    "split": "train_extra",
+    "group": "Simona.IT",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_4f29be7ec2a76b94",
+    "category": "focaccia",
+    "title": "Focaccia bianca.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Focaccia_bianca.jpg",
+    "author": "MarcoMotti123",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_4f29be7ec2a76b94.jpg",
+    "split": "train_extra",
+    "group": "MarcoMotti123",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_26ca96b40712aa7a",
+    "category": "focaccia",
+    "title": "Focaccia Pugliese.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Focaccia_Pugliese.jpg",
+    "author": "Simona.IT",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_26ca96b40712aa7a.jpg",
+    "split": "train_extra",
+    "group": "Simona.IT",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_0e2bee5c36667653",
+    "category": "focaccia",
+    "title": "Focaccia semplice.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Focaccia_semplice.jpg",
+    "author": "Tek3327",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/focaccia/commons_0e2bee5c36667653.jpg",
+    "split": "train_extra",
+    "group": "Tek3327",
+    "commons_category": "Focaccia"
+  },
+  {
+    "id": "commons_5c895dce06c0bc1c",
+    "category": "kulich",
+    "title": "Kulich.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich.jpeg",
+    "author": "Exlex",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_5c895dce06c0bc1c.jpg",
+    "split": "train_extra",
+    "group": "Exlex",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_287c1b0a9dc70c0e",
+    "category": "kulich",
+    "title": "Kulich1.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich1.png",
+    "author": "Loyna",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_287c1b0a9dc70c0e.jpg",
+    "split": "train_extra",
+    "group": "Loyna",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_b8a51e23692deb1a",
+    "category": "kulich",
+    "title": "Kulich2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich2.jpg",
+    "author": "Loyna",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_b8a51e23692deb1a.jpg",
+    "split": "train_extra",
+    "group": "Loyna",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_e2e052dc6a7444c6",
+    "category": "kulich",
+    "title": "Kulich20100404 08.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich20100404_08.jpg",
+    "author": "Bff",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image": "dataset/photos/kulich/commons_e2e052dc6a7444c6.jpg",
+    "split": "new_test",
+    "group": "Bff",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_037f455ebb720c18",
+    "category": "kulich",
+    "title": "Kulich4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich4.jpg",
+    "author": "Loyna",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_037f455ebb720c18.jpg",
+    "split": "train_extra",
+    "group": "Loyna",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_3f22a384b089dea2",
+    "category": "kulich",
+    "title": "Kulich5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich5.jpg",
+    "author": "Loyna",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_3f22a384b089dea2.jpg",
+    "split": "train_extra",
+    "group": "Loyna",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_33046ee3247be004",
+    "category": "kulich",
+    "title": "Kulich6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kulich6.jpg",
+    "author": "FearChild",
+    "license": "Public domain",
+    "license_url": "",
+    "image": "dataset/photos/kulich/commons_33046ee3247be004.jpg",
+    "split": "train_extra",
+    "group": "FearChild",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_e849e44c7772d123",
+    "category": "kulich",
+    "title": "Russian paska bread Kulich without frosting and crumbles Русская пасха Кулич пасхальный хлеб без глазури.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_paska_bread_Kulich_without_frosting_and_crumbles_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D0%B0%D1%81%D1%85%D0%B0_%D0%9A%D1%83%D0%BB%D0%B8%D1%87_%D0%BF%D0%B0%D1%81%D1%85%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%85%D0%BB%D0%B5%D0%B1_%D0%B1%D0%B5%D0%B7_%D0%B3%D0%BB%D0%B0%D0%B7%D1%83%D1%80%D0%B8.jpg",
+    "author": "torange.biz",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "image": "dataset/photos/kulich/commons_e849e44c7772d123.jpg",
+    "split": "train_extra",
+    "group": "torange.biz",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_a8a6bea80db31bd0",
+    "category": "kulich",
+    "title": "Ukrainian kulich.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_kulich.jpg",
+    "author": "Вадим де Голь",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_a8a6bea80db31bd0.jpg",
+    "split": "train_extra",
+    "group": "Вадим де Голь",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_c5c921cec9a55142",
+    "category": "kulich",
+    "title": "Кулич.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%83%D0%BB%D0%B8%D1%87.jpg",
+    "author": "Liya Pyatakova",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_c5c921cec9a55142.jpg",
+    "split": "train_extra",
+    "group": "Liya Pyatakova",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_a8ec05af95498cb5",
+    "category": "kulich",
+    "title": "Пасхальные куличи.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%81%D1%85%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%BA%D1%83%D0%BB%D0%B8%D1%87%D0%B8.jpg",
+    "author": "Liya Pyatakova",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/kulich/commons_a8ec05af95498cb5.jpg",
+    "split": "train_extra",
+    "group": "Liya Pyatakova",
+    "commons_category": "Kulich"
+  },
+  {
+    "id": "commons_5d2e13fd9145c8e6",
+    "category": "donut",
+    "title": "02023 0563 Hot doughnuts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:02023_0563_Hot_doughnuts.jpg",
+    "author": "Silar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/donut/commons_5d2e13fd9145c8e6.jpg",
+    "split": "train_extra",
+    "group": "Silar",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_518a63889c73366b",
+    "category": "donut",
+    "title": "020240623 131800 Donuts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:020240623_131800_Donuts.jpg",
+    "author": "Silar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/donut/commons_518a63889c73366b.jpg",
+    "split": "train_extra",
+    "group": "Silar",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_4627c7d9312dc10a",
+    "category": "donut",
+    "title": "Donut (116675299).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donut_(116675299).jpg",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image": "dataset/photos/donut/commons_4627c7d9312dc10a.jpg",
+    "split": "train_extra",
+    "group": "stu_spivack",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_b84c227494bdf02a",
+    "category": "donut",
+    "title": "Donut (47609116).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donut_(47609116).jpg",
+    "author": "Jeremy Noble from St. Paul, United States",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/donut/commons_b84c227494bdf02a.jpg",
+    "split": "train_extra",
+    "group": "Jeremy Noble from St. Paul, United States",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_1fd63f77ec4da15a",
+    "category": "donut",
+    "title": "Donuts (48980318322).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donuts_(48980318322).jpg",
+    "author": "oatsy40",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/donut/commons_1fd63f77ec4da15a.jpg",
+    "split": "train_extra",
+    "group": "oatsy40",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_4207316ddd449a05",
+    "category": "donut",
+    "title": "Donuts (50890959881).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donuts_(50890959881).jpg",
+    "author": "Amanda Coutinho from São Paulo, Brasil",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image": "dataset/photos/donut/commons_4207316ddd449a05.jpg",
+    "split": "new_test",
+    "group": "Amanda Coutinho from São Paulo, Brasil",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_5e03afddbd2280bb",
+    "category": "donut",
+    "title": "Donuts 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donuts_1.jpg",
+    "author": "Dawiniawil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "image": "dataset/photos/donut/commons_5e03afddbd2280bb.jpg",
+    "split": "train_extra",
+    "group": "Dawiniawil",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_aec8efd0404859d0",
+    "category": "donut",
+    "title": "Donuts Vegan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donuts_Vegan.jpg",
+    "author": "Ogidya",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/donut/commons_aec8efd0404859d0.jpg",
+    "split": "train_extra",
+    "group": "Ogidya",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_39a952a0f52d7980",
+    "category": "donut",
+    "title": "Doughnuts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Doughnuts.jpg",
+    "author": "No machine-readable author provided. Pacian~commonswiki assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "dataset/photos/donut/commons_39a952a0f52d7980.jpg",
+    "split": "train_extra",
+    "group": "No machine-readable author provided. Pacian~commonswiki assumed (based on copyright claims).",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "commons_e03ed974be7239d3",
+    "category": "donut",
+    "title": "Chocolate doughnuts (donas de chocolate).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_doughnuts_(donas_de_chocolate).jpg",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "image": "dataset/photos/donut/commons_e03ed974be7239d3.jpg",
+    "split": "train_extra",
+    "group": "Horacio Cambeiro",
+    "commons_category": "Doughnuts"
+  },
+  {
+    "id": "web_darnitsky_garlyn",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб — готовая буханка",
+    "source": "https://garlyn.ru/recipes/116",
+    "image_source_url": "https://s3.garlyn.ru/recipe-images/5efac40a-aa3d-48d9-8bde-846764ef9d62/a1399e0d-9070-4a14-a83e-f3904db9e295.jpg",
+    "author": "Garlyn; photographer not stated",
+    "group": "garlyn-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://garlyn.ru/recipes/116",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky loaf; no retail packaging visible.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_garlyn.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_svizhe",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб 500 г",
+    "source": "https://svizhe.com.ua/darnitskiy-hlb-500gr/p1135/",
+    "image_source_url": "https://svizhe.com.ua/erpadmin/img/product_images/dir_0/dir_1135/1.jpg",
+    "author": "Svіzhe bakery; photographer not stated",
+    "group": "svizhe-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://svizhe.com.ua/darnitskiy-hlb-500gr/p1135/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped Darnitsky loaf on a plain background.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_svizhe.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_iamcook",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб по ГОСТу",
+    "source": "https://www.iamcook.ru/showrecipe/24122",
+    "image_source_url": "https://img.iamcook.ru/2021/upl/recipes/cat/u-bbda1a9ae90463489d64fc76978aecca.jpg",
+    "author": "iamcook recipe contributor; name on page",
+    "group": "iamcook-darnitsky-24122",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.iamcook.ru/showrecipe/24122",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky loaf and crumb view; no retail package.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_iamcook.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_ovkuse",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб — домашняя выпечка",
+    "source": "https://ovkuse.ru/recipes/16273134",
+    "image_source_url": "https://media.ovkuse.ru/images/step_attachments/ed302aa1-4dfa-4b77-b04d-a233f02bec99/ed302aa1-4dfa-4b77-b04d-a233f02bec99.jpg",
+    "author": "Svetlana.indiana_rp",
+    "group": "ovkuse-darnitsky-16273134",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://ovkuse.ru/recipes/16273134",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky loaf from a named recipe; no retail packaging.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_ovkuse.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_magend",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб — буханка",
+    "source": "https://magend.ru/novosti/darnickiy-hleb-istoriya-kirpichika/",
+    "image_source_url": "https://magend.ru/upload/iblock/55c/55c72b091292569625bec2aff9912420.jpg",
+    "author": "Magend; photographer not stated",
+    "group": "magend-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://magend.ru/novosti/darnickiy-hleb-istoriya-kirpichika/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished unwrapped Darnitsky loaf.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_magend.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_natasha_sliced",
+    "category": "darnitsky",
+    "title": "Darnitskiy rye bread — sliced loaf",
+    "source": "https://natashasbaking.com/darnitskiy-rye-bread/",
+    "image_source_url": "https://i0.wp.com/natashasbaking.com/wp-content/uploads/2025/04/Darnitskiy_Rye_6739.jpg?ssl=1",
+    "author": "Natalya Syanova",
+    "group": "natashasbaking-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://natashasbaking.com/darnitskiy-rye-bread/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky loaf with visible crumb; no retail packaging.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_natasha_sliced.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_natasha_pan",
+    "category": "darnitsky",
+    "title": "Darnitskiy rye bread — loaf in baking tin",
+    "source": "https://natashasbaking.com/darnitskiy-rye-bread/",
+    "image_source_url": "https://i0.wp.com/natashasbaking.com/wp-content/uploads/2025/04/Darnitskiy_Rye_6717.jpg?ssl=1",
+    "author": "Natalya Syanova",
+    "group": "natashasbaking-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://natashasbaking.com/darnitskiy-rye-bread/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished bread in a baking tin; tin is baking equipment, not retail packaging.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_natasha_pan.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_edimdoma",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб на закваске",
+    "source": "https://www.edimdoma.ru/retsepty/148766-darnitskiy-hleb-na-zakvaske",
+    "image_source_url": "https://e3.edimdoma.ru/data/recipes/0014/8766/148766-ed4_big_wide.jpg?1759115941=",
+    "author": "alla_33",
+    "group": "edimdoma-darnitsky-148766",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.edimdoma.ru/retsepty/148766-darnitskiy-hleb-na-zakvaske",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky bread from a recipe page.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_edimdoma.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_yummybook",
+    "category": "darnitsky",
+    "title": "Хлеб Дарницкий",
+    "source": "https://yummybook.ru/recept/hleb-darnickij",
+    "image_source_url": "https://yummybook.ru/cloud/images/recipe/item/9674/image_large_90355f0adbaa36fa794554060_94554061.jpg",
+    "author": "vishenka",
+    "group": "yummybook-darnitsky-9674",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://yummybook.ru/recept/hleb-darnickij",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky loaf from a named recipe.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_yummybook.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_malinika",
+    "category": "darnitsky",
+    "title": "Дарницкий хлеб в домашних условиях",
+    "source": "https://malinika.ru/darnickij-hleb-v-domasnih-usloviah-3-foto-recepta/",
+    "image_source_url": "https://malinika.ru/wp-content/uploads/e/b/7/eb7914309d0095d543d5ae5b8c721677.jpeg",
+    "author": "Malinika; contributor name not stated",
+    "group": "malinika-darnitsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://malinika.ru/darnickij-hleb-v-domasnih-usloviah-3-foto-recepta/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished homemade Darnitsky loaf, not packaged.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_malinika.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_darnitsky_cookcrumb",
+    "category": "darnitsky",
+    "title": "Homemade Darnitsky bread",
+    "source": "https://www.cookcrumb.com/pastries-and-cakes/6124-homemade-darnitsky-bread",
+    "image_source_url": "https://cookcrumb.com/storage/5/27/233650/conversions/medium.jpg",
+    "author": "Lucas Halstead",
+    "group": "cookcrumb-darnitsky-6124",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.cookcrumb.com/pastries-and-cakes/6124-homemade-darnitsky-bread",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Darnitsky bread from a recipe page.",
+    "image": "dataset/photos/darnitsky/web_darnitsky_cookcrumb.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_borodinsky_m2",
+    "category": "borodinsky",
+    "title": "Бородинский хлеб — буханка",
+    "source": "https://www.m2-shop.ru/",
+    "image_source_url": "https://www.m2-shop.ru/img/products_photos/106550231.jpg",
+    "author": "M2-Shop; photographer not stated",
+    "group": "m2-shop-borodinsky",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.m2-shop.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Plain Borodinsky loaf product photo; no package or label visible.",
+    "image": "dataset/photos/borodinsky/web_borodinsky_m2.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_toast_silpo",
+    "category": "toast",
+    "title": "Хлеб тостовый — буханка и ломтики",
+    "source": "https://silpo.ua/",
+    "image_source_url": "https://images.silpo.ua/v2/products/744x744/webp/5de66557-88c4-439c-9e92-2f0ecf0719b0.png",
+    "author": "Silpo bakery catalogue",
+    "group": "silpo-toast",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://silpo.ua/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped toast bread loaf and slices on a plain background.",
+    "image": "dataset/photos/toast/web_toast_silpo.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_brioche_freshdirect",
+    "category": "brioche",
+    "title": "Brioche loaf",
+    "source": "https://www.freshdirect.com/",
+    "image_source_url": "https://www.freshdirect.com/media/images/product/bakery_1/bak_pid_4651290_j.jpg?lastModify=2020-02-10T11%3A52%3A20",
+    "author": "FreshDirect bakery catalogue",
+    "group": "freshdirect-brioche",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.freshdirect.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Unwrapped brioche loaf product photo.",
+    "image": "dataset/photos/brioche/web_brioche_freshdirect.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_plushka_ecosever",
+    "category": "plushka",
+    "title": "Плюшки с сахаром",
+    "source": "https://www.ecosever.ru/",
+    "image_source_url": "https://www.ecosever.ru/image/preview/article/8/3/6/51836_amp.jpeg",
+    "author": "EcoSever editorial; photographer not stated",
+    "group": "ecosever-plushka",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.ecosever.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished sugar buns on a baking surface, not packaged.",
+    "image": "dataset/photos/plushka/web_plushka_ecosever.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_plushka_gastronom_main",
+    "category": "plushka",
+    "title": "Московская плюшка с сахаром",
+    "source": "https://www.gastronom.ru/text/moskovskaya-plyushka-s-saharom-po-gostu-kak-ona-poyavilas-i-kak-prigotovit-doma-1017428",
+    "image_source_url": "https://images.gastronom.ru/LPwAuvAq_Rp_JAF0Bkssyv_41oxZuGPRGZNzTQonVmM/pr%3Aarticle-content-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzBiYTc3MmE1LTVjZmMtNDYzMS1hZTcyLTEzNzg2ZDE3MzM2NS5qcGc.webp",
+    "author": "Gastronom editorial; photographer not stated",
+    "group": "gastronom-plushka-1017428",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.gastronom.ru/text/moskovskaya-plyushka-s-saharom-po-gostu-kak-ona-poyavilas-i-kak-prigotovit-doma-1017428",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished Moscow plushka buns from a dedicated recipe/history article.",
+    "image": "dataset/photos/plushka/web_plushka_gastronom_main.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_plushka_gastronom_plate",
+    "category": "plushka",
+    "title": "Московские плюшки — готовая выпечка",
+    "source": "https://www.gastronom.ru/text/moskovskaya-plyushka-s-saharom-po-gostu-kak-ona-poyavilas-i-kak-prigotovit-doma-1017428",
+    "image_source_url": "https://images.gastronom.ru/sPSWqsdVD2j50AZZ2i5KSYLtmUTMQ7zmYI2UJoJgNq8/pr%3Aarticle-content-image/g%3Ace/rs%3Aauto%3A0%3A0%3A0/L2Ntcy9hbGwtaW1hZ2VzLzliMmRkZTkxLWNkNWEtNGE5MS04ODVlLTIwODNjMzYzYjhmMS5qcGc.webp",
+    "author": "Gastronom editorial; photographer not stated",
+    "group": "gastronom-plushka-1017428",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.gastronom.ru/text/moskovskaya-plyushka-s-saharom-po-gostu-kak-ona-poyavilas-i-kak-prigotovit-doma-1017428",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished sugar plushka buns, loose on a plate.",
+    "image": "dataset/photos/plushka/web_plushka_gastronom_plate.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_plushka_nyamkin",
+    "category": "plushka",
+    "title": "Плюшка сахарная московская",
+    "source": "https://nyamkin.ru/",
+    "image_source_url": "https://nyamkin.ru/images/recepts/medium/5e4f41b8cdab9.jpg",
+    "author": "Nyamkin recipe contributor; name not stated",
+    "group": "nyamkin-plushka",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://nyamkin.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished sugar plushka buns from a named recipe.",
+    "image": "dataset/photos/plushka/web_plushka_nyamkin.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_vatrushka_babushka",
+    "category": "vatrushka",
+    "title": "Ватрушка с творогом",
+    "source": "https://babushkadeli.uk/",
+    "image_source_url": "https://babushkadeli.uk/images/thumbs/0011656_pastry-with-soft-cheese-vatrushka-1-pcs_550.jpeg",
+    "author": "Babushka Deli bakery",
+    "group": "babushkadeli-vatrushka",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://babushkadeli.uk/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Single finished open-faced vatrushka with cottage-cheese filling.",
+    "image": "dataset/photos/vatrushka/web_vatrushka_babushka.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_pirozhok_konditer1",
+    "category": "pirozhok",
+    "title": "Пирожок печёный",
+    "source": "https://www.konditer1.ru/",
+    "image_source_url": "https://www.konditer1.ru/goods/577x547_pirozok_64e872c7eaae9.jpg",
+    "author": "Konditer1 bakery catalogue",
+    "group": "konditer1-pirozhok",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.konditer1.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Single finished baked pirozhok, not packaged.",
+    "image": "dataset/photos/pirozhok/web_pirozhok_konditer1.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_pirozhok_gaskvas",
+    "category": "pirozhok",
+    "title": "Пирожок с начинкой",
+    "source": "https://gas-kvas.com/",
+    "image_source_url": "https://gas-kvas.com/grafic/uploads/posts/2023-09/1695921834_gas-kvas-com-p-kartinki-pirozhok-30.jpg",
+    "author": "Gas-Kvas recipe contributor; name not stated",
+    "group": "gas-kvas-pirozhok",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://gas-kvas.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished baked pirozhok, loose on a plate.",
+    "image": "dataset/photos/pirozhok/web_pirozhok_gaskvas.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_tirhleb",
+    "category": "poppy",
+    "title": "Булочка с маком",
+    "source": "https://www.tirhleb.com/",
+    "image_source_url": "https://www.tirhleb.com/export/sites/THK/.galleries/pictures/Bulochka-S-makom.jpg",
+    "author": "TIRHLEB bakery catalogue",
+    "group": "tirhleb-poppy",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://www.tirhleb.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed bun, no package.",
+    "image": "dataset/photos/poppy/web_poppy_tirhleb.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_ebdrups",
+    "category": "poppy",
+    "title": "Poppy seed bun",
+    "source": "https://ebdrupsbageri.mitbageri.dk/",
+    "image_source_url": "https://ebdrupsbageri.mitbageri.dk/media/com_eshop/products/64.jpeg",
+    "author": "Ebdrupps Bageri",
+    "group": "ebdrups-poppy",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://ebdrupsbageri.mitbageri.dk/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed bun on a plain background.",
+    "image": "dataset/photos/poppy/web_poppy_ebdrups.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_zakaz",
+    "category": "poppy",
+    "title": "Булочка с маком",
+    "source": "https://zakaz.ua/",
+    "image_source_url": "https://img3.zakaz.ua/545820fcbd89436c85553d42218e5ca8/1740119952-s1350x1350.jpg",
+    "author": "Zakaz bakery catalogue",
+    "group": "zakaz-poppy",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://zakaz.ua/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed pastry; no retail package visible.",
+    "image": "dataset/photos/poppy/web_poppy_zakaz.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_tilda1",
+    "category": "poppy",
+    "title": "Булочка с маком — витая выпечка",
+    "source": "https://tildacdn.com/",
+    "image_source_url": "https://static.tildacdn.com/tild3635-6632-4463-a634-353631653161/4S8A7574.jpg",
+    "author": "Bakery page using Tilda CDN; photographer not stated",
+    "group": "tilda-poppy-buns",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://tildacdn.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed bun with visible swirl, no package.",
+    "image": "dataset/photos/poppy/web_poppy_tilda1.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_tilda2",
+    "category": "poppy",
+    "title": "Булочка с маком — спиральная форма",
+    "source": "https://tildacdn.com/",
+    "image_source_url": "https://static.tildacdn.com/tild6664-6534-4539-a339-633135393434/__.jpg",
+    "author": "Bakery page using Tilda CDN; photographer not stated",
+    "group": "tilda-poppy-buns",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://tildacdn.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed swirl bun, no package.",
+    "image": "dataset/photos/poppy/web_poppy_tilda2.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_poppy_valentain",
+    "category": "poppy",
+    "title": "Булочка с маком",
+    "source": "https://valentain.ru/",
+    "image_source_url": "https://valentain.ru/upload/images/products/510034_1.png",
+    "author": "Valentain bakery catalogue",
+    "group": "valentain-poppy",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://valentain.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished poppy-seed pastry, standalone product.",
+    "image": "dataset/photos/poppy/web_poppy_valentain.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_ciabatta_wolt",
+    "category": "ciabatta",
+    "title": "Ciabatta loaf",
+    "source": "https://wolt.com/",
+    "image_source_url": "https://imageproxy.wolt.com/assets/6915cda297dc9b47c0937ace",
+    "author": "Wolt restaurant catalogue",
+    "group": "wolt-ciabatta",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://wolt.com/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished ciabatta loaf; no retail packaging visible.",
+    "image": "dataset/photos/ciabatta/web_ciabatta_wolt.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_croissant_moss",
+    "category": "croissant",
+    "title": "Butter croissant",
+    "source": "https://baeckerei-moss.de/",
+    "image_source_url": "https://baeckerei-moss.de/app/uploads/2024/02/29-1024x1024.jpg",
+    "author": "Bäckerei Moss",
+    "group": "baeckerei-moss-croissant",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://baeckerei-moss.de/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Finished plain croissant from bakery photo; no packaging.",
+    "image": "dataset/photos/croissant/web_croissant_moss.jpg",
+    "split": "train_extra"
+  },
+  {
+    "id": "web_sushka_tdpve",
+    "category": "sushka",
+    "title": "Сушка посольская",
+    "source": "https://tdpve.ru/",
+    "image_source_url": "https://tdpve.ru/assets/cache_image/sushki/%D0%A1%D1%83%D1%88%D0%BA%D0%B0%20%D0%9F%D0%BE%D1%81%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_480x500_671.jpg",
+    "author": "TDPVE product catalogue",
+    "group": "tdpve-sushka",
+    "license": "Rights not verified; private non-commercial classroom demo only",
+    "license_url": "https://tdpve.ru/",
+    "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
+    "source_note": "Standalone sushka product photo; packaging not visible in preview.",
+    "image": "dataset/photos/sushka/web_sushka_tdpve.jpg",
     "split": "train_extra"
   }
 ]

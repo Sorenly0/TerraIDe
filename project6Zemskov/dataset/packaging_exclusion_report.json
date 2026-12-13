@@ -1,0 +1,24 @@
+{
+  "policy": "Training/evaluation photos must show the finished baked product itself, not a retail packet, bag, wrapper, label or supermarket product display.",
+  "kept_unwrapped_openfoodfacts_ids": [
+    "off2000000132958",
+    "off2000000133957"
+  ],
+  "newly_excluded_rows": 160,
+  "excluded_by_class": {
+    "darnitsky": 19,
+    "poppy": 3,
+    "baton": 2,
+    "plushka": 9,
+    "toast": 79,
+    "sushka": 1,
+    "borodinsky": 21,
+    "brioche": 20,
+    "vatrushka": 6
+  },
+  "retained_verified_unwrapped_by_class": {
+    "baton": 1,
+    "toast": 1
+  },
+  "excluded_total": 160
+}

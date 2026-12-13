@@ -1,0 +1,104 @@
+{
+  "web_photos_added": 30,
+  "web_photos_failed": 10,
+  "web_photos_skipped_as_duplicates": 0,
+  "added_by_class": {
+    "darnitsky": 11,
+    "borodinsky": 1,
+    "toast": 1,
+    "brioche": 1,
+    "plushka": 4,
+    "vatrushka": 1,
+    "pirozhok": 2,
+    "poppy": 6,
+    "ciabatta": 1,
+    "croissant": 1,
+    "sushka": 1
+  },
+  "added_ids": [
+    "web_darnitsky_garlyn",
+    "web_darnitsky_svizhe",
+    "web_darnitsky_iamcook",
+    "web_darnitsky_ovkuse",
+    "web_darnitsky_magend",
+    "web_darnitsky_natasha_sliced",
+    "web_darnitsky_natasha_pan",
+    "web_darnitsky_edimdoma",
+    "web_darnitsky_yummybook",
+    "web_darnitsky_malinika",
+    "web_darnitsky_cookcrumb",
+    "web_borodinsky_m2",
+    "web_toast_silpo",
+    "web_brioche_freshdirect",
+    "web_plushka_ecosever",
+    "web_plushka_gastronom_main",
+    "web_plushka_gastronom_plate",
+    "web_plushka_nyamkin",
+    "web_vatrushka_babushka",
+    "web_pirozhok_konditer1",
+    "web_pirozhok_gaskvas",
+    "web_poppy_tirhleb",
+    "web_poppy_ebdrups",
+    "web_poppy_zakaz",
+    "web_poppy_tilda1",
+    "web_poppy_tilda2",
+    "web_poppy_valentain",
+    "web_ciabatta_wolt",
+    "web_croissant_moss",
+    "web_sushka_tdpve"
+  ],
+  "failed": [
+    {
+      "id": "web_darnitsky_mondaydelights",
+      "class_id": "darnitsky",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1018)>"
+    },
+    {
+      "id": "web_darnitsky_gastronom",
+      "class_id": "darnitsky",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "web_darnitsky_finecooking",
+      "class_id": "darnitsky",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "web_darnitsky_hozoboz",
+      "class_id": "darnitsky",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "web_plushka_b2b",
+      "class_id": "plushka",
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "id": "web_plushka_askania",
+      "class_id": "plushka",
+      "error": "'latin-1' codec can't encode characters in position 9-11: ordinal not in range(256)"
+    },
+    {
+      "id": "web_plushka_karamelka",
+      "class_id": "plushka",
+      "error": "cannot identify image file <_io.BytesIO object at 0x7caa727f7150>"
+    },
+    {
+      "id": "web_vatrushka_omsk_cheese",
+      "class_id": "vatrushka",
+      "error": "image too small: (235, 145)"
+    },
+    {
+      "id": "web_vatrushka_omsk_jam",
+      "class_id": "vatrushka",
+      "error": "image too small: (235, 145)"
+    },
+    {
+      "id": "web_baton_foodcity",
+      "class_id": "baton",
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)>"
+    }
+  ],
+  "duplicates": [],
+  "rights_status": "Rights not verified; private non-commercial classroom demo only"
+}

@@ -1,10 +1,202 @@
 {
   "source": "Wikimedia Commons",
-  "target_training_photos_per_class": 10,
+  "target_training_photos_per_class": 15,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
+    "baton": {
+      "added": [
+        {
+          "title": "Batonas 1.JPG",
+          "id": "commons_65ed68c1152c8db4",
+          "license": "CC BY-SA 3.0",
+          "author": "Bearas",
+          "image": "dataset/photos/baton/commons_65ed68c1152c8db4.jpg"
+        },
+        {
+          "title": "Dukraitės batonas, Baltasis pyragas.JPG",
+          "id": "commons_079916f437b7c13d",
+          "license": "CC BY-SA 3.0",
+          "author": "Bearas",
+          "image": "dataset/photos/baton/commons_079916f437b7c13d.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Bread хлеб 04.jpg",
+          "reason": "image is too small for training"
+        }
+      ]
+    },
+    "baguette": {
+      "added": [
+        {
+          "title": "9457French bagette 01.jpg",
+          "id": "commons_67c026750d8ce2ff",
+          "license": "CC0",
+          "author": "Judgefloro",
+          "image": "dataset/photos/baguette/commons_67c026750d8ce2ff.jpg"
+        },
+        {
+          "title": "9457French bagette 02.jpg",
+          "id": "commons_f1a3c55cdf4b1334",
+          "license": "CC0",
+          "author": "Judgefloro",
+          "image": "dataset/photos/baguette/commons_f1a3c55cdf4b1334.jpg"
+        },
+        {
+          "title": "9457French bagette 03.jpg",
+          "id": "commons_0c6f6095bec5c397",
+          "license": "CC0",
+          "author": "Judgefloro",
+          "image": "dataset/photos/baguette/commons_0c6f6095bec5c397.jpg"
+        },
+        {
+          "title": "Baguette 003.jpg",
+          "id": "commons_452ba8b72def762c",
+          "license": "CC BY 2.0",
+          "author": "Stacy Spensley",
+          "image": "dataset/photos/baguette/commons_452ba8b72def762c.jpg"
+        },
+        {
+          "title": "Baguette 3.jpg",
+          "id": "commons_1bc3331bcdaa878c",
+          "license": "CC BY 2.0",
+          "author": "lazy fri13th",
+          "image": "dataset/photos/baguette/commons_1bc3331bcdaa878c.jpg"
+        },
+        {
+          "title": "Baguette interior.jpg",
+          "id": "commons_3c81e64110c194a1",
+          "license": "CC0",
+          "author": "Valereee",
+          "image": "dataset/photos/baguette/commons_3c81e64110c194a1.jpg"
+        },
+        {
+          "title": "Baguette-177858.jpg",
+          "id": "commons_ba24bcebd6df7e12",
+          "license": "CC0",
+          "author": "heiteu",
+          "image": "dataset/photos/baguette/commons_ba24bcebd6df7e12.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Baguette 2.jpg",
+          "reason": "image is too small for training"
+        }
+      ]
+    },
+    "ciabatta": {
+      "added": [
+        {
+          "title": "Boulangerie de Saint-Maurice-de-Beynost (Ain, France) - Ciabatta.JPG",
+          "id": "commons_36e772ab8b80fc52",
+          "license": "CC0",
+          "author": "Benoît Prieur",
+          "image": "dataset/photos/ciabatta/commons_36e772ab8b80fc52.jpg"
+        },
+        {
+          "title": "Ciabatta klasická nebo s olivou 01.jpg",
+          "id": "commons_1b436e228d7e2728",
+          "license": "CC BY-SA 4.0",
+          "author": "Pohled 111",
+          "image": "dataset/photos/ciabatta/commons_1b436e228d7e2728.jpg"
+        },
+        {
+          "title": "Ciabatta klasická nebo s olivou 02.jpg",
+          "id": "commons_e313216e81f7ff2d",
+          "license": "CC BY-SA 4.0",
+          "author": "Pohled 111",
+          "image": "dataset/photos/ciabatta/commons_e313216e81f7ff2d.jpg"
+        },
+        {
+          "title": "Ciabatta.jpg",
+          "id": "commons_82252ac803528126",
+          "license": "CC BY 2.5",
+          "author": "Laurent van Roy",
+          "image": "dataset/photos/ciabatta/commons_82252ac803528126.jpg"
+        },
+        {
+          "title": "Homemade ciabatta loaves.jpg",
+          "id": "commons_83bb5c7430bf097a",
+          "license": "CC BY-SA 4.0",
+          "author": "Gordon Joly",
+          "image": "dataset/photos/ciabatta/commons_83bb5c7430bf097a.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "brioche": {
+      "added": [
+        {
+          "title": "Brioche with raisins 2 Aux Merveilleux de Fred.jpg",
+          "id": "commons_13c5bca03673eec8",
+          "license": "CC BY-SA 4.0",
+          "author": "Hortensja Bukietowa",
+          "image": "dataset/photos/brioche/commons_13c5bca03673eec8.jpg"
+        },
+        {
+          "title": "Brioche with sugar Aux Merveilleux de Fred.jpg",
+          "id": "commons_7067eaf7f8c98b4f",
+          "license": "CC BY-SA 4.0",
+          "author": "Hortensja Bukietowa",
+          "image": "dataset/photos/brioche/commons_7067eaf7f8c98b4f.jpg"
+        },
+        {
+          "title": "Brioche-sans-oeuf-sans-beurre-vegane-vegetalienne.jpg",
+          "id": "commons_7fca274fc5c1c167",
+          "license": "CC0",
+          "author": "ElodiV",
+          "image": "dataset/photos/brioche/commons_7fca274fc5c1c167.jpg"
+        },
+        {
+          "title": "Brioches (8690964077).jpg",
+          "id": "commons_912608048aa8378a",
+          "license": "CC BY 2.0",
+          "author": "Frédéric BISSON from Rouen, France",
+          "image": "dataset/photos/brioche/commons_912608048aa8378a.jpg"
+        },
+        {
+          "title": "Brioches au sucre de Provence.jpg",
+          "id": "commons_56d1cb876f3f3656",
+          "license": "CC BY 2.0",
+          "author": "ADT 04",
+          "image": "dataset/photos/brioche/commons_56d1cb876f3f3656.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "toast": {
-      "added": [],
+      "added": [
+        {
+          "title": "Хліб - 20250419 082913.jpg",
+          "id": "commons_ea211d5799e3ca9e",
+          "license": "CC BY-SA 4.0",
+          "author": "Микола Василечко",
+          "image": "dataset/photos/toast/commons_ea211d5799e3ca9e.jpg"
+        },
+        {
+          "title": "Хліб - 20250927 071800.jpg",
+          "id": "commons_fca89551e4072656",
+          "license": "CC BY-SA 4.0",
+          "author": "Микола Василечко",
+          "image": "dataset/photos/toast/commons_fca89551e4072656.jpg"
+        },
+        {
+          "title": "Хліб - 20251105 103735.jpg",
+          "id": "commons_03805e2ff678cba0",
+          "license": "CC BY-SA 4.0",
+          "author": "Микола Василечко",
+          "image": "dataset/photos/toast/commons_03805e2ff678cba0.jpg"
+        },
+        {
+          "title": "Хліб - 20251105 103745.jpg",
+          "id": "commons_3f91bbe7a9266edb",
+          "license": "CC BY-SA 4.0",
+          "author": "Микола Василечко",
+          "image": "dataset/photos/toast/commons_3f91bbe7a9266edb.jpg"
+        }
+      ],
       "skipped": [
         {
           "title": "Shokupan.jpg",
@@ -12,8 +204,136 @@
         }
       ]
     },
+    "karavay": {
+      "added": [
+        {
+          "title": "Korovai Wedding.jpg",
+          "id": "commons_4f0abce59f4fa1ab",
+          "license": "CC BY-SA 3.0",
+          "author": "Pkravchenko",
+          "image": "dataset/photos/karavay/commons_4f0abce59f4fa1ab.jpg"
+        },
+        {
+          "title": "Korovai, Ukrainian wedding bread White Springs, Florida.jpg",
+          "id": "commons_61a4ea0db5a98e65",
+          "license": "Public domain",
+          "author": "Florida Memory",
+          "image": "dataset/photos/karavay/commons_61a4ea0db5a98e65.jpg"
+        },
+        {
+          "title": "Ukrainian Korovai.jpg",
+          "id": "commons_599222c48c4ee37c",
+          "license": "CC BY-SA 3.0",
+          "author": "AMartiniouk",
+          "image": "dataset/photos/karavay/commons_599222c48c4ee37c.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "croissant": {
+      "added": [
+        {
+          "title": "APileOfCroissants2.jpg",
+          "id": "commons_bd31d07ed7b8f092",
+          "license": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "image": "dataset/photos/croissant/commons_bd31d07ed7b8f092.jpg"
+        },
+        {
+          "title": "APileOfCroissants3.jpg",
+          "id": "commons_c1bcf389cb008591",
+          "license": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "image": "dataset/photos/croissant/commons_c1bcf389cb008591.jpg"
+        },
+        {
+          "title": "Croissant (238010371).jpeg",
+          "id": "commons_d1a5bb580364b7af",
+          "license": "CC BY 3.0",
+          "author": "Ondřej Šmejkal",
+          "image": "dataset/photos/croissant/commons_d1a5bb580364b7af.jpg"
+        },
+        {
+          "title": "Croissant (52332513223).jpg",
+          "id": "commons_86b66482867da628",
+          "license": "CC BY 2.0",
+          "author": "Choo Yut Shing from Singapore, Singapore",
+          "image": "dataset/photos/croissant/commons_86b66482867da628.jpg"
+        },
+        {
+          "title": "Croissant 1.jpg",
+          "id": "commons_c6043b2eaa4b66f1",
+          "license": "CC BY-SA 4.0",
+          "author": "Gaurav Dhwaj Khadka",
+          "image": "dataset/photos/croissant/commons_c6043b2eaa4b66f1.jpg"
+        },
+        {
+          "title": "Croissant 2.jpg",
+          "id": "commons_2b94b82dedd7b8d8",
+          "license": "CC BY-SA 4.0",
+          "author": "Tiia Monto",
+          "image": "dataset/photos/croissant/commons_2b94b82dedd7b8d8.jpg"
+        },
+        {
+          "title": "Croissants-2.jpg",
+          "id": "commons_2c0648f9a539ab26",
+          "license": "Public domain",
+          "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
+          "image": "dataset/photos/croissant/commons_2c0648f9a539ab26.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "pirozhok": {
+      "added": [
+        {
+          "title": "Pies 02.jpg",
+          "id": "commons_aff31c06efcc14dd",
+          "license": "CC BY-SA 4.0",
+          "author": "Yurii-mr",
+          "image": "dataset/photos/pirozhok/commons_aff31c06efcc14dd.jpg"
+        },
+        {
+          "title": "Pies 03.jpg",
+          "id": "commons_2c2b9161529eb255",
+          "license": "CC BY-SA 4.0",
+          "author": "Yurii-mr",
+          "image": "dataset/photos/pirozhok/commons_2c2b9161529eb255.jpg"
+        },
+        {
+          "title": "Pies 04.jpg",
+          "id": "commons_9d304302ca331764",
+          "license": "CC BY-SA 4.0",
+          "author": "Yurii-mr",
+          "image": "dataset/photos/pirozhok/commons_9d304302ca331764.jpg"
+        },
+        {
+          "title": "Pies 05.jpg",
+          "id": "commons_4e443ab301eaf363",
+          "license": "CC BY-SA 4.0",
+          "author": "Yurii-mr",
+          "image": "dataset/photos/pirozhok/commons_4e443ab301eaf363.jpg"
+        },
+        {
+          "title": "Russische Piroggen.JPG",
+          "id": "commons_42ba048a8c8aa141",
+          "license": "CC BY-SA 4.0",
+          "author": "Dr. Bernd Gross",
+          "image": "dataset/photos/pirozhok/commons_42ba048a8c8aa141.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "poppy": {
-      "added": [],
+      "added": [
+        {
+          "title": "Rogalik.jpg",
+          "id": "commons_62a0c42e96445616",
+          "license": "Public domain",
+          "author": "Author not stated; uploaded by unknown uploader",
+          "image": "dataset/photos/poppy/commons_62a0c42e96445616.jpg"
+        }
+      ],
       "skipped": [
         {
           "title": "Strucla sweet bread.jpg",
@@ -22,14 +342,358 @@
         }
       ]
     },
+    "sushka": {
+      "added": [
+        {
+          "title": "Баранки и сушки к чаю.jpg",
+          "id": "commons_5414dce53996e5bf",
+          "license": "Public domain",
+          "author": "Unknown author Unknown author",
+          "image": "dataset/photos/sushka/commons_5414dce53996e5bf.jpg"
+        },
+        {
+          "title": "Русские сушки и бублики..2H1A1598WI.jpg",
+          "id": "commons_bf79e285e3a83faa",
+          "license": "CC BY-SA 4.0",
+          "author": "Kora27",
+          "image": "dataset/photos/sushka/commons_bf79e285e3a83faa.jpg"
+        },
+        {
+          "title": "Русские сушки и бублики..2H1A1629WI.jpg",
+          "id": "commons_772cf459d9b2c75b",
+          "license": "CC BY-SA 4.0",
+          "author": "Kora27",
+          "image": "dataset/photos/sushka/commons_772cf459d9b2c75b.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "pretzel": {
+      "added": [
+        {
+          "title": "BrezelnSalz02 (cropped).JPG",
+          "id": "commons_aba51d95d34e7eb5",
+          "license": "CC BY-SA 3.0",
+          "author": "Sundar1",
+          "image": "dataset/photos/pretzel/commons_aba51d95d34e7eb5.jpg"
+        },
+        {
+          "title": "Bretzel 01.JPG",
+          "id": "commons_e4fc0d4452e38e58",
+          "license": "CC BY-SA 4.0",
+          "author": "Arnaud 25",
+          "image": "dataset/photos/pretzel/commons_e4fc0d4452e38e58.jpg"
+        },
+        {
+          "title": "Bretzel 02.JPG",
+          "id": "commons_aa3894c3ad79ccd8",
+          "license": "CC BY-SA 4.0",
+          "author": "Arnaud 25",
+          "image": "dataset/photos/pretzel/commons_aa3894c3ad79ccd8.jpg"
+        },
+        {
+          "title": "Bretzel 03.JPG",
+          "id": "commons_18d5a3ad10ab1bb4",
+          "license": "CC BY-SA 4.0",
+          "author": "Arnaud 25",
+          "image": "dataset/photos/pretzel/commons_18d5a3ad10ab1bb4.jpg"
+        },
+        {
+          "title": "Bretzels sucrés.jpg",
+          "id": "commons_98fc7b6ea6f37720",
+          "license": "CC BY-SA 4.0",
+          "author": "Thomon",
+          "image": "dataset/photos/pretzel/commons_98fc7b6ea6f37720.jpg"
+        },
+        {
+          "title": "Brezn (1938556787).jpg",
+          "id": "commons_ff61348de63115d4",
+          "license": "CC BY 2.0",
+          "author": "David Pursehouse from Kawasaki, Japan",
+          "image": "dataset/photos/pretzel/commons_ff61348de63115d4.jpg"
+        },
+        {
+          "title": "Bavarian pretzels🥨.jpg",
+          "id": "commons_020719a2ee4f4245",
+          "license": "CC0",
+          "author": "Fumikas Sagisavas",
+          "image": "dataset/photos/pretzel/commons_020719a2ee4f4245.jpg"
+        },
+        {
+          "title": "Dinkelbrezelchen.jpg",
+          "id": "commons_38b5cb79e413bad6",
+          "license": "CC BY-SA 3.0",
+          "author": "Gmhofmann",
+          "image": "dataset/photos/pretzel/commons_38b5cb79e413bad6.jpg"
+        },
+        {
+          "title": "Bretzels Colmar.jpg",
+          "id": "commons_dc6bc200854e53c8",
+          "license": "CC BY-SA 4.0",
+          "author": "JJ Georges",
+          "image": "dataset/photos/pretzel/commons_dc6bc200854e53c8.jpg"
+        }
+      ],
+      "skipped": []
+    },
     "lavash": {
-      "added": [],
+      "added": [
+        {
+          "title": "Lavash, Temple Fortune, London (4444275978).jpg",
+          "id": "commons_f2dea5391edd19a1",
+          "license": "CC BY-SA 2.0",
+          "author": "Ewan Munro from London, UK",
+          "image": "dataset/photos/lavash/commons_f2dea5391edd19a1.jpg"
+        },
+        {
+          "title": "Lavash, Temple Fortune, London (4444279086).jpg",
+          "id": "commons_7c1753d5591b5236",
+          "license": "CC BY-SA 2.0",
+          "author": "Ewan Munro from London, UK",
+          "image": "dataset/photos/lavash/commons_7c1753d5591b5236.jpg"
+        }
+      ],
       "skipped": [
         {
           "title": "Lavash نان لواش Fresh Buffet Solaire 23 January 2025 Filipinas7.jpg",
           "reason": "file not found on Commons"
         }
       ]
+    },
+    "pita": {
+      "added": [
+        {
+          "title": "Homemade pitas (3870590713).jpg",
+          "id": "commons_b21ccbbd78254f1a",
+          "license": "CC BY 2.0",
+          "author": "Karen and Brad Emerson",
+          "image": "dataset/photos/pita/commons_b21ccbbd78254f1a.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "focaccia": {
+      "added": [
+        {
+          "title": "Bergamo focaccia 1.jpg",
+          "id": "commons_40d69c190b09eeb4",
+          "license": "CC BY-SA 4.0",
+          "author": "Andrzej Otrębski",
+          "image": "dataset/photos/focaccia/commons_40d69c190b09eeb4.jpg"
+        },
+        {
+          "title": "Bergamo focaccia 2.jpg",
+          "id": "commons_586e2cd998dc86a6",
+          "license": "CC BY-SA 4.0",
+          "author": "Andrzej Otrębski",
+          "image": "dataset/photos/focaccia/commons_586e2cd998dc86a6.jpg"
+        },
+        {
+          "title": "Bergamo focaccia 3.jpg",
+          "id": "commons_5299afcb41783ef9",
+          "license": "CC BY-SA 4.0",
+          "author": "Andrzej Otrębski",
+          "image": "dataset/photos/focaccia/commons_5299afcb41783ef9.jpg"
+        },
+        {
+          "title": "Focaccia (52558790721).jpg",
+          "id": "commons_5a3b7b186a9f2db1",
+          "license": "CC BY 2.0",
+          "author": "Amanda Coutinho from São Paulo, Brasil",
+          "image": "dataset/photos/focaccia/commons_5a3b7b186a9f2db1.jpg"
+        },
+        {
+          "title": "Focaccia Barese.jpg",
+          "id": "commons_985147590309791c",
+          "license": "CC BY-SA 4.0",
+          "author": "Simona.IT",
+          "image": "dataset/photos/focaccia/commons_985147590309791c.jpg"
+        },
+        {
+          "title": "Focaccia bianca.jpg",
+          "id": "commons_4f29be7ec2a76b94",
+          "license": "CC BY-SA 4.0",
+          "author": "MarcoMotti123",
+          "image": "dataset/photos/focaccia/commons_4f29be7ec2a76b94.jpg"
+        },
+        {
+          "title": "Focaccia Pugliese.jpg",
+          "id": "commons_26ca96b40712aa7a",
+          "license": "CC BY-SA 4.0",
+          "author": "Simona.IT",
+          "image": "dataset/photos/focaccia/commons_26ca96b40712aa7a.jpg"
+        },
+        {
+          "title": "Focaccia semplice.jpg",
+          "id": "commons_0e2bee5c36667653",
+          "license": "CC BY-SA 4.0",
+          "author": "Tek3327",
+          "image": "dataset/photos/focaccia/commons_0e2bee5c36667653.jpg"
+        }
+      ],
+      "skipped": [
+        {
+          "title": "Focaccia Bread.jpg",
+          "reason": "near-duplicate image"
+        }
+      ]
+    },
+    "kulich": {
+      "added": [
+        {
+          "title": "Kulich.jpeg",
+          "id": "commons_5c895dce06c0bc1c",
+          "license": "CC BY-SA 4.0",
+          "author": "Exlex",
+          "image": "dataset/photos/kulich/commons_5c895dce06c0bc1c.jpg"
+        },
+        {
+          "title": "Kulich1.png",
+          "id": "commons_287c1b0a9dc70c0e",
+          "license": "CC BY-SA 4.0",
+          "author": "Loyna",
+          "image": "dataset/photos/kulich/commons_287c1b0a9dc70c0e.jpg"
+        },
+        {
+          "title": "Kulich2.jpg",
+          "id": "commons_b8a51e23692deb1a",
+          "license": "CC BY-SA 4.0",
+          "author": "Loyna",
+          "image": "dataset/photos/kulich/commons_b8a51e23692deb1a.jpg"
+        },
+        {
+          "title": "Kulich20100404 08.jpg",
+          "id": "commons_e2e052dc6a7444c6",
+          "license": "CC BY-SA 3.0",
+          "author": "Bff",
+          "image": "dataset/photos/kulich/commons_e2e052dc6a7444c6.jpg"
+        },
+        {
+          "title": "Kulich4.jpg",
+          "id": "commons_037f455ebb720c18",
+          "license": "CC BY-SA 4.0",
+          "author": "Loyna",
+          "image": "dataset/photos/kulich/commons_037f455ebb720c18.jpg"
+        },
+        {
+          "title": "Kulich5.jpg",
+          "id": "commons_3f22a384b089dea2",
+          "license": "CC BY-SA 4.0",
+          "author": "Loyna",
+          "image": "dataset/photos/kulich/commons_3f22a384b089dea2.jpg"
+        },
+        {
+          "title": "Kulich6.jpg",
+          "id": "commons_33046ee3247be004",
+          "license": "Public domain",
+          "author": "FearChild",
+          "image": "dataset/photos/kulich/commons_33046ee3247be004.jpg"
+        },
+        {
+          "title": "Russian paska bread Kulich without frosting and crumbles Русская пасха Кулич пасхальный хлеб без глазури.jpg",
+          "id": "commons_e849e44c7772d123",
+          "license": "CC BY 4.0",
+          "author": "torange.biz",
+          "image": "dataset/photos/kulich/commons_e849e44c7772d123.jpg"
+        },
+        {
+          "title": "Ukrainian kulich.jpg",
+          "id": "commons_a8a6bea80db31bd0",
+          "license": "CC BY-SA 4.0",
+          "author": "Вадим де Голь",
+          "image": "dataset/photos/kulich/commons_a8a6bea80db31bd0.jpg"
+        },
+        {
+          "title": "Кулич.jpg",
+          "id": "commons_c5c921cec9a55142",
+          "license": "CC BY-SA 4.0",
+          "author": "Liya Pyatakova",
+          "image": "dataset/photos/kulich/commons_c5c921cec9a55142.jpg"
+        },
+        {
+          "title": "Пасхальные куличи.jpg",
+          "id": "commons_a8ec05af95498cb5",
+          "license": "CC BY-SA 4.0",
+          "author": "Liya Pyatakova",
+          "image": "dataset/photos/kulich/commons_a8ec05af95498cb5.jpg"
+        }
+      ],
+      "skipped": []
+    },
+    "donut": {
+      "added": [
+        {
+          "title": "02023 0563 Hot doughnuts.jpg",
+          "id": "commons_5d2e13fd9145c8e6",
+          "license": "CC BY-SA 4.0",
+          "author": "Silar",
+          "image": "dataset/photos/donut/commons_5d2e13fd9145c8e6.jpg"
+        },
+        {
+          "title": "020240623 131800 Donuts.jpg",
+          "id": "commons_518a63889c73366b",
+          "license": "CC BY-SA 4.0",
+          "author": "Silar",
+          "image": "dataset/photos/donut/commons_518a63889c73366b.jpg"
+        },
+        {
+          "title": "Donut (116675299).jpg",
+          "id": "commons_4627c7d9312dc10a",
+          "license": "CC BY-SA 2.0",
+          "author": "stu_spivack",
+          "image": "dataset/photos/donut/commons_4627c7d9312dc10a.jpg"
+        },
+        {
+          "title": "Donut (47609116).jpg",
+          "id": "commons_b84c227494bdf02a",
+          "license": "CC BY 2.0",
+          "author": "Jeremy Noble from St. Paul, United States",
+          "image": "dataset/photos/donut/commons_b84c227494bdf02a.jpg"
+        },
+        {
+          "title": "Donuts (48980318322).jpg",
+          "id": "commons_1fd63f77ec4da15a",
+          "license": "CC BY 2.0",
+          "author": "oatsy40",
+          "image": "dataset/photos/donut/commons_1fd63f77ec4da15a.jpg"
+        },
+        {
+          "title": "Donuts (50890959881).jpg",
+          "id": "commons_4207316ddd449a05",
+          "license": "CC BY 2.0",
+          "author": "Amanda Coutinho from São Paulo, Brasil",
+          "image": "dataset/photos/donut/commons_4207316ddd449a05.jpg"
+        },
+        {
+          "title": "Donuts 1.jpg",
+          "id": "commons_5e03afddbd2280bb",
+          "license": "CC BY 4.0",
+          "author": "Dawiniawil",
+          "image": "dataset/photos/donut/commons_5e03afddbd2280bb.jpg"
+        },
+        {
+          "title": "Donuts Vegan.jpg",
+          "id": "commons_aec8efd0404859d0",
+          "license": "CC BY-SA 4.0",
+          "author": "Ogidya",
+          "image": "dataset/photos/donut/commons_aec8efd0404859d0.jpg"
+        },
+        {
+          "title": "Doughnuts.jpg",
+          "id": "commons_39a952a0f52d7980",
+          "license": "CC BY-SA 3.0",
+          "author": "No machine-readable author provided. Pacian~commonswiki assumed (based on copyright claims).",
+          "image": "dataset/photos/donut/commons_39a952a0f52d7980.jpg"
+        },
+        {
+          "title": "Chocolate doughnuts (donas de chocolate).jpg",
+          "id": "commons_e03ed974be7239d3",
+          "license": "CC BY 3.0",
+          "author": "Horacio Cambeiro",
+          "image": "dataset/photos/donut/commons_e03ed974be7239d3.jpg"
+        }
+      ],
+      "skipped": []
     }
   },
   "not_added": {
@@ -38,75 +702,91 @@
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 0,
+    "downloaded": 83,
     "rejected": 1,
-    "duplicates": 0,
-    "errors": 2,
-    "new_test_holdout": 0
+    "duplicates": 1,
+    "errors": 4,
+    "new_test_holdout": 7
   },
   "training_counts_before": {
-    "baton": 10,
+    "baton": 9,
     "baguette": 10,
     "ciabatta": 10,
-    "saika": 2,
-    "brioche": 33,
-    "borodinsky": 30,
-    "darnitsky": 17,
-    "toast": 88,
+    "saika": 16,
+    "brioche": 13,
+    "borodinsky": 9,
+    "darnitsky": 1,
+    "toast": 9,
     "karavay": 13,
     "croissant": 10,
-    "plushka": 12,
-    "vatrushka": 15,
+    "plushka": 3,
+    "vatrushka": 9,
     "pirozhok": 10,
-    "poppy": 10,
+    "poppy": 7,
     "cinnamon": 14,
     "bublik": 10,
-    "sushka": 10,
+    "sushka": 9,
     "pretzel": 10,
     "donut": 11,
     "lavash": 11,
     "pita": 11,
     "focaccia": 11,
     "kulich": 12,
-    "kalach": 7
+    "kalach": 17
   },
   "training_counts_after": {
-    "baton": 10,
-    "baguette": 10,
-    "ciabatta": 10,
-    "saika": 2,
-    "brioche": 33,
-    "borodinsky": 30,
-    "darnitsky": 17,
-    "toast": 88,
-    "karavay": 13,
-    "croissant": 10,
-    "plushka": 12,
-    "vatrushka": 15,
-    "pirozhok": 10,
-    "poppy": 10,
+    "baton": 11,
+    "baguette": 16,
+    "ciabatta": 15,
+    "saika": 16,
+    "brioche": 17,
+    "borodinsky": 9,
+    "darnitsky": 1,
+    "toast": 13,
+    "karavay": 16,
+    "croissant": 16,
+    "plushka": 3,
+    "vatrushka": 9,
+    "pirozhok": 15,
+    "poppy": 8,
     "cinnamon": 14,
     "bublik": 10,
-    "sushka": 10,
-    "pretzel": 10,
-    "donut": 11,
-    "lavash": 11,
-    "pita": 11,
-    "focaccia": 11,
-    "kulich": 12,
-    "kalach": 7
+    "sushka": 12,
+    "pretzel": 18,
+    "donut": 20,
+    "lavash": 13,
+    "pita": 12,
+    "focaccia": 18,
+    "kulich": 22,
+    "kalach": 17
   },
   "new_test_counts_after": {
     "baton": 1,
     "ciabatta": 1,
     "karavay": 1,
     "cinnamon": 1,
-    "pretzel": 1,
+    "pretzel": 2,
     "toast": 1,
-    "pirozhok": 1
+    "pirozhok": 1,
+    "baguette": 1,
+    "brioche": 1,
+    "croissant": 1,
+    "focaccia": 1,
+    "kulich": 1,
+    "donut": 1
   },
   "below_target_after_import": {
-    "kalach": 3,
-    "saika": 8
+    "baton": 4,
+    "borodinsky": 6,
+    "bublik": 5,
+    "cinnamon": 1,
+    "darnitsky": 14,
+    "lavash": 2,
+    "pita": 3,
+    "plushka": 12,
+    "poppy": 7,
+    "sushka": 3,
+    "toast": 2,
+    "vatrushka": 6
   }
 }
