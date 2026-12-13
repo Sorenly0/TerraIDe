@@ -1,41 +1,15 @@
 {
-  "web_photos_added": 12,
+  "web_photos_added": 0,
   "web_photos_failed": 0,
-  "web_photos_skipped_as_duplicates": 0,
-  "added_by_class": {
-    "kulich": 12
-  },
+  "web_photos_skipped_as_duplicates": 1,
+  "added_by_class": {},
   "new_test_by_class": {},
   "new_test_photos": 0,
-  "added_ids": [
-    "catalog_kulich_b1e6de9c8552fa",
-    "catalog_kulich_4441c315f7b6d3",
-    "catalog_kulich_a1de99f3f45d13",
-    "catalog_kulich_65afdd07d27907",
-    "catalog_kulich_ce81b71e0657d2",
-    "catalog_kulich_184a4a86b7907f",
-    "catalog_kulich_0e974655d962a3",
-    "catalog_kulich_16901ca594827f",
-    "catalog_kulich_5ec05529c6e4cf",
-    "catalog_kulich_632c168f97037a",
-    "catalog_kulich_36603a1add3cb2",
-    "catalog_kulich_63011648b747a5"
-  ],
-  "added_splits": {
-    "catalog_kulich_b1e6de9c8552fa": "pending_review",
-    "catalog_kulich_4441c315f7b6d3": "pending_review",
-    "catalog_kulich_a1de99f3f45d13": "pending_review",
-    "catalog_kulich_65afdd07d27907": "pending_review",
-    "catalog_kulich_ce81b71e0657d2": "pending_review",
-    "catalog_kulich_184a4a86b7907f": "pending_review",
-    "catalog_kulich_0e974655d962a3": "pending_review",
-    "catalog_kulich_16901ca594827f": "pending_review",
-    "catalog_kulich_5ec05529c6e4cf": "pending_review",
-    "catalog_kulich_632c168f97037a": "pending_review",
-    "catalog_kulich_36603a1add3cb2": "pending_review",
-    "catalog_kulich_63011648b747a5": "pending_review"
-  },
+  "added_ids": [],
+  "added_splits": {},
   "failed": [],
-  "duplicates": [],
+  "duplicates": [
+    "catalog_pita_e7ba77f8add440"
+  ],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }
