@@ -10618,7 +10618,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_iamcook.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_raspberry_iamcook",
@@ -10633,7 +10633,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_raspberry_iamcook.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_apple_gastronom",
@@ -10648,7 +10648,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_apple_gastronom.jpg",
-    "split": "new_test"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_berries_gastronom",
@@ -10663,7 +10663,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_berries_gastronom.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_raspberry_gastronom",
@@ -10678,7 +10678,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_raspberry_gastronom.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_jam_foodru",
@@ -10693,7 +10693,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_foodru.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_jam_lifehacker",
@@ -10708,7 +10708,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_lifehacker.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_vatrushka_jam_tvcook",
@@ -10723,7 +10723,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_tvcook.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_kalach_sesame_povar",
@@ -10738,7 +10738,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/kalach/targeted_kalach_sesame_povar.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_kalach_christmas_russianfood",
@@ -10753,7 +10753,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/kalach/targeted_kalach_christmas_russianfood.jpg",
-    "split": "new_test"
+    "split": "pending_review"
   },
   {
     "id": "targeted_kalach_sesame_tutknow",
@@ -10768,7 +10768,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/kalach/targeted_kalach_sesame_tutknow.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pretzel_gastronom_19060",
@@ -10783,7 +10783,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pretzel/targeted_pretzel_gastronom_19060.jpg",
-    "split": "new_test"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pretzel_gastronom_38632",
@@ -10798,7 +10798,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pretzel/targeted_pretzel_gastronom_38632.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pretzel_openkitchen_salt",
@@ -10813,7 +10813,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pretzel/targeted_pretzel_openkitchen_salt.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pretzel_grandkulinar_soft",
@@ -10828,7 +10828,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pretzel/targeted_pretzel_grandkulinar_soft.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pirozhok_cherry_pechenuka",
@@ -10843,7 +10843,7 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pirozhok/targeted_pirozhok_cherry_pechenuka.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   },
   {
     "id": "targeted_pirozhok_cherry_gastronom",
@@ -10858,6 +10858,6 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/pirozhok/targeted_pirozhok_cherry_gastronom.jpg",
-    "split": "train_extra"
+    "split": "pending_review"
   }
 ]

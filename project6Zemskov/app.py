@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
-BUILD_ID = "open-fillings-and-braided-kalach-2026-12-13-v10"
+BUILD_ID = "original-head-reference-refinement-2026-12-13-v11"
 
 
 class Handler(BaseHTTPRequestHandler):

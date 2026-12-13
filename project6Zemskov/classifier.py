@@ -11,7 +11,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from bread_label import BreadLabelReader, refine_with_label
 from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
 from bread_shape import refine_loaf_shape, refine_with_shape
-from targeted_bread import refine_targeted
+from targeted_bread import refine_targeted, ring_uncertain
 from open_set import OUTSIDE_THRESHOLD, outside_score
 
 ROOT = Path(__file__).resolve().parent
@@ -259,7 +259,8 @@ class Classifier:
         minimum_gap = 0.20 if same_rye_family else 0.16
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         label_confirms = label_text is not None and best >= 0.32 and best - second >= 0.06
-        visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
+        ring_disputed = ring_uncertain(probabilities, KEYS) and not label_confirms
+        visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain or ring_disputed
         status = (
             "outside" if outside >= OUTSIDE_THRESHOLD
             else "uncertain" if outside >= 0.35 or (visually_uncertain and not label_confirms)
@@ -268,10 +269,12 @@ class Classifier:
         review_pair = next(
             (pair for pair in PAIR_CONFIG if set(pair) == {first_id, second_id}), None
         ) if status == "uncertain" else None
+        if status == "uncertain" and {first_id, second_id} == {"kalach", "pretzel"}:
+            review_pair = ("kalach", "pretzel")
         return {
             "status": status,
             "label_text": label_text,
-            "similar_pair": status == "uncertain" and bool(close_pair or pair_uncertain),
+            "similar_pair": status == "uncertain" and bool(close_pair or pair_uncertain or ring_disputed),
             "review_pair": "_".join(review_pair) if review_pair else None,
             "outside": round(100 * outside, 2),
             "ranking": [

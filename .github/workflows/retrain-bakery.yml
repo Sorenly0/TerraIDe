@@ -1,4 +1,4 @@
-name: Refresh unwrapped bakery dataset and safely retrain image-only model
+name: Verify original bakery model and refine reference photos
 
 on:
   workflow_dispatch:
@@ -7,24 +7,9 @@ on:
     paths:
       - '.github/workflows/retrain-bakery.yml'
       - 'project6Zemskov/classifier.py'
-      - 'project6Zemskov/tools/train.py'
-      - 'project6Zemskov/tools/train_augmented.py'
-      - 'project6Zemskov/tools/promote_augmented_candidate.py'
-      - 'project6Zemskov/tools/enforce_group_disjoint_splits.py'
-      - 'project6Zemskov/tools/build_outside_references.py'
-      - 'project6Zemskov/tools/promote_candidate.py'
-      - 'project6Zemskov/tools/dataset_report.py'
-      - 'project6Zemskov/web/app.js'
-      - 'project6Zemskov/tools/download_commons_dataset.py'
-      - 'project6Zemskov/tools/exclude_packaged_off_photos.py'
-      - 'project6Zemskov/tools/import_unwrapped_web_photos.py'
-      - 'project6Zemskov/dataset/commons_sources.json'
-      - 'project6Zemskov/requirements.txt'
-      - 'project6Zemskov/classes.json'
       - 'project6Zemskov/targeted_bread.py'
-      - 'project6Zemskov/tools/import_targeted_photos.py'
       - 'project6Zemskov/tools/build_targeted_bread.py'
-      - 'project6Zemskov/models/bread_shape_prompts.json'
+      - 'project6Zemskov/dataset/manifest.json'
 
 permissions:
   contents: write
@@ -36,130 +21,49 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-          cache-dependency-path: project6Zemskov/requirements.txt
-
-      - name: Install project dependencies
+      - name: Install dependencies
+        run: python -m pip install -r project6Zemskov/requirements.txt
+      - name: Verify fixed original checkpoint
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r project6Zemskov/requirements.txt
-
-      - name: Exclude retail-packaged product photos
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          python -m compileall -q project6Zemskov
+      - name: Test targeted reference refinement
         working-directory: project6Zemskov
-        run: python tools/exclude_packaged_off_photos.py
-
-      - name: Import additional openly licensed Commons photos
-        working-directory: project6Zemskov
-        run: python tools/download_commons_dataset.py
-
-      - name: Import manually reviewed unwrapped product photos
-        working-directory: project6Zemskov
-        continue-on-error: true
-        run: python tools/import_unwrapped_web_photos.py
-
-      - name: Import named recipes with diverse fillings and ring shapes
-        working-directory: project6Zemskov
-        run: python tools/import_targeted_photos.py
-
-      - name: Remove source-group leakage from held-out image splits
-        working-directory: project6Zemskov
-        run: python tools/enforce_group_disjoint_splits.py
-
-      - name: Build non-bakery visual reference bank
-        working-directory: project6Zemskov
-        run: python tools/build_outside_references.py
-
-      - name: Check dataset balance and file integrity
-        working-directory: project6Zemskov
-        run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --min-train 10 --fail-on-missing
-
-      - name: Commit dataset, attribution and quality reports
         run: |
+          python - <<'PY'
+          import numpy as np
+          from targeted_bread import refine_targeted, ring_uncertain
+          keys = ["kalach", "pretzel", "outside"]
+          probs = np.array([0.111, 0.384, 0.395])
+          assert ring_uncertain(probs / probs.sum(), keys)
+          bank = {"visual_kalach": np.array([[1., 0.]] * 3), "visual_pretzel": np.array([[0.8, 0.6]] * 3)}
+          result = refine_targeted(np.array([1., 0.]), probs, keys, bank)
+          assert result[0] > result[1] and np.isclose(result.sum(), probs.sum())
+          assert result[2] == probs[2]
+          assert np.array_equal(refine_targeted(np.array([1., 0.]), probs, keys, {}), probs)
+          PY
+      - name: Evaluate reference photos with original weights
+        working-directory: project6Zemskov
+        run: python tools/build_targeted_bread.py
+      - name: Publish only reference data and evaluation
+        run: |
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/targeted_source_discovery.json
-          git add project6Zemskov/dataset/manifest.json
-          git add project6Zemskov/dataset/group_split_report.json
-          git add project6Zemskov/dataset/photos
-          git add project6Zemskov/dataset/commons_import_report.json
-          git add project6Zemskov/dataset/private_classroom_sources.json
-          git add project6Zemskov/dataset/web_photo_import_report.json
-          git add project6Zemskov/dataset/packaging_exclusion_report.json
-          git add project6Zemskov/dataset/dataset_quality_report.json
-          git add project6Zemskov/models/outside_references.npz
-          if ! git diff --cached --quiet; then
-            git commit -m "Expand unwrapped bakery photos and exclude retail packaging"
-          fi
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
-
-      - name: Evaluate targeted visual and text refinement
-        working-directory: project6Zemskov
-        run: |
-          mkdir -p "$RUNNER_TEMP/bakery-text"
-          curl --fail --location --retry 3 'https://huggingface.co/Xenova/mobileclip_s2/resolve/main/onnx/text_model_int8.onnx' -o "$RUNNER_TEMP/bakery-text/text.onnx"
-          curl --fail --location --retry 3 'https://huggingface.co/Xenova/mobileclip_s2/resolve/main/tokenizer.json' -o "$RUNNER_TEMP/bakery-text/tokenizer.json"
-          python tools/build_targeted_bread.py "$RUNNER_TEMP/bakery-text/text.onnx" "$RUNNER_TEMP/bakery-text/tokenizer.json"
-
-      - name: Train image-only candidate with source-balanced augmentation
-        working-directory: project6Zemskov
-        timeout-minutes: 95
-        run: python tools/train_augmented.py
-
-      - name: Promote only if held-out images do not regress
-        working-directory: project6Zemskov
-        run: python tools/promote_augmented_candidate.py
-
-      - name: Upload candidate evaluation and dataset report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: bakery-image-only-training
-          path: |
-            project6Zemskov/dataset/dataset_quality_report.json
-            project6Zemskov/dataset/group_split_report.json
-            project6Zemskov/dataset/packaging_exclusion_report.json
-            project6Zemskov/dataset/web_photo_import_report.json
-            project6Zemskov/dataset/commons_import_report.json
-            project6Zemskov/models/outside_references.npz
-            project6Zemskov/models/heads_augmented.npz
-            project6Zemskov/models/evaluation_augmented.json
-            project6Zemskov/models/promotion_augmented_result.json
-          if-no-files-found: ignore
-          retention-days: 30
-
-      - name: Commit candidate and promoted model
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/targeted_bread_candidate.npz project6Zemskov/models/targeted_bread_evaluation.json
+          git add project6Zemskov/models/targeted_bread_evaluation.json
           if [ -f project6Zemskov/models/targeted_bread.npz ]; then
             git add project6Zemskov/models/targeted_bread.npz
           fi
-          git add project6Zemskov/models/heads_augmented.npz
-          git add project6Zemskov/models/evaluation_augmented.json
-          git add project6Zemskov/models/promotion_augmented_result.json
-          git add project6Zemskov/models/heads.npz
-          if [ -f project6Zemskov/models/heads_before_image_only_update.npz ]; then
-            git add project6Zemskov/models/heads_before_image_only_update.npz
-          fi
-          if [ -f project6Zemskov/models/evaluation_before_image_only_update.json ]; then
-            git add project6Zemskov/models/evaluation_before_image_only_update.json
-          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Retrain original bakery classifier on unwrapped photos"
+            git commit -m "Evaluate reference refinement without changing original weights"
           fi
           git fetch origin main
           git rebase origin/main
