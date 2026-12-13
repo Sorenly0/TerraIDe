@@ -2,12 +2,12 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 630,
+    "image_rows": 655,
     "train_photos": 105,
-    "train_extra_photos": 256,
-    "training_photos": 361,
+    "train_extra_photos": 275,
+    "training_photos": 380,
     "test_photos": 32,
-    "new_test_photos": 16,
+    "new_test_photos": 22,
     "outside_reference_photos": 30,
     "outside_test_photos": 31,
     "excluded_packaging_photos": 160,
@@ -15,7 +15,7 @@
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
-    "classes_below_minimum": 1,
+    "classes_below_minimum": 0,
     "minimum_training_photos_per_class": 10
   },
   "classes": [
@@ -23,13 +23,13 @@
       "id": "baton",
       "name": "Батон",
       "train": 3,
-      "train_extra": 8,
-      "training_total": 11,
+      "train_extra": 10,
+      "training_total": 13,
       "test": 0,
-      "new_test": 1,
+      "new_test": 2,
       "outside_test": 0,
       "excluded_packaging": 2,
-      "training_groups": 5,
+      "training_groups": 7,
       "below_minimum": false
     },
     {
@@ -101,39 +101,39 @@
       "id": "borodinsky",
       "name": "Бородинский хлеб",
       "train": 3,
-      "train_extra": 7,
-      "training_total": 10,
+      "train_extra": 10,
+      "training_total": 13,
       "test": 1,
-      "new_test": 0,
+      "new_test": 1,
       "outside_test": 0,
       "excluded_packaging": 21,
-      "training_groups": 6,
+      "training_groups": 9,
       "below_minimum": false
     },
     {
       "id": "darnitsky",
       "name": "Дарницкий хлеб",
       "train": 1,
-      "train_extra": 11,
-      "training_total": 12,
+      "train_extra": 13,
+      "training_total": 14,
       "test": 0,
-      "new_test": 0,
+      "new_test": 1,
       "outside_test": 0,
       "excluded_packaging": 19,
-      "training_groups": 11,
+      "training_groups": 13,
       "below_minimum": false
     },
     {
       "id": "toast",
       "name": "Тостовый хлеб",
       "train": 2,
-      "train_extra": 12,
-      "training_total": 14,
+      "train_extra": 14,
+      "training_total": 16,
       "test": 1,
-      "new_test": 1,
+      "new_test": 2,
       "outside_test": 0,
       "excluded_packaging": 79,
-      "training_groups": 11,
+      "training_groups": 13,
       "below_minimum": false
     },
     {
@@ -166,26 +166,26 @@
       "id": "plushka",
       "name": "Плюшка",
       "train": 0,
-      "train_extra": 7,
-      "training_total": 7,
+      "train_extra": 10,
+      "training_total": 10,
       "test": 0,
-      "new_test": 0,
+      "new_test": 1,
       "outside_test": 0,
       "excluded_packaging": 9,
-      "training_groups": 4,
-      "below_minimum": true
+      "training_groups": 7,
+      "below_minimum": false
     },
     {
       "id": "vatrushka",
       "name": "Ватрушка",
       "train": 3,
-      "train_extra": 7,
-      "training_total": 10,
+      "train_extra": 9,
+      "training_total": 12,
       "test": 1,
       "new_test": 0,
       "outside_test": 0,
       "excluded_packaging": 6,
-      "training_groups": 10,
+      "training_groups": 12,
       "below_minimum": false
     },
     {
@@ -231,13 +231,13 @@
       "id": "bublik",
       "name": "Бублик",
       "train": 7,
-      "train_extra": 3,
-      "training_total": 10,
+      "train_extra": 8,
+      "training_total": 15,
       "test": 2,
-      "new_test": 0,
+      "new_test": 1,
       "outside_test": 0,
       "excluded_packaging": 0,
-      "training_groups": 6,
+      "training_groups": 10,
       "below_minimum": false
     },
     {
@@ -332,17 +332,10 @@
       "below_minimum": false
     }
   ],
-  "below_minimum": [
-    {
-      "id": "plushka",
-      "name": "Плюшка",
-      "training_photos": 7,
-      "needed": 3
-    }
-  ],
+  "below_minimum": [],
   "sources": {
     "Wikimedia Commons": 417,
-    "Other/legacy": 213
+    "Other/legacy": 238
   },
   "licenses": {
     "CC BY-SA 4.0": 159,
@@ -355,7 +348,7 @@
     "CC BY-SA 2.0": 20,
     "CC BY 3.0": 8,
     "CC BY-SA 2.5": 3,
-    "Rights not verified; private non-commercial classroom demo only": 51,
+    "Rights not verified; private non-commercial classroom demo only": 76,
     "CC BY 2.5": 1
   },
   "missing_files": [],
