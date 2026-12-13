@@ -552,7 +552,7 @@ scene["Crew scale"] = scale_factor
 scene.render.resolution_x = 1920
 scene.render.resolution_y = 1080
 scene.render.resolution_percentage = 100
-scene.cycles.samples = max(scene.cycles.samples, 24)
+scene.cycles.samples = max(scene.cycles.samples, 16)
 scene.render.filepath = str(ROOT / "Preview.png")
 
 bpy.context.preferences.filepaths.save_version = 0
