@@ -56,16 +56,45 @@ def group_weights(rows, weak_weight, fresh_weight=1.0):
     ], dtype=np.float64)
 
 
-def fit(x, y, w0, b0, epochs, validation=None, weights=None, learning_rate=.012):
+def fit(x, y, w0, b0, epochs, validation=None, weights=None, learning_rate=.012, preserve=.0, margin_weight=.0):
     w, b = w0.astype(np.float64).copy(), b0.astype(np.float64).copy()
     m, v = np.zeros_like(w), np.zeros_like(w)
     mb, vb = np.zeros_like(b), np.zeros_like(b)
     weights = np.ones(len(y)) if weights is None else weights
     sample = weights / (len(KEYS) * np.bincount(y, weights=weights, minlength=len(KEYS))[y])
     history = []
+    teacher_logits = x @ w0.T + b0
+    teacher = softmax(teacher_logits / 2.0)
+    teacher_correct = teacher_logits.argmax(axis=1) == y
+    families = (
+        ("brioche", "saika", "baton", "vatrushka", "toast", "poppy"),
+        ("ciabatta", "baguette", "baton", "toast"),
+        ("kalach", "poppy", "pretzel", "bublik", "sushka"),
+        ("plushka", "cinnamon", "poppy"),
+        ("lavash", "pita", "focaccia"),
+    )
+    rivals = np.zeros((len(KEYS), len(KEYS)), dtype=bool)
+    for family in families:
+        indices = [KEYS.index(k) for k in family]
+        rivals[np.ix_(indices, indices)] = True
+    np.fill_diagonal(rivals, False)
+    rival_mask = rivals[y]
     for epoch in range(1, epochs + 1):
-        p = softmax(x @ w.T + b)
+        logits = x @ w.T + b
+        p = softmax(logits)
         p[np.arange(len(y)), y] -= 1
+        if preserve:
+            distill = 2.0 * (softmax(logits / 2.0) - teacher)
+            p += preserve * distill * teacher_correct[:, None]
+        if margin_weight:
+            rival_logits = np.where(rival_mask, logits, -np.inf)
+            has_rival = rival_mask.any(axis=1)
+            rival = rival_logits.argmax(axis=1)
+            ids = np.arange(len(y))
+            gap = logits[ids, y] - logits[ids, rival]
+            active = has_rival & (gap < 1.0)
+            p[ids[active], rival[active]] += margin_weight
+            p[ids[active], y[active]] -= margin_weight
         p *= sample[:, None]
         gw = p.T @ x + .001 * (w - w0)
         gb = p.sum(axis=0) + .001 * (b - b0)
@@ -169,12 +198,14 @@ def main():
         for augment in (False, True):
             for fresh_weight in (1.0, 1.8):
                 xf,yf,wf = training_views(fit_mask, weak_weight, augment, fresh_weight)
-                for rate in (.003,.006,.012,.024):
-                    _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask],fresh_val),wf,rate)
-                    hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment,fresh_weight=fresh_weight) for v in h)
+                for preserve, margin_weight in ((.35,.15),(.8,.15),(.8,.35),(1.5,.35)):
+                    for rate in (.006,.012):
+                        _,_,h = fit(xf,yf,w0,b0,80,(x[mask],y[mask],fresh_val),wf,rate,preserve,margin_weight)
+                        hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment,fresh_weight=fresh_weight,preserve=preserve,margin_weight=margin_weight) for v in h)
     selected = min(hist,key=lambda h:(.65*h["fresh_loss"]+.35*h["loss"],-h["macro_accuracy"],-h["correct"]))
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])
-    w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"])
+    w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"],
+                preserve=selected["preserve"],margin_weight=selected["margin_weight"])
     candidate = dict(baseline,linear_w=w,linear_b=b)
     images,vectors = {},{}
     for r in test:
@@ -195,7 +226,7 @@ def main():
     per_class = {k: {"before":sum(a["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "after":sum(b["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "total":sum(a["by_class"].get(k,{}).get("total",0) for a,b in pairs)} for k in KEYS}
     class_safe = all(b["by_class"][k]["correct"] >= v["correct"] for a,b in pairs for k,v in a["by_class"].items())
     approved = bool(safe and class_safe and improved)
-    fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + L2 to original weights",
+    fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
                "validation_choice":selected,"validation_history":hist,
                "selection_metric":"group-disjoint validation loss, 65% newly reviewed examples and 35% all validation examples",
