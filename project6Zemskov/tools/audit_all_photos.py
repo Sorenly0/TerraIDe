@@ -73,10 +73,53 @@ def title_ok(row):
     if BAD.search(clean):return False
     return bool(re.search(PATTERNS[row["category"]],title,re.I))
 
+REVIEWED_ACCEPT = [
+    "catalog_brioche_40b25a5bcfcbd9",
+    "catalog_brioche_411138fe911862",
+    "catalog_brioche_705dc8c2fff685",
+    "catalog_brioche_a9c239ce3826e4",
+    "catalog_brioche_5a78bbda778845",
+    "catalog_brioche_9725875ff58a79",
+    "catalog_saika_23b2d05c9639ea",
+    "catalog_saika_c4f7243f94b539",
+    "catalog_saika_5edd188c97e9cd",
+    "catalog_saika_b72e41118009b2",
+    "catalog_lavash_b82edf0d580a74",
+    "catalog_lavash_49187dbd656ed5",
+    "catalog_lavash_ff1e87d873a5f4",
+    "catalog_lavash_9e72f2aaeb84a9",
+    "catalog_lavash_48e934594b1673",
+    "catalog_ciabatta_d635f3e0fce40a",
+    "catalog_ciabatta_27a475fada8682",
+    "catalog_ciabatta_8fe3a448ed28c3",
+    "catalog_ciabatta_8c8546c55d7583",
+    "catalog_vatrushka_40b939ec467542",
+    "catalog_vatrushka_4b6e5af1efd21a",
+    "catalog_vatrushka_c393f9f4be559e",
+    "catalog_vatrushka_74966b40ad021c",
+    "catalog_plushka_3c881d50a6bffd",
+    "catalog_plushka_2762e1d12d1a71",
+    "catalog_plushka_1afb4f96c5e093",
+    "catalog_plushka_75a8d12e087ea7",
+    "catalog_plushka_0c9ff36d3e0ccc",
+    "targeted_baton_edim120100",
+    "targeted_baton_edim48442",
+    "catalog_kalach_39ecbabaeb2ba3",
+    "catalog_kalach_6631df034e40ea"
+]
+REVIEWED_REJECT = [
+    "catalog_brioche_34b98e5a926884",
+    "catalog_brioche_2968eaeda7ee99",
+    "catalog_brioche_3f9d50cdbcb683",
+    "catalog_lavash_0d466f915af7af"
+]
+
 def main():
     rows=json.loads(MANIFEST.read_text(encoding="utf-8"))
     report={"method":"metadata, exact/difference hash, independent CLIP visual screening; automatic labels are weak training only, not manual verification","items":[]}
     seen=[]; raw_seen={}; candidates=[]
+    held_groups={(r["category"],group(r)) for r in rows if r["split"] in TEST}
+    manual_accepted=Counter()
     # Existing verified train photos take precedence over evaluation duplicates, then pending.
     order=sorted(rows,key=lambda r:0 if r["split"] in TRAIN or r["split"]=="outside_train" else 1 if r["split"] in TEST else 2)
     for r in order:
@@ -104,6 +147,17 @@ def main():
             continue
         raw_seen[sha]=r["id"];seen.append((dh,r["id"]))
         if original not in {"pending_review","weak_train"}:continue
+        if r["id"] in REVIEWED_REJECT:
+            r["split"]="excluded_wrong_subject"
+            report["items"].append({"id":r["id"],"result":"excluded_wrong_subject","reason":"Visual review: prepared dish or filled wrap rather than plain bread."})
+            continue
+        if r["id"] in REVIEWED_ACCEPT and (r["category"],group(r)) not in held_groups:
+            r["split"]="train_extra"
+            r["visual_review"]="manual_image_and_title"
+            r["source_note"]="Visually checked finished unwrapped product and named source; training only."
+            manual_accepted[r["category"]]+=1
+            report["items"].append({"id":r["id"],"category":r["category"],"result":"manual_train_extra"})
+            continue
         if not title_ok(r):
             r["split"]="pending_review"
             report["items"].append({"id":r["id"],"result":"metadata_uncertain"})
@@ -157,6 +211,8 @@ def main():
         "remaining_to_50_verified":max(0,50-strong[k])} for k in KEYS}
     report["reviewed_items"]=len(report["items"])
     report["automatic_weak_total"]=sum(accepted.values())
+    report["manual_accepted_this_run"]=dict(manual_accepted)
+    report["manual_review_allowlist_size"]=len(REVIEWED_ACCEPT)
     MANIFEST.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Audit complete:",report["reviewed_items"],"weak training:",sum(accepted.values()),flush=True)
