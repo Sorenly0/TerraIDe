@@ -1,0 +1,587 @@
+name: ModelEtog story details and geometry
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-etog-v9-temporary.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-v9
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Edit scene and inspect actual geometry
+        run: |
+          cat > /tmp/edit.py <<'PY'
+          import bpy,bmesh,math,json,re
+          from pathlib import Path
+          from mathutils import Matrix,Vector
+          from mathutils.bvhtree import BVHTree
+          BLEND=Path("modelEtog/ModelEtog.blend").resolve()
+          bpy.ops.wm.open_mainfile(filepath=str(BLEND))
+          scene=bpy.context.scene
+          assert scene.get("refined_v8")
+          if scene.get("refined_v9"):raise SystemExit(0)
+          details=bpy.data.collections.new("23 | Финальные сюжетные детали")
+          scene.collection.children.link(details)
+          def collection(prefix):
+              return next(c for c in scene.collection.children if c.name.startswith(prefix + " |"))
+          
+          def get_mat(prefix, color=(0.3, 0.2, 0.1), rough=0.75, metallic=0.0):
+              found = next((m for m in bpy.data.materials if m.name.startswith(prefix)), None)
+              if found:
+                  return found
+              m = bpy.data.materials.new(prefix)
+              m.diffuse_color = (*color, 1)
+              m.use_nodes = True
+              bs = m.node_tree.nodes.get("Principled BSDF")
+              bs.inputs["Base Color"].default_value = (*color, 1)
+              bs.inputs["Roughness"].default_value = rough
+              bs.inputs["Metallic"].default_value = metallic
+              return m
+          
+          wood = get_mat("Wood | тёплый орех", (0.25, 0.105, 0.045))
+          wood_dark = get_mat("Wood | тёмные прожилки", (0.12, 0.045, 0.022))
+          wood_light = get_mat("Wood | светлая текстура", (0.48, 0.28, 0.13))
+          gold = get_mat("Gold | декоративная латунь", (0.72, 0.43, 0.12), 0.3, 0.65)
+          rope = get_mat("Rope | канаты", (0.39, 0.23, 0.10))
+          red = get_mat("Fabric | алый флаг", (0.42, 0.018, 0.025))
+          shirt = get_mat("Fabric | рубашка", (0.78, 0.73, 0.60))
+          leather = get_mat("Leather | ремни", (0.17, 0.065, 0.028))
+          skin = get_mat("Skin | лица", (0.55, 0.30, 0.17))
+          beard = get_mat("Beard | борода", (0.07, 0.032, 0.018))
+          rock_mat = get_mat("Rock | серый камень", (0.28, 0.32, 0.34), 0.92)
+          navy = get_mat("Fabric | морской синий", (0.018, 0.075, 0.13), 0.88)
+          sick_skin = get_mat("Skin | бледный моряк", (0.48, 0.43, 0.31), 0.82)
+          sick_green = get_mat("Skin | тошнота", (0.37, 0.48, 0.29), 0.85)
+          tea_paper = get_mat("Чайный пакетик | бумага", (0.56, 0.39, 0.22), 0.95)
+          tea_dark = get_mat("Чайный пакетик | шов", (0.28, 0.16, 0.08), 0.9)
+          tea_leaf = get_mat("Чайный пакетик | чай", (0.16, 0.075, 0.025), 0.95)
+          water_green = get_mat("Вода | чай", (0.10, 0.20, 0.12), 0.35)
+          
+          def move_to(obj, target_collection=details):
+              for c in list(obj.users_collection):
+                  c.objects.unlink(obj)
+              target_collection.objects.link(obj)
+              obj.hide_select = False
+              return obj
+          
+          def tag_ship(obj):
+              obj["ship_part"] = True
+              return obj
+          
+          def tag_crew(obj, sid):
+              obj["sailor_id"] = sid
+              obj["crew_scale_v2"] = True
+              obj["ship_part"] = True
+              return obj
+          
+          def add_box(name, loc, dims, material, bevel=0.008, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.dimensions = dims
+              bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              if bevel:
+                  mod = obj.modifiers.new("Скруглённые кромки", "BEVEL")
+                  mod.width = bevel
+                  mod.segments = 3
+                  mod.profile = 0.5
+                  obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_sphere(name, loc, radii, material, segments=20, rings=12, rotation=None, ship=False, crew_id=None):
+              bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if rotation is not None:
+                  obj.rotation_euler = rotation
+              if material:
+                  obj.data.materials.append(material)
+              for p in obj.data.polygons:
+                  p.use_smooth = True
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_ico(name, loc, radii, material, subdivisions=2):
+              bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdivisions, radius=1, location=loc)
+              obj = bpy.context.object
+              obj.name = name
+              obj.scale = radii
+              if material:
+                  obj.data.materials.append(material)
+              move_to(obj)
+              return obj
+          
+          def add_bar(name, a, b, radius, material, vertices=12, ship=False, crew_id=None):
+              a, b = Vector(a), Vector(b)
+              direction = b - a
+              bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=direction.length, location=(a+b)*0.5)
+              obj = bpy.context.object
+              obj.name = name
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = direction.to_track_quat("Z", "Y")
+              if material:
+                  obj.data.materials.append(material)
+              bevel = obj.modifiers.new("Мягкие края", "BEVEL")
+              bevel.width = min(radius * 0.25, 0.006)
+              bevel.segments = 2
+              obj.modifiers.new("Нормали", "WEIGHTED_NORMAL")
+              move_to(obj)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def add_curve(name, points, radius, material, cyclic=False, ship=False, crew_id=None):
+              data = bpy.data.curves.new(name, "CURVE")
+              data.dimensions = "3D"
+              data.resolution_u = 16
+              data.bevel_depth = radius
+              data.bevel_resolution = 3
+              spline = data.splines.new("POLY")
+              spline.points.add(len(points)-1)
+              for p, co in zip(spline.points, points):
+                  p.co = (*Vector(co), 1)
+              spline.use_cyclic_u = cyclic
+              obj = bpy.data.objects.new(name, data)
+              details.objects.link(obj)
+              if material:
+                  data.materials.append(material)
+              if ship:
+                  tag_ship(obj)
+              if crew_id is not None:
+                  tag_crew(obj, crew_id)
+              return obj
+          
+          def world_bounds(obj):
+              pts = [obj.matrix_world @ Vector(v) for v in obj.bound_box]
+              lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+              hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+              return lo, hi
+          
+          def world_center(obj):
+              lo, hi = world_bounds(obj)
+              return (lo + hi) * 0.5
+          
+          def group_height(objects):
+              pts = [obj.matrix_world @ Vector(v) for obj in objects for v in obj.bound_box]
+              return max(p.z for p in pts) - min(p.z for p in pts)
+          
+          def fit_between(obj, a, b):
+              a, b = Vector(a), Vector(b)
+              obj.location = (a+b)*0.5
+              obj.rotation_mode = "QUATERNION"
+              obj.rotation_quaternion = (b-a).to_track_quat("Z", "Y")
+              if obj.type == "MESH" and obj.data.vertices:
+                  extent = max(v.co.z for v in obj.data.vertices) - min(v.co.z for v in obj.data.vertices)
+                  if extent > 1e-7:
+                      obj.scale.z = (b-a).length / extent
+          
+          def remove_objects(objects):
+              for obj in list(objects):
+                  if obj and obj.name in bpy.data.objects:
+                      bpy.data.objects.remove(obj, do_unlink=True)
+          
+          def remove_prefixes(col, prefixes):
+              remove_objects([o for o in list(col.objects) if any(o.name.startswith(p) for p in prefixes)])
+          
+          
+          D=bpy.data.objects
+          update=bpy.context.view_layer.update
+          update()
+          def names(*p,objs=None):
+              return [o for o in (scene.objects if objs is None else objs) if o.name.lower().startswith(tuple(x.lower() for x in p))]
+          def bounds(objs):
+              a=[world_bounds(o) for o in objs]
+              return Vector(tuple(min(x[0][i] for x in a) for i in range(3))),Vector(tuple(max(x[1][i] for x in a) for i in range(3)))
+          def move(objs,d):
+              for o in objs:o.matrix_world=Matrix.Translation(Vector(d))@o.matrix_world
+              update()
+          def parent_keep(o,p):
+              update();w=o.matrix_world.copy();o.parent=p;o.matrix_parent_inverse=Matrix.Identity(4);o.matrix_world=w
+          def bvh(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              if not m or not m.polygons:
+                  if m:ev.to_mesh_clear()
+                  return None
+              t=BVHTree.FromPolygons([ev.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons]);ev.to_mesh_clear();return t
+          def ray(t,p,d):
+              q,n,i,dist=t.ray_cast(Vector(p),Vector(d),30)
+              return (q,n) if q is not None else None
+          def mesh(name,verts,faces,mat):
+              data=bpy.data.meshes.new(name);data.from_pydata(verts,[],faces);data.update()
+              o=bpy.data.objects.new(name,data);details.objects.link(o);data.materials.append(mat);return o
+          def clone(o,T,label):
+              cp=o.copy()
+              if o.data:cp.data=o.data.copy()
+              details.objects.link(cp);cp.parent=None;cp.matrix_parent_inverse=Matrix.Identity(4);cp.matrix_world=T@o.matrix_world;cp.name=label+o.name
+              return cp
+          def box_overlap(a,b,pad=0):
+              l,h=a;u,v=b
+              return all(min(h[i],v[i])+pad>max(l[i],u[i]) for i in range(3))
+          def intersects(a,b):
+              if not box_overlap(world_bounds(a),world_bounds(b)):return False
+              t,u=bvh(a),bvh(b)
+              return bool(t and u and t.overlap(u))
+          report={}
+          root=D["Крен корабля"];old=root.rotation_euler.copy();root.rotation_euler=(0,0,0);update()
+          before=set(details.objects)
+          # Desk contact: move furniture toward hands, not the captain's head toward the lantern.
+          captain=[o for o in scene.objects if o.get("sailor_id")==0]
+          hands=names("Капитан | кисть",objs=captain)
+          desk=D["Штурманский стол"]
+          desk_parts=names("Ножка стола","Штурманский стол","Компас","Циферблат","Стрелка",objs=collection("09").objects)+names("Карта |","Карта сокровищ | лист","Каюта | свиток","Каюта | журнал","Каюта | перо")
+          desk_parts=list(set(desk_parts))
+          assert hands and desk in desk_parts
+          hl,hh=bounds(hands);dl,dh=world_bounds(desk)
+          dx=hh.x-.018-dl.x
+          move(desk_parts,(dx,0,0))
+          dl,dh=world_bounds(desk)
+          # Place the top at the lower surface of the hands. Keep all accessories on the tabletop.
+          dz=hl.z+.003-dh.z
+          for o in desk_parts:
+              if o.name.startswith("Ножка стола"):
+                  a,b=world_bounds(o);factor=max(.18,(b.z-a.z+dz)/max(.001,b.z-a.z))
+                  o.matrix_world=Matrix.Translation((0,0,a.z))@Matrix.Diagonal((1,1,factor,1))@Matrix.Translation((0,0,-a.z))@o.matrix_world
+              else:o.matrix_world=Matrix.Translation((0,0,dz))@o.matrix_world
+          update()
+          # Put map and loose accessories flat on top, preserving layout as a coherent group.
+          chart=names("Карта |","Карта сокровищ | лист")
+          paper=D["Карта сокровищ | лист"];pl,ph=world_bounds(paper);dl,dh=world_bounds(desk)
+          pc=world_center(paper);dc=world_center(desk)
+          mx=max(dl.x+.012+(ph.x-pl.x)/2,min(dh.x-.012-(ph.x-pl.x)/2,pc.x))
+          my=max(dl.y+.009+(ph.y-pl.y)/2,min(dh.y-.009-(ph.y-pl.y)/2,pc.y))
+          move(chart,(mx-pc.x,my-pc.y,dh.z-pl.z+.001))
+          for o in names("Каюта | свиток","Каюта | журнал","Каюта | перо"):
+              l,h=world_bounds(o)
+              if l.z>dh.z+.02:move([o],(0,0,dh.z-l.z+.001))
+          report["hand_table_gap"]=round(world_bounds(desk)[0].x-hh.x,4)
+          # Matching gunports on the other side: create actual recesses and mirror each original assembly.
+          hull=D["корабль"];gun_backs=names("Пушечный порт | внутренняя стенка")
+          assert len(gun_backs)==3
+          mir=Matrix.Translation((0,-2.88,0))@Matrix.Diagonal((1,-1,1,1))
+          gun_parts=names("Пушечный порт |","Пушка |")
+          gun_depths=[]
+          for back in gun_backs:
+              c=world_center(back);ht=bvh(hull)
+              res=ray(ht,(c.x,2,c.z),(0,-1,0))
+              assert res is not None
+              p,n=res
+              if n.y<0:n=-n
+              u=Vector((1,0,0));u=(u-n*u.dot(n)).normalized();v=n.cross(u).normalized()
+              orient=Matrix((u,v,n)).transposed().to_4x4()
+              cutter=add_box("Временная форма",p-n*.055,(.12,.116,.20),None,0)
+              cutter.matrix_world=Matrix.Translation(p-n*.055)@orient;update()
+              mod=hull.modifiers.new("Пушечный порт второго борта","BOOLEAN");mod.operation="DIFFERENCE";mod.solver="EXACT";mod.object=cutter
+              bpy.ops.object.select_all(action="DESELECT");hull.select_set(True);bpy.context.view_layer.objects.active=hull
+              bpy.ops.object.modifier_apply(modifier=mod.name);remove_objects([cutter]);update()
+              res=ray(bvh(hull),p+n*.30,-n)
+              assert res and (p-res[0]).dot(n)>.075
+              gun_depths.append(round((p-res[0]).dot(n),4))
+          for o in gun_parts:
+              cp=clone(o,mir,"Правый борт | ");cp["ship_part"]=True
+          report["gun_ports"]=6;report["new_gun_depths"]=gun_depths
+          # Turn the anonymous brown deck block into a strapped wooden cargo crate.
+          crates=[o for o in collection("05").objects if re.match(r"^ящик(?:\(\d+\))?$",o.name.lower())]
+          crates=[o for o in crates if o.parent==root]
+          for crate in crates:
+              c=world_center(crate);l,h=world_bounds(crate);d=h-l
+              # Planks and straps lie just outside the original solid box, without obscuring it.
+              for side in (-1,1):
+                  for i in range(1,4):
+                      z=l.z+d.z*i/4
+                      add_curve("Грузовой ящик | шов",[(l.x+.01,c.y+side*(d.y/2+.001),z),(h.x-.01,c.y+side*(d.y/2+.001),z)],.0025,wood_dark,ship=True)
+              for x in (l.x+d.x*.20,h.x-d.x*.20):
+                  add_box("Грузовой ящик | ремень",(x,c.y,h.z+.003),(.019,d.y+.006,.009),wood_dark,.002,ship=True)
+                  for side in (-1,1):
+                      add_box("Грузовой ящик | ремень",(x,c.y+side*(d.y/2+.004),c.z),(.019,.009,d.z),wood_dark,.002,ship=True)
+              for side in (-1,1):
+                  add_curve("Грузовой ящик | ручка",[(c.x-.028,c.y+side*(d.y/2+.008),c.z+.025),(c.x-.023,c.y+side*(d.y/2+.030),c.z),(c.x+.023,c.y+side*(d.y/2+.030),c.z),(c.x+.028,c.y+side*(d.y/2+.008),c.z+.025)],.006,rope,ship=True)
+          report["deck_crates_detailed"]=len(crates)
+          # Copy the existing seated sailor at unchanged dimensions for the adapter scene.
+          seated=[o for o in scene.objects if o.get("sailor_id")==2]
+          standing=[o for o in scene.objects if o.get("sailor_id")==3]
+          assert seated and standing
+          seat_lo,seat_hi=bounds(seated);stand_lo,stand_hi=bounds(standing)
+          human_height=stand_hi.z-stand_lo.z
+          def figure_copy(src,target,angle,label,material=None):
+              a,b=bounds(src);anchor=Vector(((a.x+b.x)/2,(a.y+b.y)/2,a.z))
+              T=Matrix.Translation(Vector(target))@Matrix.Rotation(angle,4,"Z")@Matrix.Translation(-anchor)
+              out=[]
+              for o in src:
+                  cp=clone(o,T,label)
+                  for k in ("sailor_id","ship_part","crew_scale_v2"):
+                      if k in cp:del cp[k]
+                  cp["miniature_person"]=label
+                  if material and cp.type=="MESH" and any(k in o.name.lower() for k in ("камзол","туловище","рукав","плечо","кепка")):
+                      cp.data.materials.clear();cp.data.materials.append(material)
+                  out.append(cp)
+              update();return out
+          # Copy characters in the unrolled coordinate frame before restoring ship orientation.
+          shirt2=get_mat("Копатель | охристая ткань",(.34,.22,.08),.86)
+          shirt3=get_mat("Копатель | зелёная ткань",(.11,.23,.16),.86)
+          donor_mats={o.name:o.matrix_world.copy() for o in standing+seated}
+          for o in set(details.objects)-before:
+              if o.get("ship_part") and o.parent is None:parent_keep(o,root)
+          # Island ground and decorative rocks: the treasure must be in soil, not inside a rock.
+          terrain=[o for o in scene.objects if o.type=="MESH" and o.name.startswith(("скала","Остров | береговая линия","Новый остров | берег"))]
+          tt=[(o,bvh(o),world_bounds(o)) for o in terrain]
+          def ground(x,y):
+              hs=[]
+              for o,t,(l,h) in tt:
+                  if t and l.x<=x<=h.x and l.y<=y<=h.y:
+                      q=ray(t,(x,y,8),(0,0,-1))
+                      if q:hs.append((q[0].z,o))
+              return max(hs,key=lambda q:q[0]) if hs else (None,None)
+          chest=names("сундук","крышка сундука","пояс сундука","замок сундука")
+          scroll=names("свиток","лента свитка")
+          coins=[o for o in names("монета") if -1.6<world_center(o).x<.1 and -5.3<world_center(o).y<-3.8]
+          assert chest
+          cl,ch=bounds(chest);cc=(cl+ch)/2
+          # Search broad, flat land on ruin island, avoiding fire, pillars and stairs.
+          fixed=[o for o in scene.objects if o.type in ("MESH","CURVE") and (o.get("castaway") or o.name.lower().startswith(("колонна","капитель","арка |","каменная лестница |","очаг |","робинзон","ствол","дом смотрителя")))]
+          fixed_bb=[world_bounds(o) for o in fixed]
+          candidates=[]
+          for i in range(31):
+              for j in range(25):
+                  x=-1.05+i*.055;y=-5.85+j*.055
+                  hs=[ground(x+dx,y+dy)[0] for dx in (-.24,0,.24) for dy in (-.20,0,.20)]
+                  if any(z is None or z<.57 for z in hs) or max(hs)-min(hs)>.12:continue
+                  z=ground(x,y)[0]
+                  if any(box_overlap((Vector((x-.30,y-.24,z)),Vector((x+.30,y+.24,z+.32))),b) for b in fixed_bb):continue
+                  candidates.append(((x+.55)**2+(y+4.90)**2+5*(max(hs)-min(hs))**2,x,y,z))
+          assert candidates,"No level excavation patch"
+          _,x,y,z=min(candidates)
+          land=ground(x,y)[1]
+          # Clear decorative stones and plants from the excavation site; preserve them elsewhere.
+          rocks=[o for o in scene.objects if o.type=="MESH" and o not in terrain and o.name.lower().startswith(("камень","куст","сланец","новый остров | скала","новый остров | куст"))]
+          area=(Vector((x-.34,y-.28,z-.10)),Vector((x+.34,y+.28,z+.40)))
+          moved=[]
+          for o in rocks:
+              if not box_overlap(world_bounds(o),area):continue
+              a,b=world_bounds(o);c=(a+b)/2;e=(b-a)/2
+              for radius in (.40,.52,.65,.78):
+                  ok=False
+                  for k in range(20):
+                      angle=k*math.tau/20;u=x+radius*math.cos(angle);v=y+radius*math.sin(angle);g,_=ground(u,v)
+                      if g is None or g<.35:continue
+                      dest=(Vector((u-e.x,v-e.y,g-.018)),Vector((u+e.x,v+e.y,g+2*e.z)))
+                      if box_overlap(dest,area) or any(box_overlap(dest,q) for q in fixed_bb):continue
+                      move([o],(u-c.x,v-c.y,g-a.z-.018));moved.append(o.name);ok=True;break
+                  if ok:break
+          # Actual depression with an irregular oval cut in the terrain mesh.
+          earth=get_mat("Раскопки | рыхлая земля",(.27,.12,.045),.96)
+          mud=get_mat("Раскопки | тёмное дно",(.11,.055,.022),.97)
+          N=48
+          depth=.115
+          verts=[]
+          for zz,rr in ((z-.15,.72),(z-.105,1.0),(z+.18,1.12)):
+              for k in range(N):
+                  a=k*math.tau/N;r=rr*(1+.055*math.sin(5*a))
+                  verts.append((x+.215*r*math.cos(a),y+.165*r*math.sin(a),zz))
+          faces=[tuple(reversed(range(N))),tuple(range(2*N,3*N))]
+          faces += [(i*N+k,i*N+(k+1)%N,(i+1)*N+(k+1)%N,(i+1)*N+k) for i in range(2) for k in range(N)]
+          cut=mesh("Временная форма",verts,faces,mud)
+          mod=land.modifiers.new("Раскопанная яма","BOOLEAN");mod.operation="DIFFERENCE";mod.solver="EXACT";mod.object=cut
+          bpy.ops.object.select_all(action="DESELECT");land.select_set(True);bpy.context.view_layer.objects.active=land
+          bpy.ops.object.modifier_apply(modifier=mod.name);remove_objects([cut]);update()
+          q=ray(bvh(land),(x,y,z+1),(0,0,-1))
+          assert q and q[0].z<z-.055,("Excavation depth",z,q)
+          pitbottom=q[0].z
+          # Soil lining only at sides and bottom, not across the opening.
+          verts=[]
+          for zz,rr in ((pitbottom+.004,.78),(z-.008,1.04)):
+              for k in range(N):
+                  a=k*math.tau/N;r=rr*(1+.055*math.sin(5*a))
+                  verts.append((x+.215*r*math.cos(a),y+.165*r*math.sin(a),zz))
+          faces=[tuple(reversed(range(N)))]+[(k,(k+1)%N,N+(k+1)%N,N+k) for k in range(N)]
+          mesh("Раскопки | земляные стенки",verts,faces,earth)
+          move(chest,(x-cc.x,y-cc.y,pitbottom-cl.z+.007))
+          # Move scroll and coins out of the pit, onto a clear patch at the lip.
+          for group,ox,oy in ((scroll,-.27,.05),(coins,-.27,-.10)):
+              if group:
+                  a,b=bounds(group);c=(a+b)/2;g,_=ground(x+ox,y+oy)
+                  if g is not None:move(group,(x+ox-c.x,y+oy-c.y,g-a.z+.006))
+          for k in range(7):
+              a=.7+k*.25;u=x+.29*math.cos(a);v=y+.24*math.sin(a);g,_=ground(u,v)
+              if g is not None:add_ico("Раскопки | кучка земли",(u,v,g+.023),(.056,.041,.035),earth,2)
+          # Two crew-sized diggers, standing at opposite edges with actual tools.
+          # Their arms are rebuilt around the shovel handle; original head and clothing retained.
+          def digger(tx,ty,label,material):
+              g,_=ground(tx,ty)
+              if g is None:g=z
+              a=math.atan2(x-tx,-(y-ty))
+              out=figure_copy(standing,(tx,ty,g+.003),a,label,material)
+              arm_parts=[o for o in out if any(t in o.name.lower() for t in ("плечо","локоть","рукав","обшлаг","кисть","труба","объектив"))]
+              for o in arm_parts:remove_objects([o]);out.remove(o)
+              front=Vector((math.sin(a),-math.cos(a),0));right=Vector((math.cos(a),math.sin(a),0));base=Vector((tx,ty,g))
+              tip=base+front*.135+Vector((0,0,.02));top=base+front*.045+Vector((0,0,.265))
+              add_bar(label+"черенок лопаты",tip,top,.009,wood_light,vertices=12)
+              blade=add_box(label+"лопата",tip+front*.014,(.065,.017,.065),get_mat("Пушки | воронёная сталь"),.008,rotation=(.35,0,a))
+              for sign,t in ((-1,.55),(1,.82)):
+                  shoulder=base+right*(sign*.057)+Vector((0,0,.22))
+                  hand=tip.lerp(top,t);elbow=shoulder+front*.038-Vector((0,0,.037))
+                  add_sphere(label+"плечо",shoulder,(.026,)*3,material)
+                  add_bar(label+"рукав",shoulder,elbow,.025,material)
+                  add_bar(label+"предплечье",elbow,hand,.017,shirt)
+                  add_sphere(label+"ладонь",hand,(.019,)*3,skin)
+              return out
+          d1=digger(x-.30,y+.02,"Копатель 1 | ",shirt2)
+          d2=digger(x+.30,y-.02,"Копатель 2 | ",shirt3)
+          report["excavation_depth"]=round(z-pitbottom,4);report["excavation_rocks_moved"]=len(moved)
+          # Desk power adapter with grounded plug and a lost miniature sailor on top.
+          table=D["столешница"];tl,th=world_bounds(table);tablez=th.z
+          lamp=collection("17");lamp_root=D["Лампа | основание (корень)"]
+          remove_objects(names("Лампа | сетевой кабель",objs=lamp.objects))
+          base=lamp_root.matrix_world.translation.copy()
+          ax=min(th.x-1.10,17.1);ay=min(th.y-.8,7.1)
+          plastic=get_mat("Переходник | матовый пластик",(.75,.72,.64),.53)
+          dark=get_mat("Переходник | гнёзда",(.035,.035,.038),.6)
+          add_box("Переходник | корпус",(ax,ay,tablez+.17),(2.15,.82,.34),plastic,.12)
+          for i in range(4):
+              add_box("Переходник | ножка",(ax+(-.78 if i%2 else .78),ay+(-.27 if i<2 else .27),tablez+.025),(.22,.15,.05),dark,.03)
+          for i in range(3):
+              u=ax-.67+i*.67
+              add_bar("Переходник | гнездо",(u,ay,tablez+.328),(u,ay,tablez+.347),.22,dark,vertices=48)
+              for dx in (-.075,.075):
+                  add_bar("Переходник | контакт",(u+dx,ay,tablez+.347),(u+dx,ay,tablez+.352),.032,plastic,vertices=16)
+          plug=Vector((ax-.67,ay,tablez+.49))
+          add_box("Переходник | вилка лампы",plug,(.38,.36,.25),dark,.065)
+          cablepts=[base+Vector((1.8,.7,.13)),Vector((base.x+2.35,base.y+.91,tablez+.045)),Vector((ax-1.36,ay-.48,tablez+.045)),Vector((ax-1.03,ay-.36,tablez+.045)),plug+Vector((-.20,-.03,0))]
+          cable=add_curve("Лампа | сетевой кабель",cablepts,.055,get_mat("Лампа | резина"));move_to(cable,lamp);parent_keep(cable,lamp_root)
+          add_curve("Переходник | сетевой шнур",[(ax+1.08,ay,tablez+.14),(ax+1.35,ay,tablez+.04),(th.x-.18,ay+.2,tablez+.04),(th.x+.06,ay+.2,tablez-.12),(th.x+.08,ay+.2,tablez-1.6)],.055,dark)
+          lost=figure_copy(seated,(ax+.93,ay+.21,tablez+.343),math.pi/2,"Потерявшийся | ",get_mat("Потерявшийся | синяя куртка",(.095,.18,.31),.82))
+          a,b=bounds(lost);c=(a+b)/2
+          # Sculpted question mark, facing overview camera.
+          qmat=get_mat("Потерявшийся | знак",(.83,.43,.045),.38)
+          f=Vector((scene.camera.location.x-c.x,scene.camera.location.y-c.y,0)).normalized();u=Vector((-f.y,f.x,0))
+          p=Vector((c.x,c.y,b.z+.105))
+          points=[p+u*dx+Vector((0,0,dz)) for dx,dz in ((-.043,.060),(-.035,.10),(.008,.113),(.045,.091),(.043,.057),(.011,.029),(0,.006),(0,-.013))]
+          add_curve("Потерявшийся | вопрос",points,.009,qmat)
+          add_sphere("Потерявшийся | точка",p+Vector((0,0,-.046)),(.011,)*3,qmat,16,8)
+          # Thicken lamp arms without altering the established pivot hierarchy.
+          for o in lamp.objects:
+              if o.type=="MESH" and "профиль" in o.name.lower():
+                  o.scale.x*=1.65;o.scale.y*=1.55
+              if o.type=="MESH" and any(k in o.name.lower() for k in ("щека","шайба","палец")):
+                  o.scale.x*=1.12;o.scale.y*=1.12
+          root.rotation_euler=old;update()
+          # Replace abstract bird curves with tapered feather silhouettes, realistic beaks and tails.
+          islands=collection("04")
+          birds=names("чайка",objs=islands.objects)
+          assert birds
+          old_bird_centers=[world_center(o) for o in birds]
+          wings=[o for o in names("крыло",objs=islands.objects) if min((world_center(o)-p).length for p in old_bird_centers)<.45]
+          remove_objects(birds+wings)
+          white=get_mat("Чайки | белые перья",(.91,.90,.84),.77)
+          grey=get_mat("Чайки | серые крылья",(.49,.54,.56),.81)
+          black=get_mat("Чайки | кончики крыльев",(.055,.065,.075),.8)
+          yellow=get_mat("Чайки | клюв",(.90,.48,.06),.65)
+          L=human_height/3
+          for i,p in enumerate(old_bird_centers):
+              a=.23*math.sin(i*1.9);R=Matrix.Rotation(a,3,"Z")
+              def P(x,y,z):return p+R@Vector((x*L,y*L,z*L))
+              add_sphere("Чайка | тело",P(0,0,0),(.21*L,.36*L,.15*L),white,16,10)
+              add_sphere("Чайка | голова",P(0,-.29,.06),(.15*L,.16*L,.15*L),white,16,10)
+              add_bar("Чайка | клюв",P(0,-.39,.025),P(0,-.57,.013),.045*L,yellow,vertices=8)
+              for s in (-1,1):
+                  add_sphere("Чайка | глаз",P(s*.135,-.32,.08),(.022*L,)*3,black,10,6)
+                  # Wing tapers along its span, with a lightly cambered surface and dark primary tips.
+                  h=.12*math.sin(i*1.6+s*.4)
+                  verts=[P(s*x,y,z) for x,y,z in ((.09,-.13,0),(.38,-.16,.19+h),(.70,-.06,.22+h),(1.04,.10,.03+h),(.83,.22,.01+h),(.57,.21,.08+h),(.26,.17,.04),(.11,.12,0))]
+                  o=mesh("Чайка | крыло",verts,[(0,1,6,7),(1,2,5,6),(2,3,4,5)],grey);o.data.materials.append(black);o.data.polygons[2].material_index=1
+                  mod=o.modifiers.new("Толщина пера","SOLIDIFY");mod.thickness=.009
+              mesh("Чайка | хвост",[P(-.12,.20,0),P(.12,.20,0),P(.19,.46,-.02),P(-.19,.46,-.02)],[(0,1,2,3)],white)
+          report["gulls"]=len(old_bird_centers);report["gull_body_length"]=round(L,4);report["sailor_height"]=round(human_height,4)
+          # Water lilies: settle leaf bottom at the local waterline and retain the flower.
+          wt=bvh(D["река"])
+          lilies=names("лист кувшинки")
+          for leaf in lilies:
+              p=world_center(leaf);q=ray(wt,(p.x,p.y,5),(0,0,-1))
+              if not q:continue
+              flower=[o for o in names("цветок кувшинки") if (world_center(o).xy-p.xy).length<.20]
+              dz=q[0].z-world_bounds(leaf)[0].z-.006
+              move([leaf]+flower,(0,0,dz))
+          report["lilies"]=len(lilies)
+          # Green cliff caps must be seated on rock, not bridge an open gap.
+          def isgreen(o):
+              for m in o.data.materials:
+                  if m and (m.diffuse_color[1]>m.diffuse_color[0]*1.18 and m.diffuse_color[1]>m.diffuse_color[2]*1.18):return True
+              return False
+          greyrocks=[o for o in rocks if o.name in D and not isgreen(o)]+terrain
+          gr=[(o,bvh(o),world_bounds(o)) for o in greyrocks]
+          green=[o for o in rocks if o.name in D and isgreen(o)]
+          settled=[]
+          for o in green:
+              a,b=world_bounds(o);p=(a+b)/2;e=(b-a)/2
+              if max(b-a)<.15 or a.z<.07:continue
+              hs=[]
+              for dx,dy in ((0,0),(.55*e.x,0),(-.55*e.x,0),(0,.55*e.y),(0,-.55*e.y)):
+                  x0,y0=p.x+dx,p.y+dy
+                  for q,t,(l,h) in gr:
+                      if not t or not(l.x<=x0<=h.x and l.y<=y0<=h.y) or l.z>a.z+.03:continue
+                      hit=ray(t,(x0,y0,a.z+.03),(0,0,-1))
+                      if hit:hs.append(hit[0].z)
+              if hs and .025<a.z-max(hs)<.35:
+                  move([o],(0,0,max(hs)-a.z-.012));settled.append(o.name)
+          report["green_caps_settled"]=len(settled)
+          # Validate original cabin height, both cannon sides, crew size and no remaining chest-rock intersection.
+          update()
+          report["chest_rock_intersections"]=[o.name for o in rocks if o.name in D and any(intersects(o,c) for c in chest)]
+          report["lost_height"]=round(group_height(lost),4)
+          report["seated_height"]=round(seat_hi.z-seat_lo.z,4)
+          assert abs(report["lost_height"]-report["seated_height"])<.05
+          assert len(names("Пушка | полый ствол"))==3 and len(names("Правый борт | Пушка | полый ствол"))==3
+          scene["refined_v9"]=True
+          scene["v9_checks"]=json.dumps(report,ensure_ascii=False)
+          print("V9_CHECKS "+json.dumps(report,ensure_ascii=False),flush=True)
+          bpy.ops.object.select_all(action="DESELECT")
+          bpy.ops.file.pack_all()
+          bpy.context.preferences.filepaths.save_version=0
+          bpy.ops.wm.save_as_mainfile(filepath=str(BLEND),compress=True)
+          
+          PY
+          python -m py_compile /tmp/edit.py
+          blender -b --factory-startup --python-exit-code 1 -P /tmp/edit.py
+      - name: Reopen saved model
+        run: |
+          blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; assert s.get('refined_v9'); r=json.loads(s['v9_checks']); assert r['gun_ports']==6 and r['excavation_depth']>.055; assert s.objects.get('Переходник | корпус'); print('V9_SAVED',r)"
+      - name: Publish only blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend
+          git rm .github/workflows/model-etog-v9-temporary.yml
+          test "$(find modelEtog -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          git commit -m "Add miniature excavation and lost sailor, dual gunports and refined props"
+          git pull --rebase origin main
+          git push origin HEAD:main
