@@ -18,7 +18,8 @@ camera.data.dof.focus_distance = (camera.location - target).length
 camera.data.dof.aperture_fstop = 1.8
 scene.render.resolution_x = 1600
 scene.render.resolution_y = 900
-scene.cycles.samples = 14
+scene.cycles.samples = 10
+scene.cycles.max_bounces = 4
 scene.render.filepath = "//Encounter.png"
 if os.getenv("COVE_DRAFT"):
     scene.render.resolution_percentage = 54
