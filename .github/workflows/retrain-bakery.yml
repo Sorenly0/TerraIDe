@@ -6,9 +6,13 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/retrain-bakery.yml'
+      - 'project6Zemskov/classifier.py'
       - 'project6Zemskov/tools/train.py'
+      - 'project6Zemskov/tools/build_outside_references.py'
       - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/tools/dataset_report.py'
+      - 'project6Zemskov/tools/promote_candidate.py'
+      - 'project6Zemskov/web/app.js'
       - 'project6Zemskov/tools/download_commons_dataset.py'
       - 'project6Zemskov/tools/exclude_packaged_off_photos.py'
       - 'project6Zemskov/tools/import_unwrapped_web_photos.py'
@@ -55,7 +59,12 @@ jobs:
 
       - name: Import manually reviewed unwrapped product photos
         working-directory: project6Zemskov
+        continue-on-error: true
         run: python tools/import_unwrapped_web_photos.py
+
+      - name: Build non-bakery visual reference bank
+        working-directory: project6Zemskov
+        run: python tools/build_outside_references.py
 
       - name: Check dataset balance and file integrity
         working-directory: project6Zemskov
@@ -72,6 +81,7 @@ jobs:
           git add project6Zemskov/dataset/web_photo_import_report.json
           git add project6Zemskov/dataset/packaging_exclusion_report.json
           git add project6Zemskov/dataset/dataset_quality_report.json
+          git add project6Zemskov/models/outside_references.npz
           if ! git diff --cached --quiet; then
             git commit -m "Expand unwrapped bakery photos and exclude retail packaging"
           fi
@@ -98,6 +108,7 @@ jobs:
             project6Zemskov/dataset/packaging_exclusion_report.json
             project6Zemskov/dataset/web_photo_import_report.json
             project6Zemskov/dataset/commons_import_report.json
+            project6Zemskov/models/outside_references.npz
             project6Zemskov/models/evaluation_candidate.json
             project6Zemskov/models/promotion_result.json
           if-no-files-found: ignore
