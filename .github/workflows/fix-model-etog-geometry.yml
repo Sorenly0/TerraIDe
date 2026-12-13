@@ -1,0 +1,68 @@
+name: Fix ModelEtog table proportions and water contact
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-model-etog-geometry.yml'
+      - 'modelEtog/fix_geometry.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-model-etog-geometry-main
+  cancel-in-progress: true
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://mirror.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Fix table proportions and water geometry in the latest editable scene
+        run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/fix_geometry.py
+      - name: Reopen and validate the saved Blender project
+        run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/validate.py
+      - name: Verify the final geometry report
+        run: |
+          python - <<'PY'
+          import json
+          fix = json.load(open('modelEtog/geometry_fix_report.json', encoding='utf-8'))
+          valid = json.load(open('modelEtog/validation.json', encoding='utf-8'))
+          assert len(fix['table_legs']) == 4
+          assert all(d['dimensions'][0] >= 0.65 and d['dimensions'][2] >= 2.45 for d in fix['table_legs'])
+          assert len(fix['table_feet']) == 4
+          assert fix['river_surface_z'][0] >= 0.005 and fix['river_surface_z'][1] < 0.18
+          assert fix['waterfall_solidify']['thickness'] <= 0.045
+          assert valid['objects'] == 2158
+          assert valid['main_elements']['crew'] == 5
+          assert valid['selectable_objects'] == 2158
+          assert all(v['grid'] and v['selection_outline'] for v in valid['viewports'])
+          print(json.dumps({'fix':fix,'validated':{
+              'objects':valid['objects'],
+              'mesh_objects':valid['mesh_objects'],
+              'curve_objects':valid['curve_objects'],
+              'viewports':len(valid['viewports']),
+              'crew':valid['main_elements']['crew']
+          }}, ensure_ascii=False, indent=2))
+          PY
+      - name: Publish the updated model and render
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend modelEtog/Preview.png modelEtog/validation.json modelEtog/geometry_fix_report.json
+          git diff --cached --quiet || git commit -m "Improve table proportions and water contact in ModelEtog"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-table-water-fixed
+          path: |
+            modelEtog/ModelEtog.blend
+            modelEtog/Preview.png
+            modelEtog/validation.json
+            modelEtog/geometry_fix_report.json
