@@ -44,6 +44,7 @@ function showResult(result) {
     <p class="eyebrow">Результат распознавания</p>
     <h2>${esc(title)}</h2>
     <p class="result-note">${esc(note)}</p>
+    ${result.label_text ? `<p class="result-note">Учтена надпись на фото «${esc(result.label_text)}».</p>` : ""}
     ${ranking.map(rankLine).join("")}
     <div class="outside-score">
       <span>Вне каталога</span>

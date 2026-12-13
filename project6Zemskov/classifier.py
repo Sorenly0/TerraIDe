@@ -8,6 +8,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from bread_label import BreadLabelReader, refine_with_label
 from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
 
 ROOT = Path(__file__).resolve().parent
@@ -189,13 +190,16 @@ class Classifier:
 
         self.references = load_bread_references()
         self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+        self.label_reader = BreadLabelReader()
 
     def predict(self, image):
         vector = self.encoder.encode(image)
         probabilities, outside = score(vector, "trained", self.bank, self.references)
         pair_uncertain = False
+        label_text = None
         if outside < 0.5:
             probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
+            probabilities, label_text = refine_with_label(image, probabilities, KEYS, self.label_reader)
         order = np.argsort(-probabilities)
         best, second = probabilities[order[:2]]
         first_id, second_id = (KEYS[index] for index in order[:2])
@@ -212,6 +216,7 @@ class Classifier:
         ) if status == "uncertain" else None
         return {
             "status": status,
+            "label_text": label_text,
             "similar_pair": status == "uncertain" and bool(close_pair or pair_uncertain),
             "review_pair": "_".join(review_pair) if review_pair else None,
             "outside": round(100 * outside, 2),
