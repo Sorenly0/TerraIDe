@@ -210,7 +210,7 @@ for obj in foam_curves:
                 point.co = local
                 point.handle_left += delta
                 point.handle_right += delta
-    obj.data.update()
+    obj.data.update_tag()
     obj["water_contact_fix_v1"] = True
 
 # Droplets are anchored to the fall; ship wake foam is anchored to the river.
