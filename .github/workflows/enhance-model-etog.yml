@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/enhance-model-etog.yml'
       - 'modelEtog/enhance_world.py'
+      - 'modelEtog/render_preview.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,8 +29,6 @@ jobs:
         run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/enhance_world.py
       - name: Reopen and validate the updated Blender scene
         run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/validate.py
-      - name: Render the ship detail view
-        run: blender -b --python-exit-code 1 --python modelEtog/detail.py
       - name: Verify scale, details and editability
         run: |
           python - <<'PY'
@@ -55,12 +54,23 @@ jobs:
               'viewports': len(valid['viewports'])
           }, ensure_ascii=False, indent=2))
           PY
-      - name: Publish the updated Blender model and renders
+      - name: Publish the editable Blender scene first
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add modelEtog/ModelEtog.blend modelEtog/Preview.png modelEtog/Ship.png modelEtog/validation.json modelEtog/enhancement_report.json
+          git add modelEtog/ModelEtog.blend modelEtog/validation.json modelEtog/enhancement_report.json
           git diff --cached --quiet || git commit -m "Scale down crew and enrich miniature island details"
+          git fetch origin main
+          git rebase origin/main
+          git push
+      - name: Render the full scene preview
+        run: blender -b --python-exit-code 1 --python modelEtog/render_preview.py
+      - name: Render the ship detail view
+        run: blender -b --python-exit-code 1 --python modelEtog/detail.py
+      - name: Publish the new renders
+        run: |
+          git add modelEtog/Preview.png modelEtog/Ship.png
+          git diff --cached --quiet || git commit -m "Render enhanced ModelEtog miniature world"
           git fetch origin main
           git rebase origin/main
           git push
