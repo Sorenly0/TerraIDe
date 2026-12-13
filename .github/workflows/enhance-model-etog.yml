@@ -1,0 +1,75 @@
+name: Enhance ModelEtog miniature world
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enhance-model-etog.yml'
+      - 'modelEtog/enhance_world.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: enhance-model-etog-main
+  cancel-in-progress: true
+jobs:
+  enhance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://mirror.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Scale the crew and add miniature world details
+        run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/enhance_world.py
+      - name: Reopen and validate the updated Blender scene
+        run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/validate.py
+      - name: Render the ship detail view
+        run: blender -b --python-exit-code 1 --python modelEtog/detail.py
+      - name: Verify scale, details and editability
+        run: |
+          python - <<'PY'
+          import json
+          report = json.load(open('modelEtog/enhancement_report.json', encoding='utf-8'))
+          valid = json.load(open('modelEtog/validation.json', encoding='utf-8'))
+          assert len(report['crew']) == 5, report['crew']
+          assert all(0.36 < p['height_after'] < 0.56 for p in report['crew'].values())
+          assert report['crew_parts_scaled'] >= 100, report['crew_parts_scaled']
+          assert report['new_details'] >= 80, report['new_details']
+          assert valid['objects'] > 2158, valid['objects']
+          assert valid['selectable_objects'] == valid['objects']
+          assert valid['selectable_collections'] == len(valid['collections'])
+          assert '07 | Детали мира' in valid['collections']
+          assert valid['main_elements']['crew'] == 5
+          assert all(v['grid'] and v['selection_outline'] for v in valid['viewports'])
+          print(json.dumps({
+              'crew': report['crew'],
+              'crew_parts_scaled': report['crew_parts_scaled'],
+              'new_details': report['new_details'],
+              'total_objects': valid['objects'],
+              'collections': valid['collections'],
+              'viewports': len(valid['viewports'])
+          }, ensure_ascii=False, indent=2))
+          PY
+      - name: Publish the updated Blender model and renders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend modelEtog/Preview.png modelEtog/Ship.png modelEtog/validation.json modelEtog/enhancement_report.json
+          git diff --cached --quiet || git commit -m "Scale down crew and enrich miniature island details"
+          git fetch origin main
+          git rebase origin/main
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-miniature-world-enhanced
+          path: |
+            modelEtog/ModelEtog.blend
+            modelEtog/Preview.png
+            modelEtog/Ship.png
+            modelEtog/validation.json
+            modelEtog/enhancement_report.json
