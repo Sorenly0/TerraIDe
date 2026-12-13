@@ -92,9 +92,9 @@ def seat_structure(objs,feet,preferred,footprint):
     update()
     center=sum((world_center(o) for o in feet),Vector())/len(feet)
     candidates=[]
-    for i in range(13):
-        for j in range(13):
-            x=preferred[0]+(i-6)*.075;y=preferred[1]+(j-6)*.075
+    for i in range(21):
+        for j in range(21):
+            x=preferred[0]+(i-10)*.075;y=preferred[1]+(j-10)*.075
             zs=[ground(x+dx,y+dy) for dx,dy in footprint]
             if any(z is None or z<.28 for z in zs):continue
             if max(zs)-min(zs)>.16:continue
@@ -135,7 +135,7 @@ for i in range(6):
 for t in (.04,.48,.96):
     p=start.lerp(end,t)
     for sign in (-1,1):
-        q=p+side*.09
+        q=p+side*(sign*.09)
         add_bar("Причал | свая",(q.x,q.y,-.014),(q.x,q.y,dock_top-.015),.024,wood_dark,vertices=12)
 for t in (0,.9):
     p=start.lerp(end,t)+side*.09
