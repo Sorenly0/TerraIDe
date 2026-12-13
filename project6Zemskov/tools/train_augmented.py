@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from bread_pairs import load_pair_heads
 from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, load_bread_references, normalized
 from linear_head import softmax, validation_mask
 from train import evaluate
@@ -277,29 +278,30 @@ def main():
     }
     baseline_bank = load_bank(MODELS / "heads.npz")
     references = load_bread_references()
+    pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
 
     baseline_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, references=references)
+        key: evaluate(image_rows, vectors, baseline_bank, key, references=references, pair_heads=pair_heads)
         for key in CHECKPOINTS
     }
     candidate_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, references=references)
+        key: evaluate(image_rows, vectors, candidate_bank, key, references=references, pair_heads=pair_heads)
         for key in CHECKPOINTS
     }
     baseline_train_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"), references)
+        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"), references, pair_heads)
         for key in CHECKPOINTS
     }
     candidate_train_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"), references)
+        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"), references, pair_heads)
         for key in CHECKPOINTS
     }
     baseline_new_test = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test", references)
+        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test", references, pair_heads)
         for key in CHECKPOINTS
     }
     candidate_new_test = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test", references)
+        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test", references, pair_heads)
         for key in CHECKPOINTS
     }
 

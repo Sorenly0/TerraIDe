@@ -8,11 +8,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bread_pairs import load_pair_heads, refine_pair
 from linear_head import train_linear
 from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, ROOT, decode_image, load_bread_references, normalized, score
 
 
-def evaluate(rows, vectors, bank, checkpoint, split="test", references=None):
+def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pair_heads=None):
     split_set = {split} if isinstance(split, str) else set(split)
     known = [row for row in rows if row["split"] in split_set]
     outside = [row for row in rows if row["split"] == "outside_test"]
@@ -21,6 +22,8 @@ def evaluate(rows, vectors, bank, checkpoint, split="test", references=None):
     predictions = []
     for row in known + outside:
         probs, unknown = score(vectors[row["id"]], checkpoint, bank, references)
+        if checkpoint == "trained" and pair_heads is not None and unknown < 0.5:
+            probs, _ = refine_pair(vectors[row["id"]], probs, KEYS, pair_heads)
         ordering = [KEYS[i] for i in np.argsort(-probs)]
         label = row["category"]
         reject = unknown >= 0.5
@@ -52,10 +55,10 @@ def load_bank(path):
         }
 
 
-def evaluate_all(rows, vectors, bank, references):
+def evaluate_all(rows, vectors, bank, references, pair_heads):
     return {
-        "checkpoints": {key: evaluate(rows, vectors, bank, key, references=references) for key in CHECKPOINTS},
-        "fresh": {key: evaluate(rows, vectors, bank, key, "new_test", references) for key in CHECKPOINTS},
+        "checkpoints": {key: evaluate(rows, vectors, bank, key, references=references, pair_heads=pair_heads) for key in CHECKPOINTS},
+        "fresh": {key: evaluate(rows, vectors, bank, key, "new_test", references, pair_heads) for key in CHECKPOINTS},
     }
 
 
@@ -81,7 +84,8 @@ def main():
 
     baseline_bank = load_bank(MODELS / "heads.npz")
     references = load_bread_references()
-    baseline = evaluate_all(rows, vectors, baseline_bank, references)
+    pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+    baseline = evaluate_all(rows, vectors, baseline_bank, references, pair_heads)
 
     centers = []
     for key in KEYS:
@@ -101,7 +105,7 @@ def main():
 
     linear, fit_info = train_linear(rows, vectors, KEYS, bank["labels"])
     bank.update(linear)
-    candidate = evaluate_all(rows, vectors, bank, references)
+    candidate = evaluate_all(rows, vectors, bank, references, pair_heads)
 
     info = {
         "encoder": "MobileCLIP-S2",

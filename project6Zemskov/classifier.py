@@ -8,6 +8,8 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
+
 ROOT = Path(__file__).resolve().parent
 MODELS = ROOT / "models"
 CLASSES = json.loads((ROOT / "classes.json").read_text(encoding="utf-8"))
@@ -158,10 +160,14 @@ class Classifier:
             }
 
         self.references = load_bread_references()
+        self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
 
     def predict(self, image):
         vector = self.encoder.encode(image)
         probabilities, outside = score(vector, "trained", self.bank, self.references)
+        pair_uncertain = False
+        if outside < 0.5:
+            probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
         order = np.argsort(-probabilities)
         best, second = probabilities[order[:2]]
         first_id, second_id = (KEYS[index] for index in order[:2])
@@ -170,12 +176,16 @@ class Classifier:
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         status = (
             "outside" if outside >= 0.5
-            else "uncertain" if best < 0.35 or best - second < 0.08 or close_pair
+            else "uncertain" if best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
             else "known"
         )
+        review_pair = next(
+            (pair for pair in PAIR_CONFIG if set(pair) == {first_id, second_id}), None
+        ) if status == "uncertain" else None
         return {
             "status": status,
-            "similar_pair": status == "uncertain" and bool(close_pair),
+            "similar_pair": status == "uncertain" and bool(close_pair or pair_uncertain),
+            "review_pair": "_".join(review_pair) if review_pair else None,
             "outside": round(100 * outside, 2),
             "ranking": [
                 {
