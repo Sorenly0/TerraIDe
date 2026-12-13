@@ -5479,6 +5479,90 @@
       "result": "pending_review",
       "margin": -0.014,
       "score": 0.2687
+    },
+    {
+      "id": "freshweb_saika_c9b45d7c2c37b41c",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0073,
+      "score": 0.2848
+    },
+    {
+      "id": "freshweb_saika_df789ced151f51f9",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": 0.0056,
+      "score": 0.3384
+    },
+    {
+      "id": "freshweb_saika_5425b8f8f1bcfb31",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0212,
+      "score": 0.2931
+    },
+    {
+      "id": "freshweb_brioche_625dfbf84dc86fe8",
+      "category": "brioche",
+      "result": "weak_train",
+      "margin": 0.0109,
+      "score": 0.2791
+    },
+    {
+      "id": "freshweb_brioche_2153865a9e6f6406",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0328,
+      "score": 0.2972
+    },
+    {
+      "id": "freshweb_brioche_55b4a57d25799e08",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": 0.0011,
+      "score": 0.3305
+    },
+    {
+      "id": "freshweb_brioche_0e64435620975d43",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0288,
+      "score": 0.2956
+    },
+    {
+      "id": "freshweb_brioche_432a7f612ba8beff",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0241,
+      "score": 0.3204
+    },
+    {
+      "id": "freshweb_ciabatta_66fc934963ed5bce",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0196,
+      "score": 0.3127
+    },
+    {
+      "id": "freshweb_ciabatta_fb7cddd19891662a",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0289,
+      "score": 0.308
+    },
+    {
+      "id": "freshweb_ciabatta_5d552edf68717ea5",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": 0.0047,
+      "score": 0.3303
+    },
+    {
+      "id": "freshweb_kalach_6a3d12b83b4300c2",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0465,
+      "score": 0.2696
     }
   ],
   "classes": {
@@ -5499,28 +5583,28 @@
     "ciabatta": {
       "verified_train": 47,
       "weak_train": 6,
-      "pending": 18,
+      "pending": 21,
       "test": 6,
       "remaining_to_50_verified": 3
     },
     "saika": {
       "verified_train": 29,
       "weak_train": 1,
-      "pending": 1,
+      "pending": 4,
       "test": 2,
       "remaining_to_50_verified": 21
     },
     "brioche": {
       "verified_train": 42,
-      "weak_train": 0,
-      "pending": 19,
+      "weak_train": 1,
+      "pending": 23,
       "test": 4,
       "remaining_to_50_verified": 8
     },
     "kalach": {
       "verified_train": 31,
       "weak_train": 0,
-      "pending": 23,
+      "pending": 24,
       "test": 3,
       "remaining_to_50_verified": 19
     },
@@ -5651,8 +5735,8 @@
       "remaining_to_50_verified": 25
     }
   },
-  "reviewed_items": 817,
-  "automatic_weak_total": 209,
+  "reviewed_items": 829,
+  "automatic_weak_total": 210,
   "manual_accepted_this_run": {},
   "manual_review_allowlist_size": 116,
   "manual_review_batch_100": {

@@ -1,0 +1,143 @@
+[
+  {
+    "category": "saika",
+    "page": "https://www.gastronom.ru/recipe/31382/sajki-sdobnye-s-izjumom",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_saika_c9b45d7c2c37b41c",
+    "image": "https://images.gastronom.ru/rUiqjDQ4R2UYKEavXevDQMg5fU_N-n0JJ85DkB0o_B8/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzU3ZTBkZDE5LTU5MTEtNGQ2Mi04NWZmLTIzODE5M2Q4NzQ4OS5qcGc.webp"
+  },
+  {
+    "category": "saika",
+    "page": "https://www.edimdoma.ru/retsepty/86587-sayki-s-zavarnym-kremom",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_saika_df789ced151f51f9",
+    "image": "https://e3.edimdoma.ru/data/recipes/0008/6587/86587-ed4_big_wide.jpg?1759173544"
+  },
+  {
+    "category": "saika",
+    "page": "https://realcooks.ru/vypechka/bulochki/bulochki-saechki-tselnozernovye-s-izyumom",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_saika_5425b8f8f1bcfb31",
+    "image": "https://realcooks.ru/vypechka/bulochki/bulochki-saechki-tselnozernovye-s-izyumom/bulochki-saechki-tselnozernovye-s-izyumom-ready0-w1200h630.jpg"
+  },
+  {
+    "category": "saika",
+    "page": "https://www.gotovim.ru/sbs/saykasizumom.shtml",
+    "reserve": true,
+    "status": "downloaded_for_review",
+    "id": "freshweb_saika_4baa4c550c4b0c0a",
+    "image": "https://www.gotovim.ru/pics/sbs/saykasizumom/rec.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.kingarthurbaking.com/recipes/classic-brioche-recipe",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_625dfbf84dc86fe8",
+    "image": "https://www.kingarthurbaking.com/sites/default/files/recipe_legacy/362-3-large.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.kingarthurbaking.com/recipes/brioche-buns-recipe",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_2153865a9e6f6406",
+    "image": "https://www.kingarthurbaking.com/sites/default/files/2024-11/Brioche-Buns-4.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.kingarthurbaking.com/recipes/brioche-recipe",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_55b4a57d25799e08",
+    "image": "https://www.kingarthurbaking.com/sites/default/files/recipe_legacy/350-3-large.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://finecooking.ru/recipe/bulochki-briosh",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_0e64435620975d43",
+    "image": "https://finecooking.ru/images/recipe/bulochki-briosh/photo/1920w.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.iamcook.ru/showrecipe/1711",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_432a7f612ba8beff",
+    "image": "https://img.iamcook.ru/old/upl/recipes/zen/u-d2ea57ae10d93ad75171e1fe8166669d.jpg"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.marthastewart.com/864487/brioche-tete",
+    "reserve": false,
+    "status": "download_failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.cuisinealafrancaise.com/fr/recettes/desserts-et-boulangerie/boulangerie/brioche-a-tete.html",
+    "reserve": false,
+    "status": "no_usable_image"
+  },
+  {
+    "category": "brioche",
+    "page": "https://www.pbs.org/food/recipes/brioches-tete",
+    "reserve": true,
+    "status": "downloaded_for_review",
+    "id": "freshweb_brioche_964e737e96c151c1",
+    "image": "https://dmlxzvnzyohme.cloudfront.net/2016/11/_1200x630_crop_center-center_82_none_ns/brioches.jpg?mtime=1697275213"
+  },
+  {
+    "category": "ciabatta",
+    "page": "https://www.iamcook.ru/showrecipe/4075",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_ciabatta_66fc934963ed5bce",
+    "image": "https://img.iamcook.ru/old/upl/recipes/zen/u-9a562a18f2a8cbf2ac729fdf2a68beb3.JPG"
+  },
+  {
+    "category": "ciabatta",
+    "page": "https://www.iamcook.ru/showrecipe/19657",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_ciabatta_fb7cddd19891662a",
+    "image": "https://img.iamcook.ru/2019/upl/recipes/zen/u-028a96640fd3ad932465c111350e723f.JPG"
+  },
+  {
+    "category": "ciabatta",
+    "page": "https://finecooking.ru/recipe/italjanskij-hleb-chiabatta",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_ciabatta_5d552edf68717ea5",
+    "image": "https://finecooking.ru/images/recipe/italjanskij-hleb-chiabatta/photo/1920w.jpg"
+  },
+  {
+    "category": "ciabatta",
+    "page": "https://finecooking.ru/recipe/chiabatta-na-zakvaske",
+    "reserve": true,
+    "status": "downloaded_for_review",
+    "id": "freshweb_ciabatta_6f3f79d0f42dc1ec",
+    "image": "https://finecooking.ru/images/recipe/chiabatta-na-zakvaske/photo/1920w.jpg"
+  },
+  {
+    "category": "kalach",
+    "page": "https://www.gastronom.ru/recipe/9482/kalach-moskovskij",
+    "reserve": false,
+    "status": "downloaded_for_review",
+    "id": "freshweb_kalach_6a3d12b83b4300c2",
+    "image": "https://images.gastronom.ru/ZV98D-qlD5ejNznX7boYDFaGENfERqlUHGg9VskzDQA/pr:recipe-cover-image/g:ce/rs:auto:0:0:0/L2Ntcy9hbGwtaW1hZ2VzLzI3YTE2Y2I2LWIxMGQtNDRjOS1hN2VmLWMzMjI4MmI4YjA0ZC5qcGc.webp"
+  },
+  {
+    "category": "kalach",
+    "page": "https://nevcbs.spb.ru/bez-rubriki/recept-moskovskogo-kalacha/",
+    "reserve": true,
+    "status": "downloaded_for_review",
+    "id": "freshweb_kalach_e564953bd0043437",
+    "image": "https://nevcbs.spb.ru/wp-content/uploads/2026/10/Foto-kalacha-moskovskogo.jpg"
+  }
+]
