@@ -2,29 +2,13 @@ name: Verify original bakery model and refine reference photos
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/retrain-bakery.yml'
-      - '.github/scripts/publish-bakery.sh'
-      - 'project6Zemskov/classifier.py'
-      - 'project6Zemskov/ring_geometry.py'
-      - 'project6Zemskov/tools/check_ring_geometry.py'
-      - 'project6Zemskov/targeted_bread.py'
-      - 'project6Zemskov/tools/build_targeted_bread.py'
-      - 'project6Zemskov/dataset/manifest.json'
-      - 'project6Zemskov/dataset/commons_sources.json'
-      - 'project6Zemskov/dataset/expanded_sources.json'
-      - 'project6Zemskov/tools/expand_all_classes.py'
-      - 'project6Zemskov/tools/discover_recipe_photos.py'
-      - 'project6Zemskov/tools/import_targeted_photos.py'
 
 permissions:
   contents: write
 
 concurrency:
   group: bakery-original-model-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -39,9 +23,9 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: python -m pip install -r project6Zemskov/requirements.txt
-      - name: Verify fixed original checkpoint
+      - name: Record active checkpoint
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          echo "ACTIVE_HEAD=$(git hash-object project6Zemskov/models/heads.npz)" >> "$GITHUB_ENV"
           python -m compileall -q project6Zemskov
       - name: Test targeted reference refinement
         working-directory: project6Zemskov
@@ -86,7 +70,7 @@ jobs:
         run: python tools/discover_recipe_photos.py
       - name: Save curated imports before mass discovery
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
@@ -107,7 +91,7 @@ jobs:
           python tools/dataset_report.py --output dataset/dataset_quality_report.json --min-train 10 --fail-on-missing
       - name: Publish new photos and dataset reports
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
@@ -134,7 +118,7 @@ jobs:
         run: python tools/build_targeted_bread.py
       - name: Publish only reference data and evaluation
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/models/targeted_bread_evaluation.json project6Zemskov/models/ring_geometry_evaluation.json

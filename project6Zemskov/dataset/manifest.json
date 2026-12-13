@@ -13133,9 +13133,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/brioche/expanded_6470df93faf118a4.jpg",
-    "split": "pending_review",
+    "split": "excluded_packaging",
     "group": "Guillaume Capron from Issy les Moulineaux, France",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded during visual inspection: excluded_packaging",
     "discovery": "category"
   },
   {
@@ -13203,10 +13203,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/brioche/expanded_59e3f9a5be4e7b95.jpg",
-    "split": "pending_review",
+    "split": "train_extra",
     "group": "Fumikas Sagisavas",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
+    "discovery": "category",
+    "visual_review": "accepted"
   },
   {
     "id": "expanded_bf2d21b8435986d0",
@@ -13287,10 +13288,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/brioche/expanded_ecc0b457c22a1b7d.jpg",
-    "split": "pending_review",
+    "split": "train_extra",
     "group": "inra.dist",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "search"
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
+    "discovery": "search",
+    "visual_review": "accepted"
   },
   {
     "id": "expanded_420950b69bf61ace",
@@ -16593,9 +16595,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://kulinarnyepraktiki.com/baton-nareznoj/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/baton/targeted_baton_praktiki.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_baton_swageda_gost",
@@ -16608,9 +16611,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/domashniy-hleb/baton-nareznoy-po-gostu",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/baton/targeted_baton_swageda_gost.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_baton_edim120100",
@@ -16683,9 +16687,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/domashniy-hleb/darnickiy-hleb-na-zakvaske",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_swageda_zakvaska.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_darnitsky_povar85635",
@@ -16698,9 +16703,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://m.povar.ru/recipes/darnickii_hleb_na_zakvaske-85635.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_povar85635.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_darnitsky_iam35262",
@@ -16713,9 +16719,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/35262",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Excluded during visual inspection: excluded_duplicate",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_iam35262.jpg",
-    "split": "pending_review"
+    "split": "excluded_duplicate"
   },
   {
     "id": "targeted_darnitsky_finecooking",
@@ -16728,9 +16734,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://finecooking.ru/recipe/darnickij-hleb-na-zakvaske",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_finecooking.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_saika_edim137109",
@@ -16743,9 +16750,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.edimdoma.ru/retsepty/137109-sayki",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/saika/targeted_saika_edim137109.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_saika_iam10001",
@@ -16758,9 +16766,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/10001",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/saika/targeted_saika_iam10001.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_ciabatta_edim36191",
@@ -16788,9 +16797,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.edimdoma.ru/retsepty/33840-chiabatta",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/ciabatta/targeted_ciabatta_edim33840.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_sushka_povar64636",
@@ -16893,9 +16903,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.edimdoma.ru/retsepty/44319-kalach-pletenyy",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Excluded during visual inspection: excluded_wrong_subject",
     "image": "dataset/photos/kalach/targeted_kalach_edim44319.jpg",
-    "split": "pending_review"
+    "split": "excluded_wrong_subject"
   },
   {
     "id": "targeted_vatrushka_edim117166",
@@ -16908,9 +16918,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.edimdoma.ru/retsepty/117166-vatrushki-iz-drozhzhevogo-testa-s-vareniem",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_edim117166.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_povar89714",
@@ -16923,9 +16934,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://povar.ru/recipes/vatrushki_s_tvorogom_i_varenem-89714.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_povar89714.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_edim145646",
@@ -16953,9 +16965,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/31465/chiabatta",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/ciabatta/targeted_ciabatta_gastronom31465.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_baton_c2e1cf9cfa2dbc",
@@ -17328,9 +17341,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/56390493",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Excluded during visual inspection: excluded_collage",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_157f6b95ebb918.jpg",
-    "split": "pending_review"
+    "split": "excluded_collage"
   },
   {
     "id": "catalog_ciabatta_b0a8548116567c",
@@ -17343,9 +17356,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/40042667",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_b0a8548116567c.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_ciabatta_925ed65712820b",
@@ -17418,9 +17432,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16572154",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/saika/catalog_saika_48449b42acdbaf.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_saika_ed8b74493ad7ad",
@@ -17433,9 +17448,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16290895",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/saika/catalog_saika_ed8b74493ad7ad.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_saika_16fd4cbdb74dae",
@@ -17448,9 +17464,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16089936",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/saika/catalog_saika_16fd4cbdb74dae.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_saika_23b2d05c9639ea",
@@ -17673,9 +17690,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14652134",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/kalach/catalog_kalach_ba1f707604652c.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_kalach_c0788af85bb544",
@@ -17703,9 +17721,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15860781",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/kalach/catalog_kalach_17d5bde8378037.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_kalach_6550c1389cf8bd",
@@ -17868,9 +17887,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16799544",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/borodinsky/catalog_borodinsky_e5e9fcfdd257d1.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_borodinsky_3ecbefa85cbc9a",
@@ -23665,9 +23685,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/11803316",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_b857a64baac4a2.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_vatrushka_d7246697f299b5",
@@ -23680,9 +23701,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/11611026",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_d7246697f299b5.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_vatrushka_18123067e62c2d",
@@ -23695,9 +23717,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/4179389",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually inspected finished product, matching recipe or source title.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_18123067e62c2d.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "catalog_vatrushka_d4ebaf2141e229",

@@ -60,7 +60,8 @@ class Handler(BaseHTTPRequestHandler):
                 "classes": 24, "version": BUILD_ID, "modes": modes,
                 "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice")},
                 "recipe_features": report.get("recipe_features"),
-                "training_rows": report.get("training_rows")
+                "training_rows": report.get("training_rows"),
+                "evaluation_kind": report.get("evaluation_kind", "")
             })
         if path == "/api/version":
             return self.send_json(200, {"version": BUILD_ID})

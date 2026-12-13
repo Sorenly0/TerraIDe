@@ -123,7 +123,7 @@ function renderModelInfo() {
     lines.push(["Обучение линейной головы", "В этом режиме не используется"]);
   }
   for (const [label, metrics] of [["Основной тест", data.test], ["Дополнительный тест", data.fresh]]) {
-    if (metrics?.test) lines.push([label + " (архивный отчёт)", metrics.top1 + "/" + metrics.test + " · " + pct(100 * metrics.top1 / metrics.test)]);
+    if (metrics?.test) lines.push([label + (m.evaluation_kind ? " (актуальная проверка)" : " (архивный отчёт)"), metrics.top1 + "/" + metrics.test + " · " + pct(100 * metrics.top1 / metrics.test)]);
   }
   $("model-info").innerHTML = "<dl>" + lines.map(([k,v]) => "<dt>"+esc(k)+"</dt><dd>"+esc(v ?? "—")+"</dd>").join("") + "</dl>";
 }
