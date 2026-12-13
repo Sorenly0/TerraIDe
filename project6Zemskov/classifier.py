@@ -17,6 +17,16 @@ CHECKPOINTS = {
     "adapted": "По описаниям и фотографиям",
     "text": "По описаниям",
 }
+SAIKA_NEIGHBORS = frozenset({"saika", "baton", "baguette", "ciabatta", "brioche", "toast", "kalach"})
+RYE_NEIGHBORS = frozenset({"borodinsky", "darnitsky", "toast", "baton", "ciabatta", "focaccia"})
+# Если первые варианты из одной визуально близкой группы, нужен больший отрыв.
+SIMILAR_CLASSES = (
+    SAIKA_NEIGHBORS,
+    RYE_NEIGHBORS,
+    frozenset({"bublik", "sushka", "donut", "pretzel"}),
+    frozenset({"lavash", "pita", "focaccia"}),
+    frozenset({"brioche", "plushka", "vatrushka", "pirozhok", "poppy", "cinnamon", "kulich"}),
+)
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 32_000_000
 
@@ -77,7 +87,37 @@ class Encoder:
         return normalized(normalized(vectors).mean(axis=0))
 
 
-def score(vector, checkpoint, bank):
+def refine_bread_logits(vector, logits, references):
+    leader = KEYS[int(np.argmax(logits))]
+    adjusted = logits.copy()
+    if leader in SAIKA_NEIGHBORS:
+        # Два близких образца снижают влияние случайного сходства с одним кадром.
+        closest = np.sort(references["saika"] @ vector)[-2:]
+        adjusted[KEYS.index("saika")] += np.clip(16 * (closest.mean() - 0.83), 0, 1.2)
+    if leader in RYE_NEIGHBORS:
+        toast_similarity = (references["toast"] @ vector).max()
+        for category in ("darnitsky", "borodinsky"):
+            similarity = (references[category] @ vector).max()
+            bonus = np.clip(18 * (similarity - 0.70), 0, 2)
+            # Если тостовый хлеб хорошо подтверждён образцом, небольшого
+            # сходства с тёмной коркой недостаточно для смены лидера.
+            if leader == "toast" and toast_similarity >= 0.84 and toast_similarity + 0.02 >= similarity:
+                lead = logits[KEYS.index("toast")] - logits[KEYS.index(category)]
+                bonus = min(bonus, 0.8 * lead)
+            adjusted[KEYS.index(category)] += bonus
+    return adjusted
+
+
+def similar_classes(first, second):
+    return any(first in group and second in group for group in SIMILAR_CLASSES)
+
+
+def load_bread_references():
+    with np.load(MODELS / "bread_references.npz", allow_pickle=False) as archive:
+        return {key: archive[key] for key in ("saika", "darnitsky", "borodinsky", "toast")}
+
+
+def score(vector, checkpoint, bank, references=None):
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
     scores = known.copy()
@@ -94,13 +134,15 @@ def score(vector, checkpoint, bank):
         if checkpoint == "trained"
         else 55 * scores
     )
+    if checkpoint == "trained" and references is not None and outside < 0.5:
+        logits = refine_bread_logits(vector, logits, references)
     exp = np.exp(logits - logits.max())
     probabilities = (1 - outside) * exp / exp.sum()
     return probabilities, outside
 
 
 class Classifier:
-    """Приложение всегда использует проверенную активную голову heads.npz."""
+    """Активная голова и дополнительные образцы для близких классов хлеба."""
 
     def __init__(self):
         self.encoder = Encoder()
@@ -115,18 +157,25 @@ class Classifier:
                 )
             }
 
+        self.references = load_bread_references()
+
     def predict(self, image):
         vector = self.encoder.encode(image)
-        probabilities, outside = score(vector, "trained", self.bank)
+        probabilities, outside = score(vector, "trained", self.bank, self.references)
         order = np.argsort(-probabilities)
         best, second = probabilities[order[:2]]
+        first_id, second_id = (KEYS[index] for index in order[:2])
+        same_rye_family = {first_id, second_id} <= {"darnitsky", "borodinsky", "toast"}
+        minimum_gap = 0.20 if same_rye_family else 0.16
+        close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         status = (
             "outside" if outside >= 0.5
-            else "uncertain" if best < 0.35 or best - second < 0.08
+            else "uncertain" if best < 0.35 or best - second < 0.08 or close_pair
             else "known"
         )
         return {
             "status": status,
+            "similar_pair": status == "uncertain" and bool(close_pair),
             "outside": round(100 * outside, 2),
             "ranking": [
                 {

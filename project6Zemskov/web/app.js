@@ -24,13 +24,15 @@ function showResult(result) {
   const title = result.status === "outside"
     ? "Вне каталога"
     : result.status === "uncertain"
-      ? "Неоднозначный результат"
+      ? "По фото трудно определить вид"
       : result.ranking[0].name;
 
   const note = result.status === "outside"
     ? "Не найдено достаточно уверенного совпадения среди известных классов."
     : result.status === "uncertain"
-      ? "Несколько вариантов близки по оценке. Ниже показаны наиболее вероятные классы."
+      ? result.similar_pair
+        ? `Модель затрудняется различить «${result.ranking[0].name}» и «${result.ranking[1].name}». Попробуйте фото целого изделия и среза.`
+        : "Модель не набрала достаточной уверенности. Посмотрите оценки вариантов ниже."
       : "Наиболее вероятный класс изделия.";
 
   const ranking = result.ranking.slice(0, 3);

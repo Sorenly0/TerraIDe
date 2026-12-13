@@ -9,10 +9,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from linear_head import train_linear
-from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, ROOT, decode_image, normalized, score
+from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, ROOT, decode_image, load_bread_references, normalized, score
 
 
-def evaluate(rows, vectors, bank, checkpoint, split="test"):
+def evaluate(rows, vectors, bank, checkpoint, split="test", references=None):
     split_set = {split} if isinstance(split, str) else set(split)
     known = [row for row in rows if row["split"] in split_set]
     outside = [row for row in rows if row["split"] == "outside_test"]
@@ -20,7 +20,7 @@ def evaluate(rows, vectors, bank, checkpoint, split="test"):
     details = {}
     predictions = []
     for row in known + outside:
-        probs, unknown = score(vectors[row["id"]], checkpoint, bank)
+        probs, unknown = score(vectors[row["id"]], checkpoint, bank, references)
         ordering = [KEYS[i] for i in np.argsort(-probs)]
         label = row["category"]
         reject = unknown >= 0.5
@@ -52,10 +52,10 @@ def load_bank(path):
         }
 
 
-def evaluate_all(rows, vectors, bank):
+def evaluate_all(rows, vectors, bank, references):
     return {
-        "checkpoints": {key: evaluate(rows, vectors, bank, key) for key in CHECKPOINTS},
-        "fresh": {key: evaluate(rows, vectors, bank, key, "new_test") for key in CHECKPOINTS},
+        "checkpoints": {key: evaluate(rows, vectors, bank, key, references=references) for key in CHECKPOINTS},
+        "fresh": {key: evaluate(rows, vectors, bank, key, "new_test", references) for key in CHECKPOINTS},
     }
 
 
@@ -80,7 +80,8 @@ def main():
             print(f"Признаки: {index}/{len(rows)}")
 
     baseline_bank = load_bank(MODELS / "heads.npz")
-    baseline = evaluate_all(rows, vectors, baseline_bank)
+    references = load_bread_references()
+    baseline = evaluate_all(rows, vectors, baseline_bank, references)
 
     centers = []
     for key in KEYS:
@@ -100,7 +101,7 @@ def main():
 
     linear, fit_info = train_linear(rows, vectors, KEYS, bank["labels"])
     bank.update(linear)
-    candidate = evaluate_all(rows, vectors, bank)
+    candidate = evaluate_all(rows, vectors, bank, references)
 
     info = {
         "encoder": "MobileCLIP-S2",

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, normalized
+from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, load_bread_references, normalized
 from linear_head import softmax, validation_mask
 from train import evaluate
 
@@ -276,29 +276,30 @@ def main():
         "linear_centers": centers,
     }
     baseline_bank = load_bank(MODELS / "heads.npz")
+    references = load_bread_references()
 
     baseline_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key)
+        key: evaluate(image_rows, vectors, baseline_bank, key, references=references)
         for key in CHECKPOINTS
     }
     candidate_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key)
+        key: evaluate(image_rows, vectors, candidate_bank, key, references=references)
         for key in CHECKPOINTS
     }
     baseline_train_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"))
+        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"), references)
         for key in CHECKPOINTS
     }
     candidate_train_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"))
+        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"), references)
         for key in CHECKPOINTS
     }
     baseline_new_test = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test")
+        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test", references)
         for key in CHECKPOINTS
     }
     candidate_new_test = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test")
+        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test", references)
         for key in CHECKPOINTS
     }
 
