@@ -1,15 +1,47 @@
 {
-  "web_photos_added": 0,
+  "web_photos_added": 15,
   "web_photos_failed": 0,
-  "web_photos_skipped_as_duplicates": 1,
-  "added_by_class": {},
+  "web_photos_skipped_as_duplicates": 0,
+  "added_by_class": {
+    "focaccia": 15
+  },
   "new_test_by_class": {},
   "new_test_photos": 0,
-  "added_ids": [],
-  "added_splits": {},
-  "failed": [],
-  "duplicates": [
-    "catalog_pita_e7ba77f8add440"
+  "added_ids": [
+    "catalog_focaccia_904a6b877a9fd1",
+    "catalog_focaccia_c18798895efcad",
+    "catalog_focaccia_ff128d83be85e1",
+    "catalog_focaccia_acf4ce7ae55792",
+    "catalog_focaccia_8614c0b5fc0b60",
+    "catalog_focaccia_66ca4e265ef2f4",
+    "catalog_focaccia_856e978b344d7e",
+    "catalog_focaccia_b92bd38042dfc4",
+    "catalog_focaccia_df86c37e7ae579",
+    "catalog_focaccia_77b9ea484681fc",
+    "catalog_focaccia_ff39430b76d980",
+    "catalog_focaccia_f0b3671deda928",
+    "catalog_focaccia_59231304ad65b5",
+    "catalog_focaccia_5dd70d34aa646d",
+    "catalog_focaccia_ba33abfe378d28"
   ],
+  "added_splits": {
+    "catalog_focaccia_904a6b877a9fd1": "pending_review",
+    "catalog_focaccia_c18798895efcad": "pending_review",
+    "catalog_focaccia_ff128d83be85e1": "pending_review",
+    "catalog_focaccia_acf4ce7ae55792": "pending_review",
+    "catalog_focaccia_8614c0b5fc0b60": "pending_review",
+    "catalog_focaccia_66ca4e265ef2f4": "pending_review",
+    "catalog_focaccia_856e978b344d7e": "pending_review",
+    "catalog_focaccia_b92bd38042dfc4": "pending_review",
+    "catalog_focaccia_df86c37e7ae579": "pending_review",
+    "catalog_focaccia_77b9ea484681fc": "pending_review",
+    "catalog_focaccia_ff39430b76d980": "pending_review",
+    "catalog_focaccia_f0b3671deda928": "pending_review",
+    "catalog_focaccia_59231304ad65b5": "pending_review",
+    "catalog_focaccia_5dd70d34aa646d": "pending_review",
+    "catalog_focaccia_ba33abfe378d28": "pending_review"
+  },
+  "failed": [],
+  "duplicates": [],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }

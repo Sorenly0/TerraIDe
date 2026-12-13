@@ -1,74 +1,74 @@
 {
-  "baton": {
-    "candidate_sources": 0
-  },
-  "baguette": {
-    "candidate_sources": 0
-  },
-  "ciabatta": {
-    "candidate_sources": 0
+  "sushka": {
+    "candidate_sources": 20
   },
   "saika": {
-    "candidate_sources": 0
-  },
-  "brioche": {
-    "candidate_sources": 0
-  },
-  "kalach": {
-    "candidate_sources": 0
-  },
-  "borodinsky": {
-    "candidate_sources": 0
-  },
-  "darnitsky": {
-    "candidate_sources": 1
-  },
-  "toast": {
-    "candidate_sources": 0
+    "candidate_sources": 7
   },
   "karavay": {
-    "candidate_sources": 0
+    "candidate_sources": 11
   },
-  "croissant": {
-    "candidate_sources": 0
+  "borodinsky": {
+    "candidate_sources": 3
+  },
+  "darnitsky": {
+    "candidate_sources": 12
   },
   "plushka": {
-    "candidate_sources": 0
+    "candidate_sources": 35
   },
-  "vatrushka": {
-    "candidate_sources": 0
+  "toast": {
+    "candidate_sources": 9
   },
   "pirozhok": {
-    "candidate_sources": 0
+    "candidate_sources": 35
   },
   "poppy": {
-    "candidate_sources": 0
+    "candidate_sources": 18
   },
-  "cinnamon": {
-    "candidate_sources": 0
+  "baton": {
+    "candidate_sources": 39
   },
-  "bublik": {
-    "candidate_sources": 0
+  "kalach": {
+    "candidate_sources": 13
   },
-  "sushka": {
-    "candidate_sources": 0
-  },
-  "pretzel": {
-    "candidate_sources": 0
-  },
-  "donut": {
-    "candidate_sources": 0
-  },
-  "lavash": {
-    "candidate_sources": 0
-  },
-  "pita": {
-    "candidate_sources": 1
-  },
-  "focaccia": {
-    "candidate_sources": 0
+  "vatrushka": {
+    "candidate_sources": 37
   },
   "kulich": {
-    "candidate_sources": 0
+    "candidate_sources": 22
+  },
+  "bublik": {
+    "candidate_sources": 25
+  },
+  "lavash": {
+    "candidate_sources": 23
+  },
+  "ciabatta": {
+    "candidate_sources": 23
+  },
+  "pita": {
+    "candidate_sources": 16
+  },
+  "brioche": {
+    "candidate_sources": 16
+  },
+  "baguette": {
+    "candidate_sources": 15
+  },
+  "croissant": {
+    "candidate_sources": 8
+  },
+  "cinnamon": {
+    "candidate_sources": 15
+  },
+  "pretzel": {
+    "candidate_sources": 12
+  },
+  "donut": {
+    "candidate_sources": 13
+  },
+  "focaccia": {
+    "candidate_sources": 15
   }
 }
