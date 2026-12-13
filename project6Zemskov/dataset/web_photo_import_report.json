@@ -1,17 +1,34 @@
 {
-  "web_photos_added": 0,
+  "web_photos_added": 5,
   "web_photos_failed": 1,
   "web_photos_skipped_as_duplicates": 0,
-  "added_by_class": {},
+  "added_by_class": {
+    "ciabatta": 1,
+    "darnitsky": 1,
+    "borodinsky": 2,
+    "vatrushka": 1
+  },
   "new_test_by_class": {},
   "new_test_photos": 0,
-  "added_ids": [],
-  "added_splits": {},
+  "added_ids": [
+    "targeted_ciabatta_iamcook1272",
+    "targeted_darnitsky_stranamasterov310053",
+    "targeted_borodinsky_gotovim",
+    "targeted_borodinsky_swageda_gost",
+    "targeted_vatrushka_swageda_varenem"
+  ],
+  "added_splits": {
+    "targeted_ciabatta_iamcook1272": "pending_review",
+    "targeted_darnitsky_stranamasterov310053": "pending_review",
+    "targeted_borodinsky_gotovim": "pending_review",
+    "targeted_borodinsky_swageda_gost": "pending_review",
+    "targeted_vatrushka_swageda_varenem": "pending_review"
+  },
   "failed": [
     {
       "id": "targeted_pretzel_gring",
       "class_id": "pretzel",
-      "error": "cannot identify image file <_io.BytesIO object at 0x7cef201e2610>"
+      "error": "cannot identify image file <_io.BytesIO object at 0x73ab3ea32610>"
     }
   ],
   "duplicates": [],

@@ -1,8 +1,16 @@
 {
-  "candidate_pages": 48,
-  "resolved": 1,
+  "candidate_pages": 55,
+  "resolved": 6,
   "already_present": 40,
   "failed": [
+    {
+      "page": "https://www.gastronom.ru/recipe/31465/chiabatta",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "page": "https://www.bork.ru/recipes/khleb-darnitskiy/",
+      "error": "HTTP Error 401: Unauthorized"
+    },
     {
       "page": "https://rv-a.ru/vatryshki-s-povidlom.html",
       "error": "no main image metadata"
