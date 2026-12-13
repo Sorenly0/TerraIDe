@@ -1,43 +1,70 @@
 {
-  "web_photos_added": 11,
+  "web_photos_added": 21,
   "web_photos_failed": 13,
-  "web_photos_skipped_as_duplicates": 3,
+  "web_photos_skipped_as_duplicates": 4,
   "added_by_class": {
-    "saika": 2,
-    "poppy": 2,
-    "sushka": 2,
-    "kulich": 3,
-    "kalach": 2
+    "plushka": 2,
+    "vatrushka": 4,
+    "pita": 3,
+    "lavash": 3,
+    "baton": 3,
+    "ciabatta": 3,
+    "brioche": 3
   },
   "new_test_by_class": {
-    "kulich": 1
+    "vatrushka": 1,
+    "pita": 1,
+    "lavash": 1,
+    "baton": 1,
+    "ciabatta": 1,
+    "brioche": 1
   },
-  "new_test_photos": 1,
+  "new_test_photos": 6,
   "added_ids": [
-    "web_saika_bonfit",
-    "web_saika_foodru",
-    "web_poppy_gastronom_lyalya",
-    "web_poppy_gastronom_glaze",
-    "web_sushka_foodru",
-    "web_sushka_siberianhealth",
-    "web_kulich_sidechef",
-    "web_kulich_ch1ef",
-    "web_kulich_gastronom",
-    "web_kalach_koval",
-    "web_kalach_mosreg"
+    "web_plushka_swageda_2026",
+    "web_plushka_lesaffre_2021",
+    "web_vatrushka_djurenko_2011",
+    "web_vatrushka_edimdoma_56070",
+    "web_vatrushka_gastronom_38377",
+    "web_vatrushka_sloosh_46906",
+    "web_pita_gastronom_48831",
+    "web_pita_krealikum_2018",
+    "web_pita_servedfromscratch_2015",
+    "web_lavash_vkusnyashka_189",
+    "web_lavash_liverecept_232",
+    "web_lavash_edimdoma_15463",
+    "web_baton_edimdoma_14165",
+    "web_baton_edimdoma_152830",
+    "web_baton_vkusvill_2026",
+    "web_ciabatta_practical_kitchen_394",
+    "web_ciabatta_kingarthur_5999",
+    "web_ciabatta_pixabay_284345",
+    "web_brioche_catalantable_bertinet",
+    "web_brioche_pexels_33541425",
+    "web_brioche_artesane_1001"
   ],
   "added_splits": {
-    "web_saika_bonfit": "train_extra",
-    "web_saika_foodru": "train_extra",
-    "web_poppy_gastronom_lyalya": "train_extra",
-    "web_poppy_gastronom_glaze": "train_extra",
-    "web_sushka_foodru": "train_extra",
-    "web_sushka_siberianhealth": "train_extra",
-    "web_kulich_sidechef": "train_extra",
-    "web_kulich_ch1ef": "new_test",
-    "web_kulich_gastronom": "train_extra",
-    "web_kalach_koval": "train_extra",
-    "web_kalach_mosreg": "train_extra"
+    "web_plushka_swageda_2026": "train_extra",
+    "web_plushka_lesaffre_2021": "train_extra",
+    "web_vatrushka_djurenko_2011": "new_test",
+    "web_vatrushka_edimdoma_56070": "train_extra",
+    "web_vatrushka_gastronom_38377": "train_extra",
+    "web_vatrushka_sloosh_46906": "train_extra",
+    "web_pita_gastronom_48831": "new_test",
+    "web_pita_krealikum_2018": "train_extra",
+    "web_pita_servedfromscratch_2015": "train_extra",
+    "web_lavash_vkusnyashka_189": "train_extra",
+    "web_lavash_liverecept_232": "train_extra",
+    "web_lavash_edimdoma_15463": "new_test",
+    "web_baton_edimdoma_14165": "new_test",
+    "web_baton_edimdoma_152830": "train_extra",
+    "web_baton_vkusvill_2026": "train_extra",
+    "web_ciabatta_practical_kitchen_394": "train_extra",
+    "web_ciabatta_kingarthur_5999": "new_test",
+    "web_ciabatta_pixabay_284345": "train_extra",
+    "web_brioche_catalantable_bertinet": "train_extra",
+    "web_brioche_pexels_33541425": "train_extra",
+    "web_brioche_artesane_1001": "new_test"
   },
   "failed": [
     {
@@ -73,7 +100,7 @@
     {
       "id": "web_plushka_karamelka",
       "class_id": "plushka",
-      "error": "cannot identify image file <_io.BytesIO object at 0x7f930b827f10>"
+      "error": "cannot identify image file <_io.BytesIO object at 0x790eeba0b560>"
     },
     {
       "id": "web_vatrushka_omsk_cheese",
@@ -109,7 +136,8 @@
   "duplicates": [
     "web_saika_povar",
     "web_poppy_megamarket",
-    "web_sushka_metro"
+    "web_sushka_metro",
+    "web_plushka_gastronom_56927"
   ],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }
