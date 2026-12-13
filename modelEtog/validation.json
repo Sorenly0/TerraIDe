@@ -1,0 +1,31 @@
+{
+  "project": "Игра масштабов | Мир в кружке",
+  "blender_version": "5.0.1",
+  "objects": 1158,
+  "mesh_objects": 875,
+  "curve_objects": 275,
+  "collections": [
+    "Collection",
+    "00 | Стол и окружение",
+    "01 | Керамическая кружка",
+    "02 | Внутренний мир кружки",
+    "03 | Река и вода",
+    "04 | Миниатюрные острова",
+    "05 | Пиратский корабль",
+    "06 | Свет и камера"
+  ],
+  "camera": "Camera | северо-восточный ракурс диорамы",
+  "render_resolution": [
+    1500,
+    940
+  ],
+  "render_engine": "CYCLES",
+  "main_elements": {
+    "mug": true,
+    "river": true,
+    "waterfall": true,
+    "ship": true,
+    "lighthouse": true,
+    "crew": 5
+  }
+}
