@@ -2663,7 +2663,7 @@
           {
             "id": "recipe89837",
             "target": "croissant",
-            "first": "pirozhok",
+            "first": "brioche",
             "outside_score": 0.0757,
             "rejected": false,
             "darnitsky_support": 0.5449,
@@ -7140,9 +7140,9 @@
       "trained": {
         "test": 45,
         "outside_test": 31,
-        "top1": 33,
+        "top1": 34,
         "top3": 43,
-        "accepted_correct": 33,
+        "accepted_correct": 34,
         "known_rejected": 0,
         "outside_rejected": 31,
         "by_class": {
@@ -7188,7 +7188,7 @@
           },
           "pirozhok": {
             "total": 2,
-            "correct": 1
+            "correct": 2
           },
           "poppy": {
             "total": 2,
@@ -7352,7 +7352,7 @@
           {
             "id": "recipe152693",
             "target": "pirozhok",
-            "first": "vatrushka",
+            "first": "pirozhok",
             "outside_score": 0.0607,
             "rejected": false,
             "darnitsky_support": 0.586,
