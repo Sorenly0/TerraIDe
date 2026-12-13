@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "format": "JPEG",
+      "mode": "trained",
+      "status": "known"
+    },
+    {
+      "format": "JPEG",
+      "mode": "adapted",
+      "status": "known"
+    },
+    {
+      "format": "JPEG",
+      "mode": "text",
+      "status": "uncertain"
+    },
+    {
+      "format": "PNG",
+      "mode": "trained",
+      "status": "known"
+    },
+    {
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "known"
+    },
+    {
+      "format": "PNG",
+      "mode": "text",
+      "status": "uncertain"
+    },
+    {
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "known"
+    },
+    {
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "uncertain"
+    },
+    {
+      "format": "WEBP",
+      "mode": "text",
+      "status": "known"
+    }
+  ],
+  "invalid_files": "passed",
+  "invalid_checkpoint": "passed",
+  "static_assets": "passed",
+  "model_metadata": "passed"
+}

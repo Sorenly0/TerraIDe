@@ -1,153 +1,554 @@
 {
-  "promoted": false,
+  "promoted": true,
   "no_regression": true,
-  "improved": false,
+  "improved": true,
   "original_head_sha256": "3a1f9f61225af19930d5ae649ec15d54721b93ed99460c230643332462d83bc7",
   "encoder_sha256": "8eb6259814bcff11348369d44cca82cd6ede573f9ba89d3f524ae19ffd8c3126",
   "training_by_class": {
     "baton": 18,
-    "baguette": 21,
-    "ciabatta": 32,
-    "saika": 23,
+    "baguette": 28,
+    "ciabatta": 38,
+    "saika": 24,
     "brioche": 28,
-    "borodinsky": 17,
-    "darnitsky": 18,
-    "toast": 16,
+    "borodinsky": 18,
+    "darnitsky": 19,
+    "toast": 22,
     "karavay": 17,
-    "croissant": 17,
+    "croissant": 44,
     "plushka": 19,
-    "vatrushka": 27,
-    "pirozhok": 18,
-    "poppy": 21,
-    "cinnamon": 14,
-    "bublik": 17,
-    "sushka": 16,
-    "pretzel": 26,
-    "donut": 20,
-    "lavash": 15,
-    "pita": 14,
-    "focaccia": 18,
-    "kulich": 25,
+    "vatrushka": 39,
+    "pirozhok": 28,
+    "poppy": 27,
+    "cinnamon": 51,
+    "bublik": 20,
+    "sushka": 22,
+    "pretzel": 38,
+    "donut": 41,
+    "lavash": 20,
+    "pita": 18,
+    "focaccia": 38,
+    "kulich": 49,
     "kalach": 25
   },
-  "training_images": 482,
+  "training_images": 691,
+  "verified_training": 482,
+  "weak_training": 209,
+  "test_class_coverage": 23,
+  "per_class": {
+    "baton": {
+      "before": 2,
+      "after": 2,
+      "total": 3
+    },
+    "baguette": {
+      "before": 4,
+      "after": 4,
+      "total": 4
+    },
+    "ciabatta": {
+      "before": 3,
+      "after": 3,
+      "total": 4
+    },
+    "saika": {
+      "before": 0,
+      "after": 0,
+      "total": 1
+    },
+    "brioche": {
+      "before": 0,
+      "after": 0,
+      "total": 3
+    },
+    "kalach": {
+      "before": 0,
+      "after": 1,
+      "total": 2
+    },
+    "borodinsky": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "darnitsky": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "toast": {
+      "before": 2,
+      "after": 2,
+      "total": 3
+    },
+    "karavay": {
+      "before": 2,
+      "after": 2,
+      "total": 2
+    },
+    "croissant": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "plushka": {
+      "before": 2,
+      "after": 2,
+      "total": 3
+    },
+    "vatrushka": {
+      "before": 3,
+      "after": 4,
+      "total": 6
+    },
+    "pirozhok": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "poppy": {
+      "before": 2,
+      "after": 2,
+      "total": 2
+    },
+    "cinnamon": {
+      "before": 3,
+      "after": 3,
+      "total": 3
+    },
+    "bublik": {
+      "before": 1,
+      "after": 1,
+      "total": 1
+    },
+    "sushka": {
+      "before": 0,
+      "after": 0,
+      "total": 0
+    },
+    "pretzel": {
+      "before": 6,
+      "after": 6,
+      "total": 6
+    },
+    "donut": {
+      "before": 5,
+      "after": 5,
+      "total": 5
+    },
+    "lavash": {
+      "before": 1,
+      "after": 1,
+      "total": 3
+    },
+    "pita": {
+      "before": 4,
+      "after": 4,
+      "total": 4
+    },
+    "focaccia": {
+      "before": 5,
+      "after": 5,
+      "total": 5
+    },
+    "kulich": {
+      "before": 2,
+      "after": 2,
+      "total": 2
+    }
+  },
   "fit": {
-    "epochs": 100,
+    "epochs": 15,
     "optimization": "Adam",
     "loss": "balanced cross-entropy + L2 to original weights",
     "validation": 68,
-    "validation_fit": 414,
-    "training": 482,
+    "validation_fit": 623,
+    "training": 691,
+    "verified_training": 482,
+    "weak_training": 209,
     "validation_choice": {
-      "epoch": 100,
-      "loss": 0.6704076397399522,
-      "correct": 52
+      "epoch": 15,
+      "loss": 0.661749890638332,
+      "correct": 51,
+      "learning_rate": 0.024
     },
     "validation_history": [
       {
         "epoch": 1,
-        "loss": 0.7084232902555495,
-        "correct": 50
+        "loss": 0.713290929859976,
+        "correct": 50,
+        "learning_rate": 0.006
       },
       {
         "epoch": 5,
-        "loss": 0.6926400276804944,
-        "correct": 53
+        "loss": 0.697401637869778,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 10,
-        "loss": 0.6937746985599814,
-        "correct": 53
+        "loss": 0.690947022589377,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 15,
-        "loss": 0.6869513078242976,
-        "correct": 51
+        "loss": 0.6899704514579383,
+        "correct": 53,
+        "learning_rate": 0.006
       },
       {
         "epoch": 20,
-        "loss": 0.6759342420011518,
-        "correct": 51
+        "loss": 0.6872624614520948,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 25,
-        "loss": 0.6717084968018533,
-        "correct": 51
+        "loss": 0.6819212641022411,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 30,
-        "loss": 0.6708671183979952,
-        "correct": 53
+        "loss": 0.6765169243252879,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 35,
-        "loss": 0.6722865823818686,
-        "correct": 51
+        "loss": 0.6729148505454875,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 40,
-        "loss": 0.6727318603844651,
-        "correct": 51
+        "loss": 0.6708133156734424,
+        "correct": 52,
+        "learning_rate": 0.006
       },
       {
         "epoch": 45,
-        "loss": 0.6718548308965712,
-        "correct": 51
+        "loss": 0.6694076642481394,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 50,
-        "loss": 0.6714269992711569,
-        "correct": 51
+        "loss": 0.6690543230983929,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 55,
-        "loss": 0.6708983991367733,
-        "correct": 51
+        "loss": 0.6691019243718909,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 60,
-        "loss": 0.6713285234024955,
-        "correct": 51
+        "loss": 0.6686396064486752,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 65,
-        "loss": 0.6714381215443687,
-        "correct": 51
+        "loss": 0.6682625852612029,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 70,
-        "loss": 0.6712478142840753,
-        "correct": 51
+        "loss": 0.668077335602035,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 75,
-        "loss": 0.6707913424643256,
-        "correct": 51
+        "loss": 0.667798131143955,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 80,
-        "loss": 0.670679523167677,
-        "correct": 51
+        "loss": 0.6675467346015033,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 85,
-        "loss": 0.6707221184835693,
-        "correct": 51
+        "loss": 0.6673861077692388,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 90,
-        "loss": 0.6705069138951593,
-        "correct": 51
+        "loss": 0.6672794783642194,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 95,
-        "loss": 0.6704305308729461,
-        "correct": 51
+        "loss": 0.6672073223529771,
+        "correct": 51,
+        "learning_rate": 0.006
       },
       {
         "epoch": 100,
-        "loss": 0.6704076397399522,
-        "correct": 52
+        "loss": 0.6670916608111268,
+        "correct": 51,
+        "learning_rate": 0.006
+      },
+      {
+        "epoch": 1,
+        "loss": 0.7082653540848071,
+        "correct": 50,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 5,
+        "loss": 0.6919593228518646,
+        "correct": 53,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 10,
+        "loss": 0.6912251764567477,
+        "correct": 53,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 15,
+        "loss": 0.6816586560368508,
+        "correct": 52,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 20,
+        "loss": 0.67038801397194,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 25,
+        "loss": 0.6663547144125737,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 30,
+        "loss": 0.6656379887579517,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 35,
+        "loss": 0.6665203195713567,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 40,
+        "loss": 0.667115020097402,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 45,
+        "loss": 0.6664958303376619,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 50,
+        "loss": 0.6667792391812751,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 55,
+        "loss": 0.6663869333989072,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 60,
+        "loss": 0.6665214722313738,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 65,
+        "loss": 0.666523029025394,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 70,
+        "loss": 0.6662350728759251,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 75,
+        "loss": 0.6660394632754907,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 80,
+        "loss": 0.6660227704526943,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 85,
+        "loss": 0.6660383957399766,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 90,
+        "loss": 0.665850761777238,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 95,
+        "loss": 0.6657965867235425,
+        "correct": 51,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 100,
+        "loss": 0.6657852755942012,
+        "correct": 52,
+        "learning_rate": 0.012
+      },
+      {
+        "epoch": 1,
+        "loss": 0.7018113347199431,
+        "correct": 50,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 5,
+        "loss": 0.6945759389722381,
+        "correct": 53,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 10,
+        "loss": 0.6766974982729815,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 15,
+        "loss": 0.661749890638332,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 20,
+        "loss": 0.6640719414494373,
+        "correct": 53,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 25,
+        "loss": 0.6660713662638944,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 30,
+        "loss": 0.6657068161986418,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 35,
+        "loss": 0.6661591161789225,
+        "correct": 53,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 40,
+        "loss": 0.6658772218811825,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 45,
+        "loss": 0.666282216012774,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 50,
+        "loss": 0.6652732163488625,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 55,
+        "loss": 0.6653182375534344,
+        "correct": 51,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 60,
+        "loss": 0.6657773281529523,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 65,
+        "loss": 0.6650576464872402,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 70,
+        "loss": 0.6657104369432305,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 75,
+        "loss": 0.6656868911470368,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 80,
+        "loss": 0.6655169658131869,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 85,
+        "loss": 0.6658707891221095,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 90,
+        "loss": 0.6658128776624103,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 95,
+        "loss": 0.6658839750793388,
+        "correct": 52,
+        "learning_rate": 0.024
+      },
+      {
+        "epoch": 100,
+        "loss": 0.6659208102892961,
+        "correct": 52,
+        "learning_rate": 0.024
       }
     ]
   },
@@ -2310,14 +2711,14 @@
     },
     "fresh": {
       "trained": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 30,
-        "top3": 37,
-        "accepted_correct": 26,
+        "top1": 37,
+        "top3": 46,
+        "accepted_correct": 32,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 8,
+        "uncertain": 10,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -2356,27 +2757,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
-            "correct": 1
+            "total": 3,
+            "correct": 2
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "borodinsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
           "bublik": {
@@ -2384,19 +2785,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 2
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -2404,8 +2805,8 @@
             "correct": 0
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -3242,6 +3643,18 @@
             "outside": 10.58
           },
           {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "baguette",
+            "top3": [
+              "baguette",
+              "ciabatta",
+              "baton"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
+          },
+          {
             "id": "catalog_kalach_17d5bde8378037",
             "target": "kalach",
             "first": "bublik",
@@ -3252,6 +3665,102 @@
             ],
             "status": "uncertain",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "poppy"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "borodinsky",
+              "saika"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "plushka",
+            "top3": [
+              "plushka",
+              "brioche",
+              "kalach"
+            ],
+            "status": "uncertain",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "karavay"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -3268,14 +3777,14 @@
         ]
       },
       "adapted": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 32,
-        "top3": 40,
-        "accepted_correct": 26,
+        "top1": 38,
+        "top3": 49,
+        "accepted_correct": 32,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 7,
+        "uncertain": 9,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -3314,27 +3823,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "borodinsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
           "bublik": {
@@ -3342,19 +3851,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 1
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -3362,8 +3871,8 @@
             "correct": 1
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -4200,6 +4709,18 @@
             "outside": 10.58
           },
           {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "baguette",
+            "top3": [
+              "baguette",
+              "baton",
+              "ciabatta"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
+          },
+          {
             "id": "catalog_kalach_17d5bde8378037",
             "target": "kalach",
             "first": "kalach",
@@ -4210,6 +4731,102 @@
             ],
             "status": "known",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "ciabatta"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "baton",
+              "borodinsky"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "brioche",
+            "top3": [
+              "brioche",
+              "cinnamon",
+              "plushka"
+            ],
+            "status": "uncertain",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "lavash"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "karavay"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -4226,14 +4843,14 @@
         ]
       },
       "text": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 27,
-        "top3": 39,
-        "accepted_correct": 20,
+        "top1": 33,
+        "top3": 47,
+        "accepted_correct": 26,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 16,
+        "uncertain": 18,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -4272,27 +4889,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 1
-          },
-          "borodinsky": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
+          "borodinsky": {
+            "total": 3,
+            "correct": 3
+          },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "bublik": {
@@ -4300,19 +4917,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 1
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -4320,8 +4937,8 @@
             "correct": 1
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -5158,6 +5775,18 @@
             "outside": 10.58
           },
           {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "baguette",
+            "top3": [
+              "baguette",
+              "croissant",
+              "baton"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
+          },
+          {
             "id": "catalog_kalach_17d5bde8378037",
             "target": "kalach",
             "first": "kalach",
@@ -5168,6 +5797,102 @@
             ],
             "status": "uncertain",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "poppy"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "baton",
+              "borodinsky"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "croissant",
+            "top3": [
+              "croissant",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "uncertain",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "kalach"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "lavash"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -5195,7 +5920,7 @@
         "accepted_correct": 20,
         "known_rejected": 1,
         "outside_rejected": 30,
-        "uncertain": 2,
+        "uncertain": 3,
         "by_class": {
           "baguette": {
             "total": 2,
@@ -5288,7 +6013,7 @@
               "baguette",
               "baton"
             ],
-            "status": "known",
+            "status": "uncertain",
             "outside": 4.64
           },
           {
@@ -5334,7 +6059,7 @@
             "top3": [
               "croissant",
               "poppy",
-              "pirozhok"
+              "brioche"
             ],
             "status": "known",
             "outside": 1.92
@@ -5357,8 +6082,8 @@
             "first": "pirozhok",
             "top3": [
               "pirozhok",
-              "vatrushka",
-              "brioche"
+              "brioche",
+              "kalach"
             ],
             "status": "known",
             "outside": 15.47
@@ -5514,7 +6239,7 @@
             "top3": [
               "focaccia",
               "ciabatta",
-              "toast"
+              "saika"
             ],
             "status": "known",
             "outside": 2.37
@@ -5538,7 +6263,7 @@
             "top3": [
               "toast",
               "darnitsky",
-              "saika"
+              "baton"
             ],
             "status": "uncertain",
             "outside": 4.0
@@ -5558,11 +6283,11 @@
           {
             "id": "76252576",
             "target": "outside",
-            "first": "pirozhok",
+            "first": "saika",
             "top3": [
-              "pirozhok",
               "saika",
-              "poppy"
+              "poppy",
+              "pirozhok"
             ],
             "status": "outside",
             "outside": 90.34
@@ -5574,7 +6299,7 @@
             "top3": [
               "pirozhok",
               "lavash",
-              "focaccia"
+              "saika"
             ],
             "status": "outside",
             "outside": 93.89
@@ -5645,8 +6370,8 @@
             "first": "sushka",
             "top3": [
               "sushka",
-              "donut",
-              "croissant"
+              "croissant",
+              "donut"
             ],
             "status": "outside",
             "outside": 93.68
@@ -5778,7 +6503,7 @@
             "top3": [
               "focaccia",
               "ciabatta",
-              "vatrushka"
+              "lavash"
             ],
             "status": "outside",
             "outside": 97.59
@@ -5790,7 +6515,7 @@
             "top3": [
               "focaccia",
               "ciabatta",
-              "pita"
+              "lavash"
             ],
             "status": "outside",
             "outside": 99.88
@@ -5861,8 +6586,8 @@
             "first": "lavash",
             "top3": [
               "lavash",
-              "pirozhok",
-              "pita"
+              "pita",
+              "pirozhok"
             ],
             "status": "outside",
             "outside": 73.66
@@ -7344,18 +8069,18 @@
     },
     "fresh": {
       "trained": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 30,
-        "top3": 40,
-        "accepted_correct": 26,
+        "top1": 39,
+        "top3": 48,
+        "accepted_correct": 34,
         "known_rejected": 0,
         "outside_rejected": 30,
         "uncertain": 7,
         "by_class": {
           "ciabatta": {
             "total": 3,
-            "correct": 2
+            "correct": 3
           },
           "karavay": {
             "total": 1,
@@ -7371,7 +8096,7 @@
           },
           "toast": {
             "total": 2,
-            "correct": 0
+            "correct": 1
           },
           "pirozhok": {
             "total": 2,
@@ -7390,27 +8115,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
-            "correct": 1
+            "total": 3,
+            "correct": 2
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "borodinsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
           "bublik": {
@@ -7418,19 +8143,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 3
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -7438,8 +8163,8 @@
             "correct": 1
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -7462,11 +8187,11 @@
           {
             "id": "76252576",
             "target": "outside",
-            "first": "pirozhok",
+            "first": "saika",
             "top3": [
-              "pirozhok",
               "saika",
-              "poppy"
+              "poppy",
+              "pirozhok"
             ],
             "status": "outside",
             "outside": 90.34
@@ -7478,7 +8203,7 @@
             "top3": [
               "pirozhok",
               "lavash",
-              "focaccia"
+              "saika"
             ],
             "status": "outside",
             "outside": 93.89
@@ -7549,8 +8274,8 @@
             "first": "sushka",
             "top3": [
               "sushka",
-              "donut",
-              "croissant"
+              "croissant",
+              "donut"
             ],
             "status": "outside",
             "outside": 93.68
@@ -7682,7 +8407,7 @@
             "top3": [
               "focaccia",
               "ciabatta",
-              "vatrushka"
+              "lavash"
             ],
             "status": "outside",
             "outside": 97.59
@@ -7694,7 +8419,7 @@
             "top3": [
               "focaccia",
               "ciabatta",
-              "pita"
+              "lavash"
             ],
             "status": "outside",
             "outside": 99.88
@@ -7762,13 +8487,13 @@
           {
             "id": "commons_2f42a5dfaf307d01",
             "target": "toast",
-            "first": "darnitsky",
+            "first": "toast",
             "top3": [
-              "darnitsky",
               "toast",
+              "darnitsky",
               "borodinsky"
             ],
-            "status": "known",
+            "status": "uncertain",
             "outside": 6.53
           },
           {
@@ -7870,10 +8595,10 @@
           {
             "id": "commons_d32c9d66ef8dd468",
             "target": "ciabatta",
-            "first": "darnitsky",
+            "first": "ciabatta",
             "top3": [
-              "darnitsky",
               "ciabatta",
+              "darnitsky",
               "baguette"
             ],
             "status": "uncertain",
@@ -7933,8 +8658,8 @@
             "first": "lavash",
             "top3": [
               "lavash",
-              "pirozhok",
-              "pita"
+              "pita",
+              "pirozhok"
             ],
             "status": "outside",
             "outside": 73.66
@@ -8020,7 +8745,7 @@
               "darnitsky",
               "toast"
             ],
-            "status": "uncertain",
+            "status": "known",
             "outside": 2.94
           },
           {
@@ -8162,7 +8887,7 @@
             "top3": [
               "poppy",
               "plushka",
-              "vatrushka"
+              "brioche"
             ],
             "status": "known",
             "outside": 6.65
@@ -8272,8 +8997,20 @@
               "toast",
               "saika"
             ],
-            "status": "uncertain",
+            "status": "known",
             "outside": 10.58
+          },
+          {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "pirozhok",
+            "top3": [
+              "pirozhok",
+              "croissant",
+              "baguette"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
           },
           {
             "id": "catalog_kalach_17d5bde8378037",
@@ -8286,6 +9023,102 @@
             ],
             "status": "uncertain",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "toast"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "toast",
+              "borodinsky"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "plushka",
+            "top3": [
+              "plushka",
+              "brioche",
+              "kalach"
+            ],
+            "status": "known",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "karavay"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -8302,14 +9135,14 @@
         ]
       },
       "adapted": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 32,
-        "top3": 40,
-        "accepted_correct": 26,
+        "top1": 38,
+        "top3": 49,
+        "accepted_correct": 32,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 7,
+        "uncertain": 9,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -8348,27 +9181,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "borodinsky": {
-            "total": 2,
-            "correct": 2
+            "total": 3,
+            "correct": 3
           },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
           "bublik": {
@@ -8376,19 +9209,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 1
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -8396,8 +9229,8 @@
             "correct": 1
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -9234,6 +10067,18 @@
             "outside": 10.58
           },
           {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "baguette",
+            "top3": [
+              "baguette",
+              "baton",
+              "ciabatta"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
+          },
+          {
             "id": "catalog_kalach_17d5bde8378037",
             "target": "kalach",
             "first": "kalach",
@@ -9244,6 +10089,102 @@
             ],
             "status": "known",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "ciabatta"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "baton",
+              "borodinsky"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "brioche",
+            "top3": [
+              "brioche",
+              "cinnamon",
+              "plushka"
+            ],
+            "status": "uncertain",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "lavash"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "karavay"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -9260,14 +10201,14 @@
         ]
       },
       "text": {
-        "test": 41,
+        "test": 50,
         "outside_test": 30,
-        "top1": 27,
-        "top3": 39,
-        "accepted_correct": 20,
+        "top1": 33,
+        "top3": 47,
+        "accepted_correct": 26,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 16,
+        "uncertain": 18,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -9306,27 +10247,27 @@
             "correct": 1
           },
           "focaccia": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "donut": {
             "total": 1,
             "correct": 1
           },
           "plushka": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "darnitsky": {
-            "total": 2,
-            "correct": 1
-          },
-          "borodinsky": {
-            "total": 2,
+            "total": 3,
             "correct": 2
           },
+          "borodinsky": {
+            "total": 3,
+            "correct": 3
+          },
           "baton": {
-            "total": 2,
+            "total": 3,
             "correct": 1
           },
           "bublik": {
@@ -9334,19 +10275,19 @@
             "correct": 1
           },
           "kulich": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "vatrushka": {
             "total": 5,
             "correct": 1
           },
           "pita": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "lavash": {
-            "total": 1,
+            "total": 2,
             "correct": 0
           },
           "kalach": {
@@ -9354,8 +10295,8 @@
             "correct": 1
           },
           "poppy": {
-            "total": 1,
-            "correct": 1
+            "total": 2,
+            "correct": 2
           },
           "saika": {
             "total": 1,
@@ -10192,6 +11133,18 @@
             "outside": 10.58
           },
           {
+            "id": "catalog_baton_c2e1cf9cfa2dbc",
+            "target": "baton",
+            "first": "baguette",
+            "top3": [
+              "baguette",
+              "croissant",
+              "baton"
+            ],
+            "status": "uncertain",
+            "outside": 9.55
+          },
+          {
             "id": "catalog_kalach_17d5bde8378037",
             "target": "kalach",
             "first": "kalach",
@@ -10202,6 +11155,102 @@
             ],
             "status": "uncertain",
             "outside": 8.64
+          },
+          {
+            "id": "catalog_borodinsky_8182675752621c",
+            "target": "borodinsky",
+            "first": "borodinsky",
+            "top3": [
+              "borodinsky",
+              "darnitsky",
+              "poppy"
+            ],
+            "status": "known",
+            "outside": 1.36
+          },
+          {
+            "id": "catalog_darnitsky_04a4eeb1b9d360",
+            "target": "darnitsky",
+            "first": "darnitsky",
+            "top3": [
+              "darnitsky",
+              "baton",
+              "borodinsky"
+            ],
+            "status": "known",
+            "outside": 2.23
+          },
+          {
+            "id": "catalog_plushka_018d12ae698405",
+            "target": "plushka",
+            "first": "croissant",
+            "top3": [
+              "croissant",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "uncertain",
+            "outside": 7.57
+          },
+          {
+            "id": "catalog_poppy_d573a8d8e9388b",
+            "target": "poppy",
+            "first": "poppy",
+            "top3": [
+              "poppy",
+              "cinnamon",
+              "brioche"
+            ],
+            "status": "known",
+            "outside": 3.3
+          },
+          {
+            "id": "catalog_lavash_43d6b7eab78af9",
+            "target": "lavash",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "lavash",
+              "kalach"
+            ],
+            "status": "known",
+            "outside": 3.75
+          },
+          {
+            "id": "catalog_pita_74d0995155d6a9",
+            "target": "pita",
+            "first": "pita",
+            "top3": [
+              "pita",
+              "pirozhok",
+              "focaccia"
+            ],
+            "status": "known",
+            "outside": 5.12
+          },
+          {
+            "id": "catalog_focaccia_e69fe0829278dd",
+            "target": "focaccia",
+            "first": "focaccia",
+            "top3": [
+              "focaccia",
+              "ciabatta",
+              "lavash"
+            ],
+            "status": "known",
+            "outside": 28.43
+          },
+          {
+            "id": "catalog_kulich_b1e6de9c8552fa",
+            "target": "kulich",
+            "first": "kulich",
+            "top3": [
+              "kulich",
+              "brioche",
+              "vatrushka"
+            ],
+            "status": "known",
+            "outside": 3.29
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -10219,5 +11268,5 @@
       }
     }
   },
-  "active_head_sha256": "3a1f9f61225af19930d5ae649ec15d54721b93ed99460c230643332462d83bc7"
+  "active_head_sha256": "dd26d1383df8123d00170b19cb9a13638effd125088337a7de815513c1d81009"
 }

@@ -1,0 +1,6783 @@
+{
+  "method": "metadata, exact/difference hash, independent CLIP visual screening; automatic labels are weak training only, not manual verification",
+  "items": [
+    {
+      "id": "expanded_6beb8604e2d87f45",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_ffdbc778df0972c2",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_a5ce17dc295b189e",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_3f08fbc09f154bbb",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_f77d342a2e651202",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_bc71c415ecd7e945",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_7f3fd5c53401875c",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_f4678a6a9d65d899",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_e53c8fa4847c73a8",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_6dd99e9b188845a1",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_a7d8f62006edfcf7",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_7cd4049638d46050",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_566f63fd9067e525",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_e3582782b2305899",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_a897d238fa4f2f52",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_be4a16dbc0d01487",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_055aebcb204cfa71",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_2d89c8b7cce77459",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_7dc7417d4047635e",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_64c6961e73817377",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_002656d4e3053fa9",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_47b1fbf511a6edaa",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_a486abd6a5dd745a",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_3d8e68764b9e5c19",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_a9a34cb41a471341",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_5f486943f9ef863a",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_064033e8a3b1e65b",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_97c1d93f534f0445",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_f5fc8445759e6639",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_00f11d580b5f3c60",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_4b2d45807eb56351",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_62edeb78e761bdc4",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_af516c5286dbf702",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_d2ca47689a10481e",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_9510ca0b97c64f00",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_kalach_6550c1389cf8bd",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_kalach_b73fb415c43eb8",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_vatrushka_19083dd3b8d8d7",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_32608ba8b33f72",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_borodinsky_bb02cad75e49e1",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_aa36a975d34cc7",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_6f71a46f57bcf7",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_28d99416c962bb",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_7d9f782d65c30f",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_bublik_ff689d9a4325e5",
+      "result": "metadata_uncertain"
+    },
+    {
+      "id": "targeted_kalach_sesame_tutknow",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.001,
+      "score": 0.3041
+    },
+    {
+      "id": "targeted_plushka_ovkuse15959112",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0338,
+      "score": 0.3009
+    },
+    {
+      "id": "expanded_773887d4557132db",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0115,
+      "score": 0.3117
+    },
+    {
+      "id": "expanded_7109f237d9b380ec",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0719,
+      "score": 0.2079
+    },
+    {
+      "id": "expanded_883b7121e6745408",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0576,
+      "score": 0.2186
+    },
+    {
+      "id": "expanded_6d95fb308573f43a",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0283,
+      "score": 0.2374
+    },
+    {
+      "id": "expanded_c7de37304300182e",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0628,
+      "score": 0.2484
+    },
+    {
+      "id": "expanded_19d3ac6512206fde",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0676,
+      "score": 0.1899
+    },
+    {
+      "id": "expanded_dcbd9e97dd3573be",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.046,
+      "score": 0.2406
+    },
+    {
+      "id": "expanded_3916ab646687f356",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0317,
+      "score": 0.3037
+    },
+    {
+      "id": "expanded_d5d108c571a82d09",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0115,
+      "score": 0.2516
+    },
+    {
+      "id": "expanded_06e072d94455db2f",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0117,
+      "score": 0.2618
+    },
+    {
+      "id": "expanded_698b79252ed716e4",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.017,
+      "score": 0.3012
+    },
+    {
+      "id": "expanded_bb8c8c225726fe22",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0441,
+      "score": 0.2499
+    },
+    {
+      "id": "expanded_6ce46299ac17dcc5",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0037,
+      "score": 0.3105
+    },
+    {
+      "id": "expanded_b122d17aec81a8c1",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0453,
+      "score": 0.268
+    },
+    {
+      "id": "expanded_b7fd245f61d009ee",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0231,
+      "score": 0.3067
+    },
+    {
+      "id": "expanded_36bd3e387d7324ad",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0473,
+      "score": 0.2367
+    },
+    {
+      "id": "expanded_d36babd4f24aa43f",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0708,
+      "score": 0.1592
+    },
+    {
+      "id": "expanded_4c442bd253a67028",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0295,
+      "score": 0.262
+    },
+    {
+      "id": "expanded_ea2ad1f05fbc31e2",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0148,
+      "score": 0.2967
+    },
+    {
+      "id": "expanded_b364d3c3530c1f78",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0039,
+      "score": 0.307
+    },
+    {
+      "id": "expanded_5a557f00892bb57c",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0124,
+      "score": 0.3014
+    },
+    {
+      "id": "expanded_401860c5eb09085f",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0703,
+      "score": 0.2242
+    },
+    {
+      "id": "expanded_c834bd2629284308",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0183,
+      "score": 0.3068
+    },
+    {
+      "id": "expanded_f369c48cc81fd1b4",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.023,
+      "score": 0.3079
+    },
+    {
+      "id": "expanded_c2cb8bd0d2a794b3",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0018,
+      "score": 0.3247
+    },
+    {
+      "id": "expanded_ada71aaab2624c7a",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0322,
+      "score": 0.266
+    },
+    {
+      "id": "expanded_5ce564aeb59f112a",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0542,
+      "score": 0.1762
+    },
+    {
+      "id": "expanded_14b26effae5d6ad4",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0663,
+      "score": 0.233
+    },
+    {
+      "id": "expanded_4230f49620fb422b",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0336,
+      "score": 0.2932
+    },
+    {
+      "id": "expanded_3939a5101937340e",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0297,
+      "score": 0.2868
+    },
+    {
+      "id": "expanded_b0abded09448e5c6",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0012,
+      "score": 0.3208
+    },
+    {
+      "id": "expanded_253f3c7102984437",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0212,
+      "score": 0.3212
+    },
+    {
+      "id": "expanded_2f0d1140e373fae2",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.0095,
+      "score": 0.3011
+    },
+    {
+      "id": "expanded_b624699a4f30fce6",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.01,
+      "score": 0.2714
+    },
+    {
+      "id": "expanded_0a92e1509daa37d7",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0293,
+      "score": 0.218
+    },
+    {
+      "id": "expanded_8217204b8527a4cd",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0046,
+      "score": 0.258
+    },
+    {
+      "id": "expanded_a73f7a59daad385b",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0486,
+      "score": 0.2673
+    },
+    {
+      "id": "expanded_86a287c418dd8aa0",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0399,
+      "score": 0.1925
+    },
+    {
+      "id": "expanded_292f777ab9bdeea1",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0402,
+      "score": 0.3514
+    },
+    {
+      "id": "expanded_201fa7c9cd41659c",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0224,
+      "score": 0.3073
+    },
+    {
+      "id": "expanded_d3dbc9d85bc74de3",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0369,
+      "score": 0.3479
+    },
+    {
+      "id": "expanded_3002d0b810a5e1d3",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0394,
+      "score": 0.2548
+    },
+    {
+      "id": "expanded_e5c0871a357fb772",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0311,
+      "score": 0.1989
+    },
+    {
+      "id": "expanded_e02617754f9f4201",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0081,
+      "score": 0.3257
+    },
+    {
+      "id": "expanded_4a0df97bea04c0ee",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0438,
+      "score": 0.1798
+    },
+    {
+      "id": "expanded_a305fde47e87f3ca",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0334,
+      "score": 0.2707
+    },
+    {
+      "id": "expanded_05bf09770045fa9a",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0636,
+      "score": 0.3615
+    },
+    {
+      "id": "expanded_4b822fb1d31d04ff",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0211,
+      "score": 0.2953
+    },
+    {
+      "id": "expanded_c5716f768d3e53c8",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0412,
+      "score": 0.2454
+    },
+    {
+      "id": "expanded_562669291083ceaf",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0111,
+      "score": 0.2973
+    },
+    {
+      "id": "expanded_f13967328b056d4c",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0284,
+      "score": 0.3758
+    },
+    {
+      "id": "expanded_71adff87e07fa109",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0124,
+      "score": 0.3284
+    },
+    {
+      "id": "expanded_f655ab26669872f7",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0208,
+      "score": 0.3579
+    },
+    {
+      "id": "expanded_ec890f2a76e4be60",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0391,
+      "score": 0.2493
+    },
+    {
+      "id": "expanded_af147514a667c5d5",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0171,
+      "score": 0.2705
+    },
+    {
+      "id": "expanded_406947750554b2e7",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0466,
+      "score": 0.2632
+    },
+    {
+      "id": "expanded_4e0ec11caa1475dd",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0744,
+      "score": 0.1853
+    },
+    {
+      "id": "expanded_ff26ee73f36b102b",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": 0.0063,
+      "score": 0.2961
+    },
+    {
+      "id": "expanded_41b9747f48401c1c",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0259,
+      "score": 0.3206
+    },
+    {
+      "id": "expanded_f354eb7d5f5ff6a1",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0231,
+      "score": 0.3332
+    },
+    {
+      "id": "expanded_b4a51a99f45b66fe",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0438,
+      "score": 0.2099
+    },
+    {
+      "id": "expanded_9c64192aa9cc6ef6",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.046,
+      "score": 0.2956
+    },
+    {
+      "id": "expanded_671563215f9517bc",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.039,
+      "score": 0.2273
+    },
+    {
+      "id": "expanded_667f955d46dda035",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0461,
+      "score": 0.2109
+    },
+    {
+      "id": "expanded_e2552c65aae6aa6d",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0297,
+      "score": 0.2638
+    },
+    {
+      "id": "expanded_7e51d17dda7e41c6",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0228,
+      "score": 0.2789
+    },
+    {
+      "id": "expanded_664aa8d6c32d0a45",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0171,
+      "score": 0.2691
+    },
+    {
+      "id": "expanded_eaf368fa68f4cf8f",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.08,
+      "score": 0.2501
+    },
+    {
+      "id": "expanded_e3a411a34e3f3956",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0418,
+      "score": 0.2335
+    },
+    {
+      "id": "expanded_bf2d21b8435986d0",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0591,
+      "score": 0.2568
+    },
+    {
+      "id": "expanded_5a26724fd2300882",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0456,
+      "score": 0.2616
+    },
+    {
+      "id": "expanded_de68975d602759fa",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0687,
+      "score": 0.2334
+    },
+    {
+      "id": "expanded_420950b69bf61ace",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0216,
+      "score": 0.2993
+    },
+    {
+      "id": "expanded_2d49913ca7a173aa",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0498,
+      "score": 0.3034
+    },
+    {
+      "id": "expanded_b5fa79c35eb01b2f",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0483,
+      "score": 0.2509
+    },
+    {
+      "id": "expanded_c5f85eaf98903daf",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0103,
+      "score": 0.3197
+    },
+    {
+      "id": "expanded_50cbe990c75b987c",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0115,
+      "score": 0.2807
+    },
+    {
+      "id": "expanded_862ef75396b44e3b",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0125,
+      "score": 0.2559
+    },
+    {
+      "id": "expanded_dd71163dbd3910d0",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0218,
+      "score": 0.3267
+    },
+    {
+      "id": "expanded_5b19da81f0d73e9b",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0022,
+      "score": 0.3262
+    },
+    {
+      "id": "expanded_021b88c1e97e084f",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0128,
+      "score": 0.2851
+    },
+    {
+      "id": "expanded_c500828b08c800f2",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.024,
+      "score": 0.2649
+    },
+    {
+      "id": "expanded_480e458bdd688fd9",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0251,
+      "score": 0.3276
+    },
+    {
+      "id": "expanded_e1eda55994cb71e5",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.039,
+      "score": 0.3411
+    },
+    {
+      "id": "expanded_dc5ef85c9a213aec",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.051,
+      "score": 0.339
+    },
+    {
+      "id": "expanded_7e79283f87f3bf78",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0064,
+      "score": 0.3236
+    },
+    {
+      "id": "expanded_cd29326ab58674dc",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0075,
+      "score": 0.2817
+    },
+    {
+      "id": "expanded_8fb9d47d2f86b3e2",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0079,
+      "score": 0.286
+    },
+    {
+      "id": "expanded_c562d55e36a86425",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.045,
+      "score": 0.3374
+    },
+    {
+      "id": "expanded_7d237b12df6a7c0f",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0347,
+      "score": 0.2528
+    },
+    {
+      "id": "expanded_65b530f86fbb5fc1",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.042,
+      "score": 0.3345
+    },
+    {
+      "id": "expanded_096e3dedbfc9a52d",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0507,
+      "score": 0.3383
+    },
+    {
+      "id": "expanded_d52ba0de0d27f836",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0318,
+      "score": 0.3447
+    },
+    {
+      "id": "expanded_b6562924ceffeafe",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0083,
+      "score": 0.3285
+    },
+    {
+      "id": "expanded_8595ea979b3478ea",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0146,
+      "score": 0.3139
+    },
+    {
+      "id": "expanded_70aabb75aed47e40",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0296,
+      "score": 0.3274
+    },
+    {
+      "id": "expanded_f411d43e8d2739a5",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.026,
+      "score": 0.3246
+    },
+    {
+      "id": "expanded_beba6f13fcc3ffb0",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0699,
+      "score": 0.3517
+    },
+    {
+      "id": "expanded_eca6aa902127df55",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0169,
+      "score": 0.3119
+    },
+    {
+      "id": "expanded_8fa38a91b975aa80",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0248,
+      "score": 0.3344
+    },
+    {
+      "id": "expanded_d545b37a8bac4181",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0233,
+      "score": 0.3083
+    },
+    {
+      "id": "expanded_c95b864eaeef79e0",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0063,
+      "score": 0.2696
+    },
+    {
+      "id": "expanded_c58b3d86d33ff8f2",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0191,
+      "score": 0.3301
+    },
+    {
+      "id": "expanded_4580e13736d90896",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0115,
+      "score": 0.2689
+    },
+    {
+      "id": "expanded_5db55437b92fa7c9",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0397,
+      "score": 0.2985
+    },
+    {
+      "id": "expanded_87ce21b123f1a5e8",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0565,
+      "score": 0.3419
+    },
+    {
+      "id": "expanded_5fffa109b94cdfce",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0533,
+      "score": 0.3513
+    },
+    {
+      "id": "expanded_51156ba1950afc10",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.036,
+      "score": 0.244
+    },
+    {
+      "id": "expanded_86b96b7ef8cccf59",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0449,
+      "score": 0.3298
+    },
+    {
+      "id": "expanded_530a85637d7c760f",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0171,
+      "score": 0.3043
+    },
+    {
+      "id": "expanded_8042870d01e60810",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0268,
+      "score": 0.3177
+    },
+    {
+      "id": "expanded_62aaafb1782ab7d2",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0488,
+      "score": 0.3444
+    },
+    {
+      "id": "expanded_542ff237983f2a88",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0166,
+      "score": 0.3207
+    },
+    {
+      "id": "expanded_39a9b96a09dd5eaa",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0107,
+      "score": 0.32
+    },
+    {
+      "id": "expanded_2a8f8e356db75a4c",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0336,
+      "score": 0.3219
+    },
+    {
+      "id": "expanded_142e6fd93b635c65",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0185,
+      "score": 0.3115
+    },
+    {
+      "id": "expanded_81d57b6ecb86033c",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0359,
+      "score": 0.2957
+    },
+    {
+      "id": "expanded_6c385779dbe97bdb",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.035,
+      "score": 0.3199
+    },
+    {
+      "id": "expanded_fc45d3c3aad0cf84",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": 0.0078,
+      "score": 0.3215
+    },
+    {
+      "id": "expanded_16d2abea5c7612f3",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0403,
+      "score": 0.2874
+    },
+    {
+      "id": "expanded_3e0a7c4a1d475661",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0104,
+      "score": 0.3222
+    },
+    {
+      "id": "expanded_5acd2c18068d399f",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0208,
+      "score": 0.2664
+    },
+    {
+      "id": "expanded_424abcbd87629fa8",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0686,
+      "score": 0.1992
+    },
+    {
+      "id": "expanded_79d385dd33123ad6",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.011,
+      "score": 0.3245
+    },
+    {
+      "id": "expanded_0a38cbb8a05fb831",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0111,
+      "score": 0.2944
+    },
+    {
+      "id": "expanded_58de2e416368cd76",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0398,
+      "score": 0.335
+    },
+    {
+      "id": "expanded_521861c287cd4cf6",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0279,
+      "score": 0.2859
+    },
+    {
+      "id": "expanded_8bacee5b833642dd",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.1086,
+      "score": 0.2318
+    },
+    {
+      "id": "expanded_de84dbb167c9df81",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0319,
+      "score": 0.3099
+    },
+    {
+      "id": "expanded_47a0e0dbb8f51786",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0081,
+      "score": 0.3042
+    },
+    {
+      "id": "expanded_0ab72a386010f46e",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0188,
+      "score": 0.2562
+    },
+    {
+      "id": "expanded_c4932052a26c0118",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0337,
+      "score": 0.3263
+    },
+    {
+      "id": "expanded_5e60819c58b5c4f6",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.008,
+      "score": 0.3112
+    },
+    {
+      "id": "expanded_824b09e9e8d3dac8",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.011,
+      "score": 0.2961
+    },
+    {
+      "id": "expanded_aa7c622e6befe7b2",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0047,
+      "score": 0.2729
+    },
+    {
+      "id": "expanded_982ba36f4ba42634",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0558,
+      "score": 0.2548
+    },
+    {
+      "id": "expanded_074e85763fd5a984",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": 0.0057,
+      "score": 0.2911
+    },
+    {
+      "id": "expanded_b685712c6a21dc93",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0407,
+      "score": 0.3327
+    },
+    {
+      "id": "expanded_d4d8e5c9d46d72c9",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0249,
+      "score": 0.3365
+    },
+    {
+      "id": "expanded_a8ac9a96a4a70389",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0291,
+      "score": 0.3388
+    },
+    {
+      "id": "expanded_dc2322eeb54ac544",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0283,
+      "score": 0.3228
+    },
+    {
+      "id": "expanded_30a1f3c247eb8576",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.036,
+      "score": 0.3237
+    },
+    {
+      "id": "expanded_61b3023e5c2184f3",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0075,
+      "score": 0.3228
+    },
+    {
+      "id": "expanded_d06085e401a8987e",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0204,
+      "score": 0.3252
+    },
+    {
+      "id": "expanded_1942a3402c3a3113",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0574,
+      "score": 0.1879
+    },
+    {
+      "id": "expanded_0846b4bfa5893e9b",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0157,
+      "score": 0.251
+    },
+    {
+      "id": "expanded_5947543e6102eb35",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0533,
+      "score": 0.3316
+    },
+    {
+      "id": "expanded_312e653e30f0bb17",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0423,
+      "score": 0.2839
+    },
+    {
+      "id": "expanded_32c3bddb11fae9de",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0009,
+      "score": 0.3339
+    },
+    {
+      "id": "expanded_0aa56963185ba8cb",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0197,
+      "score": 0.2902
+    },
+    {
+      "id": "expanded_14e0293935ab2b62",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": 0.0018,
+      "score": 0.2415
+    },
+    {
+      "id": "expanded_37d9ecd41c570fdd",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0456,
+      "score": 0.2679
+    },
+    {
+      "id": "expanded_772ed2eb4ce84750",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0319,
+      "score": 0.2981
+    },
+    {
+      "id": "expanded_f09d346e5d06d452",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0028,
+      "score": 0.3107
+    },
+    {
+      "id": "expanded_32aeb31395db3545",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0144,
+      "score": 0.2599
+    },
+    {
+      "id": "expanded_41400f13f3cd5efd",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0081,
+      "score": 0.2441
+    },
+    {
+      "id": "expanded_5bb418a1201dcd64",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0226,
+      "score": 0.2793
+    },
+    {
+      "id": "expanded_08ba58e5a6a144a9",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0921,
+      "score": 0.1923
+    },
+    {
+      "id": "expanded_1afa18eaf744de7d",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0929,
+      "score": 0.2206
+    },
+    {
+      "id": "expanded_a1ebf66ac23a8862",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0397,
+      "score": 0.2154
+    },
+    {
+      "id": "expanded_76187f91a27b131b",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0459,
+      "score": 0.2738
+    },
+    {
+      "id": "expanded_a15ad4fe41688828",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0201,
+      "score": 0.3286
+    },
+    {
+      "id": "expanded_28ebb5228b301215",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": 0.0002,
+      "score": 0.2839
+    },
+    {
+      "id": "expanded_2cde98dda93c55ab",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0117,
+      "score": 0.2558
+    },
+    {
+      "id": "expanded_b802f35f41942898",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0328,
+      "score": 0.2177
+    },
+    {
+      "id": "expanded_f4f119e214336c69",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0632,
+      "score": 0.3005
+    },
+    {
+      "id": "expanded_315f8ce4565968fa",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0089,
+      "score": 0.2794
+    },
+    {
+      "id": "expanded_8eb18cb171052529",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0395,
+      "score": 0.2253
+    },
+    {
+      "id": "expanded_504ec8b61fef72fc",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0093,
+      "score": 0.2974
+    },
+    {
+      "id": "expanded_0b5f1f9dbc1ac3fb",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0288,
+      "score": 0.2869
+    },
+    {
+      "id": "expanded_ce4fcf59a9b228a2",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0041,
+      "score": 0.2444
+    },
+    {
+      "id": "expanded_268db63a34bf0cdb",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.024,
+      "score": 0.297
+    },
+    {
+      "id": "expanded_f0fa2f3110365d3f",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0293,
+      "score": 0.2893
+    },
+    {
+      "id": "expanded_c17b00b0b158f521",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0271,
+      "score": 0.2861
+    },
+    {
+      "id": "expanded_7b37e6a64a4e42a3",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.035,
+      "score": 0.2425
+    },
+    {
+      "id": "expanded_2fadf7d0e7062efb",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0091,
+      "score": 0.2702
+    },
+    {
+      "id": "expanded_c72b5e4968821962",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0202,
+      "score": 0.2516
+    },
+    {
+      "id": "expanded_48d7acba1428ca4f",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.004,
+      "score": 0.2687
+    },
+    {
+      "id": "expanded_5e79c2b7e3f0b071",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0403,
+      "score": 0.2445
+    },
+    {
+      "id": "expanded_32bb0be62f5c849f",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0145,
+      "score": 0.2531
+    },
+    {
+      "id": "expanded_4ea1518e8f022bec",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0054,
+      "score": 0.2859
+    },
+    {
+      "id": "expanded_9d566e00629caa72",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0332,
+      "score": 0.2092
+    },
+    {
+      "id": "expanded_0614a11f8735755c",
+      "category": "lavash",
+      "result": "weak_train",
+      "margin": 0.0227,
+      "score": 0.2978
+    },
+    {
+      "id": "expanded_0cb5481de4b9a6f9",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0227,
+      "score": 0.2528
+    },
+    {
+      "id": "expanded_91574fdb4d199cd1",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0396,
+      "score": 0.2035
+    },
+    {
+      "id": "expanded_e9a855c9d0c808f7",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0423,
+      "score": 0.253
+    },
+    {
+      "id": "expanded_c916d4e3a7c59e27",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0075,
+      "score": 0.2561
+    },
+    {
+      "id": "expanded_e8a4fc3c2f169df3",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0137,
+      "score": 0.2105
+    },
+    {
+      "id": "expanded_7caff80d2fbcb869",
+      "category": "lavash",
+      "result": "weak_train",
+      "margin": 0.0303,
+      "score": 0.3354
+    },
+    {
+      "id": "expanded_062d12d1049c5b79",
+      "category": "lavash",
+      "result": "weak_train",
+      "margin": 0.0353,
+      "score": 0.2936
+    },
+    {
+      "id": "expanded_507f61b19c4d4c65",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0016,
+      "score": 0.269
+    },
+    {
+      "id": "expanded_35d941ad1f6f9074",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0088,
+      "score": 0.2465
+    },
+    {
+      "id": "expanded_363afa567a3be718",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0178,
+      "score": 0.3086
+    },
+    {
+      "id": "expanded_c2108f4083631294",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0206,
+      "score": 0.2504
+    },
+    {
+      "id": "expanded_9b317ce3d19ad26f",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0619,
+      "score": 0.2559
+    },
+    {
+      "id": "expanded_6124364b7ffd7261",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0035,
+      "score": 0.2744
+    },
+    {
+      "id": "expanded_307cbcc153a0594a",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0239,
+      "score": 0.2831
+    },
+    {
+      "id": "expanded_3716d70d20748efc",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0517,
+      "score": 0.2214
+    },
+    {
+      "id": "expanded_6c09a4356cd7beb4",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0226,
+      "score": 0.2667
+    },
+    {
+      "id": "expanded_d176521cdcc499b2",
+      "category": "pita",
+      "result": "weak_train",
+      "margin": 0.0259,
+      "score": 0.3052
+    },
+    {
+      "id": "expanded_7ed9c4a4170618b6",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0075,
+      "score": 0.2795
+    },
+    {
+      "id": "expanded_62a8ff07ad41060b",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0323,
+      "score": 0.2193
+    },
+    {
+      "id": "expanded_64ad8b61c563f956",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0028,
+      "score": 0.2719
+    },
+    {
+      "id": "expanded_1f96544ec32e9f0f",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0258,
+      "score": 0.2906
+    },
+    {
+      "id": "expanded_3ba4836b130a6466",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0244,
+      "score": 0.3114
+    },
+    {
+      "id": "expanded_422652cbafb32b97",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0067,
+      "score": 0.2946
+    },
+    {
+      "id": "expanded_c6e4c3bf6b577ccc",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.051,
+      "score": 0.275
+    },
+    {
+      "id": "expanded_662f978ae377b332",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0419,
+      "score": 0.2877
+    },
+    {
+      "id": "expanded_0c81e561c5c78845",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0243,
+      "score": 0.2726
+    },
+    {
+      "id": "expanded_b3a35bf74b1c932c",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0194,
+      "score": 0.2343
+    },
+    {
+      "id": "expanded_3c17899be41df2f8",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0014,
+      "score": 0.2459
+    },
+    {
+      "id": "expanded_c20cc67436ee52a3",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0219,
+      "score": 0.2743
+    },
+    {
+      "id": "expanded_d47b40515b23bfaa",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.1191,
+      "score": 0.1885
+    },
+    {
+      "id": "expanded_05aab08134d8d8cd",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0243,
+      "score": 0.2306
+    },
+    {
+      "id": "expanded_f164f13891606339",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.0015,
+      "score": 0.2934
+    },
+    {
+      "id": "expanded_c6963c9d788589f1",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0031,
+      "score": 0.3086
+    },
+    {
+      "id": "expanded_3c3be78640eda87a",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0109,
+      "score": 0.319
+    },
+    {
+      "id": "expanded_f4f9d16dcd166d31",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0443,
+      "score": 0.2887
+    },
+    {
+      "id": "expanded_9a18f1334c694366",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0223,
+      "score": 0.2711
+    },
+    {
+      "id": "expanded_1cfe5285616ed5f6",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0141,
+      "score": 0.3302
+    },
+    {
+      "id": "expanded_3b3dbeb0fd95130d",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.004,
+      "score": 0.2943
+    },
+    {
+      "id": "expanded_030417018aa4c408",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0536,
+      "score": 0.2857
+    },
+    {
+      "id": "expanded_7d930fd8d0dbd5cf",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0594,
+      "score": 0.2628
+    },
+    {
+      "id": "expanded_d3b85f1ea3d760f1",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0519,
+      "score": 0.3198
+    },
+    {
+      "id": "expanded_2bdbef0977329104",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0175,
+      "score": 0.3138
+    },
+    {
+      "id": "expanded_022b9c5ad8652ed3",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0343,
+      "score": 0.2328
+    },
+    {
+      "id": "expanded_bd8c0095d8011364",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0305,
+      "score": 0.2715
+    },
+    {
+      "id": "expanded_de6ff717d6bc69be",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0081,
+      "score": 0.3
+    },
+    {
+      "id": "expanded_986c8a691bb8cb87",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.004,
+      "score": 0.2791
+    },
+    {
+      "id": "expanded_0f1c820df92b61e8",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0126,
+      "score": 0.2723
+    },
+    {
+      "id": "expanded_09580e59b72143ad",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0424,
+      "score": 0.2612
+    },
+    {
+      "id": "expanded_9a2a13eb6a1ac34c",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0178,
+      "score": 0.327
+    },
+    {
+      "id": "expanded_91b52620f85b420d",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0476,
+      "score": 0.2032
+    },
+    {
+      "id": "expanded_d43cf610b3b9fe05",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0194,
+      "score": 0.2688
+    },
+    {
+      "id": "expanded_7574f224269b779c",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0343,
+      "score": 0.3485
+    },
+    {
+      "id": "expanded_18653f2e9ecfd777",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0191,
+      "score": 0.3051
+    },
+    {
+      "id": "expanded_fc1cc784461b1b55",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0296,
+      "score": 0.2598
+    },
+    {
+      "id": "expanded_59ae4d1a3dd2ac12",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.0079,
+      "score": 0.2965
+    },
+    {
+      "id": "expanded_1558b57a10a4d495",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0224,
+      "score": 0.2721
+    },
+    {
+      "id": "expanded_49ddcfcfd8fd7dc3",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0389,
+      "score": 0.2873
+    },
+    {
+      "id": "expanded_1cdc5e91d4deb9a2",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0343,
+      "score": 0.3504
+    },
+    {
+      "id": "expanded_ae291a55cbd535b3",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0395,
+      "score": 0.2761
+    },
+    {
+      "id": "expanded_7019763c1cc70ed9",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0295,
+      "score": 0.3051
+    },
+    {
+      "id": "expanded_9727a6b04a786c9a",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0245,
+      "score": 0.318
+    },
+    {
+      "id": "expanded_420111c894303dfb",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0219,
+      "score": 0.2412
+    },
+    {
+      "id": "expanded_b9d7a62e0f490ad4",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0842,
+      "score": 0.2498
+    },
+    {
+      "id": "expanded_074324f8497936e9",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0118,
+      "score": 0.3063
+    },
+    {
+      "id": "expanded_ceab6e31bef795f3",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0132,
+      "score": 0.2836
+    },
+    {
+      "id": "expanded_70f4cfb41f5accbf",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0046,
+      "score": 0.2402
+    },
+    {
+      "id": "targeted_baton_edim120100",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0262,
+      "score": 0.2804
+    },
+    {
+      "id": "targeted_baton_edim48442",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0086,
+      "score": 0.3243
+    },
+    {
+      "id": "targeted_baton_saechka4478",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0344,
+      "score": 0.3033
+    },
+    {
+      "id": "targeted_baton_yummybook",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0129,
+      "score": 0.3213
+    },
+    {
+      "id": "targeted_ciabatta_edim36191",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0054,
+      "score": 0.2981
+    },
+    {
+      "id": "targeted_sushka_povar64636",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0287,
+      "score": 0.2936
+    },
+    {
+      "id": "targeted_sushka_edim17776",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0402,
+      "score": 0.2744
+    },
+    {
+      "id": "targeted_sushka_edim78918",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0165,
+      "score": 0.3078
+    },
+    {
+      "id": "targeted_bublik_edim86461",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0652,
+      "score": 0.2804
+    },
+    {
+      "id": "targeted_bublik_edim4311",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0383,
+      "score": 0.312
+    },
+    {
+      "id": "targeted_bublik_swageda",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0258,
+      "score": 0.2815
+    },
+    {
+      "id": "targeted_vatrushka_edim145646",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0333,
+      "score": 0.3066
+    },
+    {
+      "id": "catalog_baton_3fc9bfe96c343e",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0255,
+      "score": 0.2847
+    },
+    {
+      "id": "catalog_baton_801a66a75a4cc6",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0335,
+      "score": 0.2778
+    },
+    {
+      "id": "catalog_baton_459517e56aae42",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0452,
+      "score": 0.2848
+    },
+    {
+      "id": "catalog_baton_81e5a9e862ff72",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0391,
+      "score": 0.2742
+    },
+    {
+      "id": "catalog_baton_f5af812d089167",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0102,
+      "score": 0.3102
+    },
+    {
+      "id": "catalog_baton_e05bb3c0239967",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0221,
+      "score": 0.286
+    },
+    {
+      "id": "catalog_baton_08f1b1d48f250b",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0142,
+      "score": 0.2974
+    },
+    {
+      "id": "catalog_baton_87ba9e17b1876e",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0202,
+      "score": 0.3005
+    },
+    {
+      "id": "catalog_baton_98f5c56f48307f",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0174,
+      "score": 0.2975
+    },
+    {
+      "id": "catalog_baton_ff17e0b1f9bab7",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0093,
+      "score": 0.3145
+    },
+    {
+      "id": "catalog_baton_bd40c3bb5848fd",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0316,
+      "score": 0.2966
+    },
+    {
+      "id": "catalog_baguette_a145cdfca6d3b7",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0319,
+      "score": 0.2872
+    },
+    {
+      "id": "catalog_baguette_1f0ecffe7ef7a1",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0046,
+      "score": 0.3198
+    },
+    {
+      "id": "catalog_baguette_abc7dd783ff0ed",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0048,
+      "score": 0.3195
+    },
+    {
+      "id": "catalog_baguette_f090ca6025ae8a",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.024,
+      "score": 0.2773
+    },
+    {
+      "id": "catalog_baguette_433a9fffc41038",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0517,
+      "score": 0.2875
+    },
+    {
+      "id": "catalog_baguette_e51bf6613bd4e4",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.061,
+      "score": 0.2877
+    },
+    {
+      "id": "catalog_baguette_9bbb619ef81bf0",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0262,
+      "score": 0.2899
+    },
+    {
+      "id": "catalog_baguette_184d360dfc9dcd",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0153,
+      "score": 0.3141
+    },
+    {
+      "id": "catalog_ciabatta_f95579675e3bab",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0459,
+      "score": 0.2004
+    },
+    {
+      "id": "catalog_ciabatta_8c8546c55d7583",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0007,
+      "score": 0.3117
+    },
+    {
+      "id": "catalog_ciabatta_470526d43e4a0f",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0289,
+      "score": 0.2629
+    },
+    {
+      "id": "catalog_ciabatta_925ed65712820b",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0425,
+      "score": 0.2926
+    },
+    {
+      "id": "catalog_ciabatta_aa967851e95b26",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0505,
+      "score": 0.2511
+    },
+    {
+      "id": "catalog_ciabatta_2c4bbef3d9c81e",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0091,
+      "score": 0.3063
+    },
+    {
+      "id": "catalog_ciabatta_d635f3e0fce40a",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": 0.0013,
+      "score": 0.3178
+    },
+    {
+      "id": "catalog_saika_23b2d05c9639ea",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": 0.0002,
+      "score": 0.2922
+    },
+    {
+      "id": "catalog_brioche_40b25a5bcfcbd9",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.043,
+      "score": 0.292
+    },
+    {
+      "id": "catalog_brioche_411138fe911862",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0131,
+      "score": 0.268
+    },
+    {
+      "id": "catalog_brioche_705dc8c2fff685",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0271,
+      "score": 0.2463
+    },
+    {
+      "id": "catalog_brioche_34b98e5a926884",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0507,
+      "score": 0.2011
+    },
+    {
+      "id": "catalog_brioche_2968eaeda7ee99",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0408,
+      "score": 0.2453
+    },
+    {
+      "id": "catalog_brioche_a9c239ce3826e4",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0274,
+      "score": 0.2843
+    },
+    {
+      "id": "catalog_brioche_5a78bbda778845",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": 0.0074,
+      "score": 0.2973
+    },
+    {
+      "id": "catalog_brioche_3f9d50cdbcb683",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0431,
+      "score": 0.2212
+    },
+    {
+      "id": "catalog_brioche_9725875ff58a79",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0191,
+      "score": 0.2959
+    },
+    {
+      "id": "catalog_brioche_530195e1f4d7be",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0196,
+      "score": 0.2916
+    },
+    {
+      "id": "catalog_brioche_323ce366e25a34",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0194,
+      "score": 0.2994
+    },
+    {
+      "id": "catalog_kalach_3fcfdb3a9afb51",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0232,
+      "score": 0.303
+    },
+    {
+      "id": "catalog_kalach_c0788af85bb544",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0009,
+      "score": 0.3163
+    },
+    {
+      "id": "catalog_kalach_fd88dcf7e7f1b0",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0554,
+      "score": 0.2468
+    },
+    {
+      "id": "catalog_kalach_8148383282f606",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.065,
+      "score": 0.2536
+    },
+    {
+      "id": "catalog_kalach_7545928a2f22a6",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0303,
+      "score": 0.3289
+    },
+    {
+      "id": "catalog_kalach_39ecbabaeb2ba3",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0048,
+      "score": 0.3068
+    },
+    {
+      "id": "catalog_kalach_90650d5d72523f",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0392,
+      "score": 0.2533
+    },
+    {
+      "id": "catalog_kalach_6631df034e40ea",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0244,
+      "score": 0.3011
+    },
+    {
+      "id": "catalog_borodinsky_ab81a8592adbe7",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0257,
+      "score": 0.284
+    },
+    {
+      "id": "catalog_borodinsky_3ecbefa85cbc9a",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0212,
+      "score": 0.3118
+    },
+    {
+      "id": "catalog_borodinsky_97e29cfa536ef0",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0415,
+      "score": 0.2424
+    },
+    {
+      "id": "catalog_borodinsky_cce760ada07cf3",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0493,
+      "score": 0.2969
+    },
+    {
+      "id": "catalog_borodinsky_97d3d7e721f728",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0136,
+      "score": 0.2999
+    },
+    {
+      "id": "catalog_borodinsky_436058006b0f11",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.042,
+      "score": 0.2663
+    },
+    {
+      "id": "catalog_borodinsky_4f756450b28427",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0305,
+      "score": 0.3099
+    },
+    {
+      "id": "catalog_borodinsky_d71e77dcc75c0b",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0316,
+      "score": 0.3071
+    },
+    {
+      "id": "catalog_borodinsky_ccfb9a17002619",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0109,
+      "score": 0.3158
+    },
+    {
+      "id": "catalog_borodinsky_a3d68d4ea24b16",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0248,
+      "score": 0.2951
+    },
+    {
+      "id": "catalog_darnitsky_9731dd7c40475b",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0685,
+      "score": 0.2566
+    },
+    {
+      "id": "catalog_darnitsky_f997505268a139",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.009,
+      "score": 0.2982
+    },
+    {
+      "id": "catalog_darnitsky_fbf75c9e1b741a",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0061,
+      "score": 0.3242
+    },
+    {
+      "id": "catalog_darnitsky_dd06ff2134e232",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0001,
+      "score": 0.3058
+    },
+    {
+      "id": "catalog_darnitsky_98609279cc20c3",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0153,
+      "score": 0.2997
+    },
+    {
+      "id": "catalog_darnitsky_aa797f5398fade",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0157,
+      "score": 0.2724
+    },
+    {
+      "id": "catalog_darnitsky_9ce50ba3aeb630",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0472,
+      "score": 0.2398
+    },
+    {
+      "id": "catalog_darnitsky_ad6a2b1c894d2c",
+      "category": "darnitsky",
+      "result": "weak_train",
+      "margin": 0.0094,
+      "score": 0.3002
+    },
+    {
+      "id": "catalog_darnitsky_221b50295e4a04",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0022,
+      "score": 0.2789
+    },
+    {
+      "id": "catalog_toast_d3417af7198597",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0318,
+      "score": 0.2984
+    },
+    {
+      "id": "catalog_toast_bc70738170c2b7",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0239,
+      "score": 0.3014
+    },
+    {
+      "id": "catalog_toast_7fcf4f05c3745c",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0072,
+      "score": 0.3008
+    },
+    {
+      "id": "catalog_toast_8cffce1048cadc",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0013,
+      "score": 0.2898
+    },
+    {
+      "id": "catalog_toast_ca783e9d514c65",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0065,
+      "score": 0.2862
+    },
+    {
+      "id": "catalog_toast_f920c29d920192",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0009,
+      "score": 0.3194
+    },
+    {
+      "id": "catalog_toast_963a18bba4b375",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0061,
+      "score": 0.2997
+    },
+    {
+      "id": "catalog_toast_cd51b0de9fb534",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": 0.0016,
+      "score": 0.326
+    },
+    {
+      "id": "catalog_toast_1eb962d8bff989",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0382,
+      "score": 0.2825
+    },
+    {
+      "id": "catalog_toast_9fe655c1d136f3",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.0155,
+      "score": 0.3105
+    },
+    {
+      "id": "catalog_toast_1ea6d12eea553a",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0347,
+      "score": 0.2702
+    },
+    {
+      "id": "catalog_toast_01023331d3d5d5",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.0189,
+      "score": 0.3245
+    },
+    {
+      "id": "catalog_karavay_f5be3b9b098283",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0465,
+      "score": 0.278
+    },
+    {
+      "id": "catalog_karavay_6bb58429af0b4e",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0384,
+      "score": 0.2771
+    },
+    {
+      "id": "catalog_karavay_d16c47f8e2867a",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0354,
+      "score": 0.2767
+    },
+    {
+      "id": "catalog_karavay_30e1b434bb1edb",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0527,
+      "score": 0.2599
+    },
+    {
+      "id": "catalog_karavay_30c27c9331036d",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0407,
+      "score": 0.2844
+    },
+    {
+      "id": "catalog_karavay_a52d8e8a7732f4",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0279,
+      "score": 0.2839
+    },
+    {
+      "id": "catalog_karavay_37e615ce0e507a",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0173,
+      "score": 0.3002
+    },
+    {
+      "id": "catalog_karavay_612c311e4f9242",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0389,
+      "score": 0.2303
+    },
+    {
+      "id": "catalog_croissant_b417766fd329a0",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0166,
+      "score": 0.3356
+    },
+    {
+      "id": "catalog_croissant_83db7283267dea",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.061,
+      "score": 0.3029
+    },
+    {
+      "id": "catalog_croissant_d6bb5eebdea4f8",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0251,
+      "score": 0.2993
+    },
+    {
+      "id": "catalog_croissant_d5524de93d1e11",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0416,
+      "score": 0.2988
+    },
+    {
+      "id": "catalog_croissant_b9798b88ce8cf3",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": 0.0038,
+      "score": 0.2383
+    },
+    {
+      "id": "catalog_croissant_579b3d766d2fcf",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0167,
+      "score": 0.2938
+    },
+    {
+      "id": "catalog_croissant_54ac779c72a165",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0282,
+      "score": 0.3274
+    },
+    {
+      "id": "catalog_croissant_88d12df4ec92f1",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0316,
+      "score": 0.2759
+    },
+    {
+      "id": "catalog_plushka_3c881d50a6bffd",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0407,
+      "score": 0.307
+    },
+    {
+      "id": "catalog_plushka_2762e1d12d1a71",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0071,
+      "score": 0.3127
+    },
+    {
+      "id": "catalog_plushka_1afb4f96c5e093",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0454,
+      "score": 0.2666
+    },
+    {
+      "id": "catalog_plushka_75a8d12e087ea7",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0364,
+      "score": 0.2781
+    },
+    {
+      "id": "catalog_plushka_0c9ff36d3e0ccc",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0458,
+      "score": 0.3002
+    },
+    {
+      "id": "catalog_plushka_fd838c765bd03b",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0176,
+      "score": 0.2946
+    },
+    {
+      "id": "catalog_plushka_50650813c803ac",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0461,
+      "score": 0.2831
+    },
+    {
+      "id": "catalog_plushka_22be0a5d96a762",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0245,
+      "score": 0.324
+    },
+    {
+      "id": "catalog_plushka_7450ded6e87f29",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0617,
+      "score": 0.2773
+    },
+    {
+      "id": "catalog_vatrushka_c5accc94c1257f",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0147,
+      "score": 0.2623
+    },
+    {
+      "id": "catalog_vatrushka_e0b54a128d1713",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0352,
+      "score": 0.2681
+    },
+    {
+      "id": "catalog_vatrushka_0cdc1188c0324e",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.056,
+      "score": 0.2456
+    },
+    {
+      "id": "catalog_vatrushka_10e2c0dbafe0af",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0271,
+      "score": 0.2814
+    },
+    {
+      "id": "catalog_vatrushka_e1176be0ad38c6",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0045,
+      "score": 0.2775
+    },
+    {
+      "id": "catalog_vatrushka_2629d670ab5dcb",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0131,
+      "score": 0.3138
+    },
+    {
+      "id": "catalog_vatrushka_6c84cc156e4cfb",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0056,
+      "score": 0.2808
+    },
+    {
+      "id": "catalog_vatrushka_4d3d841e48df72",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0139,
+      "score": 0.2825
+    },
+    {
+      "id": "catalog_vatrushka_f9246930b51e69",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.026,
+      "score": 0.3064
+    },
+    {
+      "id": "catalog_vatrushka_9fb8d97623bb03",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.025,
+      "score": 0.3186
+    },
+    {
+      "id": "catalog_vatrushka_c9ffd58791e4fd",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0181,
+      "score": 0.2817
+    },
+    {
+      "id": "catalog_pirozhok_b424e41ddf8aaa",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0114,
+      "score": 0.3406
+    },
+    {
+      "id": "catalog_pirozhok_495822f8949b60",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.0061,
+      "score": 0.3371
+    },
+    {
+      "id": "catalog_pirozhok_7b6e2c0f0e4b78",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0165,
+      "score": 0.2764
+    },
+    {
+      "id": "catalog_pirozhok_fdc295fd161bc3",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0249,
+      "score": 0.3223
+    },
+    {
+      "id": "catalog_pirozhok_654a7368f5d9ea",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0073,
+      "score": 0.3096
+    },
+    {
+      "id": "catalog_pirozhok_120a8077c88c1e",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.0064,
+      "score": 0.3189
+    },
+    {
+      "id": "catalog_pirozhok_1736ab1150ede5",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0151,
+      "score": 0.301
+    },
+    {
+      "id": "catalog_pirozhok_e13a8b8534dc85",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0119,
+      "score": 0.3233
+    },
+    {
+      "id": "catalog_pirozhok_170f222d40029c",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0199,
+      "score": 0.3269
+    },
+    {
+      "id": "catalog_pirozhok_3f41723e5097d7",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0085,
+      "score": 0.31
+    },
+    {
+      "id": "catalog_pirozhok_224a9f3ade201a",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0337,
+      "score": 0.2823
+    },
+    {
+      "id": "catalog_pirozhok_9634f8df3fe274",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.01,
+      "score": 0.3137
+    },
+    {
+      "id": "catalog_poppy_ea92d87b13e702",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0154,
+      "score": 0.3032
+    },
+    {
+      "id": "catalog_poppy_e8fab5c80f86a6",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": 0.0028,
+      "score": 0.3246
+    },
+    {
+      "id": "catalog_poppy_06d23add672a11",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0146,
+      "score": 0.248
+    },
+    {
+      "id": "catalog_poppy_0fe45cbf048881",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0095,
+      "score": 0.3378
+    },
+    {
+      "id": "catalog_poppy_3dc0c127455101",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0366,
+      "score": 0.2523
+    },
+    {
+      "id": "catalog_poppy_4c7efe6d22588f",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0173,
+      "score": 0.2595
+    },
+    {
+      "id": "catalog_poppy_503b43e5a7f0b9",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0157,
+      "score": 0.3223
+    },
+    {
+      "id": "catalog_poppy_d68cf0aaa14a8a",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0209,
+      "score": 0.2483
+    },
+    {
+      "id": "catalog_poppy_519e7ff81f8c87",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0002,
+      "score": 0.3167
+    },
+    {
+      "id": "catalog_poppy_969f6f84a94770",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0137,
+      "score": 0.3077
+    },
+    {
+      "id": "catalog_poppy_af583d1dd23b68",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0481,
+      "score": 0.2346
+    },
+    {
+      "id": "catalog_cinnamon_30ee7855bbddf2",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0438,
+      "score": 0.2993
+    },
+    {
+      "id": "catalog_cinnamon_ad40f330ef8ab2",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0108,
+      "score": 0.2983
+    },
+    {
+      "id": "catalog_cinnamon_8859459d4aef91",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": 0.0021,
+      "score": 0.3124
+    },
+    {
+      "id": "catalog_cinnamon_a904e1ddfddd1b",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.027,
+      "score": 0.3234
+    },
+    {
+      "id": "catalog_cinnamon_729fe70e34c09b",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0472,
+      "score": 0.315
+    },
+    {
+      "id": "catalog_cinnamon_3c45ca39d17427",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": 0.0034,
+      "score": 0.3066
+    },
+    {
+      "id": "catalog_cinnamon_513cfbb2e9f18a",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0317,
+      "score": 0.292
+    },
+    {
+      "id": "catalog_bublik_b43725672ce6e6",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0273,
+      "score": 0.2422
+    },
+    {
+      "id": "catalog_bublik_480ae0d79206fd",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0055,
+      "score": 0.2952
+    },
+    {
+      "id": "catalog_bublik_ca2a474121b820",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0181,
+      "score": 0.2969
+    },
+    {
+      "id": "catalog_bublik_62d9d9ea0df261",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0721,
+      "score": 0.2019
+    },
+    {
+      "id": "catalog_bublik_0220c53f76097d",
+      "category": "bublik",
+      "result": "weak_train",
+      "margin": 0.0136,
+      "score": 0.3259
+    },
+    {
+      "id": "catalog_bublik_1dcfa1e9c41b4c",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0499,
+      "score": 0.2771
+    },
+    {
+      "id": "catalog_bublik_1eea1db858acab",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0487,
+      "score": 0.2707
+    },
+    {
+      "id": "catalog_bublik_4350ed020cd2ec",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0347,
+      "score": 0.2825
+    },
+    {
+      "id": "catalog_bublik_6ae5044f583152",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0036,
+      "score": 0.2958
+    },
+    {
+      "id": "catalog_bublik_df3b12166bc895",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0196,
+      "score": 0.2994
+    },
+    {
+      "id": "catalog_sushka_3a6cfbf866d6e7",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.01,
+      "score": 0.2897
+    },
+    {
+      "id": "catalog_sushka_c439cdf393ecd6",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0036,
+      "score": 0.2941
+    },
+    {
+      "id": "catalog_sushka_2e1f2fad1535cd",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0208,
+      "score": 0.26
+    },
+    {
+      "id": "catalog_sushka_6cbb303d247668",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0115,
+      "score": 0.3188
+    },
+    {
+      "id": "catalog_pretzel_69e25c74c62f58",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": 0.0065,
+      "score": 0.3337
+    },
+    {
+      "id": "catalog_pretzel_3dc8d880c55212",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0261,
+      "score": 0.2607
+    },
+    {
+      "id": "catalog_pretzel_baf8b0f1dabdde",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0153,
+      "score": 0.2946
+    },
+    {
+      "id": "catalog_pretzel_1be83708bd6d4c",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": 0.0004,
+      "score": 0.3118
+    },
+    {
+      "id": "catalog_pretzel_9ae359d5ddb52d",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0108,
+      "score": 0.3001
+    },
+    {
+      "id": "catalog_pretzel_7d42f432375644",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0259,
+      "score": 0.2774
+    },
+    {
+      "id": "catalog_pretzel_4dbf3a68bcb721",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0049,
+      "score": 0.2857
+    },
+    {
+      "id": "catalog_pretzel_70ea2c46396fbb",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0008,
+      "score": 0.3109
+    },
+    {
+      "id": "catalog_pretzel_ae79df5eaef08e",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.025,
+      "score": 0.2902
+    },
+    {
+      "id": "catalog_pretzel_46765e483ae49d",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0048,
+      "score": 0.3025
+    },
+    {
+      "id": "catalog_donut_4d87225af553ba",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0117,
+      "score": 0.313
+    },
+    {
+      "id": "catalog_donut_52d3bf96a4ced0",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0237,
+      "score": 0.2682
+    },
+    {
+      "id": "catalog_donut_886fca8fe3b43a",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0214,
+      "score": 0.302
+    },
+    {
+      "id": "catalog_donut_927f46af8b9e85",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0184,
+      "score": 0.308
+    },
+    {
+      "id": "catalog_donut_16fc5c2208394b",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": 0.0062,
+      "score": 0.284
+    },
+    {
+      "id": "catalog_donut_1fda93357be930",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0034,
+      "score": 0.2928
+    },
+    {
+      "id": "catalog_donut_c0a9befda1a6fa",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.021,
+      "score": 0.2527
+    },
+    {
+      "id": "catalog_donut_04d89979f6ed3a",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0254,
+      "score": 0.3184
+    },
+    {
+      "id": "catalog_donut_d9d7f5d8471da9",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": 0.0018,
+      "score": 0.2871
+    },
+    {
+      "id": "catalog_donut_f7bdd28aaad480",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0222,
+      "score": 0.2968
+    },
+    {
+      "id": "catalog_donut_899769d752c05b",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0056,
+      "score": 0.266
+    },
+    {
+      "id": "catalog_lavash_b82edf0d580a74",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0347,
+      "score": 0.3066
+    },
+    {
+      "id": "catalog_lavash_49187dbd656ed5",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0272,
+      "score": 0.3023
+    },
+    {
+      "id": "catalog_lavash_ff1e87d873a5f4",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0407,
+      "score": 0.3062
+    },
+    {
+      "id": "catalog_lavash_0d466f915af7af",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0211,
+      "score": 0.2684
+    },
+    {
+      "id": "catalog_lavash_b2082621c7795c",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0257,
+      "score": 0.2582
+    },
+    {
+      "id": "catalog_lavash_9e72f2aaeb84a9",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0025,
+      "score": 0.3291
+    },
+    {
+      "id": "catalog_lavash_48e934594b1673",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0037,
+      "score": 0.3215
+    },
+    {
+      "id": "catalog_lavash_324238e9f2a6ff",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0013,
+      "score": 0.3147
+    },
+    {
+      "id": "catalog_lavash_3fe119c09c190b",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0011,
+      "score": 0.304
+    },
+    {
+      "id": "catalog_lavash_54af46d1748410",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0035,
+      "score": 0.2764
+    },
+    {
+      "id": "catalog_lavash_a25619900c17fc",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0203,
+      "score": 0.2616
+    },
+    {
+      "id": "catalog_pita_9c490f52603725",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.007,
+      "score": 0.2806
+    },
+    {
+      "id": "catalog_pita_da443a6cbd53e6",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0052,
+      "score": 0.3053
+    },
+    {
+      "id": "catalog_pita_be5a06bdab7c17",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0064,
+      "score": 0.3146
+    },
+    {
+      "id": "catalog_pita_b198fbb429520c",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0203,
+      "score": 0.2313
+    },
+    {
+      "id": "catalog_pita_5bc0eb1c5f92dd",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0052,
+      "score": 0.3146
+    },
+    {
+      "id": "catalog_pita_ed262e5f933044",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0104,
+      "score": 0.3207
+    },
+    {
+      "id": "catalog_pita_8e782d8f2efc16",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0006,
+      "score": 0.3114
+    },
+    {
+      "id": "catalog_pita_56b966cf9e87d4",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0116,
+      "score": 0.3121
+    },
+    {
+      "id": "catalog_focaccia_bff14e1429b2a5",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.0006,
+      "score": 0.2849
+    },
+    {
+      "id": "catalog_focaccia_430438825ebc25",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.065,
+      "score": 0.2241
+    },
+    {
+      "id": "catalog_focaccia_b55e02e6fb85f1",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0722,
+      "score": 0.2293
+    },
+    {
+      "id": "catalog_kulich_4441c315f7b6d3",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0553,
+      "score": 0.3199
+    },
+    {
+      "id": "catalog_kulich_a1de99f3f45d13",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0489,
+      "score": 0.3234
+    },
+    {
+      "id": "catalog_kulich_65afdd07d27907",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.054,
+      "score": 0.314
+    },
+    {
+      "id": "catalog_kulich_ce81b71e0657d2",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0626,
+      "score": 0.3462
+    },
+    {
+      "id": "catalog_kulich_184a4a86b7907f",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0419,
+      "score": 0.2793
+    },
+    {
+      "id": "catalog_kulich_0e974655d962a3",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0678,
+      "score": 0.3096
+    },
+    {
+      "id": "catalog_kulich_16901ca594827f",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0381,
+      "score": 0.3236
+    },
+    {
+      "id": "catalog_kulich_5ec05529c6e4cf",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.063,
+      "score": 0.2354
+    },
+    {
+      "id": "catalog_kulich_632c168f97037a",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0118,
+      "score": 0.2886
+    },
+    {
+      "id": "catalog_kulich_36603a1add3cb2",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0397,
+      "score": 0.2903
+    },
+    {
+      "id": "catalog_kulich_63011648b747a5",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0265,
+      "score": 0.3105
+    },
+    {
+      "id": "expanded_d3afac5810fe13b6",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0414,
+      "score": 0.2038
+    },
+    {
+      "id": "expanded_55a4c70bb66362e7",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0736,
+      "score": 0.1574
+    },
+    {
+      "id": "expanded_278c7e6b8de27c00",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0243,
+      "score": 0.1878
+    },
+    {
+      "id": "expanded_3d37de7c46e79d8c",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0912,
+      "score": 0.1383
+    },
+    {
+      "id": "expanded_fe6e6cfd5cafae7b",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0698,
+      "score": 0.1684
+    },
+    {
+      "id": "expanded_a230e5374eb6a239",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0571,
+      "score": 0.1537
+    },
+    {
+      "id": "expanded_85048c57371bd439",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0689,
+      "score": 0.2553
+    },
+    {
+      "id": "expanded_a86767bfb6ef1c90",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0376,
+      "score": 0.3174
+    },
+    {
+      "id": "catalog_sushka_5512738411dc6e",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0206,
+      "score": 0.3175
+    },
+    {
+      "id": "catalog_sushka_4e51b1d383ebd2",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0142,
+      "score": 0.2848
+    },
+    {
+      "id": "catalog_sushka_279b2b36ff2433",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0178,
+      "score": 0.2459
+    },
+    {
+      "id": "catalog_sushka_2cf0ba69c38c14",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0104,
+      "score": 0.2362
+    },
+    {
+      "id": "catalog_sushka_11282944da8759",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0708,
+      "score": 0.2241
+    },
+    {
+      "id": "catalog_sushka_8527f9c07e82a4",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0465,
+      "score": 0.1967
+    },
+    {
+      "id": "catalog_sushka_418a375c0a0b38",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.073,
+      "score": 0.2329
+    },
+    {
+      "id": "catalog_sushka_c21f3224551db9",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0742,
+      "score": 0.198
+    },
+    {
+      "id": "catalog_sushka_19dd4666d01ba1",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0662,
+      "score": 0.2451
+    },
+    {
+      "id": "catalog_sushka_7faf622a20c463",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0647,
+      "score": 0.2001
+    },
+    {
+      "id": "catalog_sushka_ac1591aeb6ec84",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0089,
+      "score": 0.2993
+    },
+    {
+      "id": "catalog_sushka_7a832f8e0a675b",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0157,
+      "score": 0.3058
+    },
+    {
+      "id": "catalog_sushka_72793463ed402e",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0235,
+      "score": 0.2597
+    },
+    {
+      "id": "catalog_sushka_ee93402c197e02",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.045,
+      "score": 0.2437
+    },
+    {
+      "id": "catalog_sushka_b8aeac926dd8f1",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0186,
+      "score": 0.3066
+    },
+    {
+      "id": "catalog_sushka_2ba06e49418dc1",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0317,
+      "score": 0.2732
+    },
+    {
+      "id": "catalog_sushka_96ceb8d8bd76fc",
+      "category": "sushka",
+      "result": "weak_train",
+      "margin": 0.0297,
+      "score": 0.2916
+    },
+    {
+      "id": "catalog_sushka_c359f5a04fa156",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0236,
+      "score": 0.2254
+    },
+    {
+      "id": "catalog_sushka_a15d300cbfafc5",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0573,
+      "score": 0.2382
+    },
+    {
+      "id": "catalog_sushka_df9c0614171c41",
+      "category": "sushka",
+      "result": "pending_review",
+      "margin": -0.0008,
+      "score": 0.2808
+    },
+    {
+      "id": "catalog_saika_c4f7243f94b539",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0302,
+      "score": 0.321
+    },
+    {
+      "id": "catalog_saika_5edd188c97e9cd",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.057,
+      "score": 0.2616
+    },
+    {
+      "id": "catalog_saika_c5e6bef470ea7d",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0228,
+      "score": 0.3075
+    },
+    {
+      "id": "catalog_saika_b1174f8bae5db5",
+      "category": "saika",
+      "result": "weak_train",
+      "margin": 0.0094,
+      "score": 0.3228
+    },
+    {
+      "id": "catalog_saika_b72e41118009b2",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0394,
+      "score": 0.271
+    },
+    {
+      "id": "catalog_saika_3b84de13ae1e8a",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0284,
+      "score": 0.2948
+    },
+    {
+      "id": "catalog_saika_7846a934d1eb10",
+      "category": "saika",
+      "result": "pending_review",
+      "margin": -0.0127,
+      "score": 0.3014
+    },
+    {
+      "id": "catalog_karavay_bef8c9ef9f5279",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0408,
+      "score": 0.2733
+    },
+    {
+      "id": "catalog_karavay_7fd8ea95bbf1fb",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0101,
+      "score": 0.2655
+    },
+    {
+      "id": "catalog_karavay_28ecfa2acc96b1",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.042,
+      "score": 0.2615
+    },
+    {
+      "id": "catalog_karavay_d366cc316a3140",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": 0.0004,
+      "score": 0.3126
+    },
+    {
+      "id": "catalog_karavay_b80bcccbf57261",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0098,
+      "score": 0.3065
+    },
+    {
+      "id": "catalog_karavay_bc914780bcb2bd",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.019,
+      "score": 0.3189
+    },
+    {
+      "id": "catalog_karavay_1baf2639ed0781",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0471,
+      "score": 0.2758
+    },
+    {
+      "id": "catalog_karavay_0b6329d509b552",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0239,
+      "score": 0.272
+    },
+    {
+      "id": "catalog_karavay_d5cf89a19f00ca",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0683,
+      "score": 0.2461
+    },
+    {
+      "id": "catalog_karavay_ca33fb5acbba38",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0314,
+      "score": 0.2705
+    },
+    {
+      "id": "catalog_karavay_17a42bcca432c6",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.0297,
+      "score": 0.2694
+    },
+    {
+      "id": "catalog_borodinsky_7a550d24a86f0f",
+      "category": "borodinsky",
+      "result": "pending_review",
+      "margin": -0.0284,
+      "score": 0.2696
+    },
+    {
+      "id": "catalog_borodinsky_357500ecd3e99c",
+      "category": "borodinsky",
+      "result": "weak_train",
+      "margin": 0.0123,
+      "score": 0.3096
+    },
+    {
+      "id": "catalog_darnitsky_1845592acdef08",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": 0.0018,
+      "score": 0.2963
+    },
+    {
+      "id": "catalog_darnitsky_728dffacc8f479",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": 0.0073,
+      "score": 0.3246
+    },
+    {
+      "id": "catalog_darnitsky_b2b2c699f9e391",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0156,
+      "score": 0.3128
+    },
+    {
+      "id": "catalog_darnitsky_8f6ce8c9ab3b42",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0116,
+      "score": 0.3073
+    },
+    {
+      "id": "catalog_darnitsky_eb5851e5e5b6d4",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0016,
+      "score": 0.3127
+    },
+    {
+      "id": "catalog_darnitsky_5f4aa0713bbd13",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0594,
+      "score": 0.2897
+    },
+    {
+      "id": "catalog_darnitsky_5ae0f2bf7f2e74",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0069,
+      "score": 0.3154
+    },
+    {
+      "id": "catalog_darnitsky_8e7032b58adea3",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0148,
+      "score": 0.3144
+    },
+    {
+      "id": "catalog_darnitsky_0c8950ca223d7a",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.0379,
+      "score": 0.2975
+    },
+    {
+      "id": "catalog_darnitsky_990719a32c9f8e",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": 0.0068,
+      "score": 0.3185
+    },
+    {
+      "id": "catalog_darnitsky_0e2b6905ab5079",
+      "category": "darnitsky",
+      "result": "pending_review",
+      "margin": -0.014,
+      "score": 0.2716
+    },
+    {
+      "id": "catalog_plushka_2b5bc5b963c484",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0144,
+      "score": 0.3063
+    },
+    {
+      "id": "catalog_plushka_75984ab46bf77c",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0493,
+      "score": 0.2936
+    },
+    {
+      "id": "catalog_plushka_24c539c0acee4f",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.06,
+      "score": 0.1964
+    },
+    {
+      "id": "catalog_plushka_e757a83d023906",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0348,
+      "score": 0.2665
+    },
+    {
+      "id": "catalog_plushka_865e41b6a89bf0",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0035,
+      "score": 0.2327
+    },
+    {
+      "id": "catalog_plushka_7faf7892d59d58",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0355,
+      "score": 0.2911
+    },
+    {
+      "id": "catalog_plushka_a37d95de0d0092",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0264,
+      "score": 0.2881
+    },
+    {
+      "id": "catalog_plushka_2df2dec5ce1042",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0404,
+      "score": 0.2854
+    },
+    {
+      "id": "catalog_plushka_c3a0c0d15fa38a",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0406,
+      "score": 0.2827
+    },
+    {
+      "id": "catalog_plushka_1738908e5e5748",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0233,
+      "score": 0.3061
+    },
+    {
+      "id": "catalog_plushka_bb2d09aa691459",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0312,
+      "score": 0.2814
+    },
+    {
+      "id": "catalog_plushka_3145104e583bf6",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.054,
+      "score": 0.2747
+    },
+    {
+      "id": "catalog_plushka_c1fde43114300a",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0198,
+      "score": 0.2959
+    },
+    {
+      "id": "catalog_plushka_fb9b862d011d31",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0311,
+      "score": 0.284
+    },
+    {
+      "id": "catalog_plushka_acb77d647f69fb",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0395,
+      "score": 0.2932
+    },
+    {
+      "id": "catalog_plushka_7ac7d83809467a",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0265,
+      "score": 0.297
+    },
+    {
+      "id": "catalog_plushka_990b653cfe0f76",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0331,
+      "score": 0.2867
+    },
+    {
+      "id": "catalog_plushka_2bad7c7ce22d86",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0576,
+      "score": 0.2784
+    },
+    {
+      "id": "catalog_plushka_ff3905837ee15c",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0502,
+      "score": 0.2742
+    },
+    {
+      "id": "catalog_plushka_57463ec2bb4db7",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0345,
+      "score": 0.2766
+    },
+    {
+      "id": "catalog_plushka_1744215bb0e834",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0257,
+      "score": 0.2784
+    },
+    {
+      "id": "catalog_plushka_247c4d53fa042e",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.034,
+      "score": 0.2882
+    },
+    {
+      "id": "catalog_plushka_16e6e53b2d6a15",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0828,
+      "score": 0.2836
+    },
+    {
+      "id": "catalog_plushka_78bf179ac7eb91",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": 0.0062,
+      "score": 0.342
+    },
+    {
+      "id": "catalog_plushka_d15c18a2a9a236",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0527,
+      "score": 0.2733
+    },
+    {
+      "id": "catalog_plushka_9de26d9970fa60",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0604,
+      "score": 0.2859
+    },
+    {
+      "id": "catalog_plushka_cb049063ffc133",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0803,
+      "score": 0.2509
+    },
+    {
+      "id": "catalog_plushka_df468e8c08bc91",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0061,
+      "score": 0.2621
+    },
+    {
+      "id": "catalog_plushka_d41d98cbc98780",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0133,
+      "score": 0.3175
+    },
+    {
+      "id": "catalog_plushka_db6e44c5f2213e",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0304,
+      "score": 0.3041
+    },
+    {
+      "id": "catalog_plushka_e9f4e1a7c91124",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0468,
+      "score": 0.2917
+    },
+    {
+      "id": "catalog_plushka_5a13c541b0dcda",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.0366,
+      "score": 0.2863
+    },
+    {
+      "id": "catalog_plushka_8b48e6cf2257ae",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.047,
+      "score": 0.2832
+    },
+    {
+      "id": "catalog_plushka_11fa0edf913900",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.074,
+      "score": 0.2579
+    },
+    {
+      "id": "catalog_plushka_5af08f60ace4d6",
+      "category": "plushka",
+      "result": "pending_review",
+      "margin": -0.052,
+      "score": 0.2833
+    },
+    {
+      "id": "catalog_toast_90b89c96388c19",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0597,
+      "score": 0.2529
+    },
+    {
+      "id": "catalog_toast_b0c473910f5e34",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.0176,
+      "score": 0.341
+    },
+    {
+      "id": "catalog_toast_e9babf535ea593",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": 0.0073,
+      "score": 0.3226
+    },
+    {
+      "id": "catalog_toast_20aa2f5985b470",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.024,
+      "score": 0.3345
+    },
+    {
+      "id": "catalog_toast_757bf5b252b557",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0005,
+      "score": 0.2691
+    },
+    {
+      "id": "catalog_toast_f6249d85b44739",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.0244,
+      "score": 0.2969
+    },
+    {
+      "id": "catalog_toast_d549c68ce9a0a3",
+      "category": "toast",
+      "result": "weak_train",
+      "margin": 0.0086,
+      "score": 0.3317
+    },
+    {
+      "id": "catalog_toast_a12e11bc658e6c",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0267,
+      "score": 0.283
+    },
+    {
+      "id": "catalog_toast_0a5010945904fb",
+      "category": "toast",
+      "result": "pending_review",
+      "margin": -0.0037,
+      "score": 0.3205
+    },
+    {
+      "id": "catalog_pirozhok_7079c7459968b6",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0113,
+      "score": 0.2684
+    },
+    {
+      "id": "catalog_pirozhok_de3128c1615e83",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0166,
+      "score": 0.305
+    },
+    {
+      "id": "catalog_pirozhok_03b2c91e57299e",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0111,
+      "score": 0.287
+    },
+    {
+      "id": "catalog_pirozhok_f786703aed80a9",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0102,
+      "score": 0.3071
+    },
+    {
+      "id": "catalog_pirozhok_1d827acd399129",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0234,
+      "score": 0.2631
+    },
+    {
+      "id": "catalog_pirozhok_ac0621511fb099",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0259,
+      "score": 0.3048
+    },
+    {
+      "id": "catalog_pirozhok_f3d72f4100cc43",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0312,
+      "score": 0.2888
+    },
+    {
+      "id": "catalog_pirozhok_36b3b015af6e3b",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0187,
+      "score": 0.2708
+    },
+    {
+      "id": "catalog_pirozhok_19373a2ae05d8c",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0176,
+      "score": 0.3303
+    },
+    {
+      "id": "catalog_pirozhok_3aebd7e8b6786d",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.0068,
+      "score": 0.3038
+    },
+    {
+      "id": "catalog_pirozhok_a08d0e40ec5735",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0632,
+      "score": 0.2287
+    },
+    {
+      "id": "catalog_pirozhok_f564fc0bb234de",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0164,
+      "score": 0.3384
+    },
+    {
+      "id": "catalog_pirozhok_9f1372e468f50f",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0349,
+      "score": 0.2989
+    },
+    {
+      "id": "catalog_pirozhok_882da1dbda9c0d",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0373,
+      "score": 0.2957
+    },
+    {
+      "id": "catalog_pirozhok_58566572f1293b",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0062,
+      "score": 0.2936
+    },
+    {
+      "id": "catalog_pirozhok_2ffcd667250f41",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0771,
+      "score": 0.2431
+    },
+    {
+      "id": "catalog_pirozhok_667d8eb04e8d3f",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0334,
+      "score": 0.2749
+    },
+    {
+      "id": "catalog_pirozhok_39c8a98296f77f",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.001,
+      "score": 0.3194
+    },
+    {
+      "id": "catalog_pirozhok_3e364ae475da26",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0068,
+      "score": 0.3148
+    },
+    {
+      "id": "catalog_pirozhok_77d32f7f5be78a",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0269,
+      "score": 0.2978
+    },
+    {
+      "id": "catalog_pirozhok_10d93a0fc5c394",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0133,
+      "score": 0.2806
+    },
+    {
+      "id": "catalog_pirozhok_7bf6720743744c",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0086,
+      "score": 0.3248
+    },
+    {
+      "id": "catalog_pirozhok_5ec31342c29227",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.015,
+      "score": 0.2918
+    },
+    {
+      "id": "catalog_pirozhok_2197eeb78159f7",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0202,
+      "score": 0.2878
+    },
+    {
+      "id": "catalog_pirozhok_fb02534197684a",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0259,
+      "score": 0.2743
+    },
+    {
+      "id": "catalog_pirozhok_c637a6a8b34039",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0058,
+      "score": 0.283
+    },
+    {
+      "id": "catalog_pirozhok_d6741f09f87b6c",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.0035,
+      "score": 0.2838
+    },
+    {
+      "id": "catalog_pirozhok_4dc9907c40428e",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": 0.0053,
+      "score": 0.3103
+    },
+    {
+      "id": "catalog_pirozhok_ef5c28ea9376cf",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0403,
+      "score": 0.2677
+    },
+    {
+      "id": "catalog_pirozhok_7be2210e980271",
+      "category": "pirozhok",
+      "result": "weak_train",
+      "margin": 0.0165,
+      "score": 0.3058
+    },
+    {
+      "id": "catalog_pirozhok_9b8d17249da8f5",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0004,
+      "score": 0.3304
+    },
+    {
+      "id": "catalog_pirozhok_e1e2cceefd4a48",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0175,
+      "score": 0.2662
+    },
+    {
+      "id": "catalog_pirozhok_4645cdcea4a820",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0146,
+      "score": 0.2884
+    },
+    {
+      "id": "catalog_pirozhok_2cfef1ccafdc4f",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0413,
+      "score": 0.3142
+    },
+    {
+      "id": "catalog_pirozhok_76f10f1a565c7f",
+      "category": "pirozhok",
+      "result": "pending_review",
+      "margin": -0.0223,
+      "score": 0.298
+    },
+    {
+      "id": "catalog_poppy_fcb1ef5e5f6b90",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0323,
+      "score": 0.316
+    },
+    {
+      "id": "catalog_poppy_9af67955480f0b",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0621,
+      "score": 0.2197
+    },
+    {
+      "id": "catalog_poppy_73cfe33d611bc0",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0092,
+      "score": 0.276
+    },
+    {
+      "id": "catalog_poppy_bcc172f505b9b4",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0339,
+      "score": 0.2991
+    },
+    {
+      "id": "catalog_poppy_55a021843b9346",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0298,
+      "score": 0.3041
+    },
+    {
+      "id": "catalog_poppy_24bfefa0da7be9",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0465,
+      "score": 0.2969
+    },
+    {
+      "id": "catalog_poppy_061fe98d862689",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.051,
+      "score": 0.2212
+    },
+    {
+      "id": "catalog_poppy_3c6177c40b61e6",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0135,
+      "score": 0.292
+    },
+    {
+      "id": "catalog_poppy_5c67a9235bddc4",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0366,
+      "score": 0.2718
+    },
+    {
+      "id": "catalog_poppy_08d0142c6cac89",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0651,
+      "score": 0.2122
+    },
+    {
+      "id": "catalog_poppy_6462cbe63f3d42",
+      "category": "poppy",
+      "result": "weak_train",
+      "margin": 0.0097,
+      "score": 0.3116
+    },
+    {
+      "id": "catalog_poppy_76ffc4fc258d57",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0444,
+      "score": 0.2472
+    },
+    {
+      "id": "catalog_poppy_70b3099727b772",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0065,
+      "score": 0.2549
+    },
+    {
+      "id": "catalog_poppy_c7b3432cb746de",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": 0.0023,
+      "score": 0.3157
+    },
+    {
+      "id": "catalog_poppy_c93c65e3a3d888",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0187,
+      "score": 0.2709
+    },
+    {
+      "id": "catalog_poppy_04604ce1145ef7",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0211,
+      "score": 0.3035
+    },
+    {
+      "id": "catalog_poppy_968dacbf17389a",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0064,
+      "score": 0.2752
+    },
+    {
+      "id": "catalog_poppy_c0ff21d7f24fca",
+      "category": "poppy",
+      "result": "pending_review",
+      "margin": -0.0112,
+      "score": 0.2951
+    },
+    {
+      "id": "catalog_baton_cc6106c71321f5",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0138,
+      "score": 0.311
+    },
+    {
+      "id": "catalog_baton_3a267ab22f692f",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0164,
+      "score": 0.3004
+    },
+    {
+      "id": "catalog_baton_8e4e3a2e22da1e",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0223,
+      "score": 0.3077
+    },
+    {
+      "id": "catalog_baton_6b65bb1f6ad799",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0304,
+      "score": 0.2846
+    },
+    {
+      "id": "catalog_baton_7d915ee3e772d3",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0259,
+      "score": 0.3144
+    },
+    {
+      "id": "catalog_baton_143789dd3bfe58",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0245,
+      "score": 0.307
+    },
+    {
+      "id": "catalog_baton_5bdbc5a8d5ff09",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0195,
+      "score": 0.3145
+    },
+    {
+      "id": "catalog_baton_1f695bd138f912",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0185,
+      "score": 0.3151
+    },
+    {
+      "id": "catalog_baton_45df9d8d473b0d",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0525,
+      "score": 0.2624
+    },
+    {
+      "id": "catalog_baton_f0bb3942527ee7",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.012,
+      "score": 0.3016
+    },
+    {
+      "id": "catalog_baton_496b6916cc97f7",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0214,
+      "score": 0.2979
+    },
+    {
+      "id": "catalog_baton_84fe7b63d680ad",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0305,
+      "score": 0.2815
+    },
+    {
+      "id": "catalog_baton_905e758b839591",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0249,
+      "score": 0.2898
+    },
+    {
+      "id": "catalog_baton_285c80babb4cc5",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0108,
+      "score": 0.3195
+    },
+    {
+      "id": "catalog_baton_c033ecb93b7a92",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0126,
+      "score": 0.3175
+    },
+    {
+      "id": "catalog_baton_aead409749f50e",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0196,
+      "score": 0.2979
+    },
+    {
+      "id": "catalog_baton_acc1951d5f524a",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0146,
+      "score": 0.2615
+    },
+    {
+      "id": "catalog_baton_732f32697bc254",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0101,
+      "score": 0.3003
+    },
+    {
+      "id": "catalog_baton_cb3b018b09fdd1",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0125,
+      "score": 0.3126
+    },
+    {
+      "id": "catalog_baton_fc325f2faf5cb0",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0226,
+      "score": 0.3078
+    },
+    {
+      "id": "catalog_baton_36b4764d3c6606",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0294,
+      "score": 0.297
+    },
+    {
+      "id": "catalog_baton_f5e5f7db57cd94",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0258,
+      "score": 0.2893
+    },
+    {
+      "id": "catalog_baton_64a45b7ced491b",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.027,
+      "score": 0.2756
+    },
+    {
+      "id": "catalog_baton_61ecb9a6eb7e12",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0399,
+      "score": 0.2662
+    },
+    {
+      "id": "catalog_baton_a5f2929f854e36",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0293,
+      "score": 0.2799
+    },
+    {
+      "id": "catalog_baton_8c0efe54135fc1",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0527,
+      "score": 0.2536
+    },
+    {
+      "id": "catalog_baton_964001fa93c0c9",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0809,
+      "score": 0.2104
+    },
+    {
+      "id": "catalog_baton_e6876650049e64",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0214,
+      "score": 0.2894
+    },
+    {
+      "id": "catalog_baton_5b47c69b625f94",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0496,
+      "score": 0.2825
+    },
+    {
+      "id": "catalog_baton_2235f63458d9cb",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0102,
+      "score": 0.2931
+    },
+    {
+      "id": "catalog_baton_29dd8611d949e5",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0502,
+      "score": 0.2933
+    },
+    {
+      "id": "catalog_baton_437145d33542b5",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0339,
+      "score": 0.3119
+    },
+    {
+      "id": "catalog_baton_934123d18ea289",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0305,
+      "score": 0.2974
+    },
+    {
+      "id": "catalog_baton_f80a180f468e41",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0279,
+      "score": 0.269
+    },
+    {
+      "id": "catalog_baton_44a5bc0d158bd7",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0672,
+      "score": 0.2572
+    },
+    {
+      "id": "catalog_baton_e2ebc624165e0a",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0184,
+      "score": 0.3027
+    },
+    {
+      "id": "catalog_baton_cfe4e538f51e06",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0294,
+      "score": 0.2945
+    },
+    {
+      "id": "catalog_baton_5366492a40ea0d",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.0219,
+      "score": 0.2973
+    },
+    {
+      "id": "catalog_baton_11a4b13ef04b88",
+      "category": "baton",
+      "result": "pending_review",
+      "margin": -0.045,
+      "score": 0.2331
+    },
+    {
+      "id": "catalog_kalach_a9ca50842e4f43",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0309,
+      "score": 0.3117
+    },
+    {
+      "id": "catalog_kalach_bffb040d0ef64e",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0742,
+      "score": 0.2531
+    },
+    {
+      "id": "catalog_kalach_c0027a612b2e6d",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.014,
+      "score": 0.304
+    },
+    {
+      "id": "catalog_kalach_a24f3f92d2eab6",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0429,
+      "score": 0.2858
+    },
+    {
+      "id": "catalog_kalach_66ffe42fb30738",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0659,
+      "score": 0.2766
+    },
+    {
+      "id": "catalog_kalach_ee36659ad65cba",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0561,
+      "score": 0.2599
+    },
+    {
+      "id": "catalog_kalach_4728c261045100",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0375,
+      "score": 0.2448
+    },
+    {
+      "id": "catalog_kalach_4cad25e9f69e4e",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0226,
+      "score": 0.2913
+    },
+    {
+      "id": "catalog_kalach_2ac7c69790923a",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0319,
+      "score": 0.2775
+    },
+    {
+      "id": "catalog_kalach_32fee38ebac39c",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.025,
+      "score": 0.2851
+    },
+    {
+      "id": "catalog_kalach_c62218cd76a5af",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0504,
+      "score": 0.2605
+    },
+    {
+      "id": "catalog_kalach_36b38907f7e7d2",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0039,
+      "score": 0.3245
+    },
+    {
+      "id": "catalog_kalach_64f49e1bfe4f33",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0417,
+      "score": 0.2591
+    },
+    {
+      "id": "catalog_vatrushka_5af3394db4ed0b",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0209,
+      "score": 0.2983
+    },
+    {
+      "id": "catalog_vatrushka_d4ebaf2141e229",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0325,
+      "score": 0.2533
+    },
+    {
+      "id": "catalog_vatrushka_40b939ec467542",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": 0.0079,
+      "score": 0.3007
+    },
+    {
+      "id": "catalog_vatrushka_4b6e5af1efd21a",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0116,
+      "score": 0.279
+    },
+    {
+      "id": "catalog_vatrushka_c393f9f4be559e",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0018,
+      "score": 0.3146
+    },
+    {
+      "id": "catalog_vatrushka_74966b40ad021c",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0024,
+      "score": 0.3146
+    },
+    {
+      "id": "catalog_vatrushka_cb3ae0f875d9b2",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0099,
+      "score": 0.2454
+    },
+    {
+      "id": "catalog_vatrushka_7fda0018c21701",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0164,
+      "score": 0.3033
+    },
+    {
+      "id": "catalog_vatrushka_e5f8765eebac31",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0347,
+      "score": 0.2703
+    },
+    {
+      "id": "catalog_vatrushka_0712467778c6fc",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0124,
+      "score": 0.2911
+    },
+    {
+      "id": "catalog_vatrushka_c9a3eb97ea5ae3",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0298,
+      "score": 0.2853
+    },
+    {
+      "id": "catalog_vatrushka_0d02d34bcecb5a",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0263,
+      "score": 0.2712
+    },
+    {
+      "id": "catalog_vatrushka_6b844938025e90",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0298,
+      "score": 0.3165
+    },
+    {
+      "id": "catalog_vatrushka_90bc8c7169140d",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0173,
+      "score": 0.3449
+    },
+    {
+      "id": "catalog_vatrushka_dc091aaf10ae85",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.008,
+      "score": 0.286
+    },
+    {
+      "id": "catalog_vatrushka_afb72da118d62f",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0144,
+      "score": 0.3076
+    },
+    {
+      "id": "catalog_vatrushka_23c4378cfec9d1",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0135,
+      "score": 0.2712
+    },
+    {
+      "id": "catalog_vatrushka_55f73731c9dfc8",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.022,
+      "score": 0.2743
+    },
+    {
+      "id": "catalog_vatrushka_8e772699ecae4b",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0092,
+      "score": 0.2812
+    },
+    {
+      "id": "catalog_vatrushka_a27ff42b9926d3",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0127,
+      "score": 0.2676
+    },
+    {
+      "id": "catalog_vatrushka_0d0aba72085da0",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0374,
+      "score": 0.2828
+    },
+    {
+      "id": "catalog_vatrushka_abe23e81c6a72b",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0089,
+      "score": 0.306
+    },
+    {
+      "id": "catalog_vatrushka_41644816d34104",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0128,
+      "score": 0.289
+    },
+    {
+      "id": "catalog_vatrushka_122e75391ef883",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0279,
+      "score": 0.2512
+    },
+    {
+      "id": "catalog_vatrushka_49215a97a22e20",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0262,
+      "score": 0.2763
+    },
+    {
+      "id": "catalog_vatrushka_5d0d4fb235da0d",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0024,
+      "score": 0.2741
+    },
+    {
+      "id": "catalog_vatrushka_c4794216a7d204",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0109,
+      "score": 0.2984
+    },
+    {
+      "id": "catalog_vatrushka_3197421908a59c",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0089,
+      "score": 0.2704
+    },
+    {
+      "id": "catalog_vatrushka_b4b4f83cc29d58",
+      "category": "vatrushka",
+      "result": "weak_train",
+      "margin": 0.0263,
+      "score": 0.3097
+    },
+    {
+      "id": "catalog_vatrushka_43a5059a5056e5",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": 0.0029,
+      "score": 0.2809
+    },
+    {
+      "id": "catalog_vatrushka_cf46d08d699fa5",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": 0.0072,
+      "score": 0.285
+    },
+    {
+      "id": "catalog_vatrushka_0158dc020b1808",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0057,
+      "score": 0.2842
+    },
+    {
+      "id": "catalog_vatrushka_6a9d970b91881a",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": 0.0057,
+      "score": 0.2771
+    },
+    {
+      "id": "catalog_vatrushka_8bd681c6aae1e8",
+      "category": "vatrushka",
+      "result": "pending_review",
+      "margin": -0.0368,
+      "score": 0.2616
+    },
+    {
+      "id": "catalog_kulich_271aee37cc88f8",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.072,
+      "score": 0.3413
+    },
+    {
+      "id": "catalog_kulich_9fec5afd33ce2f",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0361,
+      "score": 0.2858
+    },
+    {
+      "id": "catalog_kulich_e82148a3c5b4bd",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0247,
+      "score": 0.2726
+    },
+    {
+      "id": "catalog_kulich_7fc8083843aecd",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0132,
+      "score": 0.3045
+    },
+    {
+      "id": "catalog_kulich_77c0621b30a6cf",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0244,
+      "score": 0.2831
+    },
+    {
+      "id": "catalog_kulich_2f255648560bec",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0352,
+      "score": 0.2941
+    },
+    {
+      "id": "catalog_kulich_1b30ddc9aa169f",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": 0.0028,
+      "score": 0.2616
+    },
+    {
+      "id": "catalog_kulich_184ecb284549dd",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0263,
+      "score": 0.287
+    },
+    {
+      "id": "catalog_kulich_d8b35caba5c9ef",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0369,
+      "score": 0.3152
+    },
+    {
+      "id": "catalog_kulich_9417adf28b21e2",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0273,
+      "score": 0.2989
+    },
+    {
+      "id": "catalog_kulich_316dadbd554ebc",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0062,
+      "score": 0.2614
+    },
+    {
+      "id": "catalog_kulich_5a7b2a350bbe69",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0302,
+      "score": 0.2433
+    },
+    {
+      "id": "catalog_kulich_f055c126fd8c4d",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0247,
+      "score": 0.2909
+    },
+    {
+      "id": "catalog_kulich_0158d9c6b4339c",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.0235,
+      "score": 0.2578
+    },
+    {
+      "id": "catalog_kulich_0b92826141d5d9",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0748,
+      "score": 0.3314
+    },
+    {
+      "id": "catalog_kulich_e8d265c88cd8d8",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0575,
+      "score": 0.3262
+    },
+    {
+      "id": "catalog_kulich_43dfe497f4fd11",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": -0.029,
+      "score": 0.2276
+    },
+    {
+      "id": "catalog_kulich_aee62d39ed2844",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": 0.0025,
+      "score": 0.3121
+    },
+    {
+      "id": "catalog_kulich_df6c57f47f7bc7",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0126,
+      "score": 0.3119
+    },
+    {
+      "id": "catalog_kulich_20924190b75f77",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0688,
+      "score": 0.3161
+    },
+    {
+      "id": "catalog_kulich_1771c3490194f3",
+      "category": "kulich",
+      "result": "weak_train",
+      "margin": 0.0224,
+      "score": 0.3134
+    },
+    {
+      "id": "catalog_kulich_05aee53a0d8a24",
+      "category": "kulich",
+      "result": "pending_review",
+      "margin": 0.002,
+      "score": 0.2584
+    },
+    {
+      "id": "catalog_bublik_f3e8284d50143d",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0502,
+      "score": 0.257
+    },
+    {
+      "id": "catalog_bublik_fa79f1c941b898",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0545,
+      "score": 0.2835
+    },
+    {
+      "id": "catalog_bublik_f5d989453d6f34",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0139,
+      "score": 0.2513
+    },
+    {
+      "id": "catalog_bublik_6caf466c4c1ce6",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0433,
+      "score": 0.2468
+    },
+    {
+      "id": "catalog_bublik_a6f2597f4f7096",
+      "category": "bublik",
+      "result": "weak_train",
+      "margin": 0.0197,
+      "score": 0.313
+    },
+    {
+      "id": "catalog_bublik_377e8b1cd4c5e2",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": 0.0065,
+      "score": 0.3405
+    },
+    {
+      "id": "catalog_bublik_c1e8ae406948f4",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0018,
+      "score": 0.32
+    },
+    {
+      "id": "catalog_bublik_132a67a1ad0991",
+      "category": "bublik",
+      "result": "weak_train",
+      "margin": 0.0173,
+      "score": 0.3081
+    },
+    {
+      "id": "catalog_bublik_aac1e1aac8832d",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0007,
+      "score": 0.299
+    },
+    {
+      "id": "catalog_bublik_784535e8700874",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0316,
+      "score": 0.2727
+    },
+    {
+      "id": "catalog_bublik_189a7b963bb961",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0157,
+      "score": 0.2927
+    },
+    {
+      "id": "catalog_bublik_f9e22d9df91fef",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0052,
+      "score": 0.3424
+    },
+    {
+      "id": "catalog_bublik_3369f527d919d3",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0095,
+      "score": 0.3099
+    },
+    {
+      "id": "catalog_bublik_56f155964362b2",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.021,
+      "score": 0.2855
+    },
+    {
+      "id": "catalog_bublik_6ea51b0a192818",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.018,
+      "score": 0.278
+    },
+    {
+      "id": "catalog_bublik_50499db49f842e",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0414,
+      "score": 0.2939
+    },
+    {
+      "id": "catalog_bublik_b966d2de36be14",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0227,
+      "score": 0.2575
+    },
+    {
+      "id": "catalog_bublik_405e686cf2a3e0",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0194,
+      "score": 0.3308
+    },
+    {
+      "id": "catalog_bublik_d061bb2de83263",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0395,
+      "score": 0.2552
+    },
+    {
+      "id": "catalog_bublik_e184ecec5995e1",
+      "category": "bublik",
+      "result": "pending_review",
+      "margin": -0.0048,
+      "score": 0.3003
+    },
+    {
+      "id": "catalog_lavash_786118008b4b34",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0211,
+      "score": 0.2349
+    },
+    {
+      "id": "catalog_lavash_6a4ac184d5272e",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0134,
+      "score": 0.291
+    },
+    {
+      "id": "catalog_lavash_0561b3270b9b14",
+      "category": "lavash",
+      "result": "weak_train",
+      "margin": 0.009,
+      "score": 0.3083
+    },
+    {
+      "id": "catalog_lavash_d7c9d0af56a460",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0261,
+      "score": 0.2513
+    },
+    {
+      "id": "catalog_lavash_9746ca73037e8f",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0099,
+      "score": 0.2998
+    },
+    {
+      "id": "catalog_lavash_93ebecb57282f7",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0549,
+      "score": 0.2909
+    },
+    {
+      "id": "catalog_lavash_9ddb2261d01f49",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0682,
+      "score": 0.2204
+    },
+    {
+      "id": "catalog_lavash_d284044905db42",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0269,
+      "score": 0.3056
+    },
+    {
+      "id": "catalog_lavash_5bfdc28230d8e6",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0097,
+      "score": 0.3069
+    },
+    {
+      "id": "catalog_lavash_443adff27d0d4c",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0308,
+      "score": 0.2461
+    },
+    {
+      "id": "catalog_lavash_d5d4f384fbcec0",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.02,
+      "score": 0.2979
+    },
+    {
+      "id": "catalog_lavash_8a15af178ea6d5",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0327,
+      "score": 0.2965
+    },
+    {
+      "id": "catalog_lavash_2be06b6dd3b260",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0032,
+      "score": 0.3244
+    },
+    {
+      "id": "catalog_lavash_43865d9936e451",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0538,
+      "score": 0.2513
+    },
+    {
+      "id": "catalog_lavash_1e739b92b42e56",
+      "category": "lavash",
+      "result": "weak_train",
+      "margin": 0.0224,
+      "score": 0.3474
+    },
+    {
+      "id": "catalog_lavash_b0614f8ff0cbef",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.031,
+      "score": 0.2661
+    },
+    {
+      "id": "catalog_lavash_a200482f355414",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0092,
+      "score": 0.3344
+    },
+    {
+      "id": "catalog_lavash_c170720ec7a7b8",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0204,
+      "score": 0.3247
+    },
+    {
+      "id": "catalog_lavash_c586edd6d276cf",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0389,
+      "score": 0.2573
+    },
+    {
+      "id": "catalog_lavash_13e81efa65e6b0",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0218,
+      "score": 0.3051
+    },
+    {
+      "id": "catalog_lavash_9f2ccdab64df68",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0079,
+      "score": 0.323
+    },
+    {
+      "id": "catalog_lavash_450ae41cd1f4d3",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": 0.0051,
+      "score": 0.3038
+    },
+    {
+      "id": "catalog_lavash_db53b64ac076af",
+      "category": "lavash",
+      "result": "pending_review",
+      "margin": -0.0087,
+      "score": 0.3241
+    },
+    {
+      "id": "catalog_ciabatta_27a475fada8682",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.022,
+      "score": 0.2965
+    },
+    {
+      "id": "catalog_ciabatta_e56e312d15e38d",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0414,
+      "score": 0.2511
+    },
+    {
+      "id": "catalog_ciabatta_8fe3a448ed28c3",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0118,
+      "score": 0.3173
+    },
+    {
+      "id": "catalog_ciabatta_8b1f0100c01e52",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0088,
+      "score": 0.3215
+    },
+    {
+      "id": "catalog_ciabatta_ed42f23d1519f2",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0153,
+      "score": 0.3316
+    },
+    {
+      "id": "catalog_ciabatta_94304a12460423",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0168,
+      "score": 0.2992
+    },
+    {
+      "id": "catalog_ciabatta_ee20e7a84a7aee",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0096,
+      "score": 0.2649
+    },
+    {
+      "id": "catalog_ciabatta_6c350dce45c69a",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0368,
+      "score": 0.2712
+    },
+    {
+      "id": "catalog_ciabatta_aec1759550e10f",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0353,
+      "score": 0.2325
+    },
+    {
+      "id": "catalog_ciabatta_cd21128d58cad5",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0256,
+      "score": 0.2883
+    },
+    {
+      "id": "catalog_ciabatta_dfc2646b8d9766",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0267,
+      "score": 0.3288
+    },
+    {
+      "id": "catalog_ciabatta_93246949306a8b",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0158,
+      "score": 0.3232
+    },
+    {
+      "id": "catalog_ciabatta_74ef53a08d71db",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0058,
+      "score": 0.3048
+    },
+    {
+      "id": "catalog_ciabatta_67b6885993b46b",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.035,
+      "score": 0.287
+    },
+    {
+      "id": "catalog_ciabatta_eb00db0169eae7",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0294,
+      "score": 0.2564
+    },
+    {
+      "id": "catalog_ciabatta_c0195da403eefb",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0219,
+      "score": 0.3091
+    },
+    {
+      "id": "catalog_ciabatta_0351dbcb7a67af",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0016,
+      "score": 0.3064
+    },
+    {
+      "id": "catalog_ciabatta_4ab5951fae0256",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0246,
+      "score": 0.3262
+    },
+    {
+      "id": "catalog_ciabatta_6f4028d8e08f81",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": 0.001,
+      "score": 0.2721
+    },
+    {
+      "id": "catalog_ciabatta_dcd11c09296f79",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0431,
+      "score": 0.2958
+    },
+    {
+      "id": "catalog_ciabatta_2739c458a668b3",
+      "category": "ciabatta",
+      "result": "weak_train",
+      "margin": 0.0126,
+      "score": 0.3154
+    },
+    {
+      "id": "catalog_ciabatta_815a2d6b386e83",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0419,
+      "score": 0.2635
+    },
+    {
+      "id": "catalog_ciabatta_9131b3ad0acd07",
+      "category": "ciabatta",
+      "result": "pending_review",
+      "margin": -0.0144,
+      "score": 0.2983
+    },
+    {
+      "id": "catalog_pita_a810c5ce15d62c",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.007,
+      "score": 0.276
+    },
+    {
+      "id": "catalog_pita_190feeeea26e5c",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0194,
+      "score": 0.2616
+    },
+    {
+      "id": "catalog_pita_8dcc864f78adfe",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0095,
+      "score": 0.3161
+    },
+    {
+      "id": "catalog_pita_8c783a381caf45",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": 0.0048,
+      "score": 0.3028
+    },
+    {
+      "id": "catalog_pita_cc0a89c676e1f1",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0213,
+      "score": 0.2486
+    },
+    {
+      "id": "catalog_pita_c635baa3dc37ab",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.019,
+      "score": 0.28
+    },
+    {
+      "id": "catalog_pita_94622298394f56",
+      "category": "pita",
+      "result": "weak_train",
+      "margin": 0.0283,
+      "score": 0.3086
+    },
+    {
+      "id": "catalog_pita_4037c1d023fb7d",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0357,
+      "score": 0.2348
+    },
+    {
+      "id": "catalog_pita_e1671f7718eb7e",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0006,
+      "score": 0.3103
+    },
+    {
+      "id": "catalog_pita_a628404a982c39",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0077,
+      "score": 0.258
+    },
+    {
+      "id": "catalog_pita_628d7b920970de",
+      "category": "pita",
+      "result": "weak_train",
+      "margin": 0.0104,
+      "score": 0.3041
+    },
+    {
+      "id": "catalog_pita_152a9cdc412510",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0229,
+      "score": 0.3091
+    },
+    {
+      "id": "catalog_pita_cc995471cb62e5",
+      "category": "pita",
+      "result": "weak_train",
+      "margin": 0.0231,
+      "score": 0.3232
+    },
+    {
+      "id": "catalog_pita_3def2e080dbb7b",
+      "category": "pita",
+      "result": "pending_review",
+      "margin": -0.0048,
+      "score": 0.2902
+    },
+    {
+      "id": "catalog_brioche_adfc5e82ea6f22",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0068,
+      "score": 0.2697
+    },
+    {
+      "id": "catalog_brioche_76ce9c53ed243f",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0829,
+      "score": 0.2089
+    },
+    {
+      "id": "catalog_brioche_8cf0f472672c64",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0203,
+      "score": 0.3026
+    },
+    {
+      "id": "catalog_brioche_9ec5abbf1f9fcf",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0561,
+      "score": 0.2511
+    },
+    {
+      "id": "catalog_brioche_3663bb144fcc02",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0618,
+      "score": 0.2634
+    },
+    {
+      "id": "catalog_brioche_79e079a196d0f8",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.046,
+      "score": 0.268
+    },
+    {
+      "id": "catalog_brioche_fe8e1f80116379",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0213,
+      "score": 0.2941
+    },
+    {
+      "id": "catalog_brioche_6a18eb0cc933ea",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0965,
+      "score": 0.1972
+    },
+    {
+      "id": "catalog_brioche_998d598d28c3f4",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0494,
+      "score": 0.2992
+    },
+    {
+      "id": "catalog_brioche_a09d27b136c45b",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0197,
+      "score": 0.2922
+    },
+    {
+      "id": "catalog_brioche_9313f542c413ce",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0115,
+      "score": 0.3078
+    },
+    {
+      "id": "catalog_brioche_2c78441efeed08",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0439,
+      "score": 0.271
+    },
+    {
+      "id": "catalog_brioche_b7dd15547b23cf",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0751,
+      "score": 0.1785
+    },
+    {
+      "id": "catalog_brioche_6e24e812b38489",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0293,
+      "score": 0.2704
+    },
+    {
+      "id": "catalog_brioche_d51b9fea15a8ba",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0421,
+      "score": 0.3051
+    },
+    {
+      "id": "catalog_brioche_f2c25fac69fab4",
+      "category": "brioche",
+      "result": "pending_review",
+      "margin": -0.0574,
+      "score": 0.2366
+    },
+    {
+      "id": "catalog_baguette_4ca67bda15dd7f",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0105,
+      "score": 0.316
+    },
+    {
+      "id": "catalog_baguette_067648505f3cd4",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0064,
+      "score": 0.2964
+    },
+    {
+      "id": "catalog_baguette_8402d2875c7e5b",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0028,
+      "score": 0.2964
+    },
+    {
+      "id": "catalog_baguette_b72b796c3a7937",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0041,
+      "score": 0.3176
+    },
+    {
+      "id": "catalog_baguette_33d72b529fd08e",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0136,
+      "score": 0.3133
+    },
+    {
+      "id": "catalog_baguette_e6e482f95429c3",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0066,
+      "score": 0.3077
+    },
+    {
+      "id": "catalog_baguette_8a21e0c5679c34",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0322,
+      "score": 0.2799
+    },
+    {
+      "id": "catalog_baguette_d3a79621af65cb",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0207,
+      "score": 0.282
+    },
+    {
+      "id": "catalog_baguette_b561d2e93b5cc9",
+      "category": "baguette",
+      "result": "weak_train",
+      "margin": 0.032,
+      "score": 0.3365
+    },
+    {
+      "id": "catalog_baguette_8338d801291e23",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.002,
+      "score": 0.3194
+    },
+    {
+      "id": "catalog_baguette_a91f52e73acd90",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": 0.0026,
+      "score": 0.3185
+    },
+    {
+      "id": "catalog_baguette_4c4bf344b21d43",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0249,
+      "score": 0.2825
+    },
+    {
+      "id": "catalog_baguette_bf48b6aba7849e",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0178,
+      "score": 0.3082
+    },
+    {
+      "id": "catalog_baguette_391d95fb4cd29c",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0137,
+      "score": 0.2997
+    },
+    {
+      "id": "catalog_baguette_fcb759bc813efa",
+      "category": "baguette",
+      "result": "pending_review",
+      "margin": -0.0872,
+      "score": 0.268
+    },
+    {
+      "id": "catalog_croissant_56f6c562302cc2",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0148,
+      "score": 0.2983
+    },
+    {
+      "id": "catalog_croissant_b6f805f057070d",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0209,
+      "score": 0.2563
+    },
+    {
+      "id": "catalog_croissant_d0011785649cf5",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.0096,
+      "score": 0.2848
+    },
+    {
+      "id": "catalog_croissant_46245819f990ac",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0625,
+      "score": 0.1727
+    },
+    {
+      "id": "catalog_croissant_d55e5422b8f5c3",
+      "category": "croissant",
+      "result": "weak_train",
+      "margin": 0.019,
+      "score": 0.3388
+    },
+    {
+      "id": "catalog_croissant_bbd8b4845db4d3",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0178,
+      "score": 0.2552
+    },
+    {
+      "id": "catalog_croissant_b1cf1eb2a68dc1",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0641,
+      "score": 0.2254
+    },
+    {
+      "id": "catalog_croissant_b623354fc9fc8c",
+      "category": "croissant",
+      "result": "pending_review",
+      "margin": -0.0328,
+      "score": 0.2591
+    },
+    {
+      "id": "catalog_cinnamon_154adc8d4362e6",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0183,
+      "score": 0.3122
+    },
+    {
+      "id": "catalog_cinnamon_4799949ae741b7",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0444,
+      "score": 0.2765
+    },
+    {
+      "id": "catalog_cinnamon_35f3e9c0a676c4",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0363,
+      "score": 0.317
+    },
+    {
+      "id": "catalog_cinnamon_4a14067a2145bc",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.0106,
+      "score": 0.3127
+    },
+    {
+      "id": "catalog_cinnamon_40d429b15d18c0",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0303,
+      "score": 0.3052
+    },
+    {
+      "id": "catalog_cinnamon_cc06bffcbadc15",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0415,
+      "score": 0.2972
+    },
+    {
+      "id": "catalog_cinnamon_5c4e58f10d1efa",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": -0.1089,
+      "score": 0.2032
+    },
+    {
+      "id": "catalog_cinnamon_c154f7e5880996",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0109,
+      "score": 0.2934
+    },
+    {
+      "id": "catalog_cinnamon_77edc2885030bf",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0136,
+      "score": 0.2885
+    },
+    {
+      "id": "catalog_cinnamon_60287e388baf13",
+      "category": "cinnamon",
+      "result": "pending_review",
+      "margin": 0.0055,
+      "score": 0.288
+    },
+    {
+      "id": "catalog_cinnamon_05e98ee96e0d82",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0466,
+      "score": 0.3272
+    },
+    {
+      "id": "catalog_cinnamon_95234c6d10307a",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0278,
+      "score": 0.3085
+    },
+    {
+      "id": "catalog_cinnamon_515542dd82fd9c",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0089,
+      "score": 0.3188
+    },
+    {
+      "id": "catalog_cinnamon_f07eb5d0407959",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.0317,
+      "score": 0.3213
+    },
+    {
+      "id": "catalog_cinnamon_ba69e42fa9ed25",
+      "category": "cinnamon",
+      "result": "weak_train",
+      "margin": 0.017,
+      "score": 0.304
+    },
+    {
+      "id": "catalog_pretzel_e431d9e5765d98",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.014,
+      "score": 0.3075
+    },
+    {
+      "id": "catalog_pretzel_997f96757e329f",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0183,
+      "score": 0.2963
+    },
+    {
+      "id": "catalog_pretzel_e7cd4cebce6187",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": 0.0042,
+      "score": 0.3099
+    },
+    {
+      "id": "catalog_pretzel_30ad5777ad11e2",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0066,
+      "score": 0.3055
+    },
+    {
+      "id": "catalog_pretzel_001fb68bb383e8",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": 0.0053,
+      "score": 0.2858
+    },
+    {
+      "id": "catalog_pretzel_3d4875e256b24a",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.033,
+      "score": 0.3102
+    },
+    {
+      "id": "catalog_pretzel_40485992fbb73b",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0454,
+      "score": 0.2809
+    },
+    {
+      "id": "catalog_pretzel_bb71383309ab05",
+      "category": "pretzel",
+      "result": "weak_train",
+      "margin": 0.0167,
+      "score": 0.3043
+    },
+    {
+      "id": "catalog_pretzel_8c6528feef5520",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0461,
+      "score": 0.2291
+    },
+    {
+      "id": "catalog_pretzel_422f45c575392b",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0111,
+      "score": 0.3172
+    },
+    {
+      "id": "catalog_pretzel_9f2e06d6b7c2a1",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.0148,
+      "score": 0.3224
+    },
+    {
+      "id": "catalog_pretzel_37ae129b38fa08",
+      "category": "pretzel",
+      "result": "pending_review",
+      "margin": -0.035,
+      "score": 0.2945
+    },
+    {
+      "id": "catalog_donut_3873e3625c0985",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0545,
+      "score": 0.2567
+    },
+    {
+      "id": "catalog_donut_9fdbca22221e4f",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0145,
+      "score": 0.2797
+    },
+    {
+      "id": "catalog_donut_1bb2f21f312e48",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0392,
+      "score": 0.2475
+    },
+    {
+      "id": "catalog_donut_0a46927c3f9dd7",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0349,
+      "score": 0.322
+    },
+    {
+      "id": "catalog_donut_f0da0cd34cfd77",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0157,
+      "score": 0.2858
+    },
+    {
+      "id": "catalog_donut_4861c7c01ebee6",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0166,
+      "score": 0.2772
+    },
+    {
+      "id": "catalog_donut_bb8073ece745fa",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0164,
+      "score": 0.3085
+    },
+    {
+      "id": "catalog_donut_4dca8a9660ddcc",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0139,
+      "score": 0.2652
+    },
+    {
+      "id": "catalog_donut_f51bb99cc2dcca",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0093,
+      "score": 0.2858
+    },
+    {
+      "id": "catalog_donut_de77dcc4eeacd9",
+      "category": "donut",
+      "result": "pending_review",
+      "margin": -0.0081,
+      "score": 0.2994
+    },
+    {
+      "id": "catalog_donut_76d478923c8709",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0148,
+      "score": 0.3095
+    },
+    {
+      "id": "catalog_donut_1c2d06c31cd321",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0181,
+      "score": 0.2939
+    },
+    {
+      "id": "catalog_donut_c1bc3bce8c2383",
+      "category": "donut",
+      "result": "weak_train",
+      "margin": 0.0263,
+      "score": 0.2811
+    },
+    {
+      "id": "catalog_focaccia_904a6b877a9fd1",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0075,
+      "score": 0.3046
+    },
+    {
+      "id": "catalog_focaccia_c18798895efcad",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0225,
+      "score": 0.3055
+    },
+    {
+      "id": "catalog_focaccia_ff128d83be85e1",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.029,
+      "score": 0.3132
+    },
+    {
+      "id": "catalog_focaccia_acf4ce7ae55792",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.008,
+      "score": 0.3031
+    },
+    {
+      "id": "catalog_focaccia_8614c0b5fc0b60",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0082,
+      "score": 0.3354
+    },
+    {
+      "id": "catalog_focaccia_66ca4e265ef2f4",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0128,
+      "score": 0.2635
+    },
+    {
+      "id": "catalog_focaccia_856e978b344d7e",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0423,
+      "score": 0.3397
+    },
+    {
+      "id": "catalog_focaccia_b92bd38042dfc4",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0078,
+      "score": 0.3127
+    },
+    {
+      "id": "catalog_focaccia_df86c37e7ae579",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.0079,
+      "score": 0.3054
+    },
+    {
+      "id": "catalog_focaccia_77b9ea484681fc",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": -0.0239,
+      "score": 0.2696
+    },
+    {
+      "id": "catalog_focaccia_ff39430b76d980",
+      "category": "focaccia",
+      "result": "pending_review",
+      "margin": 0.0016,
+      "score": 0.345
+    },
+    {
+      "id": "catalog_focaccia_f0b3671deda928",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0213,
+      "score": 0.3286
+    },
+    {
+      "id": "catalog_focaccia_59231304ad65b5",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0544,
+      "score": 0.3347
+    },
+    {
+      "id": "catalog_focaccia_5dd70d34aa646d",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0171,
+      "score": 0.2883
+    },
+    {
+      "id": "catalog_focaccia_ba33abfe378d28",
+      "category": "focaccia",
+      "result": "weak_train",
+      "margin": 0.0271,
+      "score": 0.3392
+    },
+    {
+      "id": "expanded_4fe6e93fa76a8282",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.013,
+      "score": 0.2402
+    },
+    {
+      "id": "expanded_a32ef2f7b0928ad2",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0179,
+      "score": 0.212
+    },
+    {
+      "id": "expanded_a7a1ab0cd984b5d4",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.1087,
+      "score": 0.134
+    },
+    {
+      "id": "expanded_34e69118fdaa4ee0",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0711,
+      "score": 0.2004
+    },
+    {
+      "id": "expanded_a72098fcb48b7edb",
+      "category": "kalach",
+      "result": "pending_review",
+      "margin": -0.0396,
+      "score": 0.1746
+    },
+    {
+      "id": "expanded_51aab405b6d562da",
+      "category": "karavay",
+      "result": "pending_review",
+      "margin": -0.014,
+      "score": 0.2687
+    }
+  ],
+  "classes": {
+    "baton": {
+      "verified_train": 18,
+      "weak_train": 0,
+      "pending": 56,
+      "test": 7,
+      "remaining_to_50_verified": 32
+    },
+    "baguette": {
+      "verified_train": 21,
+      "weak_train": 7,
+      "pending": 47,
+      "test": 6,
+      "remaining_to_50_verified": 29
+    },
+    "ciabatta": {
+      "verified_train": 32,
+      "weak_train": 6,
+      "pending": 35,
+      "test": 6,
+      "remaining_to_50_verified": 18
+    },
+    "saika": {
+      "verified_train": 23,
+      "weak_train": 1,
+      "pending": 7,
+      "test": 2,
+      "remaining_to_50_verified": 27
+    },
+    "brioche": {
+      "verified_train": 28,
+      "weak_train": 0,
+      "pending": 45,
+      "test": 4,
+      "remaining_to_50_verified": 22
+    },
+    "kalach": {
+      "verified_train": 25,
+      "weak_train": 0,
+      "pending": 29,
+      "test": 3,
+      "remaining_to_50_verified": 25
+    },
+    "borodinsky": {
+      "verified_train": 17,
+      "weak_train": 1,
+      "pending": 13,
+      "test": 5,
+      "remaining_to_50_verified": 33
+    },
+    "darnitsky": {
+      "verified_train": 18,
+      "weak_train": 1,
+      "pending": 19,
+      "test": 4,
+      "remaining_to_50_verified": 32
+    },
+    "toast": {
+      "verified_train": 16,
+      "weak_train": 6,
+      "pending": 18,
+      "test": 4,
+      "remaining_to_50_verified": 34
+    },
+    "karavay": {
+      "verified_train": 17,
+      "weak_train": 0,
+      "pending": 21,
+      "test": 3,
+      "remaining_to_50_verified": 33
+    },
+    "croissant": {
+      "verified_train": 17,
+      "weak_train": 27,
+      "pending": 24,
+      "test": 4,
+      "remaining_to_50_verified": 33
+    },
+    "plushka": {
+      "verified_train": 19,
+      "weak_train": 0,
+      "pending": 45,
+      "test": 4,
+      "remaining_to_50_verified": 31
+    },
+    "vatrushka": {
+      "verified_train": 27,
+      "weak_train": 12,
+      "pending": 35,
+      "test": 7,
+      "remaining_to_50_verified": 23
+    },
+    "pirozhok": {
+      "verified_train": 18,
+      "weak_train": 10,
+      "pending": 38,
+      "test": 4,
+      "remaining_to_50_verified": 32
+    },
+    "poppy": {
+      "verified_train": 21,
+      "weak_train": 6,
+      "pending": 23,
+      "test": 6,
+      "remaining_to_50_verified": 29
+    },
+    "cinnamon": {
+      "verified_train": 14,
+      "weak_train": 37,
+      "pending": 24,
+      "test": 4,
+      "remaining_to_50_verified": 36
+    },
+    "bublik": {
+      "verified_train": 17,
+      "weak_train": 3,
+      "pending": 44,
+      "test": 3,
+      "remaining_to_50_verified": 33
+    },
+    "sushka": {
+      "verified_train": 16,
+      "weak_train": 6,
+      "pending": 21,
+      "test": 1,
+      "remaining_to_50_verified": 34
+    },
+    "pretzel": {
+      "verified_train": 26,
+      "weak_train": 12,
+      "pending": 34,
+      "test": 7,
+      "remaining_to_50_verified": 24
+    },
+    "donut": {
+      "verified_train": 20,
+      "weak_train": 21,
+      "pending": 32,
+      "test": 7,
+      "remaining_to_50_verified": 30
+    },
+    "lavash": {
+      "verified_train": 15,
+      "weak_train": 5,
+      "pending": 45,
+      "test": 4,
+      "remaining_to_50_verified": 35
+    },
+    "pita": {
+      "verified_train": 14,
+      "weak_train": 4,
+      "pending": 52,
+      "test": 5,
+      "remaining_to_50_verified": 36
+    },
+    "focaccia": {
+      "verified_train": 18,
+      "weak_train": 20,
+      "pending": 36,
+      "test": 7,
+      "remaining_to_50_verified": 32
+    },
+    "kulich": {
+      "verified_train": 25,
+      "weak_train": 24,
+      "pending": 11,
+      "test": 7,
+      "remaining_to_50_verified": 25
+    }
+  },
+  "reviewed_items": 963,
+  "automatic_weak_total": 209
+}

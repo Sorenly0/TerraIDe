@@ -11747,10 +11747,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_06e072d94455db2f.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Anne Jea.",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_698b79252ed716e4",
@@ -11831,10 +11832,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/baguette/expanded_b7fd245f61d009ee.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Paul Asman and Jill Lenoble",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_36bd3e387d7324ad",
@@ -11887,10 +11889,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_ea2ad1f05fbc31e2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Baoothersks",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_b364d3c3530c1f78",
@@ -11957,10 +11960,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/baguette/expanded_c834bd2629284308.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Benoît Prieur",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_f369c48cc81fd1b4",
@@ -12111,10 +12115,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/baguette/expanded_253f3c7102984437.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "nl:gebruiker:Amarant",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_2f0d1140e373fae2",
@@ -12125,10 +12130,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_2f0d1140e373fae2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "MOs810",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_b624699a4f30fce6",
@@ -12643,10 +12649,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pretzel/expanded_292f777ab9bdeea1.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Famartin",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_201fa7c9cd41659c",
@@ -12657,10 +12664,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pretzel/expanded_201fa7c9cd41659c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Wikinade",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_d3dbc9d85bc74de3",
@@ -12671,10 +12679,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/pretzel/expanded_d3dbc9d85bc74de3.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Alejo7797",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_3002d0b810a5e1d3",
@@ -12755,10 +12764,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/pretzel/expanded_e02617754f9f4201.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "User:Pstromquist",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_4a0df97bea04c0ee",
@@ -12797,10 +12807,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pretzel/expanded_05bf09770045fa9a.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Andy Mabbett",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_4b822fb1d31d04ff",
@@ -12811,10 +12822,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/pretzel/expanded_4b822fb1d31d04ff.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Personal Creations",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_c5716f768d3e53c8",
@@ -12839,10 +12851,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/pretzel/expanded_562669291083ceaf.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "jlwelsh",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_f13967328b056d4c",
@@ -12853,10 +12866,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/pretzel/expanded_f13967328b056d4c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Brassluff",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_71adff87e07fa109",
@@ -12881,10 +12895,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/pretzel/expanded_f655ab26669872f7.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Anton Maienfeldt",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_ec890f2a76e4be60",
@@ -13007,10 +13022,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pretzel/expanded_41b9747f48401c1c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Majesticpurple",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_f354eb7d5f5ff6a1",
@@ -13021,10 +13037,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/pretzel/expanded_f354eb7d5f5ff6a1.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Dominik Hundhammer",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_b4a51a99f45b66fe",
@@ -13429,10 +13446,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/croissant/expanded_dd71163dbd3910d0.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "W.carter",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_5b19da81f0d73e9b",
@@ -13499,10 +13517,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_480e458bdd688fd9.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Stephanie from Austin TX",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_e1eda55994cb71e5",
@@ -13513,10 +13532,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/croissant/expanded_e1eda55994cb71e5.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Alpha from Melbourne, Australia",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_dc5ef85c9a213aec",
@@ -13527,10 +13547,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_dc5ef85c9a213aec.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "F ASTILY",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_7e79283f87f3bf78",
@@ -13583,10 +13604,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/croissant/expanded_c562d55e36a86425.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "User:MarkusHagenlocher",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_7d237b12df6a7c0f",
@@ -13611,10 +13633,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_65b530f86fbb5fc1.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "SUBARU sti 2020",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_096e3dedbfc9a52d",
@@ -13625,10 +13648,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_096e3dedbfc9a52d.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "SUBARUsti2020hk",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_ebe03d55414c7897",
@@ -13667,10 +13691,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/croissant/expanded_d52ba0de0d27f836.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Lecoq Cuisine",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_b6562924ceffeafe",
@@ -13681,10 +13706,11 @@
     "license": "CC BY 3.0",
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "image": "dataset/photos/croissant/expanded_b6562924ceffeafe.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Dezidor",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_cb957ba359281b71",
@@ -13709,10 +13735,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_8595ea979b3478ea.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Dr Salvus",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_70aabb75aed47e40",
@@ -13723,10 +13750,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_70aabb75aed47e40.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Monika",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_f411d43e8d2739a5",
@@ -13737,10 +13765,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_f411d43e8d2739a5.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Thomon",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_beba6f13fcc3ffb0",
@@ -13751,10 +13780,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "image": "dataset/photos/croissant/expanded_beba6f13fcc3ffb0.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "JidGom",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_eca6aa902127df55",
@@ -13793,10 +13823,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_8fa38a91b975aa80.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Banalities",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_d545b37a8bac4181",
@@ -13807,10 +13838,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_d545b37a8bac4181.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Иван",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_c95b864eaeef79e0",
@@ -13835,10 +13867,11 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/croissant/expanded_c58b3d86d33ff8f2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "unknown",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_cf95289658431ed3",
@@ -13863,10 +13896,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_4580e13736d90896.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "yisris",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_5db55437b92fa7c9",
@@ -13891,10 +13925,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_87ce21b123f1a5e8.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Bex Walton from London, England",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_5fffa109b94cdfce",
@@ -13905,10 +13940,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/croissant/expanded_5fffa109b94cdfce.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "cyclonebill",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_51156ba1950afc10",
@@ -13947,10 +13983,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/croissant/expanded_86b96b7ef8cccf59.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Joy",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_530a85637d7c760f",
@@ -13975,10 +14012,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/cinnamon/expanded_8042870d01e60810.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Famartin",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_62aaafb1782ab7d2",
@@ -13989,10 +14027,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_62aaafb1782ab7d2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Geoff Peters from Vancouver, BC, Canada",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_542ff237983f2a88",
@@ -14003,10 +14042,11 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/cinnamon/expanded_542ff237983f2a88.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Baking Bread LLC",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_39a9b96a09dd5eaa",
@@ -14031,10 +14071,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_2a8f8e356db75a4c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Bing",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_142e6fd93b635c65",
@@ -14045,10 +14086,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_142e6fd93b635c65.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Kimberly Vardeman",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_81d57b6ecb86033c",
@@ -14059,10 +14101,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_81d57b6ecb86033c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Cafe Reno from Guelph, ON, Canada",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_6c385779dbe97bdb",
@@ -14073,10 +14116,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/cinnamon/expanded_6c385779dbe97bdb.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Hisakazu Watanabe",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_fc45d3c3aad0cf84",
@@ -14101,10 +14145,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/cinnamon/expanded_16d2abea5c7612f3.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Hisakazu Watanabe from Burnaby, Canada",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_3e0a7c4a1d475661",
@@ -14115,10 +14160,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/cinnamon/expanded_3e0a7c4a1d475661.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "PineappleDolly",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_5acd2c18068d399f",
@@ -14171,10 +14217,11 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/cinnamon/expanded_79d385dd33123ad6.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "NefariousOpus",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_0a38cbb8a05fb831",
@@ -14199,10 +14246,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/cinnamon/expanded_58de2e416368cd76.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Eric Petruno",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_efe12778de2e6a28",
@@ -14255,10 +14303,11 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/cinnamon/expanded_de84dbb167c9df81.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "en:User:Sm 108",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_47a0e0dbb8f51786",
@@ -14297,10 +14346,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_c4932052a26c0118.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Karen and Brad Emerson",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_5e60819c58b5c4f6",
@@ -14311,10 +14361,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/cinnamon/expanded_5e60819c58b5c4f6.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Peter Hellberg from Stockholm, Sweden",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_824b09e9e8d3dac8",
@@ -14325,10 +14376,11 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/cinnamon/expanded_824b09e9e8d3dac8.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Milwaukee VA Medical Center",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_aa7c622e6befe7b2",
@@ -14381,10 +14433,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_b685712c6a21dc93.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Timothy Vollmer",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_e913d5c5608937c0",
@@ -14409,10 +14462,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_d4d8e5c9d46d72c9.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Rachel Tayse",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_a8ac9a96a4a70389",
@@ -14423,10 +14477,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_a8ac9a96a4a70389.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Barbara Samuel",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_dc2322eeb54ac544",
@@ -14437,10 +14492,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/cinnamon/expanded_dc2322eeb54ac544.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Gatorfan252525",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_30a1f3c247eb8576",
@@ -14451,10 +14507,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/cinnamon/expanded_30a1f3c247eb8576.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "WhatamIdoing",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_61b3023e5c2184f3",
@@ -14479,10 +14536,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_d06085e401a8987e.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Paul Martin",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_1942a3402c3a3113",
@@ -14535,10 +14593,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/cinnamon/expanded_5947543e6102eb35.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Whodunit1978",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_312e653e30f0bb17",
@@ -14549,10 +14608,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/cinnamon/expanded_312e653e30f0bb17.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Drewyoungblood7",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_055aebcb204cfa71",
@@ -14731,10 +14791,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_5bb418a1201dcd64.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "DaryaneCaz",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_08ba58e5a6a144a9",
@@ -14801,10 +14862,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_a15ad4fe41688828.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "JIP",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_28ebb5228b301215",
@@ -14843,10 +14905,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_2cde98dda93c55ab.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Ivan Popov",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_b802f35f41942898",
@@ -14885,10 +14948,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_315f8ce4565968fa.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Lim Natee",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_8eb18cb171052529",
@@ -14913,10 +14977,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/donut/expanded_504ec8b61fef72fc.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "MoWePhoto.de",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_0b5f1f9dbc1ac3fb",
@@ -14927,10 +14992,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/donut/expanded_0b5f1f9dbc1ac3fb.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Capture Queen",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_ce4fcf59a9b228a2",
@@ -14969,10 +15035,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_f0fa2f3110365d3f.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Birgit Fostervold",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_c17b00b0b158f521",
@@ -14983,10 +15050,11 @@
     "license": "CC BY 3.0",
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "image": "dataset/photos/donut/expanded_c17b00b0b158f521.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Sakurai Midori",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_7b37e6a64a4e42a3",
@@ -15025,10 +15093,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_c72b5e4968821962.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Adewuyi Israel",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_9492ea25ab538618",
@@ -15179,10 +15248,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/lavash/expanded_0614a11f8735755c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Furkan Akkurt",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_e046451030f4baf1",
@@ -15319,10 +15389,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/lavash/expanded_7caff80d2fbcb869.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Narek75",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "search"
+    "discovery": "search",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_062d12d1049c5b79",
@@ -15333,10 +15404,11 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/lavash/expanded_062d12d1049c5b79.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Palickap",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "search"
+    "discovery": "search",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_507f61b19c4d4c65",
@@ -15613,10 +15685,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_d176521cdcc499b2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Jeangagnon",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_20e44d8def4e77dd",
@@ -16061,10 +16134,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/focaccia/expanded_3c3be78640eda87a.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Andy / Andrew Fogg from near Cambridge, UK",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_f4f9d16dcd166d31",
@@ -16103,10 +16177,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/focaccia/expanded_1cfe5285616ed5f6.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Jennifer",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_3b3dbeb0fd95130d",
@@ -16159,10 +16234,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/focaccia/expanded_d3b85f1ea3d760f1.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "DinaBenedettoFerrandina",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_2bdbef0977329104",
@@ -16173,10 +16249,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/focaccia/expanded_2bdbef0977329104.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Mauricio Pellegrinetti from Barcelona, Spain",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_022b9c5ad8652ed3",
@@ -16215,10 +16292,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/focaccia/expanded_de6ff717d6bc69be.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Benoît Prieur",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_986c8a691bb8cb87",
@@ -16243,10 +16321,11 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/focaccia/expanded_0f1c820df92b61e8.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "El Nuevo Doge",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_09580e59b72143ad",
@@ -16271,10 +16350,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/focaccia/expanded_9a2a13eb6a1ac34c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Kgbo",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_91b52620f85b420d",
@@ -16313,10 +16393,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/focaccia/expanded_7574f224269b779c.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Jennifer from SW Washington State, USA",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_18653f2e9ecfd777",
@@ -16327,10 +16408,11 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/focaccia/expanded_18653f2e9ecfd777.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Neil Conway from Oakland, USA",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_fc1cc784461b1b55",
@@ -16397,10 +16479,11 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/focaccia/expanded_1cdc5e91d4deb9a2.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "stu_spivack",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_ae291a55cbd535b3",
@@ -16425,10 +16508,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/focaccia/expanded_7019763c1cc70ed9.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Aiyanakk",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_9727a6b04a786c9a",
@@ -16439,10 +16523,11 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/focaccia/expanded_9727a6b04a786c9a.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "Pannet",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_420111c894303dfb",
@@ -16509,10 +16594,11 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/kulich/expanded_ceab6e31bef795f3.jpg",
-    "split": "pending_review",
+    "split": "weak_train",
     "group": "User:Настяегоролесяом",
     "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
-    "discovery": "category"
+    "discovery": "category",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_44412a07f86e82b0",
@@ -16952,7 +17038,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_edim145646.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "targeted_ciabatta_gastronom31465",
@@ -17405,7 +17492,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_2c4bbef3d9c81e.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_d635f3e0fce40a",
@@ -18163,7 +18251,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_ad6a2b1c894d2c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_darnitsky_221b50295e4a04",
@@ -18328,7 +18417,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_9fe655c1d136f3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_toast_1ea6d12eea553a",
@@ -18358,7 +18448,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_01023331d3d5d5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_karavay_8a26d79094dc14",
@@ -18508,7 +18599,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_b417766fd329a0.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_83db7283267dea",
@@ -18523,7 +18615,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_83db7283267dea.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_d6bb5eebdea4f8",
@@ -18538,7 +18631,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_d6bb5eebdea4f8.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_d5524de93d1e11",
@@ -18553,7 +18647,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_d5524de93d1e11.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_b9798b88ce8cf3",
@@ -18598,7 +18693,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_54ac779c72a165.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_88d12df4ec92f1",
@@ -18899,7 +18995,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_4d3d841e48df72.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_f9246930b51e69",
@@ -18914,7 +19011,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_f9246930b51e69.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_9fb8d97623bb03",
@@ -18929,7 +19027,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_9fb8d97623bb03.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_c9ffd58791e4fd",
@@ -18959,7 +19058,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_b424e41ddf8aaa.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_495822f8949b60",
@@ -19004,7 +19104,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_fdc295fd161bc3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_654a7368f5d9ea",
@@ -19064,7 +19165,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_e13a8b8534dc85.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_170f222d40029c",
@@ -19079,7 +19181,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_170f222d40029c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_3f41723e5097d7",
@@ -19124,7 +19227,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_9634f8df3fe274.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_d573a8d8e9388b",
@@ -19200,7 +19304,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_0fe45cbf048881.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_3dc0c127455101",
@@ -19245,7 +19350,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_503b43e5a7f0b9.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_d68cf0aaa14a8a",
@@ -19290,7 +19396,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_969f6f84a94770.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_af583d1dd23b68",
@@ -19320,7 +19427,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_30ee7855bbddf2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_ad40f330ef8ab2",
@@ -19335,7 +19443,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_ad40f330ef8ab2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_8859459d4aef91",
@@ -19365,7 +19474,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_a904e1ddfddd1b.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_729fe70e34c09b",
@@ -19380,7 +19490,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_729fe70e34c09b.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_3c45ca39d17427",
@@ -19500,7 +19611,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/bublik/catalog_bublik_0220c53f76097d.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_bublik_1dcfa1e9c41b4c",
@@ -19665,7 +19777,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_6cbb303d247668.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pretzel_69e25c74c62f58",
@@ -19830,7 +19943,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_4d87225af553ba.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_52d3bf96a4ced0",
@@ -19860,7 +19974,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_886fca8fe3b43a.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_927f46af8b9e85",
@@ -19875,7 +19990,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_927f46af8b9e85.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_16fc5c2208394b",
@@ -19935,7 +20051,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_04d89979f6ed3a.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_d9d7f5d8471da9",
@@ -19965,7 +20082,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_f7bdd28aaad480.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_899769d752c05b",
@@ -20389,7 +20507,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_4441c315f7b6d3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_a1de99f3f45d13",
@@ -20404,7 +20523,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_a1de99f3f45d13.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_65afdd07d27907",
@@ -20419,7 +20539,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_65afdd07d27907.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_ce81b71e0657d2",
@@ -20434,7 +20555,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_ce81b71e0657d2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_184a4a86b7907f",
@@ -20449,7 +20571,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_184a4a86b7907f.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_0e974655d962a3",
@@ -20464,7 +20587,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_0e974655d962a3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_16901ca594827f",
@@ -20479,7 +20603,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_16901ca594827f.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_5ec05529c6e4cf",
@@ -20509,7 +20634,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_632c168f97037a.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_36603a1add3cb2",
@@ -20524,7 +20650,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_36603a1add3cb2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_63011648b747a5",
@@ -20539,7 +20666,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_63011648b747a5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_d3afac5810fe13b6",
@@ -20666,7 +20794,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_5512738411dc6e.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_sushka_4e51b1d383ebd2",
@@ -20681,7 +20810,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_4e51b1d383ebd2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_sushka_279b2b36ff2433",
@@ -20816,7 +20946,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_ac1591aeb6ec84.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_sushka_7a832f8e0a675b",
@@ -20876,7 +21007,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_b8aeac926dd8f1.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_sushka_2ba06e49418dc1",
@@ -20906,7 +21038,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/sushka/catalog_sushka_96ceb8d8bd76fc.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_sushka_c359f5a04fa156",
@@ -21011,7 +21144,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/saika/catalog_saika_b1174f8bae5db5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_saika_b72e41118009b2",
@@ -21266,7 +21400,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/borodinsky/catalog_borodinsky_357500ecd3e99c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_darnitsky_1845592acdef08",
@@ -21986,7 +22121,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_b0c473910f5e34.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_toast_e9babf535ea593",
@@ -22016,7 +22152,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_20aa2f5985b470.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_toast_757bf5b252b557",
@@ -22046,7 +22183,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_f6249d85b44739.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_toast_d549c68ce9a0a3",
@@ -22061,7 +22199,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_d549c68ce9a0a3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_toast_a12e11bc658e6c",
@@ -22151,7 +22290,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_f786703aed80a9.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_1d827acd399129",
@@ -22226,7 +22366,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_19373a2ae05d8c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_3aebd7e8b6786d",
@@ -22271,7 +22412,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_f564fc0bb234de.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_9f1372e468f50f",
@@ -22421,7 +22563,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_7bf6720743744c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_5ec31342c29227",
@@ -22541,7 +22684,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pirozhok/catalog_pirozhok_7be2210e980271.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pirozhok_9b8d17249da8f5",
@@ -22631,7 +22775,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_fcb1ef5e5f6b90.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_9af67955480f0b",
@@ -22661,7 +22806,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_73cfe33d611bc0.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_bcc172f505b9b4",
@@ -22781,7 +22927,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/poppy/catalog_poppy_6462cbe63f3d42.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_poppy_76ffc4fc258d57",
@@ -23819,7 +23966,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_cb3ae0f875d9b2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_7fda0018c21701",
@@ -23864,7 +24012,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_0712467778c6fc.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_c9a3eb97ea5ae3",
@@ -23909,7 +24058,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_6b844938025e90.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_90bc8c7169140d",
@@ -23924,7 +24074,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_90bc8c7169140d.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_dc091aaf10ae85",
@@ -23954,7 +24105,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_afb72da118d62f.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_23c4378cfec9d1",
@@ -23999,7 +24151,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_8e772699ecae4b.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_a27ff42b9926d3",
@@ -24029,7 +24182,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_0d0aba72085da0.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_abe23e81c6a72b",
@@ -24149,7 +24303,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_b4b4f83cc29d58.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_vatrushka_43a5059a5056e5",
@@ -24239,7 +24394,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_271aee37cc88f8.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_9fec5afd33ce2f",
@@ -24254,7 +24410,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_9fec5afd33ce2f.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_e82148a3c5b4bd",
@@ -24284,7 +24441,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_7fc8083843aecd.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_77c0621b30a6cf",
@@ -24299,7 +24457,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_77c0621b30a6cf.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_2f255648560bec",
@@ -24344,7 +24503,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_184ecb284549dd.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_d8b35caba5c9ef",
@@ -24359,7 +24519,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_d8b35caba5c9ef.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_9417adf28b21e2",
@@ -24374,7 +24535,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_9417adf28b21e2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_316dadbd554ebc",
@@ -24419,7 +24581,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_f055c126fd8c4d.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_0158d9c6b4339c",
@@ -24449,7 +24612,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_0b92826141d5d9.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_e8d265c88cd8d8",
@@ -24464,7 +24628,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_e8d265c88cd8d8.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_43dfe497f4fd11",
@@ -24509,7 +24674,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_df6c57f47f7bc7.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_20924190b75f77",
@@ -24524,7 +24690,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_20924190b75f77.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_1771c3490194f3",
@@ -24539,7 +24706,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/kulich/catalog_kulich_1771c3490194f3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_kulich_05aee53a0d8a24",
@@ -24689,7 +24857,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/bublik/catalog_bublik_a6f2597f4f7096.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_bublik_377e8b1cd4c5e2",
@@ -24734,7 +24903,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/bublik/catalog_bublik_132a67a1ad0991.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_bublik_aac1e1aac8832d",
@@ -24974,7 +25144,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_0561b3270b9b14.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_lavash_d7c9d0af56a460",
@@ -25154,7 +25325,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_1e739b92b42e56.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_lavash_b0614f8ff0cbef",
@@ -25334,7 +25506,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_8b1f0100c01e52.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_ed42f23d1519f2",
@@ -25349,7 +25522,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_ed42f23d1519f2.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_94304a12460423",
@@ -25454,7 +25628,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_93246949306a8b.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_74ef53a08d71db",
@@ -25544,7 +25719,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_4ab5951fae0256.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_6f4028d8e08f81",
@@ -25589,7 +25765,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_2739c458a668b3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_ciabatta_815a2d6b386e83",
@@ -25724,7 +25901,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_94622298394f56.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pita_4037c1d023fb7d",
@@ -25784,7 +25962,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_628d7b920970de.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pita_152a9cdc412510",
@@ -25814,7 +25993,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_cc995471cb62e5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pita_3def2e080dbb7b",
@@ -26204,7 +26384,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/baguette/catalog_baguette_b561d2e93b5cc9.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_baguette_8338d801291e23",
@@ -26339,7 +26520,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_d0011785649cf5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_46245819f990ac",
@@ -26369,7 +26551,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/croissant/catalog_croissant_d55e5422b8f5c3.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_croissant_bbd8b4845db4d3",
@@ -26459,7 +26642,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_35f3e9c0a676c4.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_4a14067a2145bc",
@@ -26489,7 +26673,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_40d429b15d18c0.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_cc06bffcbadc15",
@@ -26504,7 +26689,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_cc06bffcbadc15.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_5c4e58f10d1efa",
@@ -26534,7 +26720,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_c154f7e5880996.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_77edc2885030bf",
@@ -26549,7 +26736,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_77edc2885030bf.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_60287e388baf13",
@@ -26579,7 +26767,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_05e98ee96e0d82.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_95234c6d10307a",
@@ -26594,7 +26783,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_95234c6d10307a.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_515542dd82fd9c",
@@ -26609,7 +26799,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_515542dd82fd9c.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_f07eb5d0407959",
@@ -26624,7 +26815,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_f07eb5d0407959.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_cinnamon_ba69e42fa9ed25",
@@ -26639,7 +26831,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/cinnamon/catalog_cinnamon_ba69e42fa9ed25.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pretzel_e431d9e5765d98",
@@ -26759,7 +26952,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pretzel/catalog_pretzel_bb71383309ab05.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_pretzel_8c6528feef5520",
@@ -26849,7 +27043,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_9fdbca22221e4f.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_1bb2f21f312e48",
@@ -26879,7 +27074,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_0a46927c3f9dd7.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_f0da0cd34cfd77",
@@ -26924,7 +27120,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_bb8073ece745fa.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_4dca8a9660ddcc",
@@ -26954,7 +27151,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_f51bb99cc2dcca.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_de77dcc4eeacd9",
@@ -26984,7 +27182,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_76d478923c8709.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_1c2d06c31cd321",
@@ -26999,7 +27198,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_1c2d06c31cd321.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_donut_c1bc3bce8c2383",
@@ -27014,7 +27214,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/donut/catalog_donut_c1bc3bce8c2383.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_904a6b877a9fd1",
@@ -27044,7 +27245,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_c18798895efcad.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_ff128d83be85e1",
@@ -27059,7 +27261,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_ff128d83be85e1.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_acf4ce7ae55792",
@@ -27089,7 +27292,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_8614c0b5fc0b60.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_66ca4e265ef2f4",
@@ -27119,7 +27323,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_856e978b344d7e.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_b92bd38042dfc4",
@@ -27194,7 +27399,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_f0b3671deda928.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_59231304ad65b5",
@@ -27209,7 +27415,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_59231304ad65b5.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_5dd70d34aa646d",
@@ -27224,7 +27431,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_5dd70d34aa646d.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "catalog_focaccia_ba33abfe378d28",
@@ -27239,7 +27447,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/focaccia/catalog_focaccia_ba33abfe378d28.jpg",
-    "split": "pending_review"
+    "split": "weak_train",
+    "visual_review": "automatic_weak"
   },
   {
     "id": "expanded_4fe6e93fa76a8282",
