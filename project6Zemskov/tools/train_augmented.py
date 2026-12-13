@@ -286,7 +286,7 @@ def main():
         for key in CHECKPOINTS
     }
     candidate_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, references=references, pair_heads=pair_heads)
+        key: evaluate(image_rows, vectors, candidate_bank, key, references=references, pair_heads=pair_heads, outside_references=outside_references)
         for key in CHECKPOINTS
     }
     baseline_train_results = {
@@ -294,15 +294,15 @@ def main():
         for key in CHECKPOINTS
     }
     candidate_train_results = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"), references, pair_heads)
+        key: evaluate(image_rows, vectors, candidate_bank, key, ("train", "train_extra"), references, pair_heads, outside_references)
         for key in CHECKPOINTS
     }
     baseline_new_test = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test", references, pair_heads)
+        key: evaluate(image_rows, vectors, baseline_bank, key, "new_test", references, pair_heads, outside_references)
         for key in CHECKPOINTS
     }
     candidate_new_test = {
-        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test", references, pair_heads)
+        key: evaluate(image_rows, vectors, candidate_bank, key, "new_test", references, pair_heads, outside_references)
         for key in CHECKPOINTS
     }
 
