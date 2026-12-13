@@ -1,0 +1,562 @@
+{
+  "promoted": false,
+  "reason": "Candidate not promoted: a held-out image metric/class regressed, the fresh image holdout was too small, or no metric improved.",
+  "checks": {
+    "test_images_top1_not_worse": true,
+    "test_images_top3_not_worse": true,
+    "test_images_accepted_correct_not_worse": true,
+    "test_images_known_rejection_not_worse": true,
+    "test_images_outside_rejection_not_worse": true,
+    "test_images_all_classes_not_worse": true,
+    "new_test_images_top1_not_worse": true,
+    "new_test_images_top3_not_worse": true,
+    "new_test_images_accepted_correct_not_worse": true,
+    "new_test_images_known_rejection_not_worse": true,
+    "new_test_images_outside_rejection_not_worse": true,
+    "new_test_images_all_classes_not_worse": false,
+    "fresh_image_holdout_has_at_least_8_photos": true,
+    "outside_test_is_present": true
+  },
+  "improvements": {
+    "test_images_top1_correct_improved": false,
+    "test_images_top3_correct_improved": false,
+    "test_images_accepted_correct_improved": false,
+    "test_images_outside_rejection_improved": false,
+    "test_images_class_improved": false,
+    "new_test_images_top1_correct_improved": false,
+    "new_test_images_top3_correct_improved": true,
+    "new_test_images_accepted_correct_improved": false,
+    "new_test_images_outside_rejection_improved": false,
+    "new_test_images_class_improved": true,
+    "any_metric_or_class_improved": true
+  },
+  "baseline": {
+    "test_images": {
+      "count": 24,
+      "top1_correct": 22,
+      "top1_percent": 91.67,
+      "top3_correct": 22,
+      "accepted_correct": 21,
+      "known_rejected": 1,
+      "outside_count": 30,
+      "outside_rejected": 30,
+      "per_class": {
+        "baguette": {
+          "total": 2,
+          "correct": 2
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 0
+        },
+        "brioche": {
+          "total": 1,
+          "correct": 0
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "croissant": {
+          "total": 2,
+          "correct": 2
+        },
+        "vatrushka": {
+          "total": 1,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 2,
+          "correct": 2
+        },
+        "pretzel": {
+          "total": 2,
+          "correct": 2
+        },
+        "donut": {
+          "total": 4,
+          "correct": 4
+        },
+        "lavash": {
+          "total": 1,
+          "correct": 1
+        },
+        "pita": {
+          "total": 2,
+          "correct": 2
+        },
+        "focaccia": {
+          "total": 3,
+          "correct": 3
+        },
+        "toast": {
+          "total": 1,
+          "correct": 1
+        }
+      }
+    },
+    "new_test_images": {
+      "count": 21,
+      "top1_correct": 18,
+      "top1_percent": 85.71,
+      "top3_correct": 20,
+      "accepted_correct": 18,
+      "known_rejected": 0,
+      "outside_count": 30,
+      "outside_rejected": 30,
+      "per_class": {
+        "ciabatta": {
+          "total": 2,
+          "correct": 2
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 2,
+          "correct": 1
+        },
+        "toast": {
+          "total": 2,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        },
+        "baguette": {
+          "total": 2,
+          "correct": 2
+        },
+        "brioche": {
+          "total": 1,
+          "correct": 0
+        },
+        "croissant": {
+          "total": 1,
+          "correct": 1
+        },
+        "focaccia": {
+          "total": 1,
+          "correct": 1
+        },
+        "donut": {
+          "total": 1,
+          "correct": 1
+        },
+        "plushka": {
+          "total": 1,
+          "correct": 1
+        },
+        "darnitsky": {
+          "total": 1,
+          "correct": 1
+        },
+        "borodinsky": {
+          "total": 1,
+          "correct": 1
+        },
+        "baton": {
+          "total": 1,
+          "correct": 1
+        },
+        "bublik": {
+          "total": 1,
+          "correct": 1
+        },
+        "kulich": {
+          "total": 1,
+          "correct": 1
+        }
+      }
+    }
+  },
+  "candidate": {
+    "test_images": {
+      "count": 24,
+      "top1_correct": 22,
+      "top1_percent": 91.67,
+      "top3_correct": 22,
+      "accepted_correct": 21,
+      "known_rejected": 1,
+      "outside_count": 30,
+      "outside_rejected": 30,
+      "per_class": {
+        "baguette": {
+          "total": 2,
+          "correct": 2
+        },
+        "ciabatta": {
+          "total": 1,
+          "correct": 0
+        },
+        "brioche": {
+          "total": 1,
+          "correct": 0
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "croissant": {
+          "total": 2,
+          "correct": 2
+        },
+        "vatrushka": {
+          "total": 1,
+          "correct": 1
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 2,
+          "correct": 2
+        },
+        "pretzel": {
+          "total": 2,
+          "correct": 2
+        },
+        "donut": {
+          "total": 4,
+          "correct": 4
+        },
+        "lavash": {
+          "total": 1,
+          "correct": 1
+        },
+        "pita": {
+          "total": 2,
+          "correct": 2
+        },
+        "focaccia": {
+          "total": 3,
+          "correct": 3
+        },
+        "toast": {
+          "total": 1,
+          "correct": 1
+        }
+      }
+    },
+    "new_test_images": {
+      "count": 21,
+      "top1_correct": 18,
+      "top1_percent": 85.71,
+      "top3_correct": 21,
+      "accepted_correct": 18,
+      "known_rejected": 0,
+      "outside_count": 30,
+      "outside_rejected": 30,
+      "per_class": {
+        "ciabatta": {
+          "total": 2,
+          "correct": 1
+        },
+        "karavay": {
+          "total": 1,
+          "correct": 1
+        },
+        "cinnamon": {
+          "total": 1,
+          "correct": 1
+        },
+        "pretzel": {
+          "total": 2,
+          "correct": 2
+        },
+        "toast": {
+          "total": 2,
+          "correct": 2
+        },
+        "pirozhok": {
+          "total": 1,
+          "correct": 1
+        },
+        "baguette": {
+          "total": 2,
+          "correct": 2
+        },
+        "brioche": {
+          "total": 1,
+          "correct": 0
+        },
+        "croissant": {
+          "total": 1,
+          "correct": 1
+        },
+        "focaccia": {
+          "total": 1,
+          "correct": 1
+        },
+        "donut": {
+          "total": 1,
+          "correct": 1
+        },
+        "plushka": {
+          "total": 1,
+          "correct": 1
+        },
+        "darnitsky": {
+          "total": 1,
+          "correct": 1
+        },
+        "borodinsky": {
+          "total": 1,
+          "correct": 1
+        },
+        "baton": {
+          "total": 1,
+          "correct": 0
+        },
+        "bublik": {
+          "total": 1,
+          "correct": 1
+        },
+        "kulich": {
+          "total": 1,
+          "correct": 1
+        }
+      }
+    }
+  },
+  "per_class_test_images": {
+    "baguette": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "brioche": {
+      "baseline_correct": 0,
+      "candidate_correct": 0,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "ciabatta": {
+      "baseline_correct": 0,
+      "candidate_correct": 0,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "cinnamon": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "croissant": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "donut": {
+      "baseline_correct": 4,
+      "candidate_correct": 4,
+      "baseline_total": 4,
+      "candidate_total": 4,
+      "not_worse": true
+    },
+    "focaccia": {
+      "baseline_correct": 3,
+      "candidate_correct": 3,
+      "baseline_total": 3,
+      "candidate_total": 3,
+      "not_worse": true
+    },
+    "karavay": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "lavash": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "pirozhok": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "pita": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "pretzel": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "toast": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "vatrushka": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    }
+  },
+  "per_class_new_test_images": {
+    "baguette": {
+      "baseline_correct": 2,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "baton": {
+      "baseline_correct": 1,
+      "candidate_correct": 0,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": false
+    },
+    "borodinsky": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "brioche": {
+      "baseline_correct": 0,
+      "candidate_correct": 0,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "bublik": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "ciabatta": {
+      "baseline_correct": 2,
+      "candidate_correct": 1,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": false
+    },
+    "cinnamon": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "croissant": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "darnitsky": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "donut": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "focaccia": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "karavay": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "kulich": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "pirozhok": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "plushka": {
+      "baseline_correct": 1,
+      "candidate_correct": 1,
+      "baseline_total": 1,
+      "candidate_total": 1,
+      "not_worse": true
+    },
+    "pretzel": {
+      "baseline_correct": 1,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    },
+    "toast": {
+      "baseline_correct": 1,
+      "candidate_correct": 2,
+      "baseline_total": 2,
+      "candidate_total": 2,
+      "not_worse": true
+    }
+  },
+  "improved_test_classes": [],
+  "improved_new_test_classes": [
+    "pretzel",
+    "toast"
+  ],
+  "training": {},
+  "model": "heads_augmented.npz",
+  "evaluation": "evaluation_augmented.json"
+}
