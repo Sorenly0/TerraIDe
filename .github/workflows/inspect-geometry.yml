@@ -1,0 +1,29 @@
+name: Inspect ModelEtog water and table geometry
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/inspect-geometry.yml'
+      - 'modelEtog/inspect_geometry.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install Blender 5.0.1
+        run: |
+          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
+      - name: Inspect current scene geometry
+        run: blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python modelEtog/inspect_geometry.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModelEtog-geometry-inspection
+          path: modelEtog/geometry_inspection.json
