@@ -2,7 +2,7 @@ import bpy, json
 from pathlib import Path
 from mathutils import Vector
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[1]
 wanted = ("ножка", "опора", "столешница", "река", "водопад", "вода", "брызги", "пена", "волна", "прибой", "поток", "берег")
 rows = []
 for obj in bpy.data.objects:
