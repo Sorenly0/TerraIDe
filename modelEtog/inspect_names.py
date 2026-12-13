@@ -28,7 +28,7 @@ for screen in bpy.data.screens:
             overlay = space.overlay
             data["viewports"].append({
                 "screen": screen.name,
-                "show_overlays": space.show_overlays,
+                "show_overlays": overlay.show_overlays,
                 "show_floor": overlay.show_floor,
                 "show_axis_x": overlay.show_axis_x,
                 "show_axis_y": overlay.show_axis_y,
