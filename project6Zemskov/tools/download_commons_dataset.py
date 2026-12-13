@@ -27,6 +27,14 @@ API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "TerraIDe-Bakery-Dataset/1.1 (https://github.com/Sorenly0/TerraIDe)"
 MAX_DOWNLOAD = 24 * 1024 * 1024
 MAX_EDGE = 320
+OUTSIDE_TEST_TITLES = {
+    "Longitudinal view through stack of cardboard sheets - DSG9053.jpg",
+    "Paper.png",
+    "Wooden boards.jpg",
+    "Folded microfiber cloth.jpg",
+    "Plastic objects.jpg",
+    "Keyboard laptop.jpg",
+}
 
 
 class TextExtractor(HTMLParser):
@@ -257,12 +265,17 @@ def main():
                 "license": license_name,
                 "license_url": license_url,
                 "image": relative.as_posix(),
-                "split": "train_extra",
+                "split": (
+                    "outside_test" if class_id == "outside" and title in OUTSIDE_TEST_TITLES
+                    else "outside_train" if class_id == "outside"
+                    else "train_extra"
+                ),
                 "group": author,
                 "commons_category": commons_category,
             }
             rows.append(row)
-            new_by_class[class_id].append(row)
+            if class_id != "outside":
+                new_by_class[class_id].append(row)
             existing_ids.add(identifier)
             existing_titles.add(title.strip().casefold())
             seen_hashes.append(perceptual)
@@ -308,13 +321,19 @@ def main():
         if row.get("image") and row.get("split") == "new_test"
     )
     report["totals"]["new_test_holdout"] = held_out
+    report["totals"]["outside_train"] = sum(
+        row.get("category") == "outside" and row.get("split") == "outside_train" for row in rows
+    )
+    report["totals"]["outside_test"] = sum(
+        row.get("category") == "outside" and row.get("split") == "outside_test" for row in rows
+    )
     report["training_counts_before"] = dict(counts_before)
     report["training_counts_after"] = dict(after_counts)
     report["new_test_counts_after"] = dict(new_test_counts)
     report["below_target_after_import"] = {
         key: max(0, target - after_counts[key])
         for key in sorted(set(counts_before) | set(after_counts))
-        if after_counts[key] < target
+        if key != "outside" and after_counts[key] < target
     }
     REPORT_PATH.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
