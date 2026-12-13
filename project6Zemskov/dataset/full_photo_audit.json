@@ -142,12 +142,117 @@
       "result": "metadata_uncertain"
     },
     {
+      "id": "targeted_baton_edim120100",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "targeted_baton_edim48442",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_ciabatta_8c8546c55d7583",
+      "category": "ciabatta",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_ciabatta_d635f3e0fce40a",
+      "category": "ciabatta",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_saika_23b2d05c9639ea",
+      "category": "saika",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_40b25a5bcfcbd9",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_411138fe911862",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_705dc8c2fff685",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_34b98e5a926884",
+      "result": "excluded_wrong_subject",
+      "reason": "Visual review: prepared dish or filled wrap rather than plain bread."
+    },
+    {
+      "id": "catalog_brioche_2968eaeda7ee99",
+      "result": "excluded_wrong_subject",
+      "reason": "Visual review: prepared dish or filled wrap rather than plain bread."
+    },
+    {
+      "id": "catalog_brioche_a9c239ce3826e4",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_5a78bbda778845",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_3f9d50cdbcb683",
+      "result": "excluded_wrong_subject",
+      "reason": "Visual review: prepared dish or filled wrap rather than plain bread."
+    },
+    {
+      "id": "catalog_brioche_9725875ff58a79",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
       "id": "catalog_kalach_6550c1389cf8bd",
       "result": "metadata_uncertain"
     },
     {
       "id": "catalog_kalach_b73fb415c43eb8",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_kalach_39ecbabaeb2ba3",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_kalach_6631df034e40ea",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_3c881d50a6bffd",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_2762e1d12d1a71",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_1afb4f96c5e093",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_75a8d12e087ea7",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_0c9ff36d3e0ccc",
+      "category": "plushka",
+      "result": "manual_train_extra"
     },
     {
       "id": "catalog_vatrushka_19083dd3b8d8d7",
@@ -158,8 +263,73 @@
       "result": "metadata_uncertain"
     },
     {
+      "id": "catalog_lavash_b82edf0d580a74",
+      "category": "lavash",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_lavash_49187dbd656ed5",
+      "category": "lavash",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_lavash_ff1e87d873a5f4",
+      "category": "lavash",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_lavash_0d466f915af7af",
+      "result": "excluded_wrong_subject",
+      "reason": "Visual review: prepared dish or filled wrap rather than plain bread."
+    },
+    {
+      "id": "catalog_lavash_9e72f2aaeb84a9",
+      "category": "lavash",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_lavash_48e934594b1673",
+      "category": "lavash",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_saika_c4f7243f94b539",
+      "category": "saika",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_saika_5edd188c97e9cd",
+      "category": "saika",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_saika_b72e41118009b2",
+      "category": "saika",
+      "result": "manual_train_extra"
+    },
+    {
       "id": "catalog_borodinsky_bb02cad75e49e1",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_vatrushka_40b939ec467542",
+      "category": "vatrushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_vatrushka_4b6e5af1efd21a",
+      "category": "vatrushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_vatrushka_c393f9f4be559e",
+      "category": "vatrushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_vatrushka_74966b40ad021c",
+      "category": "vatrushka",
+      "result": "manual_train_extra"
     },
     {
       "id": "catalog_bublik_aa36a975d34cc7",
@@ -180,6 +350,16 @@
     {
       "id": "catalog_bublik_ff689d9a4325e5",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "catalog_ciabatta_27a475fada8682",
+      "category": "ciabatta",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_ciabatta_8fe3a448ed28c3",
+      "category": "ciabatta",
+      "result": "manual_train_extra"
     },
     {
       "id": "targeted_kalach_sesame_tutknow",
@@ -1939,20 +2119,6 @@
       "score": 0.2402
     },
     {
-      "id": "targeted_baton_edim120100",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0262,
-      "score": 0.2804
-    },
-    {
-      "id": "targeted_baton_edim48442",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0086,
-      "score": 0.3243
-    },
-    {
       "id": "targeted_baton_saechka4478",
       "category": "baton",
       "result": "pending_review",
@@ -2163,13 +2329,6 @@
       "score": 0.2004
     },
     {
-      "id": "catalog_ciabatta_8c8546c55d7583",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0007,
-      "score": 0.3117
-    },
-    {
       "id": "catalog_ciabatta_470526d43e4a0f",
       "category": "ciabatta",
       "result": "pending_review",
@@ -2196,83 +2355,6 @@
       "result": "weak_train",
       "margin": 0.0091,
       "score": 0.3063
-    },
-    {
-      "id": "catalog_ciabatta_d635f3e0fce40a",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": 0.0013,
-      "score": 0.3178
-    },
-    {
-      "id": "catalog_saika_23b2d05c9639ea",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": 0.0002,
-      "score": 0.2922
-    },
-    {
-      "id": "catalog_brioche_40b25a5bcfcbd9",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.043,
-      "score": 0.292
-    },
-    {
-      "id": "catalog_brioche_411138fe911862",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0131,
-      "score": 0.268
-    },
-    {
-      "id": "catalog_brioche_705dc8c2fff685",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0271,
-      "score": 0.2463
-    },
-    {
-      "id": "catalog_brioche_34b98e5a926884",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0507,
-      "score": 0.2011
-    },
-    {
-      "id": "catalog_brioche_2968eaeda7ee99",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0408,
-      "score": 0.2453
-    },
-    {
-      "id": "catalog_brioche_a9c239ce3826e4",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0274,
-      "score": 0.2843
-    },
-    {
-      "id": "catalog_brioche_5a78bbda778845",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": 0.0074,
-      "score": 0.2973
-    },
-    {
-      "id": "catalog_brioche_3f9d50cdbcb683",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0431,
-      "score": 0.2212
-    },
-    {
-      "id": "catalog_brioche_9725875ff58a79",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0191,
-      "score": 0.2959
     },
     {
       "id": "catalog_brioche_530195e1f4d7be",
@@ -2324,25 +2406,11 @@
       "score": 0.3289
     },
     {
-      "id": "catalog_kalach_39ecbabaeb2ba3",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0048,
-      "score": 0.3068
-    },
-    {
       "id": "catalog_kalach_90650d5d72523f",
       "category": "kalach",
       "result": "pending_review",
       "margin": -0.0392,
       "score": 0.2533
-    },
-    {
-      "id": "catalog_kalach_6631df034e40ea",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0244,
-      "score": 0.3011
     },
     {
       "id": "catalog_borodinsky_ab81a8592adbe7",
@@ -2672,41 +2740,6 @@
       "result": "pending_review",
       "margin": -0.0316,
       "score": 0.2759
-    },
-    {
-      "id": "catalog_plushka_3c881d50a6bffd",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0407,
-      "score": 0.307
-    },
-    {
-      "id": "catalog_plushka_2762e1d12d1a71",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0071,
-      "score": 0.3127
-    },
-    {
-      "id": "catalog_plushka_1afb4f96c5e093",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0454,
-      "score": 0.2666
-    },
-    {
-      "id": "catalog_plushka_75a8d12e087ea7",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0364,
-      "score": 0.2781
-    },
-    {
-      "id": "catalog_plushka_0c9ff36d3e0ccc",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0458,
-      "score": 0.3002
     },
     {
       "id": "catalog_plushka_fd838c765bd03b",
@@ -3269,53 +3302,11 @@
       "score": 0.266
     },
     {
-      "id": "catalog_lavash_b82edf0d580a74",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": -0.0347,
-      "score": 0.3066
-    },
-    {
-      "id": "catalog_lavash_49187dbd656ed5",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": -0.0272,
-      "score": 0.3023
-    },
-    {
-      "id": "catalog_lavash_ff1e87d873a5f4",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": -0.0407,
-      "score": 0.3062
-    },
-    {
-      "id": "catalog_lavash_0d466f915af7af",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": -0.0211,
-      "score": 0.2684
-    },
-    {
       "id": "catalog_lavash_b2082621c7795c",
       "category": "lavash",
       "result": "pending_review",
       "margin": -0.0257,
       "score": 0.2582
-    },
-    {
-      "id": "catalog_lavash_9e72f2aaeb84a9",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": 0.0025,
-      "score": 0.3291
-    },
-    {
-      "id": "catalog_lavash_48e934594b1673",
-      "category": "lavash",
-      "result": "pending_review",
-      "margin": 0.0037,
-      "score": 0.3215
     },
     {
       "id": "catalog_lavash_324238e9f2a6ff",
@@ -3696,20 +3687,6 @@
       "score": 0.2808
     },
     {
-      "id": "catalog_saika_c4f7243f94b539",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.0302,
-      "score": 0.321
-    },
-    {
-      "id": "catalog_saika_5edd188c97e9cd",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.057,
-      "score": 0.2616
-    },
-    {
       "id": "catalog_saika_c5e6bef470ea7d",
       "category": "saika",
       "result": "pending_review",
@@ -3722,13 +3699,6 @@
       "result": "weak_train",
       "margin": 0.0094,
       "score": 0.3228
-    },
-    {
-      "id": "catalog_saika_b72e41118009b2",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.0394,
-      "score": 0.271
     },
     {
       "id": "catalog_saika_3b84de13ae1e8a",
@@ -4970,34 +4940,6 @@
       "score": 0.2533
     },
     {
-      "id": "catalog_vatrushka_40b939ec467542",
-      "category": "vatrushka",
-      "result": "pending_review",
-      "margin": 0.0079,
-      "score": 0.3007
-    },
-    {
-      "id": "catalog_vatrushka_4b6e5af1efd21a",
-      "category": "vatrushka",
-      "result": "pending_review",
-      "margin": -0.0116,
-      "score": 0.279
-    },
-    {
-      "id": "catalog_vatrushka_c393f9f4be559e",
-      "category": "vatrushka",
-      "result": "pending_review",
-      "margin": -0.0018,
-      "score": 0.3146
-    },
-    {
-      "id": "catalog_vatrushka_74966b40ad021c",
-      "category": "vatrushka",
-      "result": "pending_review",
-      "margin": -0.0024,
-      "score": 0.3146
-    },
-    {
       "id": "catalog_vatrushka_cb3ae0f875d9b2",
       "category": "vatrushka",
       "result": "weak_train",
@@ -5649,25 +5591,11 @@
       "score": 0.3241
     },
     {
-      "id": "catalog_ciabatta_27a475fada8682",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.022,
-      "score": 0.2965
-    },
-    {
       "id": "catalog_ciabatta_e56e312d15e38d",
       "category": "ciabatta",
       "result": "pending_review",
       "margin": -0.0414,
       "score": 0.2511
-    },
-    {
-      "id": "catalog_ciabatta_8fe3a448ed28c3",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0118,
-      "score": 0.3173
     },
     {
       "id": "catalog_ciabatta_8b1f0100c01e52",
@@ -6610,11 +6538,11 @@
   ],
   "classes": {
     "baton": {
-      "verified_train": 18,
+      "verified_train": 20,
       "weak_train": 0,
-      "pending": 56,
+      "pending": 54,
       "test": 7,
-      "remaining_to_50_verified": 32
+      "remaining_to_50_verified": 30
     },
     "baguette": {
       "verified_train": 21,
@@ -6624,32 +6552,32 @@
       "remaining_to_50_verified": 29
     },
     "ciabatta": {
-      "verified_train": 32,
+      "verified_train": 36,
       "weak_train": 6,
-      "pending": 35,
+      "pending": 31,
       "test": 6,
-      "remaining_to_50_verified": 18
+      "remaining_to_50_verified": 14
     },
     "saika": {
-      "verified_train": 23,
+      "verified_train": 27,
       "weak_train": 1,
-      "pending": 7,
+      "pending": 3,
       "test": 2,
-      "remaining_to_50_verified": 27
+      "remaining_to_50_verified": 23
     },
     "brioche": {
-      "verified_train": 28,
+      "verified_train": 34,
       "weak_train": 0,
-      "pending": 45,
+      "pending": 36,
       "test": 4,
-      "remaining_to_50_verified": 22
+      "remaining_to_50_verified": 16
     },
     "kalach": {
-      "verified_train": 25,
+      "verified_train": 27,
       "weak_train": 0,
-      "pending": 29,
+      "pending": 27,
       "test": 3,
-      "remaining_to_50_verified": 25
+      "remaining_to_50_verified": 23
     },
     "borodinsky": {
       "verified_train": 17,
@@ -6687,18 +6615,18 @@
       "remaining_to_50_verified": 33
     },
     "plushka": {
-      "verified_train": 19,
+      "verified_train": 24,
       "weak_train": 0,
-      "pending": 45,
+      "pending": 40,
       "test": 4,
-      "remaining_to_50_verified": 31
+      "remaining_to_50_verified": 26
     },
     "vatrushka": {
-      "verified_train": 27,
+      "verified_train": 31,
       "weak_train": 12,
-      "pending": 35,
+      "pending": 31,
       "test": 7,
-      "remaining_to_50_verified": 23
+      "remaining_to_50_verified": 19
     },
     "pirozhok": {
       "verified_train": 18,
@@ -6750,11 +6678,11 @@
       "remaining_to_50_verified": 30
     },
     "lavash": {
-      "verified_train": 15,
+      "verified_train": 20,
       "weak_train": 5,
-      "pending": 45,
+      "pending": 39,
       "test": 4,
-      "remaining_to_50_verified": 35
+      "remaining_to_50_verified": 30
     },
     "pita": {
       "verified_train": 14,
@@ -6779,5 +6707,16 @@
     }
   },
   "reviewed_items": 963,
-  "automatic_weak_total": 209
+  "automatic_weak_total": 209,
+  "manual_accepted_this_run": {
+    "baton": 2,
+    "ciabatta": 4,
+    "saika": 4,
+    "brioche": 6,
+    "kalach": 2,
+    "plushka": 5,
+    "lavash": 5,
+    "vatrushka": 4
+  },
+  "manual_review_allowlist_size": 32
 }
