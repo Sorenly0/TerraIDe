@@ -1,4 +1,4 @@
-name: Refresh unwrapped bakery dataset and safely retrain original model
+name: Refresh unwrapped bakery dataset and safely retrain image-only model
 
 on:
   workflow_dispatch:
@@ -8,6 +8,8 @@ on:
       - '.github/workflows/retrain-bakery.yml'
       - 'project6Zemskov/classifier.py'
       - 'project6Zemskov/tools/train.py'
+      - 'project6Zemskov/tools/train_augmented.py'
+      - 'project6Zemskov/tools/promote_augmented_candidate.py'
       - 'project6Zemskov/tools/build_outside_references.py'
       - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/tools/dataset_report.py'
@@ -88,28 +90,29 @@ jobs:
           git rebase origin/main
           git push origin HEAD:main
 
-      - name: Train candidate with the original MobileCLIP-S2 pipeline
+      - name: Train image-only candidate with source-balanced augmentation
         working-directory: project6Zemskov
         timeout-minutes: 95
-        run: python tools/train.py --candidate
+        run: python tools/train_augmented.py
 
-      - name: Promote only if no evaluated class regresses
+      - name: Promote only if held-out images do not regress
         working-directory: project6Zemskov
-        run: python tools/promote_candidate.py
+        run: python tools/promote_augmented_candidate.py
 
       - name: Upload candidate evaluation and dataset report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bakery-unwrapped-dataset-training
+          name: bakery-image-only-training
           path: |
             project6Zemskov/dataset/dataset_quality_report.json
             project6Zemskov/dataset/packaging_exclusion_report.json
             project6Zemskov/dataset/web_photo_import_report.json
             project6Zemskov/dataset/commons_import_report.json
             project6Zemskov/models/outside_references.npz
-            project6Zemskov/models/evaluation_candidate.json
-            project6Zemskov/models/promotion_result.json
+            project6Zemskov/models/heads_augmented.npz
+            project6Zemskov/models/evaluation_augmented.json
+            project6Zemskov/models/promotion_augmented_result.json
           if-no-files-found: ignore
           retention-days: 30
 
@@ -117,16 +120,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/heads_candidate.npz
-          git add project6Zemskov/models/evaluation_candidate.json
-          git add project6Zemskov/models/promotion_result.json
+          git add project6Zemskov/models/heads_augmented.npz
+          git add project6Zemskov/models/evaluation_augmented.json
+          git add project6Zemskov/models/promotion_augmented_result.json
           git add project6Zemskov/models/heads.npz
-          git add project6Zemskov/models/evaluation.json
-          if [ -f project6Zemskov/models/heads_before_academic_update.npz ]; then
-            git add project6Zemskov/models/heads_before_academic_update.npz
+          if [ -f project6Zemskov/models/heads_before_image_only_update.npz ]; then
+            git add project6Zemskov/models/heads_before_image_only_update.npz
           fi
-          if [ -f project6Zemskov/models/evaluation_before_academic_update.json ]; then
-            git add project6Zemskov/models/evaluation_before_academic_update.json
+          if [ -f project6Zemskov/models/evaluation_before_image_only_update.json ]; then
+            git add project6Zemskov/models/evaluation_before_image_only_update.json
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Retrain original bakery classifier on unwrapped photos"
