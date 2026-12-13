@@ -44,9 +44,14 @@ def discover(details):
             time.sleep(.5)
     for term in details["terms"]:
         try:
-            data=api(list="search",srnamespace=6,srsearch=term,srlimit=50)
-            for x in data.get("query",{}).get("search",[]):
-                names.setdefault(x["title"],"search")
+            continuation={}
+            for _ in range(3):
+                data=api(list="search",srnamespace=6,srsearch=term,srlimit=50,**continuation)
+                for x in data.get("query",{}).get("search",[]):
+                    names.setdefault(x["title"],"search")
+                continuation=data.get("continue",{})
+                if not continuation:break
+                time.sleep(.5)
         except Exception as exc:
             print("Search failed",term,str(exc),flush=True)
         time.sleep(.5)
