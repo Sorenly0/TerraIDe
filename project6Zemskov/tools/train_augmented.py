@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bread_pairs import load_pair_heads
-from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, load_bread_references, normalized
+from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, load_bread_references, load_outside_references, normalized
 from linear_head import softmax, validation_mask
 from train import evaluate
 
@@ -279,9 +279,10 @@ def main():
     baseline_bank = load_bank(MODELS / "heads.npz")
     references = load_bread_references()
     pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+    outside_references = load_outside_references()
 
     baseline_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, references=references, pair_heads=pair_heads)
+        key: evaluate(image_rows, vectors, baseline_bank, key, references=references, pair_heads=pair_heads, outside_references=outside_references)
         for key in CHECKPOINTS
     }
     candidate_results = {
@@ -289,7 +290,7 @@ def main():
         for key in CHECKPOINTS
     }
     baseline_train_results = {
-        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"), references, pair_heads)
+        key: evaluate(image_rows, vectors, baseline_bank, key, ("train", "train_extra"), references, pair_heads, outside_references)
         for key in CHECKPOINTS
     }
     candidate_train_results = {
