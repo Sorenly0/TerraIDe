@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
-BUILD_ID = "original-head-checkpoints-2026-12-13-v13"
+BUILD_ID = "original-head-audit-2026-12-13-v14"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
                 "features": report.get("features", 512),
                 "image_size": report.get("image_size", 256),
                 "classes": 24, "version": BUILD_ID, "modes": modes,
-                "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice")},
+                "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice", "verified_training", "weak_training")},
                 "recipe_features": report.get("recipe_features"),
                 "training_rows": report.get("training_rows"),
                 "evaluation_kind": report.get("evaluation_kind", "")

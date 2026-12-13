@@ -116,7 +116,9 @@ function renderModelInfo() {
   if (mode === "trained") {
     lines.push(["Эпохи обучения головы", fit.epochs],
       ["Оптимизатор", fit.optimization], ["Функция потерь", fit.loss],
-      ["Обучающие записи (исторический отчёт)", fit.training],
+      ["Обучающие записи (активный чекпоинт)", fit.training],
+      ["Проверенные фото при обучении", fit.verified_training ?? "—"],
+      ["Автоматически отобранные фото при обучении", fit.weak_training ?? "—"],
       ["Валидация", fit.validation],
       ["Потери на выбранной эпохе", fit.validation_choice?.loss]);
   } else {
