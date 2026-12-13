@@ -12,6 +12,11 @@ BLEND = ROOT / "ModelEtog.blend"
 bpy.ops.wm.open_mainfile(filepath=str(BLEND))
 scene = bpy.context.scene
 assert scene.get("kraken") or bpy.data.collections.get("12 | Красный кракен")
+if scene.get("refined_v2"):
+    print("Scene already refined")
+    raise SystemExit(0)
+assert not scene.get("refined_v1"), "Use unrefined scene as input"
+bpy.context.view_layer.update()
 
 DETAILS_NAME = "15 | Доработки сцены"
 old_details = bpy.data.collections.get(DETAILS_NAME)
@@ -210,6 +215,7 @@ def transform_crew(objects, source, target, angle):
     transform = Matrix.Translation(Vector(target)) @ Matrix.Rotation(angle, 4, "Z") @ Matrix.Translation(-Vector(source))
     for obj in objects:
         obj.matrix_world = transform @ obj.matrix_world
+    bpy.context.view_layer.update()
 
 captain_anchor = Vector((4.95, -1.558, 0.713))
 helm_anchor = Vector((2.594, -1.507, 1.245))
@@ -257,7 +263,7 @@ for obj in [o for o in scene.objects if o.get("perched")]:
     obj.matrix_world = Matrix.Translation(parrot_delta) @ obj.matrix_world
 
 # Remove the former helmsman's tricorn and replace it with a simple navy kerchief.
-remove_objects([o for o in scene.objects if o.get("sailor_id") == 1 and o.name in {"шляпа(1)", "поле шляпы(1)", "галун(1)"}])
+remove_objects([o for o in scene.objects if o.get("sailor_id") == 1 and o.name.lower().startswith(("шляпа","поле шляпы","галун"))])
 head1 = scene.objects["лицо(1)"].location.copy()
 cap_center = head1 + Vector((0, 0, 0.053))
 cap = add_sphere("Кепка", cap_center, (0.061, 0.060, 0.027), navy, 24, 12, ship=True, crew_id=1)
@@ -277,7 +283,13 @@ remove_objects([o for o in scene.objects if o.get("sailor_id") == 2])
 def sick_part(obj):
     return tag_crew(obj, 2)
 
-sx, sy, deck = 4.55, -1.64, 0.80
+sx, sy, deck = 4.55, -1.64, 0.68
+hull = scene.objects.get("корабль")
+if hull:
+    inv = hull.matrix_world.inverted()
+    ok, hit, _, _ = hull.ray_cast(inv @ Vector((sx,sy,2)), (inv.to_3x3() @ Vector((0,0,-1))).normalized())
+    if ok:
+        deck = (hull.matrix_world @ hit).z
 pelvis = add_sphere("Туловище(2)", (sx, sy, deck+0.045), (0.092, 0.075, 0.052), leather, ship=True, crew_id=2)
 torso = add_sphere("Камзол(2)", (sx, sy+0.035, deck+0.145), (0.088, 0.071, 0.095), shirt, ship=True, crew_id=2, rotation=(math.radians(14), 0, 0))
 head = add_sphere("Лицо(2)", (sx, sy+0.045, deck+0.295), (0.057, 0.055, 0.061), sick_skin, ship=True, crew_id=2)
@@ -327,14 +339,15 @@ remove_objects([o for o in scene.objects if o.get("sailor_id") == 4])
 
 ladder_y = -1.61
 ladder_left, ladder_right = 3.55, 3.83
-ladder_bottom, ladder_top = 0.92, 2.78
+ladder_bottom, ladder_top = 0.70, 3.06
 for x in (ladder_left, ladder_right):
+    add_curve("Крепление лестницы", [(x,ladder_y,ladder_top),(x,-1.47,3.04),(3.83,-1.44,2.94)], 0.012, rope, False, ship=True)
     add_curve("Верёвка", [
         (x + 0.012*math.sin(i*0.55), ladder_y, ladder_bottom + (ladder_top-ladder_bottom)*i/32)
         for i in range(33)
     ], 0.011, rope, False, ship=True)
-for i in range(13):
-    z = 1.02 + i*0.137
+for i in range(17):
+    z = 0.80 + i*0.137
     add_bar("Перекладина", (ladder_left, ladder_y-0.006, z), (ladder_right, ladder_y-0.006, z), 0.008, wood_light, ship=True)
     for x in (ladder_left, ladder_right):
         add_sphere("Узел", (x, ladder_y-0.006, z), (0.014, 0.014, 0.014), rope, 12, 8, ship=True)
@@ -455,6 +468,7 @@ def settle_group(objects, x, y, ground_z, margin=0.006):
     dz = ground_z + margin - min(bottoms)
     for obj in objects:
         obj.matrix_world = Matrix.Translation((0, 0, dz)) @ obj.matrix_world
+    bpy.context.view_layer.update()
     return dz
 
 # Treasure chest and scroll on the first island.
@@ -464,18 +478,16 @@ chest_ground = surface_height(-0.78, -4.52)
 chest_delta = settle_group(chest_group, -0.78, -4.52, chest_ground)
 scroll = scene.objects.get("свиток")
 scroll_ground = surface_height(-1.02, -4.48)
-scroll_delta = settle_group([scroll] if scroll else [], -1.02, -4.48, scroll_ground)
-if scroll:
-    scroll.rotation_euler.x += math.radians(7)
-    scroll.rotation_euler.y += math.radians(-5)
+scroll_group = [o for o in scene.objects if o.name.startswith(("свиток","лента свитка"))]
+scroll_delta = settle_group(scroll_group, -1.02, -4.48, scroll_ground)
 
 # Crate and barrel cluster on the second island.
 cargo_col = collection("07")
-crate_group = [o for o in cargo_col.objects if o.name in {"ящик(1)", "доска ящика", "доска ящика(1)"}]
+crate_group = [o for o in cargo_col.objects if o.name.startswith(("ящик","доска ящика")) and (world_center(o).xy-Vector((5.52,1.98))).length < 0.25]
 barrel_group = [
     o for o in cargo_col.objects
     if (world_center(o) - Vector((5.78, 1.88, world_center(o).z))).length < 0.20
-    and world_center(o).z < 1.2
+    and world_center(o).z < 1.2 and o.name.startswith(("бочка","обруч","крышка"))
 ]
 crate_ground = surface_height(5.52, 1.98)
 barrel_ground = surface_height(5.78, 1.88)
@@ -485,12 +497,34 @@ barrel_delta = settle_group(barrel_group, 5.78, 1.88, barrel_ground)
 # Thicken the skiff's hull so the water cannot show through its thin shell.
 boat = scene.objects.get("лодка")
 if boat and boat.type == "MESH":
-    if not any(m.type == "SOLIDIFY" for m in boat.modifiers):
-        solid = boat.modifiers.new("Толщина корпуса", "SOLIDIFY")
-        solid.thickness = 0.055
-        solid.offset = -1.0
-        solid.use_rim = True
-        solid.use_even_offset = True
+    material=boat.data.materials[0]
+    stations=[(-.52,.012),(-.39,.13),(-.20,.173),(0,.18),(.20,.173),(.39,.13),(.52,.012)]
+    verts=[]
+    for inner in (False,True):
+        for x,w in stations:
+            h=.205+.035*(abs(x)/.52)**3
+            for y,z in [(-1,h),(-.62,.085),(0,.025),(.62,.085),(1,h)]:
+                verts.append((3.55+x,.88+y*w*(.83 if inner else 1),.015+z+(.046 if inner and abs(y)<.99 else 0)))
+    n=len(stations)*5
+    faces=[]
+    for j in range(len(stations)-1):
+        for k in range(4):
+            a=j*5+k; b=a+5
+            faces.extend([(a,b,b+1,a+1),(n+a,n+a+1,n+b+1,n+b)])
+        for k in (0,4):
+            a=j*5+k; b=a+5
+            faces.append((a,n+a,n+b,b))
+    for j in (0,len(stations)-1):
+        for k in range(4):
+            a=j*5+k
+            faces.append((a,a+1,n+a+1,n+a))
+    data=bpy.data.meshes.new("Замкнутый корпус лодки")
+    data.from_pydata(verts,[],faces); data.update()
+    bm=bmesh.new(); bm.from_mesh(data); bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(data); bm.free()
+    data.materials.append(material)
+    boat.data=data; boat.matrix_world=Matrix.Identity(4)
+    for mod in list(boat.modifiers):
+        if mod.type=="SOLIDIFY": boat.modifiers.remove(mod)
     if not any(m.type == "BEVEL" for m in boat.modifiers):
         bevel = boat.modifiers.new("Скругление корпуса", "BEVEL")
         bevel.width = 0.008
@@ -519,6 +553,7 @@ for i, base_name in enumerate(buoy_names):
     empty = bpy.data.objects.new("Качание буя", None)
     details.objects.link(empty)
     empty.location = c
+    bpy.context.view_layer.update()
     empty.empty_display_type = "CIRCLE"
     empty.empty_display_size = 0.09
     for obj in members:
@@ -534,18 +569,18 @@ for i, base_name in enumerate(buoy_names):
             water_z = (river.matrix_world @ hit).z
     if water_z is None:
         water_z = 0.045
-    empty.location.z += (water_z + 0.022) - c.z
+    empty.location.z += (water_z + 0.006) - c.z
     empty.rotation_euler = (math.radians(water_angles[i][0]), math.radians(water_angles[i][1]), math.radians((i-1)*3))
     empty["buoy_group"] = i
 
 # --- 6. Make the shark match the smaller fins around it. ---
 shark_col = collection("08")
-shark_center = Vector((3.584, -3.889, 0.0))
+shark_center = Vector((3.42, -3.88, 0.045))
 main_shark = [
     o for o in shark_col.objects
-    if o.name.startswith("Акула |") or o.name.startswith("Пасть") or o.name.startswith("Зуб")
+    if o.name.startswith(("Акула |","Пасть","Зуб","Блик","Ноздря","Жабры","Контур челюсти"))
 ]
-shrink = Matrix.Translation(shark_center) @ Matrix.Diagonal((0.82, 0.82, 0.82, 1)) @ Matrix.Translation(-shark_center)
+shrink = Matrix.Translation(shark_center) @ Matrix.Diagonal((0.74, 0.74, 0.74, 1)) @ Matrix.Translation(-shark_center)
 for obj in main_shark:
     obj.matrix_world = shrink @ obj.matrix_world
 
@@ -693,8 +728,8 @@ create_kraken_arm(8, [
 ], ruby)
 
 # --- 8. Put a large tea bag and string inside the fallen mug. ---
-bag_center = Vector((-5.78, 0.22, 0.58))
-bag = add_box("Чайный пакетик", bag_center, (0.48, 0.34, 0.15), tea_paper, 0.055, rotation=(math.radians(5), math.radians(-7), math.radians(-12)))
+bag_center = Vector((-4.55, -0.56, 1.03))
+bag = add_box("Чайный пакетик", bag_center, (0.94, 0.64, 0.19), tea_paper, 0.055, rotation=(math.radians(5), math.radians(-7), math.radians(-12)))
 bag["inside_mug"] = True
 # Folded top seam and small stitched edges.
 add_curve("Шов пакетика", [
@@ -707,36 +742,41 @@ for i in range(7):
     x=bag_center.x-0.16+i*0.052
     add_sphere("Чайный лист", (x, bag_center.y+0.02*math.sin(i), bag_center.z+0.075), (0.012,0.009,0.006), tea_leaf, 10, 6)
 string_points=[
-    (-5.56,0.28,0.64),(-5.12,0.38,0.54),(-4.55,0.50,0.46),
-    (-3.95,0.55,0.40),(-3.42,0.55,0.34),(-2.91,0.55,0.29),(-2.73,0.56,0.31)
+    (-4.12,-0.56,1.12),(-3.82,-0.49,0.88),(-3.42,-0.37,0.79),
+    (-3.10,-0.24,0.72),(-2.83,-0.13,0.63),(-2.67,-0.02,0.57)
 ]
 add_curve("Нитка пакетика", string_points, 0.008, rope)
-tag_center=Vector((-2.70,0.56,0.31))
+tag_center=Vector((-2.63,-0.02,0.57))
 tag=add_box("Ярлык чая", tag_center, (0.10,0.075,0.012), shirt, 0.008, rotation=(0,0,math.radians(-12)))
 add_curve("Рамка ярлыка", [
     tag_center+Vector((-0.04,-0.028,0.009)),tag_center+Vector((0.04,-0.028,0.009)),
     tag_center+Vector((0.04,0.028,0.009)),tag_center+Vector((-0.04,0.028,0.009))
 ],0.002,tea_dark,True)
 
-# --- 9. Flatten the skull relief and make its reverse side read as a proper emblem. ---
-ship_col = collection("05")
-plane_y = -1.96
-flatten = Matrix.Translation((0,plane_y,0)) @ Matrix.Diagonal((1,0.34,1,1)) @ Matrix.Translation((0,-plane_y,0))
-for obj in list(ship_col.objects):
-    c=world_center(obj)
-    name=obj.name.lower()
-    emblem_part = (
-        name.startswith("череп") or name.startswith("глазница") or name.startswith("нос")
-        or name.startswith("челюсть") or name.startswith("кость")
-    )
-    if emblem_part and 3.25 <= c.x <= 4.45 and -2.15 <= c.y <= -1.72 and 1.68 <= c.z <= 2.52:
-        obj.matrix_world = flatten @ obj.matrix_world
-# Add a shallow mirrored face on the reverse side of the sail, so it no longer looks like a white lump.
-add_sphere("Глазница(обратная)", (3.767, -1.545, 2.290), (0.066,0.012,0.059), get_mat("Cloth | чёрный"))
-add_sphere("Глазница(обратная)(1)", (3.938, -1.545, 2.276), (0.066,0.012,0.059), get_mat("Cloth | чёрный"))
-add_sphere("Нос(обратная)", (3.849, -1.542, 2.245), (0.025,0.010,0.035), get_mat("Cloth | чёрный"))
-for i in range(-2,3):
-    add_box("Зуб(обратная)", (3.849+i*0.021, -1.543, 2.205), (0.018,0.009,0.035), shirt, 0.003)
+# --- 9. Attach pennant and flatten emblem against the sail. ---
+ship_col=collection("05")
+mast=scene.objects.get("мачта")
+flag=scene.objects.get("флаг")
+bpy.context.view_layer.update()
+if mast and flag and flag.type=="MESH":
+    c=world_center(mast)
+    hi=world_bounds(flag)[1]
+    flag.matrix_world=Matrix.Translation((c.x-hi.x,c.y-world_center(flag).y,0)) @ flag.matrix_world
+    bpy.context.view_layer.update()
+    lo,hi=world_bounds(flag)
+    for z in (lo.z+.06,hi.z-.025):
+        add_curve("Крепление вымпела",[(c.x+.028*math.cos(j*math.tau/24),c.y+.028*math.sin(j*math.tau/24),z) for j in range(24)],.006,rope,True,ship=True)
+sail=scene.objects.get("парус")
+if sail:
+    for obj in list(ship_col.objects):
+        c=world_center(obj)
+        if obj.get("sailor_id") is not None or not obj.name.lower().startswith(("череп","глазница","нос","челюсть","кость","кости")) or not (1.55<c.z<2.8) or obj.type!="MESH":
+            continue
+        inv=sail.matrix_world.inverted()
+        ok,p,_,_=sail.ray_cast(inv @ Vector((c.x,-4,c.z)), (inv.to_3x3() @ Vector((0,1,0))).normalized())
+        if ok:
+            surface=(sail.matrix_world @ p).y
+            obj.matrix_world=Matrix.Translation((0,surface-.012,0)) @ Matrix.Diagonal((1,.18,1,1)) @ Matrix.Translation((0,-c.y,0)) @ obj.matrix_world
 
 # --- 10. Add more low-poly rocks around the island shorelines. ---
 rng=random.Random(20261213)
@@ -766,6 +806,7 @@ ship_objects.update(o for o in scene.objects if o.get("perched") or o.get("ship_
 ship_root=bpy.data.objects.new("Крен корабля",None)
 details.objects.link(ship_root)
 ship_root.location=(3.80,-1.44,0.82)
+bpy.context.view_layer.update()
 ship_root.empty_display_type="CIRCLE"
 ship_root.empty_display_size=0.18
 for obj in list(ship_objects):
@@ -795,7 +836,9 @@ for screen in bpy.data.screens:
             overlay.show_axis_y=True
             overlay.show_outline_selected=True
 
+bpy.context.view_layer.update()
 scene["refined_v1"]=True
+scene["refined_v2"]=True
 scene["refinement_summary"]="Captain at helm; distinct crew hats; seasick sailor; mast climber; rebuilt cabin door/supports; kraken over mug lip; tea bag; settled cargo and buoys; smaller shark; thicker skiff; extra rocks; slight ship list."
 
 def crew_report(sid):
@@ -804,8 +847,8 @@ def crew_report(sid):
 
 report={
     "crew":{str(i):crew_report(i) for i in range(6)},
-    "captain_at_wheel":round((world_center(scene.objects["туловище(1)"])-Vector((2.594,-1.507,1.455))).length,4),
-    "parrot_to_captain":round((world_center(scene.objects["попугай"])-scene.objects["плечо"].location).length,4),
+    "captain_at_wheel":round((world_center(next(o for o in scene.objects if o.get("sailor_id")==0 and o.name.lower().startswith("туловище")))-Vector((2.594,-1.507,1.455))).length,4),
+    "parrot_to_captain":round((world_center(scene.objects["попугай"])-world_center(scene.objects["плечо"])).length,4),
     "kraken_arms":len([o for o in kraken_col.objects if o.get("arm")]),
     "new_rocks":rock_count,
     "chest_ground_z":chest_ground,
@@ -816,13 +859,17 @@ report={
     "crate_delta":round(crate_delta,4),
     "barrel_ground_z":barrel_ground,
     "barrel_delta":round(barrel_delta,4),
-    "boat_solidify":bool(boat and any(m.type=="SOLIDIFY" for m in boat.modifiers)),
+    "boat_closed_hull":bool(boat and boat.get("solid_hull")),
     "buoys":3,
     "ship_list_degrees":[1.0,-1.4,0.25],
     "captain_tricorns":sum(1 for o in scene.objects if o.get("sailor_id")==0 and o.name.startswith("шляпа")),
     "tea_bag":bool(scene.objects.get("Чайный пакетик")),
 }
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
+assert report["captain_tricorns"] == 1, report
+assert report["kraken_arms"] == 8, report
+assert report["tea_bag"] and report["boat_closed_hull"], report
+assert report["captain_at_wheel"] < .25, report
+bpy.ops.wm.save_as_mainfile(filepath=str(BLEND), compress=True)
 (ROOT/"refinement_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
 print(json.dumps(report,ensure_ascii=False,indent=2))
