@@ -17086,9 +17086,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16568996",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_3fc9bfe96c343e.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_801a66a75a4cc6",
@@ -17103,7 +17105,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/baton/catalog_baton_801a66a75a4cc6.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_baton_459517e56aae42",
@@ -17116,9 +17119,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14145166",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_459517e56aae42.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_81e5a9e862ff72",
@@ -17131,9 +17136,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/12578702",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_81e5a9e862ff72.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_f5af812d089167",
@@ -17146,9 +17153,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/11462816",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_f5af812d089167.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_e05bb3c0239967",
@@ -17161,9 +17170,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/11351711",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_e05bb3c0239967.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_08f1b1d48f250b",
@@ -17178,7 +17189,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/baton/catalog_baton_08f1b1d48f250b.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_baton_87ba9e17b1876e",
@@ -17191,9 +17203,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/6226422",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_87ba9e17b1876e.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_98f5c56f48307f",
@@ -17206,9 +17220,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/6014007",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_98f5c56f48307f.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_ff17e0b1f9bab7",
@@ -17221,9 +17237,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/5322180",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_ff17e0b1f9bab7.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_bd40c3bb5848fd",
@@ -17236,9 +17254,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/4722405",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_bd40c3bb5848fd.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baguette_a145cdfca6d3b7",
@@ -18159,7 +18179,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_9731dd7c40475b.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_darnitsky_f997505268a139",
@@ -18172,9 +18193,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/63044500",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_f997505268a139.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_darnitsky_fbf75c9e1b741a",
@@ -18189,7 +18212,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_fbf75c9e1b741a.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_darnitsky_dd06ff2134e232",
@@ -18202,9 +18226,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16242765",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_dd06ff2134e232.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_darnitsky_98609279cc20c3",
@@ -18217,9 +18243,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16190379",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_98609279cc20c3.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_darnitsky_aa797f5398fade",
@@ -18234,7 +18262,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_aa797f5398fade.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_darnitsky_9ce50ba3aeb630",
@@ -18249,7 +18278,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_9ce50ba3aeb630.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_darnitsky_ad6a2b1c894d2c",
@@ -18280,7 +18310,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/darnitsky/catalog_darnitsky_221b50295e4a04.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_d3417af7198597",
@@ -18295,7 +18326,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_d3417af7198597.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_bc70738170c2b7",
@@ -18310,7 +18342,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_bc70738170c2b7.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_7fcf4f05c3745c",
@@ -18323,9 +18356,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15713603",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/toast/catalog_toast_7fcf4f05c3745c.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_toast_8cffce1048cadc",
@@ -18338,9 +18373,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15426577",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/toast/catalog_toast_8cffce1048cadc.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_toast_ca783e9d514c65",
@@ -18355,7 +18392,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_ca783e9d514c65.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_f920c29d920192",
@@ -18370,7 +18408,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_f920c29d920192.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_963a18bba4b375",
@@ -18383,9 +18422,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14261185",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/toast/catalog_toast_963a18bba4b375.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_toast_cd51b0de9fb534",
@@ -18398,9 +18439,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14278491",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/toast/catalog_toast_cd51b0de9fb534.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_toast_1eb962d8bff989",
@@ -18415,7 +18458,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_1eb962d8bff989.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_toast_9fe655c1d136f3",
@@ -18446,7 +18490,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_1ea6d12eea553a.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_toast_01023331d3d5d5",
@@ -18831,9 +18876,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14639423",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_fd838c765bd03b.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_50650813c803ac",
@@ -18846,9 +18893,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14578472",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_50650813c803ac.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_22be0a5d96a762",
@@ -18861,9 +18910,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/13844364",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_22be0a5d96a762.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_7450ded6e87f29",
@@ -18876,9 +18927,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/12515021",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_7450ded6e87f29.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_c5accc94c1257f",
@@ -20255,9 +20308,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15272334",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_324238e9f2a6ff.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_3fe119c09c190b",
@@ -20270,9 +20325,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15183668",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_3fe119c09c190b.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_54af46d1748410",
@@ -20285,9 +20342,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14389434",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_54af46d1748410.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_a25619900c17fc",
@@ -20302,7 +20361,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_a25619900c17fc.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_pita_74d0995155d6a9",
@@ -20331,9 +20391,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/8517474",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/pita/catalog_pita_9c490f52603725.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_pita_da443a6cbd53e6",
@@ -20348,7 +20410,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_da443a6cbd53e6.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_pita_be5a06bdab7c17",
@@ -20363,7 +20426,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_be5a06bdab7c17.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_pita_b198fbb429520c",
@@ -20378,7 +20442,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_b198fbb429520c.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_pita_5bc0eb1c5f92dd",
@@ -20391,9 +20456,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/60283147",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/pita/catalog_pita_5bc0eb1c5f92dd.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_pita_ed262e5f933044",
@@ -20408,7 +20475,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_ed262e5f933044.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_pita_8e782d8f2efc16",
@@ -20421,9 +20489,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16670342",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/pita/catalog_pita_8e782d8f2efc16.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_pita_56b966cf9e87d4",
@@ -20438,7 +20508,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/pita/catalog_pita_56b966cf9e87d4.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_focaccia_e69fe0829278dd",
@@ -21605,9 +21676,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/73349417",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_2b5bc5b963c484.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_75984ab46bf77c",
@@ -21620,9 +21693,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/82969244",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_75984ab46bf77c.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_24c539c0acee4f",
@@ -21637,7 +21712,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/plushka/catalog_plushka_24c539c0acee4f.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_plushka_e757a83d023906",
@@ -21652,7 +21728,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/plushka/catalog_plushka_e757a83d023906.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_plushka_865e41b6a89bf0",
@@ -21667,7 +21744,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/plushka/catalog_plushka_865e41b6a89bf0.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_plushka_7faf7892d59d58",
@@ -21680,9 +21758,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/38392472",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/plushka/catalog_plushka_7faf7892d59d58.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_plushka_a37d95de0d0092",
@@ -21697,7 +21777,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/plushka/catalog_plushka_a37d95de0d0092.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_plushka_2df2dec5ce1042",
@@ -21712,7 +21793,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/plushka/catalog_plushka_2df2dec5ce1042.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_plushka_c3a0c0d15fa38a",
@@ -22132,7 +22214,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/toast/catalog_toast_90b89c96388c19.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_toast_b0c473910f5e34",
@@ -22161,9 +22244,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/9771309",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/toast/catalog_toast_e9babf535ea593.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_toast_20aa2f5985b470",
@@ -23072,9 +23157,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/13158457",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/baton/catalog_baton_cc6106c71321f5.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_baton_3a267ab22f692f",
@@ -24010,9 +24097,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14709856",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_7fda0018c21701.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_e5f8765eebac31",
@@ -24027,7 +24116,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_e5f8765eebac31.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_0712467778c6fc",
@@ -24056,9 +24146,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/60235391",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_c9a3eb97ea5ae3.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_0d02d34bcecb5a",
@@ -24073,7 +24165,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_0d02d34bcecb5a.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_6b844938025e90",
@@ -24118,9 +24211,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/8493933",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_dc091aaf10ae85.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_afb72da118d62f",
@@ -24151,7 +24246,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_23c4378cfec9d1.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_55f73731c9dfc8",
@@ -24164,9 +24260,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14402690",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_55f73731c9dfc8.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_8e772699ecae4b",
@@ -24197,7 +24295,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_a27ff42b9926d3.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_0d0aba72085da0",
@@ -24226,9 +24325,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/90907916",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_abe23e81c6a72b.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_41644816d34104",
@@ -24241,9 +24342,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/50083969",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_41644816d34104.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_vatrushka_122e75391ef883",
@@ -24258,7 +24361,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_122e75391ef883.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_49215a97a22e20",
@@ -24273,7 +24377,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/vatrushka/catalog_vatrushka_49215a97a22e20.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_vatrushka_5d0d4fb235da0d",
@@ -25144,7 +25249,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_786118008b4b34.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_lavash_6a4ac184d5272e",
@@ -25157,9 +25263,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16527071",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_6a4ac184d5272e.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_0561b3270b9b14",
@@ -25190,7 +25298,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_d7c9d0af56a460.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_lavash_9746ca73037e8f",
@@ -25203,9 +25312,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15036296",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_9746ca73037e8f.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_93ebecb57282f7",
@@ -25218,9 +25329,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14472877",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_93ebecb57282f7.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_9ddb2261d01f49",
@@ -25235,7 +25348,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/lavash/catalog_lavash_9ddb2261d01f49.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_lavash_d284044905db42",
@@ -25248,9 +25362,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14420178",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_d284044905db42.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_5bfdc28230d8e6",
@@ -25263,9 +25379,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/10937074",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/lavash/catalog_lavash_5bfdc28230d8e6.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_lavash_443adff27d0d4c",
@@ -25568,9 +25686,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/7156955",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_94304a12460423.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_ee20e7a84a7aee",
@@ -25583,9 +25703,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/5910593",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_ee20e7a84a7aee.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_6c350dce45c69a",
@@ -25598,9 +25720,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/4222734",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_6c350dce45c69a.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_aec1759550e10f",
@@ -25615,7 +25739,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_aec1759550e10f.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_ciabatta_cd21128d58cad5",
@@ -25628,9 +25753,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16519748",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_cd21128d58cad5.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_dfc2646b8d9766",
@@ -25643,9 +25770,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/16324946",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_dfc2646b8d9766.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_93246949306a8b",
@@ -25676,7 +25805,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_74ef53a08d71db.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_ciabatta_67b6885993b46b",
@@ -25689,9 +25819,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15712398",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_67b6885993b46b.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_eb00db0169eae7",
@@ -25704,9 +25836,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/10276263",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_eb00db0169eae7.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_c0195da403eefb",
@@ -25719,9 +25853,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15061952",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_c0195da403eefb.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_ciabatta_0351dbcb7a67af",
@@ -25736,7 +25872,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_0351dbcb7a67af.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_ciabatta_4ab5951fae0256",
@@ -25767,7 +25904,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/ciabatta/catalog_ciabatta_6f4028d8e08f81.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_ciabatta_dcd11c09296f79",
@@ -26071,7 +26209,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_76ce9c53ed243f.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_brioche_8cf0f472672c64",
@@ -26084,9 +26223,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/10759671",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/brioche/catalog_brioche_8cf0f472672c64.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_brioche_9ec5abbf1f9fcf",
@@ -26101,7 +26242,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_9ec5abbf1f9fcf.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_brioche_3663bb144fcc02",
@@ -26116,7 +26258,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_3663bb144fcc02.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_brioche_79e079a196d0f8",
@@ -26131,7 +26274,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_79e079a196d0f8.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_brioche_fe8e1f80116379",
@@ -26146,7 +26290,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_fe8e1f80116379.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_brioche_6a18eb0cc933ea",
@@ -26161,7 +26306,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_6a18eb0cc933ea.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_brioche_998d598d28c3f4",
@@ -26176,7 +26322,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_998d598d28c3f4.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_brioche_a09d27b136c45b",
@@ -26189,9 +26336,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/15918401",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/brioche/catalog_brioche_a09d27b136c45b.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_brioche_9313f542c413ce",
@@ -26204,9 +26353,11 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/6547022",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Recipe title matched; main photo requires visual review.",
+    "source_note": "Visually checked finished unwrapped product and named source; training only.",
     "image": "dataset/photos/brioche/catalog_brioche_9313f542c413ce.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "visual_100_v1"
   },
   {
     "id": "catalog_brioche_2c78441efeed08",
@@ -26221,7 +26372,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_2c78441efeed08.jpg",
-    "split": "pending_review"
+    "split": "pending_review",
+    "visual_review": "manual_ambiguous"
   },
   {
     "id": "catalog_brioche_b7dd15547b23cf",
@@ -26236,7 +26388,8 @@
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
     "source_note": "Recipe title matched; main photo requires visual review.",
     "image": "dataset/photos/brioche/catalog_brioche_b7dd15547b23cf.jpg",
-    "split": "pending_review"
+    "split": "excluded_visual_review",
+    "visual_review": "manual_unsuitable"
   },
   {
     "id": "catalog_brioche_6e24e812b38489",
