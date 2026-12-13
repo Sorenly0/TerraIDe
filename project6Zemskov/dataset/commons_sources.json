@@ -1,6 +1,6 @@
 {
   "source": "Wikimedia Commons",
-  "target_training_photos_per_class": 10,
+  "target_training_photos_per_class": 15,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
     "baton": {
@@ -13,7 +13,10 @@
         "Breads of Moskovskaya Oblast. img 010.jpg",
         "Батон Слобожанский Харьков.JPG",
         "Breads of Moskovskaya Oblast. img 011.jpg",
-        "Breads of Moskovskaya Oblast. img 026.jpg"
+        "Breads of Moskovskaya Oblast. img 026.jpg",
+        "Batonas 1.JPG",
+        "Bread хлеб 04.jpg",
+        "Dukraitės batonas, Baltasis pyragas.JPG"
       ]
     },
     "baguette": {
@@ -22,7 +25,18 @@
         "Baguette 001.jpg",
         "Bagietki-02.jpg",
         "Baguettes.jpg",
-        "Frenchbread3000ppx.jpg"
+        "Frenchbread3000ppx.jpg",
+        "9457French bagette 01.jpg",
+        "9457French bagette 02.jpg",
+        "9457French bagette 03.jpg",
+        "Baguette 003.jpg",
+        "Baguette 1.JPG",
+        "Baguette 2.jpg",
+        "Baguette 3.jpg",
+        "Baguette interior.jpg",
+        "Baguette mie.jpg",
+        "Baguette-177858.jpg",
+        "Baguette-246424.jpg"
       ]
     },
     "ciabatta": {
@@ -32,7 +46,16 @@
         "CiabattaLT.jpg",
         "Pane Ciabatta Fatto In Casa.jpg",
         "Домашен чијабата леб.webp",
-        "Леб Чиабата.jpg"
+        "Леб Чиабата.jpg",
+        "Boulangerie de Saint-Maurice-de-Beynost (Ain, France) - Ciabatta.JPG",
+        "Ciabatta (4202043675).jpg",
+        "Ciabatta Bread - 50882077453.jpg",
+        "Ciabatta Bread.jpg",
+        "Ciabatta cut.JPG",
+        "Ciabatta klasická nebo s olivou 01.jpg",
+        "Ciabatta klasická nebo s olivou 02.jpg",
+        "Ciabatta.jpg",
+        "Homemade ciabatta loaves.jpg"
       ]
     },
     "brioche": {
@@ -45,7 +68,16 @@
         "Brioche Con Ricotta E Uvetta.jpg",
         "Brioche buns.jpg",
         "Brioche Aux Merveilleux de Fred.jpg",
-        "Pains briochés.jpg"
+        "Pains briochés.jpg",
+        "Brioche Nanterre.jpg",
+        "Brioche aux pépites de chocolat.jpg",
+        "Brioche de Mamie.jpg",
+        "Brioche oran.jpg",
+        "Brioche with raisins 2 Aux Merveilleux de Fred.jpg",
+        "Brioche with sugar Aux Merveilleux de Fred.jpg",
+        "Brioche-sans-oeuf-sans-beurre-vegane-vegetalienne.jpg",
+        "Brioches (8690964077).jpg",
+        "Brioches au sucre de Provence.jpg"
       ]
     },
     "borodinsky": {
@@ -56,7 +88,11 @@
         "Borodinoer Brot, borordinsky bread, бородинский хлеб III.jpg",
         "Borodinoer Brot, borordinsky bread, бородинский хлеб.jpg",
         "Bread (buhanka).jpg",
-        "Borodinoer Brot, brordinsky bread, бородинский хлеб.jpg"
+        "Borodinoer Brot, brordinsky bread, бородинский хлеб.jpg",
+        "Borodinoer Brot, borordinsky bread, бородинский хлеб II.jpg",
+        "Borodinskii bread.jpg",
+        "Moscow, Paveletskaya Plaza Feb.2025 - store-baked borodinsky bread 02.jpg",
+        "Бородинский хлеб.jpg"
       ]
     },
     "toast": {
@@ -70,7 +106,11 @@
         "140414 pan bread.jpg",
         "Pullman loaf (1).jpg",
         "Tin Loaf - one slash in the crust.jpg",
-        "White bread (1).jpg"
+        "White bread (1).jpg",
+        "Хліб - 20250419 082913.jpg",
+        "Хліб - 20250927 071800.jpg",
+        "Хліб - 20251105 103735.jpg",
+        "Хліб - 20251105 103745.jpg"
       ]
     },
     "karavay": {
@@ -81,7 +121,12 @@
         "Коровай, подарований Дмитрові Гнатюку на 90-річчя.jpg",
         "Коровай1.jpg",
         "Опішнянський коровай.jpg",
-        "Святковий коровай 2016.jpg"
+        "Святковий коровай 2016.jpg",
+        "Korovai 2020 G1.jpg",
+        "Korovai Wedding.jpg",
+        "Korovai, Ukrainian wedding bread White Springs, Florida.jpg",
+        "Ukrainian Korovai.jpg",
+        "Wedding karavay. Belgorod national culture museum, Russia.jpg"
       ]
     },
     "croissant": {
@@ -90,7 +135,17 @@
         "00 Croissant. Yum.jpg",
         "APileOfCroissants.jpg",
         "Butter Croissant (54408180656).jpg",
-        "500px photo (188685533).jpeg"
+        "500px photo (188685533).jpeg",
+        "APileOfCroissants2.jpg",
+        "APileOfCroissants3.jpg",
+        "Croissant (238010371).jpeg",
+        "Croissant (52332513223).jpg",
+        "Croissant (65562376).jpg",
+        "Croissant 1.jpg",
+        "Croissant 2.jpg",
+        "Croissant 3.jpg",
+        "Croissant, whole.jpg",
+        "Croissants-2.jpg"
       ]
     },
     "vatrushka": {
@@ -104,7 +159,8 @@
         "Vatrushka2.jpg",
         "Vatrushki Traditional Slavic Eastern European Сheesecakes Made of Sweet Yeast Bread Dough.jpg",
         "Dobryanka, Novosibirsk 1.jpg",
-        "Ce soir c'est vatrouchka avec @batmanuel & @alexmi (8444938871).jpg"
+        "Ce soir c'est vatrouchka avec @batmanuel & @alexmi (8444938871).jpg",
+        "Vatruska (Ilomantsi style).jpg"
       ]
     },
     "pirozhok": {
@@ -117,7 +173,14 @@
         "Piroshky Piroshky, Seattle (4533566587).jpg",
         "Piroshki.JPG",
         "Krestsy Pirojki.jpg",
-        "Пирошки.jpg"
+        "Пирошки.jpg",
+        "Homemade pirozhki.JPG",
+        "Pies 02.jpg",
+        "Pies 03.jpg",
+        "Pies 04.jpg",
+        "Pies 05.jpg",
+        "Pirozhki.jpg",
+        "Russische Piroggen.JPG"
       ]
     },
     "poppy": {
@@ -129,7 +192,9 @@
         "Mohnschneck.jpg",
         "Poppy seed bread (4187980412).jpg",
         "Poppy seed bread (8129340222).jpg",
-        "Strucla sweet bread.jpg"
+        "Strucla sweet bread.jpg",
+        "2019-02-10 Poppyseed bun.jpg",
+        "Rogalik.jpg"
       ]
     },
     "cinnamon": {
@@ -149,7 +214,11 @@
       "files": [
         "Bublik (3).jpg",
         "Bublik in Kiev 2.jpg",
-        "Bublik, baranka (1).jpg"
+        "Bublik, baranka (1).jpg",
+        "Bublik (1).jpg",
+        "Bublik (2).jpg",
+        "Bublik in Kiev with Sesame.JPG",
+        "Bublik in Kiev.jpg"
       ]
     },
     "sushka": {
@@ -160,7 +229,12 @@
         "Sushki (4).jpg",
         "Sushki (5).jpg",
         "Сушки с маком.JPG",
-        "Сушки в германском супермаркете.jpeg"
+        "Сушки в германском супермаркете.jpeg",
+        "Sushki mini and chelnochok.jpg",
+        "Sushki.jpg",
+        "Баранки и сушки к чаю.jpg",
+        "Русские сушки и бублики..2H1A1598WI.jpg",
+        "Русские сушки и бублики..2H1A1629WI.jpg"
       ]
     },
     "pretzel": {
@@ -170,7 +244,16 @@
         "2011-365-180 This Trip is Powered By Pretzels (5886767136).jpg",
         "2024-09-28 ORM Offenburg 013.jpg",
         "2025-04-26 Brauereifest Rheinfelden AG 065.jpg",
-        "2025-01-29 Wahlkampf Rheinfelden DE 013.jpg"
+        "2025-01-29 Wahlkampf Rheinfelden DE 013.jpg",
+        "BrezelnSalz02 (cropped).JPG",
+        "Bretzel 01.JPG",
+        "Bretzel 02.JPG",
+        "Bretzel 03.JPG",
+        "Bretzels sucrés.jpg",
+        "Brezn (1938556787).jpg",
+        "Bavarian pretzels🥨.jpg",
+        "Dinkelbrezelchen.jpg",
+        "Bretzels Colmar.jpg"
       ]
     },
     "lavash": {
@@ -185,7 +268,9 @@
         "Lavash cooking.jpg",
         "Paine lavash.jpg",
         "Лавашик .jpg",
-        "Traditional lavash bread making.jpg"
+        "Traditional lavash bread making.jpg",
+        "Lavash, Temple Fortune, London (4444275978).jpg",
+        "Lavash, Temple Fortune, London (4444279086).jpg"
       ]
     },
     "pita": {
@@ -197,7 +282,11 @@
         "Pita Bread, Khan el-Khalili El Cairo - panoramio.jpg",
         "Greek pitas.jpg",
         "Pita.jpg",
-        "GreekPittaKhartoum RomanDeckert24042018.jpg"
+        "GreekPittaKhartoum RomanDeckert24042018.jpg",
+        "Pita (bread).JPG",
+        "Pita Bread.JPG",
+        "Pita Flatbread.jpg",
+        "Homemade pitas (3870590713).jpg"
       ]
     },
     "focaccia": {
@@ -205,7 +294,19 @@
       "files": [
         "A homemade rosemary focaccia baked in the United States.jpg",
         "A square of focaccia.jpg",
-        "02024 1724 Focaccia.jpg"
+        "02024 1724 Focaccia.jpg",
+        "Bergamo focaccia 1.jpg",
+        "Bergamo focaccia 2.jpg",
+        "Bergamo focaccia 3.jpg",
+        "Focaccia (49687726657).jpg",
+        "Focaccia (52558790721).jpg",
+        "Focaccia Barese.jpg",
+        "Focaccia bianca.jpg",
+        "Focaccia Bread 2.jpg",
+        "Focaccia Bread.jpg",
+        "Focaccia Pugliese.jpg",
+        "Focaccia semplice.jpg",
+        "Focaccia with Crumb.jpg"
       ]
     },
     "kulich": {
@@ -219,7 +320,20 @@
         "Kulich20100404 07.jpg",
         "Kulich3.jpg",
         "Kulichi.jpg",
-        "Куличи обычные и шоколадные.jpg"
+        "Куличи обычные и шоколадные.jpg",
+        "Kulich.jpeg",
+        "Kulich1.png",
+        "Kulich2.jpg",
+        "Kulich20100404 08.jpg",
+        "Kulich4.jpg",
+        "Kulich5.jpg",
+        "Kulich6.jpg",
+        "Russian paska bread Kulich without frosting and crumbles Русская пасха Кулич пасхальный хлеб без глазури.jpg",
+        "Russian paska bread Kulich Русская пасха Кулич пасхальный хлеб.jpg",
+        "Ukrainian kulich.jpg",
+        "Кулич.jpg",
+        "Пасхальные куличи.jpg",
+        "Пасхальный кулич.jpg"
       ]
     },
     "kalach": {
@@ -253,6 +367,21 @@
       "commons_category": "Breads of Russia",
       "files": [
         "Darnitskii bread.jpg"
+      ]
+    },
+    "donut": {
+      "commons_category": "Doughnuts",
+      "files": [
+        "02023 0563 Hot doughnuts.jpg",
+        "020240623 131800 Donuts.jpg",
+        "Donut (116675299).jpg",
+        "Donut (47609116).jpg",
+        "Donuts (48980318322).jpg",
+        "Donuts (50890959881).jpg",
+        "Donuts 1.jpg",
+        "Donuts Vegan.jpg",
+        "Doughnuts.jpg",
+        "Chocolate doughnuts (donas de chocolate).jpg"
       ]
     }
   },

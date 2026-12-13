@@ -60,6 +60,7 @@ def main():
             "train": c["train"], "train_extra": c["train_extra"],
             "training_total": training, "test": c["test"],
             "new_test": c["new_test"], "outside_test": c["outside_test"],
+            "excluded_packaging": c["excluded_packaging"],
             "training_groups": len(groups[key]),
             "below_minimum": training < args.min_train,
         }
@@ -79,6 +80,7 @@ def main():
         "test_photos": sum(counts[item["id"]]["test"] for item in classes),
         "new_test_photos": sum(counts[item["id"]]["new_test"] for item in classes),
         "outside_test_photos": sum(counts[item["id"]]["outside_test"] for item in classes),
+        "excluded_packaging_photos": sum(counts[item["id"]]["excluded_packaging"] for item in classes),
         "commons_photos": sources["Wikimedia Commons"],
         "missing_files": len(missing),
         "duplicate_ids": len(duplicate_ids),
@@ -101,11 +103,11 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print("Класс | train | train_extra | всего для обучения | test | new_test | групп")
+    print("Класс | train | train_extra | всего для обучения | test | new_test | исключено упаковок | групп")
     print("-" * 94)
     for entry in class_rows:
         warning = "  <-- НУЖНЫ ФОТО" if entry["below_minimum"] else ""
-        print(f"{entry['name']} | {entry['train']} | {entry['train_extra']} | {entry['training_total']} | {entry['test']} | {entry['new_test']} | {entry['training_groups']}{warning}")
+        print(f"{entry['name']} | {entry['train']} | {entry['train_extra']} | {entry['training_total']} | {entry['test']} | {entry['new_test']} | {entry['excluded_packaging']} | {entry['training_groups']}{warning}")
     print("\nИтог:", json.dumps(summary, ensure_ascii=False))
     print("Отчёт:", output)
 

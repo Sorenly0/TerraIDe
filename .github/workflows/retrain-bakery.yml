@@ -1,4 +1,4 @@
-name: Import and train bakery candidate
+name: Refresh unwrapped bakery dataset and safely retrain original model
 
 on:
   workflow_dispatch:
@@ -6,10 +6,12 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/retrain-bakery.yml'
-      - 'project6Zemskov/tools/train_augmented.py'
+      - 'project6Zemskov/tools/train.py'
+      - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/tools/dataset_report.py'
       - 'project6Zemskov/tools/download_commons_dataset.py'
-      - 'project6Zemskov/tools/download_openfoodfacts_dataset.py'
+      - 'project6Zemskov/tools/exclude_packaged_off_photos.py'
+      - 'project6Zemskov/tools/import_unwrapped_web_photos.py'
       - 'project6Zemskov/dataset/commons_sources.json'
       - 'project6Zemskov/requirements.txt'
       - 'project6Zemskov/classes.json'
@@ -18,11 +20,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: bakery-fine-tuning-main
+  group: bakery-original-model-refresh
   cancel-in-progress: true
 
 jobs:
-  train:
+  refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -43,75 +45,81 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r project6Zemskov/requirements.txt
 
-      - name: Import openly licensed Commons photos
+      - name: Exclude retail-packaged product photos
+        working-directory: project6Zemskov
+        run: python tools/exclude_packaged_off_photos.py
+
+      - name: Import additional openly licensed Commons photos
         working-directory: project6Zemskov
         run: python tools/download_commons_dataset.py
 
-      - name: Import exact Open Food Facts bakery product photos
+      - name: Import manually reviewed unwrapped product photos
         working-directory: project6Zemskov
-        run: python tools/download_openfoodfacts_dataset.py
+        run: python tools/import_unwrapped_web_photos.py
 
       - name: Check dataset balance and file integrity
         working-directory: project6Zemskov
-        run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --fail-on-missing
+        run: python tools/dataset_report.py --output dataset/dataset_quality_report.json --min-train 10 --fail-on-missing
 
-      - name: Commit dataset, attribution and quality report
+      - name: Commit dataset, attribution and quality reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json
           git add project6Zemskov/dataset/photos
           git add project6Zemskov/dataset/commons_import_report.json
-          git add project6Zemskov/dataset/openfoodfacts_import_report.json
+          git add project6Zemskov/dataset/private_classroom_sources.json
+          git add project6Zemskov/dataset/web_photo_import_report.json
+          git add project6Zemskov/dataset/packaging_exclusion_report.json
           git add project6Zemskov/dataset/dataset_quality_report.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update bakery dataset and quality report"
+            git commit -m "Expand unwrapped bakery photos and exclude retail packaging"
           fi
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
 
-      - name: Download pinned MobileCLIP-S2 text encoder
-        run: |
-          REVISION=0c311c620b36a2270b851db7bef9135f3eaae5d7
-          curl -L --fail --retry 3 -o "$RUNNER_TEMP/text_model_int8.onnx" \
-            "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/onnx/text_model_int8.onnx"
-          curl -L --fail --retry 3 -o "$RUNNER_TEMP/tokenizer.json" \
-            "https://huggingface.co/Xenova/mobileclip_s2/resolve/$REVISION/tokenizer.json"
-
-      - name: Rebuild text prototypes
+      - name: Train candidate with the original MobileCLIP-S2 pipeline
         working-directory: project6Zemskov
-        run: python tools/build_text.py "$RUNNER_TEMP/text_model_int8.onnx" "$RUNNER_TEMP/tokenizer.json"
+        timeout-minutes: 95
+        run: python tools/train.py --candidate
 
-      - name: Fine-tune image-only classification head
+      - name: Promote only if no evaluated class regresses
         working-directory: project6Zemskov
-        timeout-minutes: 105
-        run: python tools/train_augmented.py
+        run: python tools/promote_candidate.py
 
-      - name: Upload candidate and evaluation
-        continue-on-error: true
+      - name: Upload candidate evaluation and dataset report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bakery-candidate
+          name: bakery-unwrapped-dataset-training
           path: |
-            project6Zemskov/models/text.npz
-            project6Zemskov/models/heads_augmented.npz
-            project6Zemskov/models/evaluation_augmented.json
             project6Zemskov/dataset/dataset_quality_report.json
+            project6Zemskov/dataset/packaging_exclusion_report.json
+            project6Zemskov/dataset/web_photo_import_report.json
             project6Zemskov/dataset/commons_import_report.json
-            project6Zemskov/dataset/openfoodfacts_import_report.json
-          if-no-files-found: error
+            project6Zemskov/models/evaluation_candidate.json
+            project6Zemskov/models/promotion_result.json
+          if-no-files-found: ignore
           retention-days: 30
 
-      - name: Commit candidate model without replacing the active model
+      - name: Commit candidate and promoted model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/text.npz
-          git add project6Zemskov/models/heads_augmented.npz
-          git add project6Zemskov/models/evaluation_augmented.json
+          git add project6Zemskov/models/heads_candidate.npz
+          git add project6Zemskov/models/evaluation_candidate.json
+          git add project6Zemskov/models/promotion_result.json
+          git add project6Zemskov/models/heads.npz
+          git add project6Zemskov/models/evaluation.json
+          if [ -f project6Zemskov/models/heads_before_academic_update.npz ]; then
+            git add project6Zemskov/models/heads_before_academic_update.npz
+          fi
+          if [ -f project6Zemskov/models/evaluation_before_academic_update.json ]; then
+            git add project6Zemskov/models/evaluation_before_academic_update.json
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Add retrained bakery classifier candidate"
+            git commit -m "Retrain original bakery classifier on unwrapped photos"
           fi
           git fetch origin main
           git rebase origin/main
