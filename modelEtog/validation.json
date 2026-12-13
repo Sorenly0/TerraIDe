@@ -17,19 +17,20 @@
     "река": 115202,
     "корабль": 4594
   },
-  "mesh_faces": 293754,
+  "mesh_faces": 303221,
   "project": "Игра масштабов | Мир в кружке",
   "blender_version": "5.0.1",
-  "objects": 2158,
-  "mesh_objects": 1622,
-  "curve_objects": 527,
+  "objects": 2406,
+  "mesh_objects": 1813,
+  "curve_objects": 583,
   "collections": [
     "00 | Стол и окружение",
     "01 | Керамическая кружка",
     "03 | Река и вода",
     "04 | Миниатюрные острова",
     "05 | Пиратский корабль",
-    "06 | Свет и камера"
+    "06 | Свет и камера",
+    "07 | Детали мира"
   ],
   "camera": "камера",
   "render_resolution": [
@@ -97,6 +98,6 @@
       "selection_outline": true
     }
   ],
-  "selectable_objects": 2158,
-  "selectable_collections": 6
+  "selectable_objects": 2406,
+  "selectable_collections": 7
 }
