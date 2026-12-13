@@ -1,74 +1,81 @@
 {
-  "sushka": {
-    "candidate_sources": 20
-  },
   "saika": {
-    "candidate_sources": 7
-  },
-  "karavay": {
-    "candidate_sources": 11
+    "candidate_sources": 0
   },
   "borodinsky": {
-    "candidate_sources": 3
+    "candidate_sources": 0
   },
-  "darnitsky": {
-    "candidate_sources": 12
-  },
-  "plushka": {
-    "candidate_sources": 35
+  "karavay": {
+    "candidate_sources": 0
   },
   "toast": {
-    "candidate_sources": 9
+    "candidate_sources": 0
   },
-  "pirozhok": {
-    "candidate_sources": 35
+  "darnitsky": {
+    "candidate_sources": 1
+  },
+  "sushka": {
+    "candidate_sources": 0
   },
   "poppy": {
-    "candidate_sources": 18
-  },
-  "baton": {
-    "candidate_sources": 39
+    "candidate_sources": 0
   },
   "kalach": {
-    "candidate_sources": 13
-  },
-  "vatrushka": {
-    "candidate_sources": 37
+    "candidate_sources": 0
   },
   "kulich": {
-    "candidate_sources": 22
+    "candidate_sources": 0
+  },
+  "plushka": {
+    "candidate_sources": 0
   },
   "bublik": {
-    "candidate_sources": 25
+    "candidate_sources": 0
+  },
+  "pirozhok": {
+    "candidate_sources": 0
   },
   "lavash": {
-    "candidate_sources": 23
-  },
-  "ciabatta": {
-    "candidate_sources": 23
-  },
-  "pita": {
-    "candidate_sources": 16
-  },
-  "brioche": {
-    "candidate_sources": 16
-  },
-  "baguette": {
-    "candidate_sources": 15
+    "candidate_sources": 0
   },
   "croissant": {
-    "candidate_sources": 8
+    "candidate_sources": 0
   },
-  "cinnamon": {
-    "candidate_sources": 15
+  "pita": {
+    "candidate_sources": 2
   },
   "pretzel": {
-    "candidate_sources": 12
+    "candidate_sources": 0
   },
   "donut": {
-    "candidate_sources": 13
+    "candidate_sources": 0
+  },
+  "baton": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
+  },
+  "baguette": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
+  },
+  "ciabatta": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
+  },
+  "brioche": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
+  },
+  "vatrushka": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
+  },
+  "cinnamon": {
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
   },
   "focaccia": {
-    "candidate_sources": 15
+    "candidate_sources": 0,
+    "reason": "candidate buffer sufficient"
   }
 }

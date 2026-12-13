@@ -37,7 +37,7 @@
     },
     {
       "page": "https://hot-chocolate.ru/recipes/pechyonye-pirozhki-s-vishnej/",
-      "error": "no main image metadata"
+      "error": "<urlopen error timed out>"
     }
   ]
 }
