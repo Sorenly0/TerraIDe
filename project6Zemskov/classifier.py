@@ -34,6 +34,7 @@ SIMILAR_CLASSES = (
 )
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 32_000_000
+OUTSIDE_THRESHOLD = 0.18
 
 
 def decode_image(data):
@@ -148,9 +149,19 @@ def load_bread_references():
     return references
 
 
-def score(vector, checkpoint, bank, references=None):
+def load_outside_references():
+    path = MODELS / "outside_references.npz"
+    if not path.is_file():
+        return np.empty((0, 512), dtype=np.float32)
+    with np.load(path, allow_pickle=False) as archive:
+        return normalized(archive["vectors"].astype(np.float32))
+
+
+def score(vector, checkpoint, bank, references=None, outside_references=None):
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
+    if outside_references is not None and len(outside_references):
+        other = max(other, float(np.max(outside_references @ vector)))
     scores = known.copy()
     evidence = float(np.max(known))
     if checkpoint in ("adapted", "trained"):
@@ -165,7 +176,7 @@ def score(vector, checkpoint, bank, references=None):
         if checkpoint == "trained"
         else 55 * scores
     )
-    if checkpoint == "trained" and references is not None and outside < 0.5:
+    if checkpoint == "trained" and references is not None and outside < OUTSIDE_THRESHOLD:
         logits = refine_bread_logits(vector, logits, references)
     exp = np.exp(logits - logits.max())
     probabilities = (1 - outside) * exp / exp.sum()
@@ -189,15 +200,16 @@ class Classifier:
             }
 
         self.references = load_bread_references()
+        self.outside_references = load_outside_references()
         self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
         self.label_reader = BreadLabelReader()
 
     def predict(self, image):
         vector = self.encoder.encode(image)
-        probabilities, outside = score(vector, "trained", self.bank, self.references)
+        probabilities, outside = score(vector, "trained", self.bank, self.references, self.outside_references)
         pair_uncertain = False
         label_text = None
-        if outside < 0.5:
+        if outside < OUTSIDE_THRESHOLD:
             probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
             probabilities, label_text = refine_with_label(image, probabilities, KEYS, self.label_reader)
         order = np.argsort(-probabilities)
@@ -207,7 +219,7 @@ class Classifier:
         minimum_gap = 0.20 if same_rye_family else 0.16
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         status = (
-            "outside" if outside >= 0.5
+            "outside" if outside >= OUTSIDE_THRESHOLD
             else "uncertain" if best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
             else "known"
         )
