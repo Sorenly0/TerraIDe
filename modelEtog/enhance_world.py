@@ -326,6 +326,7 @@ def z_extent(objects):
     return [min(p.z for p in pts), max(p.z for p in pts)]
 
 crew_groups = defaultdict(list)
+crew_part_report = defaultdict(list)
 scale_factor = 0.62
 for obj in list(scene.objects):
     if obj.get("crew_scale_v2") or not is_crew_piece(obj.name):
@@ -341,6 +342,14 @@ for obj in list(scene.objects):
     before = bounds_points(obj)
     transform = Matrix.Translation(anchor) @ Matrix.Scale(scale_factor, 4) @ Matrix.Translation(-anchor)
     obj.matrix_world = transform @ obj.matrix_world
+    bpy.context.view_layer.update()
+    after = bounds_points(obj)
+    crew_part_report[sailor_name].append({
+        "name": obj.name,
+        "distance": round(distance, 4),
+        "height_before": round(max(p.z for p in before) - min(p.z for p in before), 4),
+        "height_after": round(max(p.z for p in after) - min(p.z for p in after), 4),
+    })
     obj["crew_scale_v2"] = True
     crew_groups[sailor_name].append(obj)
 
@@ -349,13 +358,14 @@ for sailor_name, objects in crew_groups.items():
     crew_report[sailor_name] = {
         "parts": len(objects),
         "height_after": round(z_extent(objects)[1] - z_extent(objects)[0], 4),
+        "tallest_parts": sorted(crew_part_report[sailor_name], key=lambda p: p["height_after"], reverse=True)[:6],
     }
 if set(crew_groups) != set(anchors):
     raise RuntimeError("Not all five sailors were scaled: " + repr({k: len(v) for k, v in crew_groups.items()}))
 if any(len(v) < 12 for v in crew_groups.values()):
     raise RuntimeError("A sailor group is incomplete: " + repr({k: len(v) for k, v in crew_groups.items()}))
 if any(not (0.36 < data["height_after"] < 0.56) for data in crew_report.values()):
-    raise RuntimeError("Unexpected sailor height after scaling: " + repr(crew_report))
+    raise RuntimeError("Unexpected sailor height after scaling: " + json.dumps(crew_report, ensure_ascii=False))
 
 # --- A tiny working harbour beside the lighthouse. ---
 boat = boat_hull(3.55, 0.88, 0.015)
