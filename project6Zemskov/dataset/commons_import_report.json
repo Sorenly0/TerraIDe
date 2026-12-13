@@ -87,7 +87,7 @@
     "duplicates": 3,
     "errors": 5,
     "new_test_holdout": 0,
-    "outside_train": 26,
+    "outside_train": 30,
     "outside_test": 31
   },
   "training_counts_before": {
