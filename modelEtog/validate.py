@@ -27,7 +27,7 @@ for obj in scene.objects:
     obj.to_mesh_clear()
 assert contents
 checks = {}
-for prefix in ("Кружка | полая", "Река | извилистая", "Корабль | цельный"):
+for prefix in ("кружка", "река", "корабль"):
     obj = next(o for o in scene.objects if o.name.startswith(prefix))
     mesh = bmesh.new()
     mesh.from_mesh(obj.data)
@@ -36,9 +36,9 @@ for prefix in ("Кружка | полая", "Река | извилистая", "
     checks[obj.name] = len(mesh.faces)
     mesh.free()
 report = {
-    "table_dimensions": [round(d, 3) for d in bpy.data.objects["Столешница | массив ореха"].dimensions],
+    "table_dimensions": [round(d, 3) for d in bpy.data.objects["столешница"].dimensions],
     "mug_dimensions": [
-        round(d, 3) for d in bpy.data.objects["Кружка | полая керамика с толщиной стенок"].dimensions
+        round(d, 3) for d in bpy.data.objects["кружка"].dimensions
     ],
     "mug_contents": sorted(contents),
     "closed_mesh_faces": checks,
@@ -53,12 +53,12 @@ report = {
     "render_resolution": [scene.render.resolution_x, scene.render.resolution_y],
     "render_engine": scene.render.engine,
     "main_elements": {
-        "mug": bool(bpy.data.objects.get("Кружка | полая керамика с толщиной стенок")),
-        "river": bool(bpy.data.objects.get("Река | извилистая бирюзовая поверхность")),
-        "waterfall": bool(bpy.data.objects.get("Водопад | поток из кружки")),
-        "ship": bool(bpy.data.objects.get("Корабль | цельный скульптурный корпус")),
-        "lighthouse": bool(bpy.data.objects.get("Маяк | каменная башня")),
-        "crew": sum(1 for o in scene.objects if o.name.endswith("| туловище")),
+        "mug": bool(bpy.data.objects.get("кружка")),
+        "river": bool(bpy.data.objects.get("река")),
+        "waterfall": bool(bpy.data.objects.get("водопад")),
+        "ship": bool(bpy.data.objects.get("корабль")),
+        "lighthouse": bool(bpy.data.objects.get("маяк")),
+        "crew": sum(1 for o in scene.objects if o.name == "туловище" or o.name.startswith("туловище(")),
     },
 }
 assert all(report["main_elements"].values()) and report["main_elements"]["crew"] == 5
