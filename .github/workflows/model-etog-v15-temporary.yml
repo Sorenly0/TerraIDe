@@ -1,0 +1,551 @@
+name: ModelEtog V15 targeted geometry corrections
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-etog-v15-temporary.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: model-etog-v15
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore intact source geometry and edit current scene
+        run: |
+          git show a011787ccbb302c95cd674744239c8d432bb151c:modelEtog/ModelEtog.blend > /tmp/v13.blend
+          git show 0dd2a4e79f61280f56921534486edc1329aa6593:modelEtog/ModelEtog.blend > /tmp/v12.blend
+          curl -fsSL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/b.tar.xz
+          tar -xf /tmp/b.tar.xz -C /tmp
+          cat >/tmp/pose.py <<'PY'
+          import bpy,json
+          from mathutils import Vector
+          s=bpy.context.scene
+          ship=s.objects["Корабль"];ship.rotation_euler=(0,0,0);bpy.context.view_layer.update()
+          out={}
+          for o in s.objects:
+              if o.get("sailor_id")==2:
+                  out[o.name]=[list(row) for row in o.matrix_world]
+          open("/tmp/pose.json","w").write(json.dumps(out))
+          print("SOURCE_POSE",len(out),flush=True)
+          
+          PY
+          cat >/tmp/edit.py <<'PY'
+          import bpy,bmesh,math,json,re
+          import numpy as np
+          from mathutils import Vector,Matrix
+          from mathutils.bvhtree import BVHTree
+          from pathlib import Path
+          from collections import defaultdict
+          s=bpy.context.scene
+          assert s.get("repair_v14")
+          D=bpy.data.objects;C=s.collection.children[0];U=bpy.context.view_layer.update
+          U()
+          master=D["Диорама"];ship=D["Корабль"]
+          def nm(o):return (o.name+" "+str(o.get("previous_name",""))).lower()
+          def has(o,*terms):return any(t.lower() in nm(o) for t in terms)
+          def geo(o):return o.type in ("MESH","CURVE","FONT")
+          def bounds(o):
+              p=[o.matrix_world@Vector(v) for v in o.bound_box]
+              return Vector(tuple(min(v[i] for v in p) for i in range(3))),Vector(tuple(max(v[i] for v in p) for i in range(3)))
+          def ctr(o):
+              a,b=bounds(o);return (a+b)/2
+          def bb(obs):
+              a=[bounds(o) for o in obs];return Vector(tuple(min(v[0][i] for v in a) for i in range(3))),Vector(tuple(max(v[1][i] for v in a) for i in range(3)))
+          def ov(a,b,pad=0):
+              l,h=a;u,v=b
+              return all(min(h[i],v[i])+pad>max(l[i],u[i]) for i in range(3))
+          def parent(o,p):
+              w=o.matrix_world.copy();o.parent=p;o.matrix_parent_inverse=Matrix.Identity(4);o.matrix_world=w
+          def move(obs,d):
+              for o in obs:o.matrix_world=Matrix.Translation(Vector(d))@o.matrix_world
+              U()
+          def transform(obs,T):
+              for o in obs:o.matrix_world=T@o.matrix_world
+              U()
+          def unique(n):
+              if n not in D:return n
+              i=1
+              while n+"("+str(i)+")" in D:i+=1
+              return n+"("+str(i)+")"
+          def empty(n,p,pos):
+              o=D.new(unique(n),None);C.objects.link(o);o.location=pos;o.empty_display_type="PLAIN_AXES";o.empty_display_size=.055;U();parent(o,p);U();return o
+          def tree(o):
+              ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh()
+              if not m or not m.polygons:
+                  if m:ev.to_mesh_clear()
+                  return None
+              t=BVHTree.FromPolygons([ev.matrix_world@v.co for v in m.vertices],[tuple(p.vertices) for p in m.polygons]);ev.to_mesh_clear();return t
+          def ray(t,p,d):
+              if t is None:return None
+              q,n,i,dist=t.ray_cast(Vector(p),Vector(d),40)
+              return (q,n,i) if q is not None else None
+          def smooth(x):
+              x=max(0,min(1,x));return x*x*(3-2*x)
+          def fade(x,l,h,w):return smooth((x-l)/w)*smooth((h-x)/w)
+          def remove(obs):
+              for o in list(dict.fromkeys(obs)):bpy.data.objects.remove(o,do_unlink=True)
+              U()
+          def mat(n,c,rough=.6):
+              m=bpy.data.materials.get(n)
+              if m:return m
+              m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True
+              p=m.node_tree.nodes.get("Principled BSDF");p.inputs["Base Color"].default_value=(*c,1);p.inputs["Roughness"].default_value=rough;return m
+          def mesh(n,verts,faces,m,p):
+              me=bpy.data.meshes.new(n);me.from_pydata(verts,[],faces);me.update()
+              o=D.new(unique(n),me);C.objects.link(o)
+              if m:me.materials.append(m)
+              U();a,b=bounds(o);c=(a+b)/2;me.transform(Matrix.Translation(-c));o.location=c;U();parent(o,p);U();return o
+          def clone(o,T,p,n):
+              q=o.copy();q.data=o.data.copy();q.name=unique(n);C.objects.link(q);q.parent=None;q.matrix_parent_inverse=Matrix.Identity(4);q.matrix_world=T@o.matrix_world;U();parent(q,p);U();return q
+          def log(k,v):print("V15 "+k+" "+json.dumps(v,ensure_ascii=False),flush=True)
+          report={}
+          render_before=(s.render.engine,s.cycles.samples,s.cycles.use_denoising,s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage)
+          # Restore every part of the seated sailor from the last intact pose; never move boots alone.
+          roll=ship.rotation_euler.copy();ship.rotation_euler=(0,0,0);U()
+          pose=json.loads(Path("/tmp/pose.json").read_text())
+          sick=[o for o in ship.children_recursive if o.get("sailor_id")==2]
+          assert sick and all(o.name in pose for o in sick)
+          for o in sick:o.matrix_world=Matrix(pose[o.name])
+          U()
+          hatch=[o for o in ship.children_recursive if geo(o) and has(o,"палубный люк")]
+          assert hatch
+          hb=bb(hatch);ht=tree(D["корабль"])
+          def deck(x,y):
+              q=ray(ht,(x,y,3),(0,0,-1));return q[0].z if q else None
+          a,b=bb(sick);c=(a+b)/2
+          feet=[o for o in sick if has(o,"сапог","ботинок")]
+          assert feet
+          obs=[o for o in ship.children_recursive if geo(o) and o not in sick and o not in hatch and (o.get("sailor_id") is not None or has(o,"мачта","балясина","бочка","ящик","сундук","стойка перил","трап"))]
+          obs=[o for o in obs if ov(bounds(o),(a-Vector((.5,.5,.1)),b+Vector((.5,.5,.1))))]
+          ob=[bounds(o) for o in obs]
+          oldm={o:o.matrix_world.copy() for o in sick}
+          partbb={o:bounds(o) for o in sick}
+          def offsetbox(ab,d):return ab[0]+d,ab[1]+d
+          options=[]
+          for rr in (0,.035,.065,.10,.14,.18,.23,.29,.36,.44):
+              for j in range(48 if rr else 1):
+                  angle=j*math.tau/48;dx=rr*math.cos(angle);dy=rr*math.sin(angle)
+                  d=Vector((dx,dy,0));z=deck(c.x+dx,c.y+dy)
+                  if z is None or not .55<z<.93:continue
+                  support=deck(c.x,c.y)
+                  if support is None:support=a.z
+                  d.z=z-support
+                  # The whole pose stays attached, and the lid cannot intersect a single limb.
+                  if any(ov(offsetbox(ab,d),hb,.004) for ab in partbb.values()):continue
+                  if any(ov(offsetbox(ab,d),q,.003) for ab in partbb.values() for q in ob):continue
+                  if any(deck(ctr(o).x+dx,ctr(o).y+dy) is None for o in feet):continue
+                  options.append((rr+abs(d.z),d))
+              if options:break
+          if options:
+              d=min(options,key=lambda q:q[0])[1];move(sick,d)
+          else:
+              # Keep sailor intact; move the closed hatch to a neighboring clear deck patch.
+              ha,hb0=hb;hc=(ha+hb0)/2;found=None
+              for rr in (.08,.13,.20,.28,.37,.45,.54):
+                  for j in range(64):
+                      d=Vector((rr*math.cos(j*math.tau/64),rr*math.sin(j*math.tau/64),0))
+                      z=deck(hc.x+d.x,hc.y+d.y)
+                      if z is None or not .55<z<.93:continue
+                      basez=deck(hc.x,hc.y)
+                      d.z=z-(basez if basez is not None else ha.z)
+                      if any(ov(offsetbox(hb,d),q,.007) for q in list(partbb.values())+ob):continue
+                      corners=[deck(x+d.x,y+d.y) for x in (ha.x,hb0.x) for y in (ha.y,hb0.y)]
+                      if any(v is None or abs(v-z)>.045 for v in corners):continue
+                      found=d;break
+                  if found is not None:break
+              assert found is not None,"No safe position for intact sailor or hatch"
+              move(hatch,found);report["hatch_shift"]=[round(v,4) for v in found]
+          assert not any(ov(bounds(o),bb(hatch),.001) for o in sick)
+          # Relative distances of every pair are unchanged: no disconnected limbs.
+          first=sick[0];offset=first.matrix_world.translation-oldm[first].translation
+          assert max((o.matrix_world.translation-oldm[o].translation-offset).length for o in sick)<.002
+          report["sailor_parts_restored"]=len(sick)
+          report["sailor_shift"]=[round(v,4) for v in offset]
+          # Print the map on paper instead of 3D route segments. Use a packed raster image.
+          paper=D.get("Карта сокровищ лист")
+          if paper is None:paper=next(o for o in ship.children_recursive if geo(o) and has(o,"карта сокровищ") and has(o,"лист"))
+          desk=next(o for o in ship.children_recursive if o.type=="MESH" and o.name.lower().startswith("штурманский стол"))
+          pa,pb=bounds(paper);da,db=bounds(desk)
+          oldmap=[o for o in ship.children_recursive if geo(o) and (o==paper or o.name.lower().startswith("карта "))]
+          extra=[o for o in ship.children_recursive if geo(o) and (has(o,"каюта перо","каюта свиток") or (has(o,"каюта","перо") and has(o,"перо")))]
+          log("map_removed",[(o.name,list(ctr(o))) for o in oldmap+extra])
+          p=paper.parent;w=pb.x-pa.x;h=pb.y-pa.y
+          x0=max(da.x+.005,pa.x);x1=min(db.x-.005,pb.x);y0=max(da.y+.005,pa.y);y1=min(db.y-.005,pb.y)
+          assert x1-x0>.07 and y1-y0>.05
+          z=db.z+.001
+          remove(oldmap+extra)
+          W,H=1024,768
+          X,Y=np.meshgrid(np.linspace(0,1,W),np.linspace(0,1,H))
+          rng=np.random.default_rng(42)
+          grain=(rng.random((H,W))-.5)*.032
+          edge=np.minimum.reduce([X,1-X,Y,1-Y])
+          shade=.07*np.exp(-edge*26)
+          arr=np.empty((H,W,4),dtype=np.float32)
+          for k,c0 in enumerate((.77,.59,.35)):arr[:,:,k]=c0+grain-shade
+          arr[:,:,3]=1
+          def ink(mask,col):
+              for i,c0 in enumerate(col):arr[:,:,i][mask]=c0
+          def line(a,b,width,col):
+              ax,ay=a;bx,by=b;dx=bx-ax;dy=by-ay
+              t=np.clip(((X-ax)*dx+(Y-ay)*dy)/max(dx*dx+dy*dy,1e-10),0,1)
+              ink((X-ax-dx*t)**2+(Y-ay-dy*t)**2<width**2,col)
+          def polygon(pts,col):
+              inside=np.zeros((H,W),dtype=bool)
+              for (x,y),(u,v) in zip(pts,pts[1:]+pts[:1]):
+                  inside^=((y>Y)!=(v>Y))&(X<(u-x)*(Y-y)/(v-y+1e-14)+x)
+              ink(inside,col)
+          def stroke(pts,width,col,closed=True):
+              for a,b in zip(pts,pts[1:]+(pts[:1] if closed else [])):line(a,b,width,col)
+          brown=(.20,.105,.047);green=(.30,.38,.20);red=(.48,.055,.036)
+          stroke([(.035,.045),(.965,.045),(.965,.955),(.035,.955)],.0038,brown)
+          stroke([(.05,.06),(.95,.06),(.95,.94),(.05,.94)],.0015,brown)
+          for cx,cy,rx,ry,phase in ((.25,.67,.16,.17,.3),(.72,.76,.12,.105,1.3),(.77,.30,.15,.13,2.1)):
+              pts=[]
+              for i in range(64):
+                  a=i*math.tau/64;r=1+.09*math.sin(5*a+phase)+.055*math.cos(9*a)
+                  pts.append((cx+rx*r*math.cos(a),cy+ry*r*math.sin(a)))
+              polygon(pts,green);stroke(pts,.0028,brown)
+              # fine coastal hatch marks
+              for i in range(0,len(pts),5):
+                  a=pts[i];line(a,(a[0]+(cx-a[0])*.13,a[1]+(cy-a[1])*.13),.0014,brown)
+          route=[(.17,.18),(.37,.36),(.48,.31),(.61,.51),(.72,.76)]
+          for a,b in zip(route,route[1:]):
+              d=math.hypot(b[0]-a[0],b[1]-a[1]);n=max(2,int(d/.035))
+              for j in range(n):
+                  p0=tuple(a[k]+(b[k]-a[k])*j/n for k in (0,1));p1=tuple(a[k]+(b[k]-a[k])*(j+.53)/n for k in (0,1))
+                  line(p0,p1,.0036,red)
+          line((.695,.735),(.745,.785),.005,red);line((.695,.785),(.745,.735),.005,red)
+          cx,cy=.17,.79
+          for j in range(8):
+              a=j*math.tau/8;r=.072 if j%2==0 else .043
+              tip=(cx+r*math.cos(a),cy+r*math.sin(a));left=(cx+.012*math.cos(a+math.pi/2),cy+.012*math.sin(a+math.pi/2));right=(cx+.012*math.cos(a-math.pi/2),cy+.012*math.sin(a-math.pi/2))
+              polygon([(cx,cy),left,tip],brown);stroke([(cx,cy),right,tip],.0014,brown)
+          for cx,cy in ((.48,.78),(.48,.14),(.87,.57),(.14,.43)):
+              for i in range(2):
+                  pts=[(cx+.05*j/20,cy+i*.018+.006*math.sin(j*math.pi/10)) for j in range(21)]
+                  stroke(pts,.0014,(.34,.32,.23),False)
+          img=bpy.data.images.new("Печатная карта сокровищ",W,H,alpha=True)
+          img.pixels.foreach_set(np.clip(arr,0,1).ravel());img.update();img.pack()
+          m=mat("Пергамент с печатной картой",(.77,.59,.35),.86)
+          nd=m.node_tree.nodes;lk=m.node_tree.links;tex=nd.new("ShaderNodeTexImage");tex.image=img
+          lk.new(tex.outputs["Color"],nd.get("Principled BSDF").inputs["Base Color"])
+          sheet=mesh("Карта сокровищ",[(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)],[(0,1,2,3)],m,p)
+          uv=sheet.data.uv_layers.new(name="Развёртка карты")
+          for loop in sheet.data.loops:uv.data[loop.index].uv=((0,0),(1,0),(1,1),(0,1))[loop.vertex_index]
+          sol=sheet.modifiers.new("Толщина бумаги","SOLIDIFY");sol.thickness=.0008
+          report["map_print_packed"]=bool(img.packed_file)
+          report["map_old_parts_removed"]=len(oldmap);report["table_extras_removed"]=len(extra)
+          ship.rotation_euler=roll;U()
+          # Restore only earlier stream geometry, avoiding V14's changed width and rippled
+          # cross sections. Apply one continuous vertical offset per longitudinal section.
+          def restore_mesh(o,file):
+              with bpy.data.libraries.load(file,link=False) as (src,dst):
+                  assert o.name in src.objects,(o.name,src.objects[:5])
+                  dst.objects=[o.name]
+              src=dst.objects[0];assert src and src.type=="MESH"
+              o.data=src.data.copy();D.remove(src,do_unlink=True);U()
+          water=D["река"]
+          fall=next((o for o in s.objects if o.type=="MESH" and o.name.lower().startswith("водопад")),None) or water
+          restore_mesh(fall,"/tmp/v13.blend")
+          wp=[fall.matrix_world@v.co for v in fall.data.vertices]
+          # Group the original longitudinal ring positions; preserve all y and x coordinates.
+          # If joined to pool, identify the connected waterfall sheet from elevated vertices.
+          if fall==water:
+              adj=defaultdict(list)
+              for e in fall.data.edges:
+                  i,j=e.vertices;adj[i].append(j);adj[j].append(i)
+              seeds=[i for i,p in enumerate(wp) if -2.9<p.x<-1.7 and p.z>.27 and abs(p.y-.55)<1.25]
+              seen=set();comps=[]
+              for seed in seeds:
+                  if seed in seen:continue
+                  todo=[seed];seen.add(seed);comp=[]
+                  while todo:
+                      i=todo.pop();comp.append(i)
+                      for j in adj[i]:
+                          if j not in seen:seen.add(j);todo.append(j)
+                  comps.append(comp)
+              suitable=[g for g in comps if min(wp[i].x for i in g)<-3 and max(wp[i].x for i in g)>-2]
+              ids=max(suitable,key=len) if suitable else seeds
+          else:ids=list(range(len(wp)))
+          bins=defaultdict(list)
+          for i in ids:
+              p=wp[i]
+              if -3.12<=p.x<=-1.30:bins[round(p.x/.028)].append(i)
+          keys=sorted(bins);assert len(keys)>20
+          xs=np.array([k*.028 for k in keys]);heights=np.array([np.quantile([wp[i].z for i in bins[k]],.94) for k in keys])
+          # Start correction at the lip; running minimum removes uphill hump, not width.
+          # Smooth the envelope without abrupt per-ring changes, and use a monotonic
+          # cubic-like interpolated profile. Only lower high sections, never raise water.
+          env=np.minimum.accumulate(heights)
+          delta=np.maximum(0,heights-env)
+          # A broad kernel avoids a visible crease, retaining original cross-section.
+          kernel=np.array([1,4,6,4,1],dtype=float);kernel/=kernel.sum()
+          delta=np.convolve(np.pad(delta,(2,2),mode="edge"),kernel,mode="valid")
+          # Add a gentle decline through the former hump if the profile was flat.
+          for j,x in enumerate(xs):
+              if -2.92<x<-2.15:
+                  d=heights[j]-(env[0]-.10*smooth((x+2.92)/.77))
+                  delta[j]=max(delta[j],max(0,d))
+          delta=np.convolve(np.pad(delta,(2,2),mode="edge"),kernel,mode="valid")
+          inv=fall.matrix_world.inverted()
+          changed=0
+          for i in ids:
+              p=wp[i].copy()
+              if p.x<xs[0] or p.x>xs[-1]:continue
+              d=float(np.interp(p.x,xs,delta))*smooth((p.x-xs[0])/.12)*smooth((xs[-1]-p.x)/.14)
+              if d>1e-5:
+                  # Keep the bottom above the table; translation preserves the sheet thickness.
+                  p.z=max(.003,p.z-d);fall.data.vertices[i].co=inv@p;changed+=1
+          fall.data.update();U()
+          report["water_vertices"]=changed;report["water_width_preserved"]=True
+          report["water_max_lowering"]=round(float(max(delta)),4)
+          # Retain white streaks on the new water surface rather than floating in the air.
+          ft=tree(fall)
+          for o in s.objects:
+              if o.type!="CURVE" or not has(o,"струя","поток кромка"):continue
+              iv=o.matrix_world.inverted()
+              for sp in o.data.splines:
+                  for v in sp.points:
+                      p=o.matrix_world@Vector(v.co[:3])
+                      if -2.9<p.x<-1.3:
+                          q=ray(ft,(p.x,p.y,5),(0,0,-1))
+                          if q:p.z=q[0].z+.006;v.co=(*(iv@p),1)
+          # Restore the pre-deformation skin. Flatten the narrow ridge using an actual
+          # morphological opening on the lateral surface, not a hard mirrored rectangle.
+          body=D["Кракен мантия и восемь щупалец"]
+          restore_mesh(body,"/tmp/v12.blend")
+          eyes=[D["Янтарная радужка"],D["Янтарная радужка(1)"]];eyes.sort(key=lambda o:ctr(o).y)
+          ec=[ctr(o) for o in eyes];mid=sum(v.y for v in ec)/2
+          t=tree(body);inv=body.matrix_world.inverted();verts=[body.matrix_world@v.co for v in body.data.vertices]
+          # Scan side contours as a dense height field (x,z -> radial distance).
+          # The thin raised ridge is removed by a disk-shaped erosion/dilation,
+          # leaving broad head curvature and the separate eyeballs/eyelids intact.
+          gx=np.linspace(-4.15,-2.62,155);gz=np.linspace(1.98,3.22,127)
+          def morph(a,rad,minimum):
+              padded=np.pad(a,rad,mode="edge");out=None
+              for j in range(-rad,rad+1):
+                  for k in range(-rad,rad+1):
+                      if j*j+k*k>rad*rad:continue
+                      q=padded[rad+j:rad+j+a.shape[0],rad+k:rad+k+a.shape[1]]
+                      if out is None:out=q.copy()
+                      else:
+                          if minimum:np.minimum(out,q,out=out)
+                          else:np.maximum(out,q,out=out)
+              return out
+          def blur(a,passes):
+              for k in range(passes):
+                  p=np.pad(a,1,mode="edge");a=(4*p[1:-1,1:-1]+p[:-2,1:-1]+p[2:,1:-1]+p[1:-1,:-2]+p[1:-1,2:])/8
+              return a
+          def sample(a,x,z):
+              i=(x-gx[0])/(gx[1]-gx[0]);j=(z-gz[0])/(gz[1]-gz[0])
+              if not 0<=i<len(gx)-1 or not 0<=j<len(gz)-1:return None
+              ii=int(i);jj=int(j);u=i-ii;v=j-jj
+              return float((1-u)*(1-v)*a[jj,ii]+u*(1-v)*a[jj,ii+1]+(1-u)*v*a[jj+1,ii]+u*v*a[jj+1,ii+1])
+          fields={}
+          for side in (-1,1):
+              a=np.full((len(gz),len(gx)),np.nan)
+              for j,z in enumerate(gz):
+                  for i,x in enumerate(gx):
+                      q=ray(t,(float(x),mid+side*6,float(z)),(0,-side,0))
+                      if q:a[j,i]=(q[0].y-mid)*side
+              valid=np.isfinite(a)
+              for _ in range(15):
+                  if np.all(np.isfinite(a)):break
+                  p=np.pad(a,1,mode="edge")
+                  vals=np.stack((p[:-2,1:-1],p[2:,1:-1],p[1:-1,:-2],p[1:-1,2:]))
+                  ct=np.sum(np.isfinite(vals),axis=0);ss=np.nansum(vals,axis=0)
+                  a=np.where(np.isnan(a)&(ct>0),ss/np.maximum(ct,1),a)
+              a=np.nan_to_num(a,nan=.45)
+              opened=morph(morph(a,13,True),13,False)
+              loss=np.maximum(0,a-opened)
+              loss=blur(loss,10)
+              fields[side]=(a,loss,valid)
+          # Select only narrow cheek ridge behind each eye; preserve eye socket proper.
+          changed=0;maxchange=0
+          for i,p in enumerate(verts):
+              side=1 if p.y>mid else -1;e=ec[1] if side>0 else ec[0]
+              x,z=p.x,p.z
+              if not -4.13<x<-2.83 or not 2.12<z<3.19:continue
+              w=fade(x,-4.13,-2.81,.16)*fade(z,2.11,3.19,.15)*smooth(((p.y-mid)*side-.30)/.18)
+              # Do not affect tentacle base or the separate eyeball attachment.
+              if w<.005:continue
+              a,loss,valid=fields[side]
+              outer=sample(a,x,z);d=sample(loss,x,z)
+              if outer is None or d is None:continue
+              rad=(p.y-mid)*side
+              if abs(rad-outer)>.045:continue
+              # Compare to the opposite side only where a narrow local protrusion exists.
+              other=sample(fields[-side][0],x,z)
+              excess=max(0,rad-other) if other is not None else 0
+              d=max(d*.98,min(.26,excess)*smooth((d-.004)/.025)*.65)
+              amount=min(.27,d)*w
+              if amount>.0008:
+                  q=p.copy();q.y-=side*amount;body.data.vertices[i].co=inv@q;changed+=1;maxchange=max(maxchange,amount)
+          body.data.update()
+          # Smooth the exact affected region with a soft mask, avoiding a seam.
+          bm=bmesh.new();bm.from_mesh(body.data);bm.verts.ensure_lookup_table()
+          active=[]
+          for i,p in enumerate(verts):
+              if not (-4.12<p.x<-2.83 and 2.12<p.z<3.19):continue
+              side=1 if p.y>mid else -1
+              d=sample(fields[side][1],p.x,p.z)
+              if d is not None and d>.006 and abs((p.y-mid)*side-(sample(fields[side][0],p.x,p.z) or 0))<.055:
+                  w=fade(p.x,-4.13,-2.81,.16)*fade(p.z,2.11,3.19,.15)*smooth(d/.035)
+                  if w>.01:active.append((i,w))
+          for _ in range(32):
+              dd={}
+              for i,w in active:
+                  v=bm.verts[i];q=[e.other_vert(v).co for e in v.link_edges]
+                  if q:dd[i]=(sum(q,Vector())/len(q)-v.co)*(.33*w)
+              for i,d in dd.items():bm.verts[i].co+=d
+          bm.to_mesh(body.data);bm.free();body.data.update();U()
+          report["kraken_vertices_corrected"]=changed;report["kraken_max_surface_adjustment"]=round(maxchange,4)
+          # Remove any leftover tea-seam sticks near the old suspension point, irrespective
+          # of their names. Keep the actual bag and its new thread in the water.
+          teaold=[]
+          for o in s.objects:
+              if not geo(o) or o==body:continue
+              a,b=bounds(o);c=(a+b)/2;d=b-a
+              if not (-3.65<c.x<-2.40 and -1.9<c.y<.10 and 2.25<c.z<3.65):continue
+              mats=[m.name.lower() for m in getattr(o.data,"materials",[]) if m]
+              is_tea=has(o,"пакетик","нитка","шов","хлопок","загиб","ярлык") or any("чайный" in m or "хлопок" in m or "tea" in m for m in mats)
+              # The cream curved seam and dark little staple can be anonymous after edits.
+              thin=min(d)<.055 and .06<max(d)<.78 and not has(o,"присоска","ободок","узор","метка","бровь","веко","радужка","роза ветров")
+              if is_tea or (thin and -3.05<c.x<-2.55 and -1.38<c.y<-.65 and 2.65<c.z<3.4):teaold.append(o)
+          report["old_tea_parts_removed"]=[o.name for o in teaold]
+          remove(teaold)
+          # Aim the lamp shade and its actual light together directly at the ship.
+          head=D["Лампа шарнир плафона Y"];light=D["Лампа источник света"]
+          target=ctr(D["корабль"]);target.z=.84
+          w=head.matrix_world.copy();pivot=w.translation.copy()
+          lw=light.matrix_world.copy();current=(lw.to_3x3()@Vector((0,0,-1))).normalized()
+          desired=(target-lw.translation).normalized()
+          q=current.rotation_difference(desired)
+          head.matrix_world=Matrix.Translation(pivot)@q.to_matrix().to_4x4()@Matrix.Translation(-pivot)@w;U()
+          # Fine correction after the light origin moved around the hinge.
+          for _ in range(4):
+              w=head.matrix_world.copy();lw=light.matrix_world.copy()
+              current=(lw.to_3x3()@Vector((0,0,-1))).normalized();desired=(target-lw.translation).normalized()
+              q=current.rotation_difference(desired);pivot=w.translation
+              head.matrix_world=Matrix.Translation(pivot)@q.to_matrix().to_4x4()@Matrix.Translation(-pivot)@w;U()
+          lw=light.matrix_world
+          angle=math.degrees((lw.to_3x3()@Vector((0,0,-1))).normalized().angle((target-lw.translation).normalized()))
+          report["lamp_aim_error_degrees"]=round(angle,4);assert angle<1
+          # Replace the two missed straight palms with the same segmented trunk AND
+          # leaf style as a foreground reference tree. Use original root and crown positions.
+          roots=[o for o in s.objects if o.type=="EMPTY" and o.name.startswith("Пальма")]
+          segroots=[o for o in roots if len([v for v in o.children if v.name.startswith("Сегмент ствола")])==12]
+          assert segroots
+          ref=min(segroots,key=lambda o:(o.matrix_world.translation.xy-Vector((-.35,-5.11))).length)
+          refseg=[o for o in ref.children if o.name.startswith("Сегмент ствола")]
+          refleaves=[o for o in ref.children if geo(o) and o not in refseg]
+          assert refleaves
+          def ends(obs):
+              a,b=bb(obs);low=min(obs,key=lambda o:bounds(o)[0].z);high=max(obs,key=lambda o:bounds(o)[1].z)
+              def end(o,upper):
+                  p=[o.matrix_world@v.co for v in o.data.vertices];z=(max if upper else min)(v.z for v in p)
+                  q=[v for v in p if abs(v.z-z)<.027];c=sum(q,Vector())/len(q);c.z=z;return c
+              return end(low,False),end(high,True)
+          ra,rb=ends(refseg)
+          straight=[o for o in s.objects if o.type=="MESH" and o.name.lower().startswith("новый остров ствол")]
+          # Other straight palm trunks may have been renamed; inspect all tall narrow wooden pieces
+          # on that island, excluding already segmented trunks.
+          for o in s.objects:
+              if o.type!="MESH" or o in straight or o.name.startswith("Сегмент ствола"):continue
+              a,b=bounds(o);c=(a+b)/2
+              if 1.8<c.x<4.2 and 3.35<c.y<5.2 and .38<b.z-a.z<1.6 and b.x-a.x<.42 and b.y-a.y<.42 and has(o,"ствол","пальма"):straight.append(o)
+          assert len(straight)>=2,[(o.name,list(ctr(o))) for o in straight]
+          # Identify every old leaf belonging to a missed crown, including vein curves.
+          leaf_candidates=[o for o in s.objects if geo(o) and (has(o,"лист пальмы","перистый лист","новый остров лист","жилк","пальма лист") or any(m and ("palm" in m.name.lower() or "пальм" in m.name.lower()) for m in getattr(o.data,"materials",[]))) and o not in straight]
+          ends0=[ends([o]) for o in straight]
+          leafgroups=defaultdict(list)
+          for o in leaf_candidates:
+              a,b=bounds(o)
+              def score(i):
+                  p=ends0[i][1]
+                  return math.sqrt(sum(max(a[k]-p[k],0,p[k]-b[k])**2 for k in range(3)))+.12*(ctr(o)-p).length
+              i=min(range(len(straight)),key=score)
+              if score(i)<.43 and not any(o.parent==r for r in segroots):leafgroups[i].append(o)
+          built=[]
+          for i,o in enumerate(straight):
+              a,b=ends0[i];oldleaf=leafgroups[i]
+              # The actual original plant group supplies any remaining leaf objects.
+              if o.parent and o.parent.type=="EMPTY" and o.parent.name.startswith("Пальма"):
+                  oldleaf=list(set(oldleaf+[v for v in o.parent.children if geo(v) and v!=o and not has(v,"ствол")]))
+              # Clone reference trunk/crown as one set using the original tree's exact height and axis.
+              f=(b-a).length/(rb-ra).length;q=(rb-ra).normalized().rotation_difference((b-a).normalized())
+              T=Matrix.Translation(a)@q.to_matrix().to_4x4()@Matrix.Scale(f,4)@Matrix.Translation(-ra)
+              p=o.parent
+              if p is None or p==master:p=master
+              if p.type=="EMPTY" and p.name.startswith("Пальма"):e=p
+              else:e=empty("Пальма",p,a)
+              for v in refseg+refleaves:clone(v,T,e,"Сегмент ствола" if v in refseg else re.sub(r"\(\d+\)$","",v.name))
+              oldnames=[v.name for v in oldleaf];on=o.name
+              remove([o]+[v for v in oldleaf if v.name in D and v not in refleaves])
+              built.append([on,len(oldnames),e.name])
+          report["straight_palms_rebuilt"]=built
+          # Ensure all pre-existing segmented palms have the same material for their segments.
+          refmat=refseg[0].data.materials[0]
+          for r in segroots:
+              for o in r.children:
+                  if o.name.startswith("Сегмент ствола"):
+                      o.data.materials.clear();o.data.materials.append(refmat)
+          # Smaller fish, not sharks. Group the body with its small eyes and tail, scale
+          # around its original center; preserve the waterline and swimming direction.
+          fish=[o for o in s.objects if o.type=="MESH" and re.match(r"^(рыба|рыбка)(?:\(\d+\))?$",o.name.lower()) and not has(o,"сушка","акула")]
+          log("fish_bodies",[(o.name,list(ctr(o))) for o in fish])
+          bits=[o for o in s.objects if geo(o) and (has(o,"хвост","глаз","плавник") or o.name.lower().startswith("рыба")) and o not in fish and not has(o,"акула","чайка","кракен","глаз чайки","сушка") and ctr(o).z<.4]
+          groups=defaultdict(list)
+          for o in bits:
+              if not fish:break
+              v=min(fish,key=lambda f:(ctr(f)-ctr(o)).length)
+              if (ctr(v)-ctr(o)).length<.19:groups[v].append(o)
+          for o in fish:
+              c=ctr(o);g=[o]+groups[o]
+              T=Matrix.Translation(c)@Matrix.Scale(.53,4)@Matrix.Translation(-c)
+              transform(g,T)
+              e=empty("Рыбка",o.parent or master,c)
+              for v in g:parent(v,e)
+              U()
+          report["fish_reduced"]=len(fish)
+          # Validate scene constraints, packed map and no modification to render settings.
+          for o in s.objects:
+              if o.parent is None and o!=master:parent(o,master)
+              if C not in o.users_collection:C.objects.link(o)
+              for col in list(o.users_collection):
+                  if col!=C:col.objects.unlink(o)
+          assert len(s.collection.children)==1
+          assert len([o for o in s.objects if not o.parent])==1
+          assert (s.render.engine,s.cycles.samples,s.cycles.use_denoising,s.render.resolution_x,s.render.resolution_y,s.render.resolution_percentage)==render_before
+          assert report["map_print_packed"] and report["kraken_vertices_corrected"]>0
+          report["render_unchanged"]=True
+          s["repair_v15"]=True;s["v15_report"]=json.dumps(report,ensure_ascii=False)
+          log("CHECKS",report)
+          bpy.ops.object.select_all(action="DESELECT")
+          bpy.context.preferences.filepaths.save_version=0
+          bpy.ops.wm.save_as_mainfile(filepath=str(Path("modelEtog/ModelEtog.blend").resolve()),compress=True)
+          
+          PY
+          python -m py_compile /tmp/pose.py /tmp/edit.py
+          /tmp/blender-5.0.1-linux-x64/blender -b /tmp/v13.blend --python-exit-code 1 -P /tmp/pose.py
+          /tmp/blender-5.0.1-linux-x64/blender -b modelEtog/ModelEtog.blend --python-exit-code 1 -P /tmp/edit.py
+      - name: Reopen and verify saved model
+        run: |
+          /tmp/blender-5.0.1-linux-x64/blender -b modelEtog/ModelEtog.blend --python-exit-code 1 --python-expr "import bpy,json; s=bpy.context.scene; r=json.loads(s['v15_report']); assert s.get('repair_v15'); assert r['render_unchanged'] and r['map_print_packed'] and r['lamp_aim_error_degrees']<1 and r['sailor_parts_restored']>10 and len(r['straight_palms_rebuilt'])>=2; assert bpy.data.images['Печатная карта сокровищ'].packed_file; print('V15_SAVED',r)"
+      - name: Publish only blend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add modelEtog/ModelEtog.blend
+          git rm .github/workflows/model-etog-v15-temporary.yml
+          test "$(find modelEtog -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          git commit -m "Restore coherent sailor pose, correct water and kraken surface, print chart"
+          git pull --rebase origin main
+          git push origin HEAD:main
