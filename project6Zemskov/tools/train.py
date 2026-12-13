@@ -22,7 +22,7 @@ def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pai
     predictions = []
     for row in known + outside:
         probs, unknown = score(vectors[row["id"]], checkpoint, bank, references, outside_references)
-        if checkpoint == "trained" and pair_heads is not None and unknown < 0.5:
+        if checkpoint == "trained" and pair_heads is not None and unknown < OUTSIDE_THRESHOLD:
             probs, _ = refine_pair(vectors[row["id"]], probs, KEYS, pair_heads)
         ordering = [KEYS[i] for i in np.argsort(-probs)]
         label = row["category"]
