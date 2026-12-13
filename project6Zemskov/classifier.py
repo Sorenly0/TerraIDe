@@ -12,6 +12,7 @@ from bread_label import BreadLabelReader, refine_with_label
 from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
 from bread_shape import refine_loaf_shape, refine_with_shape
 from targeted_bread import refine_targeted, ring_uncertain
+from ring_geometry import refine_ring_shape
 from open_set import OUTSIDE_THRESHOLD, outside_score
 
 ROOT = Path(__file__).resolve().parent
@@ -246,9 +247,11 @@ class Classifier:
         known_mass = 1 - outside
         probabilities /= known_mass
         pair_uncertain = False
+        shape_confirms = False
         label_text = None
         if outside < OUTSIDE_THRESHOLD:
             probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
+            probabilities, shape_confirms = refine_ring_shape(image, probabilities, KEYS)
             probabilities, label_text = refine_with_label(
                 image, probabilities, KEYS, self.label_reader, pair_uncertain=pair_uncertain,
             )
@@ -259,7 +262,7 @@ class Classifier:
         minimum_gap = 0.20 if same_rye_family else 0.16
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         label_confirms = label_text is not None and best >= 0.32 and best - second >= 0.06
-        ring_disputed = ring_uncertain(probabilities, KEYS) and not label_confirms
+        ring_disputed = ring_uncertain(probabilities, KEYS) and not label_confirms and not (shape_confirms and first_id == "kalach")
         visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain or ring_disputed
         status = (
             "outside" if outside >= OUTSIDE_THRESHOLD

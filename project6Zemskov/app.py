@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
-BUILD_ID = "original-head-reference-refinement-2026-12-13-v11"
+BUILD_ID = "original-head-ring-geometry-2026-12-13-v12"
 
 
 class Handler(BaseHTTPRequestHandler):

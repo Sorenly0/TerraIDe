@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/retrain-bakery.yml'
       - 'project6Zemskov/classifier.py'
+      - 'project6Zemskov/ring_geometry.py'
+      - 'project6Zemskov/tools/check_ring_geometry.py'
       - 'project6Zemskov/targeted_bread.py'
       - 'project6Zemskov/tools/build_targeted_bread.py'
       - 'project6Zemskov/dataset/manifest.json'
@@ -75,6 +77,9 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Evaluate ring geometry on independent images
+        working-directory: project6Zemskov
+        run: python tools/check_ring_geometry.py
       - name: Evaluate reference photos with original weights
         working-directory: project6Zemskov
         run: python tools/build_targeted_bread.py
@@ -83,7 +88,7 @@ jobs:
           test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/targeted_bread_evaluation.json
+          git add project6Zemskov/models/targeted_bread_evaluation.json project6Zemskov/models/ring_geometry_evaluation.json
           if [ -f project6Zemskov/models/targeted_bread.npz ]; then
             git add project6Zemskov/models/targeted_bread.npz
           fi

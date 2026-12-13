@@ -9,11 +9,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bread_pairs import load_pair_heads, refine_pair
+from ring_geometry import refine_ring_shape
 from linear_head import train_linear
 from classifier import CHECKPOINTS, OUTSIDE_THRESHOLD, Encoder, KEYS, MODELS, ROOT, darnitsky_catalog_scores, decode_image, load_bread_references, load_outside_references, normalized, score
 
 
-def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pair_heads=None, outside_references=None):
+def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pair_heads=None, outside_references=None, ring_shape=True):
     split_set = {split} if isinstance(split, str) else set(split)
     known = [row for row in rows if row["split"] in split_set]
     outside = [row for row in rows if row["split"] == "outside_test"]
@@ -24,6 +25,9 @@ def evaluate(rows, vectors, bank, checkpoint, split="test", references=None, pai
         probs, unknown = score(vectors[row["id"]], checkpoint, bank, references, outside_references)
         if checkpoint == "trained" and pair_heads is not None and unknown < OUTSIDE_THRESHOLD:
             probs, _ = refine_pair(vectors[row["id"]], probs, KEYS, pair_heads)
+        if ring_shape and checkpoint == "trained" and unknown < OUTSIDE_THRESHOLD and row.get("image") and {KEYS[i] for i in np.argsort(-probs)[:2]} == {"kalach", "pretzel"}:
+            photo, _ = decode_image((ROOT / row["image"]).read_bytes())
+            probs, _ = refine_ring_shape(photo, probs, KEYS)
         ordering = [KEYS[i] for i in np.argsort(-probs)]
         label = row["category"]
         reject = unknown >= OUTSIDE_THRESHOLD
