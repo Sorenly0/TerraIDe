@@ -1,0 +1,74 @@
+{
+  "baton": {
+    "candidate_sources": 12
+  },
+  "baguette": {
+    "candidate_sources": 8
+  },
+  "ciabatta": {
+    "candidate_sources": 10
+  },
+  "saika": {
+    "candidate_sources": 4
+  },
+  "brioche": {
+    "candidate_sources": 12
+  },
+  "kalach": {
+    "candidate_sources": 12
+  },
+  "borodinsky": {
+    "candidate_sources": 12
+  },
+  "darnitsky": {
+    "candidate_sources": 11
+  },
+  "toast": {
+    "candidate_sources": 12
+  },
+  "karavay": {
+    "candidate_sources": 9
+  },
+  "croissant": {
+    "candidate_sources": 8
+  },
+  "plushka": {
+    "candidate_sources": 10
+  },
+  "vatrushka": {
+    "candidate_sources": 12
+  },
+  "pirozhok": {
+    "candidate_sources": 12
+  },
+  "poppy": {
+    "candidate_sources": 12
+  },
+  "cinnamon": {
+    "candidate_sources": 7
+  },
+  "bublik": {
+    "candidate_sources": 12
+  },
+  "sushka": {
+    "candidate_sources": 5
+  },
+  "pretzel": {
+    "candidate_sources": 10
+  },
+  "donut": {
+    "candidate_sources": 11
+  },
+  "lavash": {
+    "candidate_sources": 12
+  },
+  "pita": {
+    "candidate_sources": 10
+  },
+  "focaccia": {
+    "candidate_sources": 4
+  },
+  "kulich": {
+    "candidate_sources": 12
+  }
+}

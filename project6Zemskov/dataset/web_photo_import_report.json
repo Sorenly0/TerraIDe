@@ -1,36 +1,41 @@
 {
-  "web_photos_added": 5,
-  "web_photos_failed": 1,
+  "web_photos_added": 12,
+  "web_photos_failed": 0,
   "web_photos_skipped_as_duplicates": 0,
   "added_by_class": {
-    "ciabatta": 1,
-    "darnitsky": 1,
-    "borodinsky": 2,
-    "vatrushka": 1
+    "kulich": 12
   },
   "new_test_by_class": {},
   "new_test_photos": 0,
   "added_ids": [
-    "targeted_ciabatta_iamcook1272",
-    "targeted_darnitsky_stranamasterov310053",
-    "targeted_borodinsky_gotovim",
-    "targeted_borodinsky_swageda_gost",
-    "targeted_vatrushka_swageda_varenem"
+    "catalog_kulich_b1e6de9c8552fa",
+    "catalog_kulich_4441c315f7b6d3",
+    "catalog_kulich_a1de99f3f45d13",
+    "catalog_kulich_65afdd07d27907",
+    "catalog_kulich_ce81b71e0657d2",
+    "catalog_kulich_184a4a86b7907f",
+    "catalog_kulich_0e974655d962a3",
+    "catalog_kulich_16901ca594827f",
+    "catalog_kulich_5ec05529c6e4cf",
+    "catalog_kulich_632c168f97037a",
+    "catalog_kulich_36603a1add3cb2",
+    "catalog_kulich_63011648b747a5"
   ],
   "added_splits": {
-    "targeted_ciabatta_iamcook1272": "pending_review",
-    "targeted_darnitsky_stranamasterov310053": "pending_review",
-    "targeted_borodinsky_gotovim": "pending_review",
-    "targeted_borodinsky_swageda_gost": "pending_review",
-    "targeted_vatrushka_swageda_varenem": "pending_review"
+    "catalog_kulich_b1e6de9c8552fa": "pending_review",
+    "catalog_kulich_4441c315f7b6d3": "pending_review",
+    "catalog_kulich_a1de99f3f45d13": "pending_review",
+    "catalog_kulich_65afdd07d27907": "pending_review",
+    "catalog_kulich_ce81b71e0657d2": "pending_review",
+    "catalog_kulich_184a4a86b7907f": "pending_review",
+    "catalog_kulich_0e974655d962a3": "pending_review",
+    "catalog_kulich_16901ca594827f": "pending_review",
+    "catalog_kulich_5ec05529c6e4cf": "pending_review",
+    "catalog_kulich_632c168f97037a": "pending_review",
+    "catalog_kulich_36603a1add3cb2": "pending_review",
+    "catalog_kulich_63011648b747a5": "pending_review"
   },
-  "failed": [
-    {
-      "id": "targeted_pretzel_gring",
-      "class_id": "pretzel",
-      "error": "cannot identify image file <_io.BytesIO object at 0x73ab3ea32610>"
-    }
-  ],
+  "failed": [],
   "duplicates": [],
   "rights_status": "Rights not verified; private non-commercial classroom demo only"
 }

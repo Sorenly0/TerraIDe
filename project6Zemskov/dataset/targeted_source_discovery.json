@@ -1,11 +1,15 @@
 {
-  "candidate_pages": 55,
-  "resolved": 6,
-  "already_present": 40,
+  "candidate_pages": 83,
+  "resolved": 28,
+  "already_present": 45,
   "failed": [
     {
-      "page": "https://www.gastronom.ru/recipe/31465/chiabatta",
-      "error": "<urlopen error timed out>"
+      "page": "https://dacha.com.ru/darnickii-hleb-na-zakvaske/",
+      "error": "no main image metadata"
+    },
+    {
+      "page": "https://www.bork.ru/recipes/khleb-borodinskiy/",
+      "error": "HTTP Error 401: Unauthorized"
     },
     {
       "page": "https://www.bork.ru/recipes/khleb-darnitskiy/",
@@ -33,7 +37,7 @@
     },
     {
       "page": "https://hot-chocolate.ru/recipes/pechyonye-pirozhki-s-vishnej/",
-      "error": "<urlopen error timed out>"
+      "error": "no main image metadata"
     }
   ]
 }
