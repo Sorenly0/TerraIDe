@@ -2,6 +2,11 @@
   "method": "metadata, exact/difference hash, independent CLIP visual screening; automatic labels are weak training only, not manual verification",
   "items": [
     {
+      "id": "targeted_kalach_sesame_tutknow",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
       "id": "expanded_6beb8604e2d87f45",
       "result": "metadata_uncertain"
     },
@@ -12,6 +17,11 @@
     {
       "id": "expanded_a5ce17dc295b189e",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_dcbd9e97dd3573be",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "expanded_3f08fbc09f154bbb",
@@ -34,16 +44,66 @@
       "result": "metadata_uncertain"
     },
     {
+      "id": "expanded_9c64192aa9cc6ef6",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "expanded_671563215f9517bc",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
       "id": "expanded_e53c8fa4847c73a8",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_667f955d46dda035",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_e2552c65aae6aa6d",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "expanded_7e51d17dda7e41c6",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_664aa8d6c32d0a45",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_eaf368fa68f4cf8f",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "expanded_bf2d21b8435986d0",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
     },
     {
       "id": "expanded_6dd99e9b188845a1",
       "result": "metadata_uncertain"
     },
     {
+      "id": "expanded_de68975d602759fa",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
       "id": "expanded_a7d8f62006edfcf7",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_420950b69bf61ace",
+      "category": "brioche",
+      "result": "manual_train_extra"
     },
     {
       "id": "expanded_7cd4049638d46050",
@@ -56,6 +116,21 @@
     {
       "id": "expanded_e3582782b2305899",
       "result": "metadata_uncertain"
+    },
+    {
+      "id": "expanded_2d49913ca7a173aa",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "expanded_b5fa79c35eb01b2f",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "expanded_c5f85eaf98903daf",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
     },
     {
       "id": "expanded_a897d238fa4f2f52",
@@ -142,9 +217,49 @@
       "result": "metadata_uncertain"
     },
     {
-      "id": "catalog_baton_3fc9bfe96c343e",
-      "category": "baton",
+      "id": "expanded_f4f9d16dcd166d31",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "expanded_9a18f1334c694366",
+      "category": "focaccia",
       "result": "manual_train_extra"
+    },
+    {
+      "id": "expanded_3b3dbeb0fd95130d",
+      "category": "focaccia",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "expanded_7d930fd8d0dbd5cf",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "expanded_bd8c0095d8011364",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_986c8a691bb8cb87",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_09580e59b72143ad",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "expanded_59ae4d1a3dd2ac12",
+      "category": "focaccia",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "targeted_ciabatta_edim36191",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "catalog_baton_801a66a75a4cc6",
@@ -152,49 +267,24 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_baton_459517e56aae42",
-      "category": "baton",
+      "id": "catalog_ciabatta_925ed65712820b",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "catalog_brioche_530195e1f4d7be",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "catalog_brioche_323ce366e25a34",
+      "category": "brioche",
       "result": "manual_train_extra"
     },
     {
-      "id": "catalog_baton_81e5a9e862ff72",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_f5af812d089167",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_e05bb3c0239967",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_08f1b1d48f250b",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_baton_87ba9e17b1876e",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_98f5c56f48307f",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_ff17e0b1f9bab7",
-      "category": "baton",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_baton_bd40c3bb5848fd",
-      "category": "baton",
-      "result": "manual_train_extra"
+      "id": "catalog_kalach_3fcfdb3a9afb51",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "catalog_kalach_6550c1389cf8bd",
@@ -205,29 +295,19 @@
       "result": "metadata_uncertain"
     },
     {
+      "id": "catalog_kalach_90650d5d72523f",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
       "id": "catalog_darnitsky_9731dd7c40475b",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_darnitsky_f997505268a139",
-      "category": "darnitsky",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_darnitsky_fbf75c9e1b741a",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
-    },
-    {
-      "id": "catalog_darnitsky_dd06ff2134e232",
-      "category": "darnitsky",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_darnitsky_98609279cc20c3",
-      "category": "darnitsky",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_darnitsky_aa797f5398fade",
@@ -255,16 +335,6 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_toast_7fcf4f05c3745c",
-      "category": "toast",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_toast_8cffce1048cadc",
-      "category": "toast",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_toast_ca783e9d514c65",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
@@ -275,44 +345,9 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_toast_963a18bba4b375",
-      "category": "toast",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_toast_cd51b0de9fb534",
-      "category": "toast",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_toast_1eb962d8bff989",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
-    },
-    {
-      "id": "catalog_toast_1ea6d12eea553a",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_plushka_fd838c765bd03b",
-      "category": "plushka",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_plushka_50650813c803ac",
-      "category": "plushka",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_plushka_22be0a5d96a762",
-      "category": "plushka",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_plushka_7450ded6e87f29",
-      "category": "plushka",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_vatrushka_19083dd3b8d8d7",
@@ -323,78 +358,28 @@
       "result": "metadata_uncertain"
     },
     {
-      "id": "catalog_lavash_324238e9f2a6ff",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_lavash_3fe119c09c190b",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_lavash_54af46d1748410",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_lavash_a25619900c17fc",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_pita_9c490f52603725",
-      "category": "pita",
+      "id": "catalog_saika_c5e6bef470ea7d",
+      "category": "saika",
       "result": "manual_train_extra"
     },
     {
-      "id": "catalog_pita_da443a6cbd53e6",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_pita_be5a06bdab7c17",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_pita_b198fbb429520c",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_pita_5bc0eb1c5f92dd",
-      "category": "pita",
+      "id": "catalog_saika_3b84de13ae1e8a",
+      "category": "saika",
       "result": "manual_train_extra"
     },
     {
-      "id": "catalog_pita_ed262e5f933044",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_pita_8e782d8f2efc16",
-      "category": "pita",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_pita_56b966cf9e87d4",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
+      "id": "catalog_saika_7846a934d1eb10",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "catalog_borodinsky_bb02cad75e49e1",
       "result": "metadata_uncertain"
-    },
-    {
-      "id": "catalog_plushka_2b5bc5b963c484",
-      "category": "plushka",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_plushka_75984ab46bf77c",
-      "category": "plushka",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_plushka_24c539c0acee4f",
@@ -412,11 +397,6 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_plushka_7faf7892d59d58",
-      "category": "plushka",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_plushka_a37d95de0d0092",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
@@ -427,24 +407,113 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_toast_90b89c96388c19",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
+      "id": "catalog_plushka_c1fde43114300a",
+      "category": "plushka",
+      "result": "manual_train_extra"
     },
     {
-      "id": "catalog_toast_e9babf535ea593",
+      "id": "catalog_plushka_fb9b862d011d31",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_7ac7d83809467a",
+      "result": "manual_group_conflict"
+    },
+    {
+      "id": "catalog_plushka_990b653cfe0f76",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "catalog_plushka_2bad7c7ce22d86",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "catalog_plushka_78bf179ac7eb91",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_plushka_d15c18a2a9a236",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
+    },
+    {
+      "id": "catalog_plushka_9de26d9970fa60",
+      "category": "plushka",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_toast_a12e11bc658e6c",
       "category": "toast",
       "result": "manual_train_extra"
     },
     {
-      "id": "catalog_baton_cc6106c71321f5",
+      "id": "catalog_toast_0a5010945904fb",
+      "category": "toast",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_8e4e3a2e22da1e",
       "category": "baton",
       "result": "manual_train_extra"
     },
     {
-      "id": "catalog_vatrushka_7fda0018c21701",
-      "category": "vatrushka",
+      "id": "catalog_baton_6b65bb1f6ad799",
+      "category": "baton",
       "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_7d915ee3e772d3",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_143789dd3bfe58",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_5bdbc5a8d5ff09",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_905e758b839591",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_285c80babb4cc5",
+      "category": "baton",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_baton_c033ecb93b7a92",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "catalog_kalach_a24f3f92d2eab6",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_kalach_66ffe42fb30738",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_kalach_36b38907f7e7d2",
+      "category": "kalach",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_kalach_64f49e1bfe4f33",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "catalog_vatrushka_e5f8765eebac31",
@@ -452,19 +521,9 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_vatrushka_c9a3eb97ea5ae3",
-      "category": "vatrushka",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_vatrushka_0d02d34bcecb5a",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
-    },
-    {
-      "id": "catalog_vatrushka_dc091aaf10ae85",
-      "category": "vatrushka",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_vatrushka_23c4378cfec9d1",
@@ -472,24 +531,9 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_vatrushka_55f73731c9dfc8",
-      "category": "vatrushka",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_vatrushka_a27ff42b9926d3",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
-    },
-    {
-      "id": "catalog_vatrushka_abe23e81c6a72b",
-      "category": "vatrushka",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_vatrushka_41644816d34104",
-      "category": "vatrushka",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_vatrushka_122e75391ef883",
@@ -522,72 +566,12 @@
       "result": "metadata_uncertain"
     },
     {
-      "id": "catalog_lavash_786118008b4b34",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_lavash_6a4ac184d5272e",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_lavash_d7c9d0af56a460",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_lavash_9746ca73037e8f",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_lavash_93ebecb57282f7",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_lavash_9ddb2261d01f49",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_lavash_d284044905db42",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_lavash_5bfdc28230d8e6",
-      "category": "lavash",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_94304a12460423",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_ee20e7a84a7aee",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_6c350dce45c69a",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_aec1759550e10f",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_ciabatta_cd21128d58cad5",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_dfc2646b8d9766",
+      "id": "catalog_ciabatta_e56e312d15e38d",
       "category": "ciabatta",
       "result": "manual_train_extra"
     },
@@ -595,21 +579,6 @@
       "id": "catalog_ciabatta_74ef53a08d71db",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
-    },
-    {
-      "id": "catalog_ciabatta_67b6885993b46b",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_eb00db0169eae7",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_ciabatta_c0195da403eefb",
-      "category": "ciabatta",
-      "result": "manual_train_extra"
     },
     {
       "id": "catalog_ciabatta_0351dbcb7a67af",
@@ -622,14 +591,24 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_brioche_76ce9c53ed243f",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
+      "id": "catalog_ciabatta_dcd11c09296f79",
+      "category": "ciabatta",
+      "result": "manual_train_extra"
     },
     {
-      "id": "catalog_brioche_8cf0f472672c64",
-      "category": "brioche",
+      "id": "catalog_ciabatta_815a2d6b386e83",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
+    },
+    {
+      "id": "catalog_ciabatta_9131b3ad0acd07",
+      "category": "ciabatta",
       "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_adfc5e82ea6f22",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
       "id": "catalog_brioche_9ec5abbf1f9fcf",
@@ -652,41 +631,24 @@
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_brioche_6a18eb0cc933ea",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_brioche_998d598d28c3f4",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
-    },
-    {
-      "id": "catalog_brioche_a09d27b136c45b",
-      "category": "brioche",
-      "result": "manual_train_extra"
-    },
-    {
-      "id": "catalog_brioche_9313f542c413ce",
-      "category": "brioche",
-      "result": "manual_train_extra"
-    },
-    {
       "id": "catalog_brioche_2c78441efeed08",
       "result": "manual_deferred",
       "reason": "Atypical form, unclear class or insufficient image quality."
     },
     {
-      "id": "catalog_brioche_b7dd15547b23cf",
-      "result": "excluded_visual_review",
-      "reason": "Wrong subject, filled dish, collage or intrusive text overlay."
+      "id": "catalog_brioche_6e24e812b38489",
+      "result": "manual_deferred",
+      "reason": "Unclear class or atypical product."
     },
     {
-      "id": "targeted_kalach_sesame_tutknow",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.001,
-      "score": 0.3041
+      "id": "catalog_brioche_d51b9fea15a8ba",
+      "category": "brioche",
+      "result": "manual_train_extra"
+    },
+    {
+      "id": "catalog_brioche_f2c25fac69fab4",
+      "result": "excluded_visual_review",
+      "reason": "Visual review: package, prepared dish or unsuitable view."
     },
     {
       "id": "targeted_plushka_ovkuse15959112",
@@ -736,13 +698,6 @@
       "result": "pending_review",
       "margin": -0.0676,
       "score": 0.1899
-    },
-    {
-      "id": "expanded_dcbd9e97dd3573be",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.046,
-      "score": 0.2406
     },
     {
       "id": "expanded_3916ab646687f356",
@@ -1123,55 +1078,6 @@
       "score": 0.2099
     },
     {
-      "id": "expanded_9c64192aa9cc6ef6",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.046,
-      "score": 0.2956
-    },
-    {
-      "id": "expanded_671563215f9517bc",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.039,
-      "score": 0.2273
-    },
-    {
-      "id": "expanded_667f955d46dda035",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0461,
-      "score": 0.2109
-    },
-    {
-      "id": "expanded_e2552c65aae6aa6d",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0297,
-      "score": 0.2638
-    },
-    {
-      "id": "expanded_7e51d17dda7e41c6",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0228,
-      "score": 0.2789
-    },
-    {
-      "id": "expanded_664aa8d6c32d0a45",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0171,
-      "score": 0.2691
-    },
-    {
-      "id": "expanded_eaf368fa68f4cf8f",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.08,
-      "score": 0.2501
-    },
-    {
       "id": "expanded_e3a411a34e3f3956",
       "category": "brioche",
       "result": "pending_review",
@@ -1179,53 +1085,11 @@
       "score": 0.2335
     },
     {
-      "id": "expanded_bf2d21b8435986d0",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0591,
-      "score": 0.2568
-    },
-    {
       "id": "expanded_5a26724fd2300882",
       "category": "brioche",
       "result": "pending_review",
       "margin": -0.0456,
       "score": 0.2616
-    },
-    {
-      "id": "expanded_de68975d602759fa",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0687,
-      "score": 0.2334
-    },
-    {
-      "id": "expanded_420950b69bf61ace",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0216,
-      "score": 0.2993
-    },
-    {
-      "id": "expanded_2d49913ca7a173aa",
-      "category": "toast",
-      "result": "pending_review",
-      "margin": -0.0498,
-      "score": 0.3034
-    },
-    {
-      "id": "expanded_b5fa79c35eb01b2f",
-      "category": "toast",
-      "result": "pending_review",
-      "margin": -0.0483,
-      "score": 0.2509
-    },
-    {
-      "id": "expanded_c5f85eaf98903daf",
-      "category": "toast",
-      "result": "pending_review",
-      "margin": -0.0103,
-      "score": 0.3197
     },
     {
       "id": "expanded_50cbe990c75b987c",
@@ -2215,20 +2079,6 @@
       "score": 0.319
     },
     {
-      "id": "expanded_f4f9d16dcd166d31",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.0443,
-      "score": 0.2887
-    },
-    {
-      "id": "expanded_9a18f1334c694366",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.0223,
-      "score": 0.2711
-    },
-    {
       "id": "expanded_1cfe5285616ed5f6",
       "category": "focaccia",
       "result": "weak_train",
@@ -2236,25 +2086,11 @@
       "score": 0.3302
     },
     {
-      "id": "expanded_3b3dbeb0fd95130d",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.004,
-      "score": 0.2943
-    },
-    {
       "id": "expanded_030417018aa4c408",
       "category": "focaccia",
       "result": "pending_review",
       "margin": -0.0536,
       "score": 0.2857
-    },
-    {
-      "id": "expanded_7d930fd8d0dbd5cf",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.0594,
-      "score": 0.2628
     },
     {
       "id": "expanded_d3b85f1ea3d760f1",
@@ -2278,13 +2114,6 @@
       "score": 0.2328
     },
     {
-      "id": "expanded_bd8c0095d8011364",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.0305,
-      "score": 0.2715
-    },
-    {
       "id": "expanded_de6ff717d6bc69be",
       "category": "focaccia",
       "result": "weak_train",
@@ -2292,25 +2121,11 @@
       "score": 0.3
     },
     {
-      "id": "expanded_986c8a691bb8cb87",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": 0.004,
-      "score": 0.2791
-    },
-    {
       "id": "expanded_0f1c820df92b61e8",
       "category": "focaccia",
       "result": "weak_train",
       "margin": 0.0126,
       "score": 0.2723
-    },
-    {
-      "id": "expanded_09580e59b72143ad",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": -0.0424,
-      "score": 0.2612
     },
     {
       "id": "expanded_9a2a13eb6a1ac34c",
@@ -2353,13 +2168,6 @@
       "result": "pending_review",
       "margin": -0.0296,
       "score": 0.2598
-    },
-    {
-      "id": "expanded_59ae4d1a3dd2ac12",
-      "category": "focaccia",
-      "result": "pending_review",
-      "margin": 0.0079,
-      "score": 0.2965
     },
     {
       "id": "expanded_1558b57a10a4d495",
@@ -2451,13 +2259,6 @@
       "result": "pending_review",
       "margin": -0.0129,
       "score": 0.3213
-    },
-    {
-      "id": "targeted_ciabatta_edim36191",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0054,
-      "score": 0.2981
     },
     {
       "id": "targeted_sushka_povar64636",
@@ -2579,13 +2380,6 @@
       "score": 0.2629
     },
     {
-      "id": "catalog_ciabatta_925ed65712820b",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0425,
-      "score": 0.2926
-    },
-    {
       "id": "catalog_ciabatta_aa967851e95b26",
       "category": "ciabatta",
       "result": "pending_review",
@@ -2598,27 +2392,6 @@
       "result": "weak_train",
       "margin": 0.0091,
       "score": 0.3063
-    },
-    {
-      "id": "catalog_brioche_530195e1f4d7be",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0196,
-      "score": 0.2916
-    },
-    {
-      "id": "catalog_brioche_323ce366e25a34",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0194,
-      "score": 0.2994
-    },
-    {
-      "id": "catalog_kalach_3fcfdb3a9afb51",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0232,
-      "score": 0.303
     },
     {
       "id": "catalog_kalach_c0788af85bb544",
@@ -2647,13 +2420,6 @@
       "result": "pending_review",
       "margin": -0.0303,
       "score": 0.3289
-    },
-    {
-      "id": "catalog_kalach_90650d5d72523f",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0392,
-      "score": 0.2533
     },
     {
       "id": "catalog_borodinsky_ab81a8592adbe7",
@@ -3692,32 +3458,11 @@
       "score": 0.2808
     },
     {
-      "id": "catalog_saika_c5e6bef470ea7d",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.0228,
-      "score": 0.3075
-    },
-    {
       "id": "catalog_saika_b1174f8bae5db5",
       "category": "saika",
       "result": "weak_train",
       "margin": 0.0094,
       "score": 0.3228
-    },
-    {
-      "id": "catalog_saika_3b84de13ae1e8a",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.0284,
-      "score": 0.2948
-    },
-    {
-      "id": "catalog_saika_7846a934d1eb10",
-      "category": "saika",
-      "result": "pending_review",
-      "margin": -0.0127,
-      "score": 0.3014
     },
     {
       "id": "catalog_karavay_bef8c9ef9f5279",
@@ -3916,46 +3661,11 @@
       "score": 0.2747
     },
     {
-      "id": "catalog_plushka_c1fde43114300a",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0198,
-      "score": 0.2959
-    },
-    {
-      "id": "catalog_plushka_fb9b862d011d31",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0311,
-      "score": 0.284
-    },
-    {
       "id": "catalog_plushka_acb77d647f69fb",
       "category": "plushka",
       "result": "pending_review",
       "margin": -0.0395,
       "score": 0.2932
-    },
-    {
-      "id": "catalog_plushka_7ac7d83809467a",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0265,
-      "score": 0.297
-    },
-    {
-      "id": "catalog_plushka_990b653cfe0f76",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0331,
-      "score": 0.2867
-    },
-    {
-      "id": "catalog_plushka_2bad7c7ce22d86",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0576,
-      "score": 0.2784
     },
     {
       "id": "catalog_plushka_ff3905837ee15c",
@@ -3991,27 +3701,6 @@
       "result": "pending_review",
       "margin": -0.0828,
       "score": 0.2836
-    },
-    {
-      "id": "catalog_plushka_78bf179ac7eb91",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": 0.0062,
-      "score": 0.342
-    },
-    {
-      "id": "catalog_plushka_d15c18a2a9a236",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0527,
-      "score": 0.2733
-    },
-    {
-      "id": "catalog_plushka_9de26d9970fa60",
-      "category": "plushka",
-      "result": "pending_review",
-      "margin": -0.0604,
-      "score": 0.2859
     },
     {
       "id": "catalog_plushka_cb049063ffc133",
@@ -4110,20 +3799,6 @@
       "result": "weak_train",
       "margin": 0.0086,
       "score": 0.3317
-    },
-    {
-      "id": "catalog_toast_a12e11bc658e6c",
-      "category": "toast",
-      "result": "pending_review",
-      "margin": -0.0267,
-      "score": 0.283
-    },
-    {
-      "id": "catalog_toast_0a5010945904fb",
-      "category": "toast",
-      "result": "pending_review",
-      "margin": -0.0037,
-      "score": 0.3205
     },
     {
       "id": "catalog_pirozhok_7079c7459968b6",
@@ -4504,41 +4179,6 @@
       "score": 0.3004
     },
     {
-      "id": "catalog_baton_8e4e3a2e22da1e",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0223,
-      "score": 0.3077
-    },
-    {
-      "id": "catalog_baton_6b65bb1f6ad799",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0304,
-      "score": 0.2846
-    },
-    {
-      "id": "catalog_baton_7d915ee3e772d3",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0259,
-      "score": 0.3144
-    },
-    {
-      "id": "catalog_baton_143789dd3bfe58",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0245,
-      "score": 0.307
-    },
-    {
-      "id": "catalog_baton_5bdbc5a8d5ff09",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0195,
-      "score": 0.3145
-    },
-    {
       "id": "catalog_baton_1f695bd138f912",
       "category": "baton",
       "result": "pending_review",
@@ -4572,27 +4212,6 @@
       "result": "pending_review",
       "margin": -0.0305,
       "score": 0.2815
-    },
-    {
-      "id": "catalog_baton_905e758b839591",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0249,
-      "score": 0.2898
-    },
-    {
-      "id": "catalog_baton_285c80babb4cc5",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0108,
-      "score": 0.3195
-    },
-    {
-      "id": "catalog_baton_c033ecb93b7a92",
-      "category": "baton",
-      "result": "pending_review",
-      "margin": -0.0126,
-      "score": 0.3175
     },
     {
       "id": "catalog_baton_aead409749f50e",
@@ -4784,20 +4403,6 @@
       "score": 0.304
     },
     {
-      "id": "catalog_kalach_a24f3f92d2eab6",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0429,
-      "score": 0.2858
-    },
-    {
-      "id": "catalog_kalach_66ffe42fb30738",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0659,
-      "score": 0.2766
-    },
-    {
       "id": "catalog_kalach_ee36659ad65cba",
       "category": "kalach",
       "result": "pending_review",
@@ -4838,20 +4443,6 @@
       "result": "pending_review",
       "margin": -0.0504,
       "score": 0.2605
-    },
-    {
-      "id": "catalog_kalach_36b38907f7e7d2",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0039,
-      "score": 0.3245
-    },
-    {
-      "id": "catalog_kalach_64f49e1bfe4f33",
-      "category": "kalach",
-      "result": "pending_review",
-      "margin": -0.0417,
-      "score": 0.2591
     },
     {
       "id": "catalog_vatrushka_5af3394db4ed0b",
@@ -5379,13 +4970,6 @@
       "score": 0.3241
     },
     {
-      "id": "catalog_ciabatta_e56e312d15e38d",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0414,
-      "score": 0.2511
-    },
-    {
       "id": "catalog_ciabatta_8b1f0100c01e52",
       "category": "ciabatta",
       "result": "weak_train",
@@ -5414,32 +4998,11 @@
       "score": 0.3262
     },
     {
-      "id": "catalog_ciabatta_dcd11c09296f79",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0431,
-      "score": 0.2958
-    },
-    {
       "id": "catalog_ciabatta_2739c458a668b3",
       "category": "ciabatta",
       "result": "weak_train",
       "margin": 0.0126,
       "score": 0.3154
-    },
-    {
-      "id": "catalog_ciabatta_815a2d6b386e83",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0419,
-      "score": 0.2635
-    },
-    {
-      "id": "catalog_ciabatta_9131b3ad0acd07",
-      "category": "ciabatta",
-      "result": "pending_review",
-      "margin": -0.0144,
-      "score": 0.2983
     },
     {
       "id": "catalog_pita_a810c5ce15d62c",
@@ -5538,34 +5101,6 @@
       "result": "pending_review",
       "margin": -0.0048,
       "score": 0.2902
-    },
-    {
-      "id": "catalog_brioche_adfc5e82ea6f22",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0068,
-      "score": 0.2697
-    },
-    {
-      "id": "catalog_brioche_6e24e812b38489",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0293,
-      "score": 0.2704
-    },
-    {
-      "id": "catalog_brioche_d51b9fea15a8ba",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0421,
-      "score": 0.3051
-    },
-    {
-      "id": "catalog_brioche_f2c25fac69fab4",
-      "category": "brioche",
-      "result": "pending_review",
-      "margin": -0.0574,
-      "score": 0.2366
     },
     {
       "id": "catalog_baguette_4ca67bda15dd7f",
@@ -6158,11 +5693,11 @@
   ],
   "classes": {
     "baton": {
-      "verified_train": 30,
+      "verified_train": 37,
       "weak_train": 0,
-      "pending": 43,
+      "pending": 35,
       "test": 7,
-      "remaining_to_50_verified": 20
+      "remaining_to_50_verified": 13
     },
     "baguette": {
       "verified_train": 21,
@@ -6172,32 +5707,32 @@
       "remaining_to_50_verified": 29
     },
     "ciabatta": {
-      "verified_train": 44,
+      "verified_train": 47,
       "weak_train": 6,
-      "pending": 22,
+      "pending": 18,
       "test": 6,
-      "remaining_to_50_verified": 6
+      "remaining_to_50_verified": 3
     },
     "saika": {
-      "verified_train": 27,
+      "verified_train": 29,
       "weak_train": 1,
-      "pending": 3,
+      "pending": 1,
       "test": 2,
-      "remaining_to_50_verified": 23
+      "remaining_to_50_verified": 21
     },
     "brioche": {
-      "verified_train": 37,
+      "verified_train": 42,
       "weak_train": 0,
-      "pending": 29,
+      "pending": 19,
       "test": 4,
-      "remaining_to_50_verified": 13
+      "remaining_to_50_verified": 8
     },
     "kalach": {
-      "verified_train": 27,
+      "verified_train": 31,
       "weak_train": 0,
-      "pending": 27,
+      "pending": 23,
       "test": 3,
-      "remaining_to_50_verified": 23
+      "remaining_to_50_verified": 19
     },
     "borodinsky": {
       "verified_train": 17,
@@ -6214,11 +5749,11 @@
       "remaining_to_50_verified": 29
     },
     "toast": {
-      "verified_train": 21,
+      "verified_train": 23,
       "weak_train": 6,
-      "pending": 11,
+      "pending": 6,
       "test": 4,
-      "remaining_to_50_verified": 29
+      "remaining_to_50_verified": 27
     },
     "karavay": {
       "verified_train": 17,
@@ -6235,11 +5770,11 @@
       "remaining_to_50_verified": 33
     },
     "plushka": {
-      "verified_train": 31,
+      "verified_train": 35,
       "weak_train": 0,
-      "pending": 33,
+      "pending": 29,
       "test": 4,
-      "remaining_to_50_verified": 19
+      "remaining_to_50_verified": 15
     },
     "vatrushka": {
       "verified_train": 37,
@@ -6312,11 +5847,11 @@
       "remaining_to_50_verified": 33
     },
     "focaccia": {
-      "verified_train": 18,
+      "verified_train": 21,
       "weak_train": 20,
-      "pending": 36,
+      "pending": 31,
       "test": 7,
-      "remaining_to_50_verified": 32
+      "remaining_to_50_verified": 29
     },
     "kulich": {
       "verified_train": 25,
@@ -6326,23 +5861,27 @@
       "remaining_to_50_verified": 25
     }
   },
-  "reviewed_items": 927,
+  "reviewed_items": 859,
   "automatic_weak_total": 209,
   "manual_accepted_this_run": {
-    "baton": 10,
-    "darnitsky": 3,
-    "toast": 5,
-    "plushka": 7,
-    "lavash": 8,
-    "pita": 3,
-    "vatrushka": 6,
-    "ciabatta": 8,
-    "brioche": 3
+    "kalach": 4,
+    "brioche": 5,
+    "focaccia": 3,
+    "saika": 2,
+    "plushka": 4,
+    "toast": 2,
+    "baton": 7,
+    "ciabatta": 3
   },
-  "manual_review_allowlist_size": 85,
+  "manual_review_allowlist_size": 116,
   "manual_review_batch_100": {
     "accept": 53,
     "reject": 15,
     "defer": 32
+  },
+  "manual_review_batch_62": {
+    "accept": 31,
+    "reject": 12,
+    "defer": 19
   }
 }
