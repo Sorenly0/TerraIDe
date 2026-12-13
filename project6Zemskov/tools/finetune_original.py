@@ -31,7 +31,8 @@ def grouped_validation(rows):
             continue
         target = max(1, round(.20 * sum(map(len, groups.values()))))
         order = sorted(groups, key=lambda g: (
-            hashlib.sha256((category + ":" + g + ":group-val-v2").encode()).digest()
+            not all(rows[i].get("manual_review_batch") == "visual_100_v1" for i in groups[g]),
+            hashlib.sha256((category + ":" + g + ":group-val-v3").encode()).digest()
         ))
         chosen = []
         size = 0
@@ -76,10 +77,11 @@ def fit(x, y, w0, b0, epochs, validation=None, weights=None, learning_rate=.012)
         w -= rate*m/(np.sqrt(v)+1e-8)
         b -= rate*mb/(np.sqrt(vb)+1e-8)
         if validation is not None and (epoch % 5 == 0 or epoch == 1):
-            xx, yy = validation
+            xx, yy, fresh = validation
             pv = softmax(xx @ w.T + b)
             nll = -np.log(np.maximum(pv[np.arange(len(yy)), yy], 1e-12))
-            history.append({"epoch":epoch, "loss":float(np.mean([nll[yy==k].mean() for k in np.unique(yy)])),
+            fresh_loss = float(np.mean([nll[fresh & (yy==k)].mean() for k in np.unique(yy[fresh])])) if fresh.any() else float(np.mean(nll))
+            history.append({"epoch":epoch, "fresh_loss":fresh_loss, "loss":float(np.mean([nll[yy==k].mean() for k in np.unique(yy)])),
                             "correct":int((pv.argmax(axis=1)==yy).sum()),
                             "macro_accuracy":float(np.mean([(pv.argmax(axis=1)[yy==k]==k).mean() for k in np.unique(yy)]))})
     return w.astype(np.float32), b.astype(np.float32), history
@@ -146,6 +148,7 @@ def main():
     x,y = np.stack(x),np.asarray(y)
     if not mask.any() or set(y[fit_mask]) != set(range(len(KEYS))):
         raise ValueError("Insufficient independent validation groups")
+    fresh_val = np.array([r.get("manual_review_batch") == "visual_100_v1" for r in train])[mask]
     w0,b0 = baseline["linear_w"],baseline["linear_b"]
     def training_views(selection, weak_weight, augment):
         indices = np.flatnonzero(selection)
@@ -166,9 +169,9 @@ def main():
         for augment in (False, True):
             xf,yf,wf = training_views(fit_mask, weak_weight, augment)
             for rate in (.003,.006,.012,.024):
-                _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask]),wf,rate)
+                _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask],fresh_val),wf,rate)
                 hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment) for v in h)
-    selected = max(hist,key=lambda h:(h["macro_accuracy"],h["correct"],-h["loss"]))
+    selected = min(hist,key=lambda h:(.65*h["fresh_loss"]+.35*h["loss"],-h["macro_accuracy"],-h["correct"]))
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"])
     w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"])
     candidate = dict(baseline,linear_w=w,linear_b=b)
@@ -194,7 +197,8 @@ def main():
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
                "validation_choice":selected,"validation_history":hist,
-               "selection_metric":"group-disjoint validation macro accuracy, correct count, loss",
+               "selection_metric":"group-disjoint validation loss, 65% newly reviewed examples and 35% all validation examples",
+               "fresh_validation":int(fresh_val.sum()),
                "training_views":len(xa),"group_weighting":"inverse square root of source group size"}
     report = {"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
               "original_head_sha256":original_sha,"encoder_sha256":vision_sha,
