@@ -41,8 +41,8 @@ jobs:
           python - <<'PY'
           import numpy as np
           from targeted_bread import refine_targeted, ring_uncertain
-          keys = ["kalach", "pretzel", "outside"]
-          probs = np.array([0.111, 0.384, 0.395])
+          keys = ["kalach", "pretzel", "poppy", "donut", "brioche", "baton", "saika"]
+          probs = np.array([0.111, 0.384, 0.097, 0.09, 0.08, 0.07, 0.058])
           assert ring_uncertain(probs / probs.sum(), keys)
           bank = {"visual_kalach": np.array([[1., 0.]] * 3), "visual_pretzel": np.array([[0.8, 0.6]] * 3)}
           result = refine_targeted(np.array([1., 0.]), probs, keys, bank)
