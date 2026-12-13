@@ -557,8 +557,6 @@ scene.render.filepath = str(ROOT / "Preview.png")
 
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
-bpy.ops.render.render(write_still=True)
-bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
 
 report = {
     "blender_version": bpy.app.version_string,
