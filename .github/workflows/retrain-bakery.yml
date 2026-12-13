@@ -13,6 +13,8 @@ on:
       - 'project6Zemskov/tools/build_targeted_bread.py'
       - 'project6Zemskov/dataset/manifest.json'
       - 'project6Zemskov/dataset/commons_sources.json'
+      - 'project6Zemskov/dataset/expanded_sources.json'
+      - 'project6Zemskov/tools/expand_all_classes.py'
       - 'project6Zemskov/tools/import_targeted_photos.py'
 
 permissions:
@@ -25,7 +27,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,6 +62,10 @@ jobs:
       - name: Import candidate photos for visual review
         working-directory: project6Zemskov
         run: python tools/import_targeted_photos.py
+      - name: Expand all 24 bakery classes from licensed Commons sources
+        working-directory: project6Zemskov
+        timeout-minutes: 110
+        run: python tools/expand_all_classes.py
       - name: Verify source independence and dataset files
         working-directory: project6Zemskov
         run: |

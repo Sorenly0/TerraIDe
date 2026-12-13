@@ -6,6 +6,13 @@ from collections import defaultdict
 import import_unwrapped_web_photos as importer
 
 PAGES = [
+    ("ciabatta", "gastronom31465", "https://www.gastronom.ru/recipe/31465/chiabatta", "Чиабатта"),
+    ("ciabatta", "iamcook1272", "https://www.iamcook.ru/showrecipe/1272", "Чиабатта"),
+    ("darnitsky", "stranamasterov310053", "https://stranamasterov.ru/node/310053", "Хлеб Дарницкий"),
+    ("darnitsky", "bork", "https://www.bork.ru/recipes/khleb-darnitskiy/", "Хлеб Дарницкий"),
+    ("borodinsky", "gotovim", "https://www.gotovim.ru/sbs/hleborodinskiy.shtml", "Хлеб бородинский"),
+    ("borodinsky", "swageda_gost", "https://swageda.ru/domashniy-hleb/borodinskiy-hleb-po-gost-2077-84", "Бородинский хлеб по ГОСТ"),
+    ("vatrushka", "swageda_varenem", "https://swageda.ru/pirozhki/vatrushki-s-varenem", "Ватрушки с вареньем"),
     ("vatrushka", "jam_arecooking", "https://arecooking.ru/vypechka/bulochki/vatrushki-s-povidlom", "Ватрушки с повидлом"),
     ("vatrushka", "jam_swageda", "https://swageda.ru/pirozhki/vatrushki-s-povidlom", "Ватрушки с повидлом"),
     ("vatrushka", "jam_iamcook5905", "https://www.iamcook.ru/showrecipe/5905", "Ватрушки с повидлом"),

@@ -1,0 +1,214 @@
+{
+  "target_training": 50,
+  "target_test": 10,
+  "priority": [
+    "ciabatta",
+    "baguette",
+    "saika",
+    "baton",
+    "darnitsky",
+    "borodinsky",
+    "kalach",
+    "pretzel",
+    "vatrushka",
+    "pirozhok"
+  ],
+  "classes": {
+    "baton": {
+      "category": "Baton (bread)",
+      "terms": [
+        "baton bread",
+        "батон хлеб"
+      ],
+      "match": "baton|батон"
+    },
+    "baguette": {
+      "category": "Baguettes",
+      "terms": [
+        "baguette bread"
+      ],
+      "match": "baguette|bagiet"
+    },
+    "ciabatta": {
+      "category": "Ciabatta",
+      "terms": [
+        "ciabatta bread",
+        "ciabatta rolls",
+        "ciabatta sliced bread",
+        "ciabatta loaf"
+      ],
+      "match": "ciabatta|чиабат|ciabatt"
+    },
+    "saika": {
+      "category": null,
+      "terms": [
+        "сайка хлеб",
+        "сайка булочка",
+        "saika bread"
+      ],
+      "match": "сайк|saika|sayka"
+    },
+    "brioche": {
+      "category": "Brioche",
+      "terms": [
+        "brioche bread",
+        "brioche bun"
+      ],
+      "match": "brioche|бриош|brioche"
+    },
+    "kalach": {
+      "category": "Kalachi",
+      "terms": [
+        "kalach bread",
+        "калач хлеб",
+        "калач плетеный"
+      ],
+      "match": "kalach|kalatsch|калач|kolacz"
+    },
+    "borodinsky": {
+      "category": "Borodinsky bread",
+      "terms": [
+        "borodinsky bread",
+        "бородинский хлеб"
+      ],
+      "match": "borodin|бородин"
+    },
+    "darnitsky": {
+      "category": null,
+      "terms": [
+        "darnitsky bread",
+        "darnitskii bread",
+        "дарницкий хлеб"
+      ],
+      "match": "darnits|дарниц"
+    },
+    "toast": {
+      "category": "Sandwich bread",
+      "terms": [
+        "sandwich bread",
+        "pullman loaf",
+        "shokupan bread"
+      ],
+      "match": "sandwich bread|pullman|shokupan|toast bread|тостов"
+    },
+    "karavay": {
+      "category": "Korovai",
+      "terms": [
+        "korovai wedding bread",
+        "каравай хлеб"
+      ],
+      "match": "korovai|karavay|коровай|каравай"
+    },
+    "croissant": {
+      "category": "Croissants",
+      "terms": [
+        "croissant pastry"
+      ],
+      "match": "croissant|круассан"
+    },
+    "plushka": {
+      "category": "Plyushki",
+      "terms": [
+        "плюшка московская",
+        "plyushka bun"
+      ],
+      "match": "плюшк|plyushk|plushk"
+    },
+    "vatrushka": {
+      "category": "Vatrushka",
+      "terms": [
+        "vatrushka bun",
+        "ватрушка с вареньем",
+        "ватрушка с повидлом"
+      ],
+      "match": "vatrush|ватруш|vatrus"
+    },
+    "pirozhok": {
+      "category": "Pirozhki",
+      "terms": [
+        "pirozhki baked pies",
+        "пирожки печеные"
+      ],
+      "match": "pirozh|piroj|pirosh|пирож"
+    },
+    "poppy": {
+      "category": "Poppy seed breads",
+      "terms": [
+        "poppy seed buns",
+        "булочки с маком"
+      ],
+      "match": "poppy.seed (bun|roll|bread)|mohnschneck|mohnzopf|булоч.*мак|мак.*булоч"
+    },
+    "cinnamon": {
+      "category": "Cinnamon rolls",
+      "terms": [
+        "cinnamon rolls",
+        "cinnamon buns"
+      ],
+      "match": "cinnamon (roll|bun)|kanelbull|кориц"
+    },
+    "bublik": {
+      "category": "Bubliki",
+      "terms": [
+        "bublik bread",
+        "бублик хлеб"
+      ],
+      "match": "bublik|бублик|бублик"
+    },
+    "sushka": {
+      "category": "Sushki",
+      "terms": [
+        "sushki bread",
+        "сушки хлеб"
+      ],
+      "match": "sushk|sooshk|сушк"
+    },
+    "pretzel": {
+      "category": "Pretzels",
+      "terms": [
+        "soft pretzel",
+        "brezel bread"
+      ],
+      "match": "pretzel|brezel|bretzel|brezn|брецел|бретцел"
+    },
+    "donut": {
+      "category": "Doughnuts",
+      "terms": [
+        "doughnut donut pastry"
+      ],
+      "match": "doughnut|donut|пончик"
+    },
+    "lavash": {
+      "category": "Lavash",
+      "terms": [
+        "lavash flatbread",
+        "armenian lavash"
+      ],
+      "match": "lavash|lavaş|лаваш|lavasi"
+    },
+    "pita": {
+      "category": "Pita",
+      "terms": [
+        "pita bread",
+        "pita flatbread"
+      ],
+      "match": "pita|pitta|пита"
+    },
+    "focaccia": {
+      "category": "Focaccia",
+      "terms": [
+        "focaccia bread",
+        "focaccia rosemary"
+      ],
+      "match": "focaccia|фокач"
+    },
+    "kulich": {
+      "category": "Kulich",
+      "terms": [
+        "kulich easter bread",
+        "кулич пасхальный"
+      ],
+      "match": "kulich|кулич|kulitsch"
+    }
+  }
+}

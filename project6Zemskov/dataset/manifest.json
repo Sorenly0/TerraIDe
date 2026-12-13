@@ -11108,9 +11108,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://arecooking.ru/vypechka/bulochki/vatrushki-s-povidlom",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_arecooking.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_jam_swageda",
@@ -11123,9 +11124,9 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/pirozhki/vatrushki-s-povidlom",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually matched same photo as targeted_vatrushka_jam_iamcook5905; excluded.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_swageda.jpg",
-    "split": "pending_review"
+    "split": "excluded_duplicate"
   },
   {
     "id": "targeted_vatrushka_jam_iamcook5905",
@@ -11138,9 +11139,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/5905",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_iamcook5905.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_vatrushka_jam_ovkuse4169793",
@@ -11153,9 +11155,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/4169793",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/vatrushka/targeted_vatrushka_jam_ovkuse4169793.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_kalach_braid_gastronom43240",
@@ -11168,9 +11171,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.gastronom.ru/recipe/43240/sdobnyj-pletenyj-kalach",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/kalach/targeted_kalach_braid_gastronom43240.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_saika_swageda",
@@ -11183,9 +11187,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://swageda.ru/domashniy-hleb/sayka",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/saika/targeted_saika_swageda.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_darnitsky_iamcook3976",
@@ -11198,9 +11203,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/3976",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/darnitsky/targeted_darnitsky_iamcook3976.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_saechka",
@@ -11213,9 +11219,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.saechka.ru/recipes/recipe_plyushka_moskovskaya",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_saechka.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_academy",
@@ -11228,9 +11235,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://baking-academy.ru/keks-i-bulochki/plyushka-moskovkaya/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_academy.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_academy2",
@@ -11243,9 +11251,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://baking-academy.ru/keks-i-bulochki/moskovskaya-plyushka/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_academy2.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_ovkuse11199774",
@@ -11258,9 +11267,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/11199774",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_ovkuse11199774.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_ovkuse14034620",
@@ -11273,9 +11283,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://ovkuse.ru/recipes/14034620",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_ovkuse14034620.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_ovkuse15959112",
@@ -11303,9 +11314,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://azbyka.ru/recept/moskovskaya-plyushka/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_azbyka.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_delovcusa",
@@ -11318,9 +11330,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://delo-vcusa.ru/recept/plyushka-moskovskaya/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_delovcusa.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_plushka_mpovar",
@@ -11333,9 +11346,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://mpovar.ru/pljushka-moskovskaja.html",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/plushka/targeted_plushka_mpovar.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_vkusnyblog",
@@ -11348,9 +11362,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.vkusnyblog.com/recipe/bulochki-s-makom/",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/poppy/targeted_poppy_vkusnyblog.jpg",
-    "split": "pending_review"
+    "split": "train_extra",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_iamcook5735",
@@ -11363,9 +11378,10 @@
     "license": "Rights not verified; private non-commercial classroom demo only",
     "license_url": "https://www.iamcook.ru/showrecipe/5735",
     "rights_note": "Copyright remains with the respective publisher or uploader. Kept only in the user's private, non-commercial classroom project; no public redistribution.",
-    "source_note": "Finished product recipe page; main image selected from page metadata; visual review still required.",
+    "source_note": "Visually reviewed finished product consistent with named recipe.",
     "image": "dataset/photos/poppy/targeted_poppy_iamcook5735.jpg",
-    "split": "pending_review"
+    "split": "new_test",
+    "visual_review": "accepted"
   },
   {
     "id": "targeted_poppy_iamcook5876",
