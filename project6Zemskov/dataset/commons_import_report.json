@@ -13,103 +13,13 @@
       ]
     },
     "baguette": {
-      "added": [
-        {
-          "title": "Baguette 002.png",
-          "id": "commons_8297640ae783ece0",
-          "license": "CC BY 2.0",
-          "author": "Tim Pierce",
-          "image": "dataset/photos/baguette/commons_8297640ae783ece0.jpg"
-        },
-        {
-          "title": "Fresh baguettes 01.jpg",
-          "id": "commons_c14435e84f645f86",
-          "license": "CC BY 2.0",
-          "author": "jeffreyw",
-          "image": "dataset/photos/baguette/commons_c14435e84f645f86.jpg"
-        },
-        {
-          "title": "Mie Baguette de tradition France.jpg",
-          "id": "commons_c9ebdcb60aa17c2c",
-          "license": "CC BY-SA 3.0",
-          "author": "DocteurCosmos",
-          "image": "dataset/photos/baguette/commons_c9ebdcb60aa17c2c.jpg"
-        },
-        {
-          "title": "SlicedBaguette.jpg",
-          "id": "commons_1dd7a5bb429b70bd",
-          "license": "Public domain",
-          "author": "Renee Comet (photographer)",
-          "image": "dataset/photos/baguette/commons_1dd7a5bb429b70bd.jpg"
-        },
-        {
-          "title": "Bagietki-03.jpg",
-          "id": "commons_7aafa66bdef234a5",
-          "license": "CC BY 2.0",
-          "author": "Rebecca Siegel",
-          "image": "dataset/photos/baguette/commons_7aafa66bdef234a5.jpg"
-        },
-        {
-          "title": "Bagietki-04.jpg",
-          "id": "commons_16cc68bcb0bdfd02",
-          "license": "CC BY 2.0",
-          "author": "Rachel Hathaway",
-          "image": "dataset/photos/baguette/commons_16cc68bcb0bdfd02.jpg"
-        }
-      ],
+      "added": [],
       "skipped": [
         {
           "title": "Baguette 2.jpg",
           "reason": "image is too small for training"
         }
       ]
-    },
-    "ciabatta": {
-      "added": [
-        {
-          "title": "Pains 2624.JPG",
-          "id": "commons_d32c9d66ef8dd468",
-          "license": "CC BY-SA 3.0",
-          "author": "Daniel*D",
-          "image": "dataset/photos/ciabatta/commons_d32c9d66ef8dd468.jpg"
-        },
-        {
-          "title": "Ciabatta klasická nebo s olivou 03.jpg",
-          "id": "commons_858079cdd0fe1e68",
-          "license": "CC BY-SA 4.0",
-          "author": "Pohled 111",
-          "image": "dataset/photos/ciabatta/commons_858079cdd0fe1e68.jpg"
-        },
-        {
-          "title": "Ciabatta klasická nebo s olivou 04.jpg",
-          "id": "commons_9c37004f0619e96b",
-          "license": "CC BY-SA 4.0",
-          "author": "Pohled 111",
-          "image": "dataset/photos/ciabatta/commons_9c37004f0619e96b.jpg"
-        },
-        {
-          "title": "Ciabatta klasická nebo s olivou 06.jpg",
-          "id": "commons_faa42bf862977bb5",
-          "license": "CC BY-SA 4.0",
-          "author": "Pohled 111",
-          "image": "dataset/photos/ciabatta/commons_faa42bf862977bb5.jpg"
-        },
-        {
-          "title": "Ciabatta klasická nebo s olivou 07.jpg",
-          "id": "commons_dc7bba6e794185e3",
-          "license": "CC BY-SA 4.0",
-          "author": "Pohled 111",
-          "image": "dataset/photos/ciabatta/commons_dc7bba6e794185e3.jpg"
-        },
-        {
-          "title": "Ciabatta klasická nebo s olivou 08.jpg",
-          "id": "commons_0c3b843a71415059",
-          "license": "CC BY-SA 4.0",
-          "author": "Pohled 111",
-          "image": "dataset/photos/ciabatta/commons_0c3b843a71415059.jpg"
-        }
-      ],
-      "skipped": []
     },
     "toast": {
       "added": [],
@@ -151,200 +61,53 @@
     "outside": {
       "added": [
         {
-          "title": "Longitudinal view through stack of cardboard sheets - DSG9053.jpg",
-          "id": "commons_1d0f8e2882bdab1b",
-          "license": "CC BY-SA 4.0",
-          "author": "Franz van Duns",
-          "image": "dataset/photos/outside/commons_1d0f8e2882bdab1b.jpg"
-        },
-        {
-          "title": "Corrugated Cardboard.JPG",
-          "id": "commons_4182d88ec4394b91",
-          "license": "CC BY-SA 3.0",
-          "author": "Richard Wheeler ( Zephyris )",
-          "image": "dataset/photos/outside/commons_4182d88ec4394b91.jpg"
-        },
-        {
-          "title": "Cardboard All Flutes.jpg",
-          "id": "commons_3093d06b2b4093cf",
-          "license": "CC BY-SA 3.0",
-          "author": "Author not stated; uploaded by unknown uploader",
-          "image": "dataset/photos/outside/commons_3093d06b2b4093cf.jpg"
-        },
-        {
-          "title": "Cardbord box 001.jpg",
-          "id": "commons_8f3d56dac8608eca",
-          "license": "CC BY-SA 4.0",
-          "author": "Renmontom",
-          "image": "dataset/photos/outside/commons_8f3d56dac8608eca.jpg"
-        },
-        {
-          "title": "Cardboard box.jpg",
-          "id": "commons_88eb97b629facb87",
+          "title": "Toilet Paper roll.jpg",
+          "id": "commons_2d1ac7b6b5eb73ad",
           "license": "CC BY-SA 4.0",
           "author": "MrBeastRapper",
-          "image": "dataset/photos/outside/commons_88eb97b629facb87.jpg"
+          "image": "dataset/photos/outside/commons_2d1ac7b6b5eb73ad.jpg"
         },
         {
-          "title": "Cardboard box.png",
-          "id": "commons_d10d2ec4e5b33d6b",
+          "title": "Roll of Toilet Paper.JPG",
+          "id": "commons_cfd38842fa5a1bca",
           "license": "CC BY-SA 4.0",
-          "author": "JOGOS Public Assets",
-          "image": "dataset/photos/outside/commons_d10d2ec4e5b33d6b.jpg"
+          "author": "TeWeBs",
+          "image": "dataset/photos/outside/commons_cfd38842fa5a1bca.jpg"
         },
         {
-          "title": "Unassembled banker's boxes.JPG",
-          "id": "commons_b3128ea7701e6cdf",
+          "title": "A Roll of Toilet Paper.JPG",
+          "id": "commons_0eaeeb2d8811a44b",
+          "license": "CC BY 3.0",
+          "author": "Dwight Burdette",
+          "image": "dataset/photos/outside/commons_0eaeeb2d8811a44b.jpg"
+        },
+        {
+          "title": "Half a white toilet paper roll.jpg",
+          "id": "commons_a4b3eb826c00ac2e",
           "license": "CC BY-SA 3.0",
-          "author": "BrokenSphere",
-          "image": "dataset/photos/outside/commons_b3128ea7701e6cdf.jpg"
+          "author": "Lewis Ronald",
+          "image": "dataset/photos/outside/commons_a4b3eb826c00ac2e.jpg"
         },
         {
-          "title": "Unassembled large banker's boxes.JPG",
-          "id": "commons_1dc7290e8ee66955",
-          "license": "CC BY-SA 3.0",
-          "author": "BrokenSphere",
-          "image": "dataset/photos/outside/commons_1dc7290e8ee66955.jpg"
-        },
-        {
-          "title": "Cardboard boxes and their usage besides shipping.jpg",
-          "id": "commons_f28aac27435ebd6f",
-          "license": "CC BY-SA 2.0",
-          "author": "Tyler",
-          "image": "dataset/photos/outside/commons_f28aac27435ebd6f.jpg"
-        },
-        {
-          "title": "Buchverpackung flachliegend.jpg",
-          "id": "commons_e58bed1b46978c8c",
-          "license": "Public domain",
-          "author": "HornM201",
-          "image": "dataset/photos/outside/commons_e58bed1b46978c8c.jpg"
-        },
-        {
-          "title": "Buchverpackung geschlossen.jpg",
-          "id": "commons_87e4e11cd59ffb82",
-          "license": "Public domain",
-          "author": "HornM201",
-          "image": "dataset/photos/outside/commons_87e4e11cd59ffb82.jpg"
-        },
-        {
-          "title": "Paper.png",
-          "id": "commons_3af12231ee371f95",
-          "license": "CC BY-SA 4.0",
-          "author": "Ottopor",
-          "image": "dataset/photos/outside/commons_3af12231ee371f95.jpg"
-        },
-        {
-          "title": "Paperback-stack.png",
-          "id": "commons_9245fc42f41894c6",
-          "license": "CC0",
-          "author": "eady",
-          "image": "dataset/photos/outside/commons_9245fc42f41894c6.jpg"
-        },
-        {
-          "title": "Blank books stacked on a table.jpg",
-          "id": "commons_8d619a5ccd0399b9",
-          "license": "CC0",
-          "author": "Trey Jones",
-          "image": "dataset/photos/outside/commons_8d619a5ccd0399b9.jpg"
-        },
-        {
-          "title": "Paper notebooks.jpg",
-          "id": "commons_3ce6f3004fed238b",
-          "license": "Public domain",
-          "author": "User:Mattes",
-          "image": "dataset/photos/outside/commons_3ce6f3004fed238b.jpg"
-        },
-        {
-          "title": "Lack of paper documents.jpg",
-          "id": "commons_ca1aaa199906a53c",
-          "license": "CC0",
-          "author": "Ірина Бучнєва",
-          "image": "dataset/photos/outside/commons_ca1aaa199906a53c.jpg"
-        },
-        {
-          "title": "Stack of wooden planks - close-up 01.jpg",
-          "id": "commons_985620ebc290ff30",
-          "license": "CC BY-SA 4.0",
-          "author": "David r jenkins",
-          "image": "dataset/photos/outside/commons_985620ebc290ff30.jpg"
-        },
-        {
-          "title": "Stack of wooden planks - close-up 02.jpg",
-          "id": "commons_f1a90a9f058e6444",
-          "license": "CC BY-SA 4.0",
-          "author": "David r jenkins",
-          "image": "dataset/photos/outside/commons_f1a90a9f058e6444.jpg"
-        },
-        {
-          "title": "Wooden boards.jpg",
-          "id": "commons_4c85f99b3736b29a",
-          "license": "CC BY 2.0",
-          "author": "Flickr.com user \"nywriter21\"",
-          "image": "dataset/photos/outside/commons_4c85f99b3736b29a.jpg"
-        },
-        {
-          "title": "Wood planks.jpg",
-          "id": "commons_9b98ed0cc9776e2d",
-          "license": "Public domain",
-          "author": "Georges Grondin",
-          "image": "dataset/photos/outside/commons_9b98ed0cc9776e2d.jpg"
-        },
-        {
-          "title": "Folded microfiber cloth.jpg",
-          "id": "commons_f68d4835b688ac30",
-          "license": "CC BY-SA 4.0",
-          "author": "Corn cheese",
-          "image": "dataset/photos/outside/commons_f68d4835b688ac30.jpg"
-        },
-        {
-          "title": "Fabric scraps.jpg",
-          "id": "commons_fd0b57606220c9be",
-          "license": "CC BY-SA 4.0",
-          "author": "Elinkorn",
-          "image": "dataset/photos/outside/commons_fd0b57606220c9be.jpg"
-        },
-        {
-          "title": "Cloth, microfiber, folding step 01.JPG",
-          "id": "commons_a8922783553ae71d",
-          "license": "Public domain",
-          "author": "Bjornwireen",
-          "image": "dataset/photos/outside/commons_a8922783553ae71d.jpg"
-        },
-        {
-          "title": "Plastic objects.jpg",
-          "id": "commons_eff9cb6e624eaf25",
-          "license": "Public domain",
-          "author": "Cjp24",
-          "image": "dataset/photos/outside/commons_eff9cb6e624eaf25.jpg"
-        },
-        {
-          "title": "PlasticBottle.jpg",
-          "id": "commons_0f94effeb00f6344",
-          "license": "CC BY 4.0",
-          "author": "Jasmin Sessler",
-          "image": "dataset/photos/outside/commons_0f94effeb00f6344.jpg"
-        },
-        {
-          "title": "Plastics for Recycling.jpg",
-          "id": "commons_b8ebc786ce3852cc",
-          "license": "CC BY-SA 4.0",
-          "author": "Adeyinka Ekundayo",
-          "image": "dataset/photos/outside/commons_b8ebc786ce3852cc.jpg"
-        },
-        {
-          "title": "Keyboard laptop.jpg",
-          "id": "commons_bb1fbe0c137c6247",
-          "license": "CC BY-SA 4.0",
-          "author": "KV MEHSHAN",
-          "image": "dataset/photos/outside/commons_bb1fbe0c137c6247.jpg"
-        },
-        {
-          "title": "Keyboard Construction.JPG",
-          "id": "commons_d67bca09836ed8cb",
+          "title": "Toiletpaper01.jpg",
+          "id": "commons_d6834f6b5c6264b0",
           "license": "CC BY-SA 2.5",
-          "author": "Author not stated; uploaded by unknown uploader",
-          "image": "dataset/photos/outside/commons_d67bca09836ed8cb.jpg"
+          "author": "User:Dantadd",
+          "image": "dataset/photos/outside/commons_d6834f6b5c6264b0.jpg"
+        },
+        {
+          "title": "Paper towel.png",
+          "id": "commons_6691b7e39af56a0b",
+          "license": "CC BY-SA 3.0",
+          "author": "Mets501",
+          "image": "dataset/photos/outside/commons_6691b7e39af56a0b.jpg"
+        },
+        {
+          "title": "HK SWCC public toilet white paper tissue roll October 2023 R12S 01.jpg",
+          "id": "commons_b36f2f0f7f8bbb9d",
+          "license": "CC BY-SA 4.0",
+          "author": "GOA Cheam Bpanegu",
+          "image": "dataset/photos/outside/commons_b36f2f0f7f8bbb9d.jpg"
         }
       ],
       "skipped": [
@@ -359,6 +122,14 @@
         {
           "title": "Cardbord box sw 001.jpg",
           "reason": "near-duplicate image"
+        },
+        {
+          "title": "Toilet paper roll.jpg",
+          "reason": "already in manifest"
+        },
+        {
+          "title": "Toilet Paper Roll.jpg",
+          "reason": "already in manifest"
         }
       ]
     }
@@ -369,18 +140,18 @@
     "plushka": "Три точные фотографии Commons от одного автора перемещены в train_extra и объединены в одну группу; для независимой проверки нужны новые снимки от других авторов."
   },
   "totals": {
-    "downloaded": 40,
+    "downloaded": 7,
     "rejected": 1,
     "duplicates": 3,
     "errors": 5,
-    "new_test_holdout": 2,
-    "outside_train": 22,
-    "outside_test": 28
+    "new_test_holdout": 0,
+    "outside_train": 26,
+    "outside_test": 31
   },
   "training_counts_before": {
     "baton": 11,
-    "baguette": 16,
-    "ciabatta": 16,
+    "baguette": 21,
+    "ciabatta": 21,
     "saika": 16,
     "brioche": 18,
     "borodinsky": 10,
