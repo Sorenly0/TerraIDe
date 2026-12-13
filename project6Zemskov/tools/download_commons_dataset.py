@@ -34,6 +34,9 @@ OUTSIDE_TEST_TITLES = {
     "Folded microfiber cloth.jpg",
     "Plastic objects.jpg",
     "Keyboard laptop.jpg",
+    "Toilet Paper roll.jpg",
+    "Paper towel.png",
+    "HK SWCC public toilet white paper tissue roll October 2023 R12S 01.jpg",
 }
 
 
