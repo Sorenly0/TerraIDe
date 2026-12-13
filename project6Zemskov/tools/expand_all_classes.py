@@ -12,7 +12,7 @@ ROOT=commons.ROOT
 DATASET=commons.DATASET
 CONFIG=DATASET/"expanded_sources.json"
 REPORT=DATASET/"expanded_import_report.json"
-BAD=re.compile(r"packag|wrapper|logo|drawing|illustration|recipe step|dough preparation|uncooked|raw dough|diagram|stamp|coin|label|museum model|упаков|рисунок|логотип|сырой тест",re.I)
+BAD=re.compile(r"baton rouge|kalach-na-don|памятник|sandwich|burger|shawarma|kebab|falafel|soup|salad|ingredients|oil painting|art installation|monument|preparation|museum|baking process|dough ready|after second rise|city of|packag|wrapper|logo|drawing|illustration|recipe step|dough preparation|uncooked|raw dough|diagram|stamp|coin|label|museum model|упаков|рисунок|логотип|сырой тест",re.I)
 
 def api(**params):
     params.update(action="query",format="json",formatversion=2)

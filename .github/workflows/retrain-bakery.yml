@@ -15,6 +15,7 @@ on:
       - 'project6Zemskov/dataset/commons_sources.json'
       - 'project6Zemskov/dataset/expanded_sources.json'
       - 'project6Zemskov/tools/expand_all_classes.py'
+      - 'project6Zemskov/tools/discover_recipe_photos.py'
       - 'project6Zemskov/tools/import_targeted_photos.py'
 
 permissions:
@@ -77,6 +78,11 @@ jobs:
       - name: Import candidate photos for visual review
         working-directory: project6Zemskov
         run: python tools/import_targeted_photos.py
+      - name: Discover additional named recipe photos for deficient classes
+        working-directory: project6Zemskov
+        timeout-minutes: 30
+        continue-on-error: true
+        run: python tools/discover_recipe_photos.py
       - name: Save curated imports before mass discovery
         run: |
           test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"

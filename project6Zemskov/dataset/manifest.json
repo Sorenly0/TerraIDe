@@ -11794,9 +11794,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_1fdf46310f132f5e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Mozzihh",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -11920,9 +11920,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_e7d092101b87d936.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Gerd Eichmann",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -11976,9 +11976,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_ca2f37ac490f1812.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Cjp24",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12018,9 +12018,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baguette/expanded_ff0719f4925649e7.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Pmsarangi",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12186,9 +12186,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/baton/expanded_95780b8ebcf3424e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Shoshanah",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12200,9 +12200,9 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/baton/expanded_d1e7acefc9e3851f.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Paul Lowry",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12214,9 +12214,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/baton/expanded_153d3d6f8f4e4748.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Dmm1169 ( talk )",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12228,9 +12228,9 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/baton/expanded_ddc3536197d10731.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "xiquinhosilva",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12256,9 +12256,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baton/expanded_0376b7b22e42dcb2.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Theduder3210",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12270,9 +12270,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/baton/expanded_a88c10c8e6dd37c6.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Charles J. Sharp",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12284,9 +12284,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/baton/expanded_4f49ae9adc0a7c26.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Spatms",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12298,9 +12298,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/baton/expanded_0a75c75dbebf0590.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Phila Postcard Co",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12312,9 +12312,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/baton/expanded_16f71c6b0fa913e4.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Sewtex",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12326,9 +12326,9 @@
     "license": "CC BY 2.5",
     "license_url": "https://creativecommons.org/licenses/by/2.5",
     "image": "dataset/photos/baton/expanded_cf6c1030416a7a96.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Kkmurray",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12340,9 +12340,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/baton/expanded_507d5c25f6b5c5d1.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "CityofBR",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12354,9 +12354,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_0449bd2d31577dfc.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Ben Record",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12368,9 +12368,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_2d9f7d2f81adc288.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "OpenStreetMap contributors OpenStreetMap contributors",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12382,9 +12382,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_800af77adf83128b.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Shanna Riley",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12396,9 +12396,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_79ec2c5cacfbd105.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Valerie Everett",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12410,9 +12410,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/baton/expanded_21546d76b04525be.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Corey Taratuta",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12424,9 +12424,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_a32b8de757bdfcfb.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "getmahesh",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12438,9 +12438,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_f5d276229339e10f.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Tobin",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12452,9 +12452,9 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "image": "dataset/photos/baton/expanded_c01937a09e8cc1d5.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Mary",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12466,9 +12466,9 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/baton/expanded_18f83d6cbf5df4ae.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "WhisperToMe",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12480,9 +12480,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/baton/expanded_c988de41bb0d88c6.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "The original uploader was Tapshoe at English Wikipedia .",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12494,9 +12494,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/baton/expanded_14f69ee5fee06fce.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Egoins48",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12508,9 +12508,9 @@
     "license": "CC BY 2.5",
     "license_url": "https://creativecommons.org/licenses/by/2.5",
     "image": "dataset/photos/baton/expanded_9c51ed251cc47600.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "http://www.terraprints.com",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12550,9 +12550,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/kalach/expanded_cb7f112de33c4b50.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Soniaromanoff",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12564,9 +12564,9 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/kalach/expanded_890c92e3583a2231.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Alexander Zbitnev",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12578,9 +12578,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/kalach/expanded_ab30b20f6ae6efff.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Alexander One Rule",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12592,9 +12592,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/kalach/expanded_2443a470d4c3cb87.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "hranitel322",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12606,9 +12606,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/kalach/expanded_36a2cd227faefe30.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Калачевская городская дума",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12620,9 +12620,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/kalach/expanded_9222d9b8f04c1f55.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Kucherov V. M.",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -12718,9 +12718,9 @@
     "license": "CC BY 2.0 de",
     "license_url": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
     "image": "dataset/photos/pretzel/expanded_5ebe849ea61e093e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Anton Simons",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12928,9 +12928,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/pretzel/expanded_0dd6b3faaec4425e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "4028mdk09",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12956,9 +12956,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/pretzel/expanded_0ec450dea071e284.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Marjory Collins",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -12970,9 +12970,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pretzel/expanded_07e1e845a6eb2e29.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "BrokenSphere",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13040,9 +13040,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/brioche/expanded_13a95d2895793f1c.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Barbara-Ingeborg",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13628,9 +13628,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/croissant/expanded_ebe03d55414c7897.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "GeoO",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13642,9 +13642,9 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/croissant/expanded_5d22374ed1333245.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Yagil Netta",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13684,9 +13684,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/croissant/expanded_cb957ba359281b71.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Eedo Bee at en.wikipedia",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13768,9 +13768,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/croissant/expanded_bfae9146c625d69b.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Eiffel1899",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -13838,9 +13838,9 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/croissant/expanded_cf95289658431ed3.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Hakito",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14146,9 +14146,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_0be8ff6f1a202842.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "grongar",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14202,9 +14202,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_efe12778de2e6a28.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "catherine ford",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14384,9 +14384,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_e913d5c5608937c0.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Whitney",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14496,9 +14496,9 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "image": "dataset/photos/cinnamon/expanded_1b8f0217d896d5e4.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Rex Roof",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14594,9 +14594,9 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "image": "dataset/photos/donut/expanded_765e192878161259.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Korrupt",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14636,9 +14636,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/donut/expanded_bc9b01cb1b44a97e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Marjory Collins",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14664,9 +14664,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/donut/expanded_e9d03abd651738e9.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Signal Corps Archive from United States",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -14818,9 +14818,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/donut/expanded_fc10a44d5241d572.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Doggo19292",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15028,9 +15028,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/donut/expanded_9492ea25ab538618.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "GeoO",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15042,9 +15042,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/donut/expanded_c2959a81d6294843.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "National Photo Company Collection",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15126,9 +15126,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/lavash/expanded_884bc51cfbbbe653.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Armineaghayan",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15182,9 +15182,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/lavash/expanded_e046451030f4baf1.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Bdx",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15210,9 +15210,9 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/lavash/expanded_396ab5329c417d35.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Retired electrician",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15364,9 +15364,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_2ad29b1057859ba5.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Famartin",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15518,9 +15518,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_1a82b06d21ff7982.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Dianeira",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15546,9 +15546,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/pita/expanded_70c6dd08254451ee.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Saintfevrier",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15616,9 +15616,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_20e44d8def4e77dd.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Chenspec",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15686,9 +15686,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_330b6f8b830ea72c.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "MikyM",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15700,9 +15700,9 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "image": "dataset/photos/pita/expanded_3b9768bd5c04b1cb.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "妖精書士",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15798,9 +15798,9 @@
     "license": "CC BY 3.0",
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "image": "dataset/photos/pita/expanded_508649cae54beca0.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "J Doll",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15840,9 +15840,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_f2ef53a9d73cc819.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Ivonatk",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15854,9 +15854,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_904d2e453df8b7ca.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Ivanadukoska",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15868,9 +15868,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_2840b9fbd09f1fdb.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Mila Atkovska",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -15882,9 +15882,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/pita/expanded_5c30e00f1c642c9e.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Merima Sara Ebip",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -16484,9 +16484,9 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "image": "dataset/photos/kulich/expanded_60ea61c727431222.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "GeoO",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -16512,9 +16512,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/kulich/expanded_44412a07f86e82b0.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "И. И. Смукрович",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "category"
   },
   {
@@ -16540,9 +16540,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/kulich/expanded_24a828417ae8a7a6.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Ján Kulich (sculptor) - cc-by-3.0 Peter Zelizňák (photo)",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -16554,9 +16554,9 @@
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "image": "dataset/photos/kulich/expanded_6fd239b746caff51.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Globetrotter19",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   },
   {
@@ -16568,9 +16568,9 @@
     "license": "Public domain",
     "license_url": "",
     "image": "dataset/photos/kulich/expanded_03ee409e75e73944.jpg",
-    "split": "pending_review",
+    "split": "excluded_wrong_subject",
     "group": "Ján Kullich (sculptor) - cc-by-3.0 Peter Zelizňák (photo)",
-    "source_note": "Openly licensed candidate discovered by exact class-name match; visual review still required.",
+    "source_note": "Excluded by explicit title indicating non-target object, preparation stage or unrelated subject.",
     "discovery": "search"
   }
 ]

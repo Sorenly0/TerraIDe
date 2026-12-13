@@ -17,10 +17,11 @@
     "baton": {
       "category": "Baton (bread)",
       "terms": [
-        "baton bread",
+        "батон нарезной хлеб",
+        "батон пшеничный хлеб",
         "батон хлеб"
       ],
-      "match": "baton|батон"
+      "match": "батон|batonas|baton.*bread|bread.*baton"
     },
     "baguette": {
       "category": "Baguettes",
@@ -192,7 +193,7 @@
         "pita bread",
         "pita flatbread"
       ],
-      "match": "pita|pitta|пита"
+      "match": "\\bpita\\b|\\bpitta\\b|пита хлеб"
     },
     "focaccia": {
       "category": "Focaccia",
