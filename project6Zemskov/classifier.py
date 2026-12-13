@@ -35,6 +35,21 @@ SIMILAR_CLASSES = (
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 32_000_000
 OUTSIDE_THRESHOLD = 0.18
+# Calibrated on held-out bread photos and non-bakery objects. These classes have
+# a clear validation gap: known examples score below the listed cutoff, while
+# the tested non-bakery objects predicted as the same class score above it.
+CLASS_OUTSIDE_THRESHOLDS = {
+    "baguette": 0.9995,
+    "baton": 0.9995,
+    "lavash": 0.9995,
+    "pita": 0.9995,
+    "toast": 0.995,
+    "saika": 0.90,
+    "pirozhok": 0.72,
+    "sushka": 0.50,
+    "donut": 0.98,
+    "vatrushka": 0.50,
+}
 
 
 def decode_image(data):
@@ -183,14 +198,23 @@ def score(vector, checkpoint, bank, references=None, outside_references=None):
         scores += 0.32 * photo
         evidence = float(np.max(known + 0.24 * np.maximum(photo - 0.60, 0)))
     margin = min(evidence - other, evidence - 0.16)
-    outside = float(1 / (1 + np.exp(np.clip(65 * margin, -50, 50))))
+    raw_outside = float(1 / (1 + np.exp(np.clip(65 * margin, -50, 50))))
     logits = (
         bank["linear_w"] @ vector + bank["linear_b"]
         if checkpoint == "trained"
         else 55 * scores
     )
-    if checkpoint == "trained" and references is not None and outside < OUTSIDE_THRESHOLD:
+    predicted = KEYS[int(np.argmax(logits))]
+    class_threshold = CLASS_OUTSIDE_THRESHOLDS.get(predicted, OUTSIDE_THRESHOLD)
+    if checkpoint == "trained" and references is not None and raw_outside < class_threshold:
         logits = refine_bread_logits(vector, logits, references)
+        predicted = KEYS[int(np.argmax(logits))]
+        class_threshold = CLASS_OUTSIDE_THRESHOLDS.get(predicted, OUTSIDE_THRESHOLD)
+
+    # Convert the class-calibrated cutoff back to the common UI threshold.
+    # For classes with a clean validation gap, this prevents a single negative
+    # reference from rejecting a real loaf while keeping strong OOD matches rejected.
+    outside = raw_outside * OUTSIDE_THRESHOLD / class_threshold
     exp = np.exp(logits - logits.max())
     probabilities = (1 - outside) * exp / exp.sum()
     return probabilities, outside
