@@ -3,34 +3,24 @@
   "target_test": 10,
   "classes": {
     "ciabatta": {
-      "training_before": 27,
+      "training_before": 29,
       "test_before": 4,
-      "pending_before": 1,
-      "downloaded": 11,
+      "pending_before": 23,
+      "downloaded": 0,
       "errors": [],
-      "discovered": 18
+      "discovered": 7
     },
     "baguette": {
       "training_before": 21,
       "test_before": 4,
-      "pending_before": 0,
-      "downloaded": 35,
-      "errors": [
-        "Bagietka .jpg: image is too small for training",
-        "Bagietka.jpg: image is too small for training",
-        "Baguette 2.jpg: image is too small for training",
-        "Baguette de pain, WikiCheese Lausanne.jpg: image is too small for training",
-        "Baguette.jpg: image is too small for training",
-        "Baguette.png: image is too small for training",
-        "Baguette2.jpg: image is too small for training",
-        "Baguette3.jpg: image is too small for training"
-      ],
-      "discovered": 73
+      "pending_before": 39,
+      "downloaded": 0,
+      "errors": []
     },
     "saika": {
       "training_before": 19,
       "test_before": 0,
-      "pending_before": 0,
+      "pending_before": 6,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -38,59 +28,48 @@
     "baton": {
       "training_before": 16,
       "test_before": 2,
-      "pending_before": 0,
-      "downloaded": 25,
-      "errors": [
-        "Baton Lartet MHNT PRE .2010.0.1.2 Global noir.jpg: image is too small for training",
-        "Downtown Baton Rouge from Louisiana State Capitol Building 2017.jpg: image is too small for training",
-        "Baton Rouge skyline 2013 cropped.png: image is too small for training",
-        "ExxonMobil Baton Rouge.jpg: image is too small for training"
-      ],
-      "discovered": 33
+      "pending_before": 20,
+      "downloaded": 0,
+      "errors": [],
+      "discovered": 0
     },
     "darnitsky": {
-      "training_before": 15,
+      "training_before": 16,
       "test_before": 1,
-      "pending_before": 1,
+      "pending_before": 14,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
     },
     "borodinsky": {
-      "training_before": 14,
-      "test_before": 1,
-      "pending_before": 3,
-      "downloaded": 1,
+      "training_before": 16,
+      "test_before": 2,
+      "pending_before": 13,
+      "downloaded": 0,
       "errors": [],
-      "discovered": 1
+      "discovered": 0
     },
     "kalach": {
       "training_before": 24,
       "test_before": 1,
-      "pending_before": 1,
-      "downloaded": 6,
+      "pending_before": 14,
+      "downloaded": 0,
       "errors": [
-        "Kalach na donu gerb.png: image is too small for training",
-        "Kalach-na-Donu COA (2013).png: image is too small for training",
-        "Kalach-na-Donu COA (2013).jpg: image is too small for training"
+        "Kalach na donu gerb.png: image is too small for training"
       ],
-      "discovered": 43
+      "discovered": 9
     },
     "pretzel": {
       "training_before": 26,
       "test_before": 6,
-      "pending_before": 0,
-      "downloaded": 28,
-      "errors": [
-        "Asher's Chocolate-Smothered Pretzels.jpg: image is too small for training",
-        "Brezel.jpg: image is too small for training"
-      ],
-      "discovered": 137
+      "pending_before": 34,
+      "downloaded": 0,
+      "errors": []
     },
     "vatrushka": {
       "training_before": 23,
       "test_before": 5,
-      "pending_before": 1,
+      "pending_before": 15,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -98,63 +77,59 @@
     "pirozhok": {
       "training_before": 18,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 1,
+      "pending_before": 13,
+      "downloaded": 0,
       "errors": [
         "Пирожковая стоянка.jpg: image is too small for training"
       ],
-      "discovered": 2
+      "discovered": 1
     },
     "brioche": {
       "training_before": 26,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 22,
-      "errors": [],
-      "discovered": 42
+      "pending_before": 33,
+      "downloaded": 0,
+      "errors": []
     },
     "toast": {
       "training_before": 16,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 3,
+      "pending_before": 15,
+      "downloaded": 0,
       "errors": [
         "Shokupan.jpg: image is too small for training"
       ],
-      "discovered": 4
+      "discovered": 1
     },
     "karavay": {
       "training_before": 17,
       "test_before": 2,
-      "pending_before": 0,
-      "downloaded": 1,
+      "pending_before": 10,
+      "downloaded": 0,
       "errors": [
         "Каравай испекли.jpg: image is too small for training"
       ],
-      "discovered": 11
+      "discovered": 10
     },
     "croissant": {
       "training_before": 17,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 40,
-      "errors": [
-        "Bo's Coffee Croissant.jpg: image is too small for training"
-      ],
-      "discovered": 98
+      "pending_before": 43,
+      "downloaded": 0,
+      "errors": []
     },
     "plushka": {
       "training_before": 19,
       "test_before": 2,
-      "pending_before": 1,
+      "pending_before": 11,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
     },
     "poppy": {
-      "training_before": 18,
+      "training_before": 21,
       "test_before": 1,
-      "pending_before": 4,
+      "pending_before": 12,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -162,25 +137,24 @@
     "cinnamon": {
       "training_before": 14,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 43,
-      "errors": [],
-      "discovered": 130
+      "pending_before": 46,
+      "downloaded": 0,
+      "errors": []
     },
     "bublik": {
       "training_before": 17,
       "test_before": 1,
-      "pending_before": 0,
-      "downloaded": 2,
+      "pending_before": 17,
+      "downloaded": 6,
       "errors": [
         "Chisinau bublik seller.jpg: image is too small for training"
       ],
-      "discovered": 10
+      "discovered": 32
     },
     "sushka": {
       "training_before": 16,
       "test_before": 0,
-      "pending_before": 0,
+      "pending_before": 8,
       "downloaded": 0,
       "errors": [],
       "discovered": 7
@@ -188,55 +162,45 @@
     "donut": {
       "training_before": 20,
       "test_before": 5,
-      "pending_before": 0,
-      "downloaded": 35,
-      "errors": [
-        "A donut in the sky (potw2220a).jpg: image is too small for training",
-        "Donut shop.png: image is too small for training"
-      ],
-      "discovered": 134
+      "pending_before": 40,
+      "downloaded": 0,
+      "errors": []
     },
     "lavash": {
       "training_before": 15,
       "test_before": 2,
-      "pending_before": 0,
-      "downloaded": 19,
+      "pending_before": 28,
+      "downloaded": 0,
       "errors": [
         "Lavaş.jpg: image is too small for training",
         "Լավաշ թխող հայերն Արևմտյան Հայաստանում - Armenians bake lavash (Western Armenia (Turkey), until 1906).jpg: image is too small for training"
       ],
-      "discovered": 57
+      "discovered": 35
     },
     "pita": {
       "training_before": 14,
       "test_before": 3,
-      "pending_before": 0,
-      "downloaded": 43,
+      "pending_before": 41,
+      "downloaded": 2,
       "errors": [
-        "Healthy Snack Ideas - Pita Bread Chips and Popcorn.JPG: image is too small for training",
-        "One Pita a Day - art installation in Hostages Square, March 2024 01.jpg: image is too small for training",
-        "One Pita a Day - art installation in Hostages Square, March 2024 02.jpg: image is too small for training",
-        "Tempeh reuben pita sandwich (7189946579).jpg: image is too small for training"
+        "Healthy Snack Ideas - Pita Bread Chips and Popcorn.JPG: image is too small for training"
       ],
-      "discovered": 99
+      "discovered": 36
     },
     "focaccia": {
       "training_before": 18,
       "test_before": 4,
-      "pending_before": 0,
-      "downloaded": 38,
-      "errors": [
-        "Focaccia.png: image is too small for training"
-      ],
-      "discovered": 81
+      "pending_before": 42,
+      "downloaded": 0,
+      "errors": []
     },
     "kulich": {
       "training_before": 25,
       "test_before": 1,
-      "pending_before": 0,
-      "downloaded": 7,
+      "pending_before": 14,
+      "downloaded": 0,
       "errors": [],
-      "discovered": 20
+      "discovered": 13
     }
   }
 }
