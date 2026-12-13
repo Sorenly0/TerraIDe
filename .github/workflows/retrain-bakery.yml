@@ -11,7 +11,6 @@ on:
       - 'project6Zemskov/tools/build_outside_references.py'
       - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/tools/dataset_report.py'
-      - 'project6Zemskov/tools/promote_candidate.py'
       - 'project6Zemskov/web/app.js'
       - 'project6Zemskov/tools/download_commons_dataset.py'
       - 'project6Zemskov/tools/exclude_packaged_off_photos.py'
