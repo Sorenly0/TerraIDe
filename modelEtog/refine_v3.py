@@ -332,6 +332,20 @@ light.location=center+axis*.75;light.rotation_euler=axis.to_track_quat("-Z","Y")
 if scene.world and scene.world.use_nodes:
     bg=scene.world.node_tree.nodes.get("Background")
     if bg:bg.inputs["Strength"].default_value=.28
+# Widen the existing overview just enough to include the visible lamp.
+from bpy_extras.object_utils import world_to_camera_view
+cam=scene.camera
+update()
+if cam:
+    bounds=[Vector(v) for v in [(-8.1,-2.5,0),(-8.1,3.3,5.2),(7.7,-6.8,0),(7.7,6.6,0),(9.8,6.4,0),(8.8,5.4,7.3),(5.4,-1.5,4)]]
+    for o in lamp_col.objects:
+        if o.type=="MESH":bounds.extend(o.matrix_world@Vector(v) for v in o.bound_box)
+    for i in range(10):
+        projected=[world_to_camera_view(scene,cam,p) for p in bounds]
+        if all(.045<p.x<.955 and .045<p.y<.955 and p.z>0 for p in projected):break
+        if cam.data.type=="ORTHO":cam.data.ortho_scale*=1.1
+        else:cam.data.lens*=.90
+        update()
 # Reapply original modest ship list and suppress relationship lines in edit view.
 update()
 for o in ship_parts():
