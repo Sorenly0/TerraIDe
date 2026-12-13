@@ -61,6 +61,22 @@ report = {
         "crew": sum(1 for o in scene.objects if o.name == "туловище" or o.name.startswith("туловище(")),
     },
 }
+viewports = []
+for screen in bpy.data.screens:
+    for area in screen.areas:
+        if area.type == "VIEW_3D":
+            overlay = area.spaces.active.overlay
+            viewports.append({
+                "screen": screen.name,
+                "grid": bool(overlay.show_overlays and overlay.show_floor and overlay.show_axis_x and overlay.show_axis_y),
+                "selection_outline": bool(overlay.show_overlays and overlay.show_outline_selected),
+            })
+report["viewports"] = viewports
+report["selectable_objects"] = sum(1 for obj in scene.objects if not obj.hide_select)
+report["selectable_collections"] = sum(1 for collection in bpy.data.collections if not collection.hide_select)
 assert all(report["main_elements"].values()) and report["main_elements"]["crew"] == 5
+assert report["selectable_objects"] == len(scene.objects)
+assert report["selectable_collections"] == len(bpy.data.collections)
+assert viewports and all(v["grid"] and v["selection_outline"] for v in viewports)
 (root / "validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps(report, ensure_ascii=False, indent=2))
