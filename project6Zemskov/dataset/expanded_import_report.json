@@ -5,22 +5,21 @@
     "ciabatta": {
       "training_before": 29,
       "test_before": 4,
-      "pending_before": 23,
+      "pending_before": 46,
       "downloaded": 0,
-      "errors": [],
-      "discovered": 7
+      "errors": []
     },
     "baguette": {
       "training_before": 21,
       "test_before": 4,
-      "pending_before": 39,
+      "pending_before": 54,
       "downloaded": 0,
       "errors": []
     },
     "saika": {
       "training_before": 19,
       "test_before": 0,
-      "pending_before": 6,
+      "pending_before": 13,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -28,15 +27,14 @@
     "baton": {
       "training_before": 16,
       "test_before": 2,
-      "pending_before": 20,
+      "pending_before": 59,
       "downloaded": 0,
-      "errors": [],
-      "discovered": 0
+      "errors": []
     },
     "darnitsky": {
       "training_before": 16,
       "test_before": 1,
-      "pending_before": 14,
+      "pending_before": 25,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -44,7 +42,7 @@
     "borodinsky": {
       "training_before": 16,
       "test_before": 2,
-      "pending_before": 13,
+      "pending_before": 16,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -52,49 +50,45 @@
     "kalach": {
       "training_before": 24,
       "test_before": 1,
-      "pending_before": 14,
-      "downloaded": 0,
+      "pending_before": 27,
+      "downloaded": 5,
       "errors": [
         "Kalach na donu gerb.png: image is too small for training"
       ],
-      "discovered": 9
+      "discovered": 31
     },
     "pretzel": {
       "training_before": 26,
       "test_before": 6,
-      "pending_before": 34,
+      "pending_before": 46,
       "downloaded": 0,
       "errors": []
     },
     "vatrushka": {
       "training_before": 23,
       "test_before": 5,
-      "pending_before": 15,
+      "pending_before": 52,
       "downloaded": 0,
-      "errors": [],
-      "discovered": 0
+      "errors": []
     },
     "pirozhok": {
       "training_before": 18,
       "test_before": 3,
-      "pending_before": 13,
+      "pending_before": 48,
       "downloaded": 0,
-      "errors": [
-        "Пирожковая стоянка.jpg: image is too small for training"
-      ],
-      "discovered": 1
+      "errors": []
     },
     "brioche": {
       "training_before": 26,
       "test_before": 3,
-      "pending_before": 33,
+      "pending_before": 49,
       "downloaded": 0,
       "errors": []
     },
     "toast": {
       "training_before": 16,
       "test_before": 3,
-      "pending_before": 15,
+      "pending_before": 24,
       "downloaded": 0,
       "errors": [
         "Shokupan.jpg: image is too small for training"
@@ -104,32 +98,31 @@
     "karavay": {
       "training_before": 17,
       "test_before": 2,
-      "pending_before": 10,
-      "downloaded": 0,
+      "pending_before": 21,
+      "downloaded": 1,
       "errors": [
         "Каравай испекли.jpg: image is too small for training"
       ],
-      "discovered": 10
+      "discovered": 11
     },
     "croissant": {
       "training_before": 17,
       "test_before": 3,
-      "pending_before": 43,
+      "pending_before": 51,
       "downloaded": 0,
       "errors": []
     },
     "plushka": {
       "training_before": 19,
       "test_before": 2,
-      "pending_before": 11,
+      "pending_before": 46,
       "downloaded": 0,
-      "errors": [],
-      "discovered": 0
+      "errors": []
     },
     "poppy": {
       "training_before": 21,
       "test_before": 1,
-      "pending_before": 12,
+      "pending_before": 30,
       "downloaded": 0,
       "errors": [],
       "discovered": 0
@@ -137,24 +130,21 @@
     "cinnamon": {
       "training_before": 14,
       "test_before": 3,
-      "pending_before": 46,
+      "pending_before": 61,
       "downloaded": 0,
       "errors": []
     },
     "bublik": {
       "training_before": 17,
       "test_before": 1,
-      "pending_before": 17,
-      "downloaded": 6,
-      "errors": [
-        "Chisinau bublik seller.jpg: image is too small for training"
-      ],
-      "discovered": 32
+      "pending_before": 48,
+      "downloaded": 0,
+      "errors": []
     },
     "sushka": {
       "training_before": 16,
       "test_before": 0,
-      "pending_before": 8,
+      "pending_before": 28,
       "downloaded": 0,
       "errors": [],
       "discovered": 7
@@ -162,45 +152,37 @@
     "donut": {
       "training_before": 20,
       "test_before": 5,
-      "pending_before": 40,
+      "pending_before": 53,
       "downloaded": 0,
       "errors": []
     },
     "lavash": {
       "training_before": 15,
       "test_before": 2,
-      "pending_before": 28,
+      "pending_before": 51,
       "downloaded": 0,
-      "errors": [
-        "Lavaş.jpg: image is too small for training",
-        "Լավաշ թխող հայերն Արևմտյան Հայաստանում - Armenians bake lavash (Western Armenia (Turkey), until 1906).jpg: image is too small for training"
-      ],
-      "discovered": 35
+      "errors": []
     },
     "pita": {
       "training_before": 14,
       "test_before": 3,
-      "pending_before": 41,
-      "downloaded": 2,
-      "errors": [
-        "Healthy Snack Ideas - Pita Bread Chips and Popcorn.JPG: image is too small for training"
-      ],
-      "discovered": 36
+      "pending_before": 57,
+      "downloaded": 0,
+      "errors": []
     },
     "focaccia": {
       "training_before": 18,
       "test_before": 4,
-      "pending_before": 42,
+      "pending_before": 57,
       "downloaded": 0,
       "errors": []
     },
     "kulich": {
       "training_before": 25,
       "test_before": 1,
-      "pending_before": 14,
+      "pending_before": 36,
       "downloaded": 0,
-      "errors": [],
-      "discovered": 13
+      "errors": []
     }
   }
 }

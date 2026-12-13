@@ -2,7 +2,7 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 1379,
+    "image_rows": 1824,
     "train_photos": 105,
     "train_extra_photos": 358,
     "training_photos": 463,
@@ -11,7 +11,7 @@
     "outside_reference_photos": 31,
     "outside_test_photos": 30,
     "excluded_packaging_photos": 161,
-    "commons_photos": 802,
+    "commons_photos": 808,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
@@ -334,21 +334,21 @@
   ],
   "below_minimum": [],
   "sources": {
-    "Wikimedia Commons": 802,
-    "Other/legacy": 577
+    "Wikimedia Commons": 808,
+    "Other/legacy": 1016
   },
   "licenses": {
-    "CC BY-SA 4.0": 293,
-    "CC0": 99,
-    "CC BY 2.0": 123,
+    "CC BY-SA 4.0": 294,
+    "CC0": 101,
+    "CC BY 2.0": 124,
     "CC BY 4.0": 30,
-    "CC BY-SA 3.0": 274,
-    "Public domain": 50,
+    "CC BY-SA 3.0": 275,
+    "Public domain": 51,
     "CC BY-SA 2.0 fr": 1,
     "CC BY-SA 2.0": 67,
     "CC BY 3.0": 18,
     "CC BY-SA 2.5": 3,
-    "Rights not verified; private non-commercial classroom demo only": 415,
+    "Rights not verified; private non-commercial classroom demo only": 854,
     "CC BY 2.5": 3,
     "CC BY 2.0 de": 2,
     "CC BY-SA 3.0 de": 1
