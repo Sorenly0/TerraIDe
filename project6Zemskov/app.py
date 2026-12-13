@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
-BUILD_ID = "ood-consensus-2026-12-13-v3"
+BUILD_ID = "ood-calibrated-2026-12-13-v4"
 
 
 class Handler(BaseHTTPRequestHandler):
