@@ -31,7 +31,7 @@ def grouped_validation(rows):
             continue
         target = max(1, round(.20 * sum(map(len, groups.values()))))
         order = sorted(groups, key=lambda g: (
-            not all(rows[i].get("manual_review_batch") == "visual_100_v1" for i in groups[g]),
+            not all(rows[i].get("manual_review_batch") == "visual_62_v2" for i in groups[g]),
             hashlib.sha256((category + ":" + g + ":group-val-v3").encode()).digest()
         ))
         chosen = []
@@ -47,10 +47,10 @@ def grouped_validation(rows):
     return mask
 
 
-def group_weights(rows, weak_weight):
+def group_weights(rows, weak_weight, fresh_weight=1.0):
     counts = Counter((r["category"], group(r)) for r in rows)
     return np.array([
-        (1.0 if r["split"] in TRAIN else weak_weight) /
+        (fresh_weight if r.get("manual_review_batch") == "visual_62_v2" else 1.0 if r["split"] in TRAIN else weak_weight) /
         np.sqrt(counts[(r["category"], group(r))])
         for r in rows
     ], dtype=np.float64)
@@ -148,11 +148,11 @@ def main():
     x,y = np.stack(x),np.asarray(y)
     if not mask.any() or set(y[fit_mask]) != set(range(len(KEYS))):
         raise ValueError("Insufficient independent validation groups")
-    fresh_val = np.array([r.get("manual_review_batch") == "visual_100_v1" for r in train])[mask]
+    fresh_val = np.array([r.get("manual_review_batch") == "visual_62_v2" for r in train])[mask]
     w0,b0 = baseline["linear_w"],baseline["linear_b"]
-    def training_views(selection, weak_weight, augment):
+    def training_views(selection, weak_weight, augment, fresh_weight=1.0):
         indices = np.flatnonzero(selection)
-        weights = group_weights([train[i] for i in indices], weak_weight)
+        weights = group_weights([train[i] for i in indices], weak_weight, fresh_weight)
         features, labels, values = [], [], []
         for i, weight in zip(indices, weights):
             views = [x[i]]
@@ -167,12 +167,13 @@ def main():
     hist = []
     for weak_weight in (.15, .35, .55):
         for augment in (False, True):
-            xf,yf,wf = training_views(fit_mask, weak_weight, augment)
-            for rate in (.003,.006,.012,.024):
-                _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask],fresh_val),wf,rate)
-                hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment) for v in h)
+            for fresh_weight in (1.0, 1.8):
+                xf,yf,wf = training_views(fit_mask, weak_weight, augment, fresh_weight)
+                for rate in (.003,.006,.012,.024):
+                    _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask],fresh_val),wf,rate)
+                    hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment,fresh_weight=fresh_weight) for v in h)
     selected = min(hist,key=lambda h:(.65*h["fresh_loss"]+.35*h["loss"],-h["macro_accuracy"],-h["correct"]))
-    xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"])
+    xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])
     w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"])
     candidate = dict(baseline,linear_w=w,linear_b=b)
     images,vectors = {},{}

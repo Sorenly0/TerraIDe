@@ -223,6 +223,77 @@ REVIEW_BATCH_100 = {
     ]
 }
 
+REVIEW_BATCH_62 = {
+    "accept": [
+        "expanded_420950b69bf61ace",
+        "catalog_brioche_d51b9fea15a8ba",
+        "expanded_9c64192aa9cc6ef6",
+        "expanded_eaf368fa68f4cf8f",
+        "catalog_brioche_323ce366e25a34",
+        "catalog_saika_c5e6bef470ea7d",
+        "catalog_saika_3b84de13ae1e8a",
+        "catalog_toast_a12e11bc658e6c",
+        "catalog_toast_0a5010945904fb",
+        "targeted_kalach_sesame_tutknow",
+        "catalog_kalach_a24f3f92d2eab6",
+        "catalog_kalach_66ffe42fb30738",
+        "catalog_kalach_36b38907f7e7d2",
+        "catalog_plushka_c1fde43114300a",
+        "catalog_plushka_fb9b862d011d31",
+        "catalog_plushka_7ac7d83809467a",
+        "catalog_plushka_78bf179ac7eb91",
+        "catalog_plushka_9de26d9970fa60",
+        "catalog_baton_8e4e3a2e22da1e",
+        "catalog_baton_6b65bb1f6ad799",
+        "catalog_baton_7d915ee3e772d3",
+        "catalog_baton_143789dd3bfe58",
+        "catalog_baton_5bdbc5a8d5ff09",
+        "catalog_baton_905e758b839591",
+        "catalog_baton_285c80babb4cc5",
+        "expanded_9a18f1334c694366",
+        "expanded_3b3dbeb0fd95130d",
+        "expanded_59ae4d1a3dd2ac12",
+        "catalog_ciabatta_dcd11c09296f79",
+        "catalog_ciabatta_9131b3ad0acd07",
+        "catalog_ciabatta_e56e312d15e38d"
+    ],
+    "reject": [
+        "expanded_e2552c65aae6aa6d",
+        "expanded_bf2d21b8435986d0",
+        "catalog_brioche_f2c25fac69fab4",
+        "expanded_2d49913ca7a173aa",
+        "expanded_b5fa79c35eb01b2f",
+        "expanded_c5f85eaf98903daf",
+        "catalog_baton_c033ecb93b7a92",
+        "expanded_f4f9d16dcd166d31",
+        "expanded_7d930fd8d0dbd5cf",
+        "expanded_671563215f9517bc",
+        "expanded_de68975d602759fa",
+        "catalog_ciabatta_815a2d6b386e83"
+    ],
+    "defer": [
+        "expanded_667f955d46dda035",
+        "expanded_664aa8d6c32d0a45",
+        "catalog_brioche_6e24e812b38489",
+        "catalog_saika_7846a934d1eb10",
+        "catalog_kalach_3fcfdb3a9afb51",
+        "catalog_kalach_90650d5d72523f",
+        "catalog_kalach_64f49e1bfe4f33",
+        "catalog_plushka_990b653cfe0f76",
+        "catalog_plushka_2bad7c7ce22d86",
+        "catalog_plushka_d15c18a2a9a236",
+        "expanded_bd8c0095d8011364",
+        "expanded_986c8a691bb8cb87",
+        "expanded_09580e59b72143ad",
+        "expanded_7e51d17dda7e41c6",
+        "catalog_brioche_530195e1f4d7be",
+        "catalog_brioche_adfc5e82ea6f22",
+        "expanded_dcbd9e97dd3573be",
+        "targeted_ciabatta_edim36191",
+        "catalog_ciabatta_925ed65712820b"
+    ]
+}
+
 def main():
     rows=json.loads(MANIFEST.read_text(encoding="utf-8"))
     report={"method":"metadata, exact/difference hash, independent CLIP visual screening; automatic labels are weak training only, not manual verification","items":[]}
@@ -256,6 +327,28 @@ def main():
             continue
         raw_seen[sha]=r["id"];seen.append((dh,r["id"]))
         if original not in {"pending_review","weak_train"}:continue
+        if r["id"] in REVIEW_BATCH_62["reject"]:
+            r["split"]="excluded_visual_review"
+            r["visual_review"]="manual_unsuitable"
+            report["items"].append({"id":r["id"],"result":"excluded_visual_review","reason":"Visual review: package, prepared dish or unsuitable view."})
+            continue
+        if r["id"] in REVIEW_BATCH_62["defer"]:
+            r["split"]="pending_review"
+            r["visual_review"]="manual_ambiguous"
+            report["items"].append({"id":r["id"],"result":"manual_deferred","reason":"Unclear class or atypical product."})
+            continue
+        if r["id"] in REVIEW_BATCH_62["accept"]:
+            if (r["category"],group(r)) in held_groups:
+                r["split"]="pending_review"
+                report["items"].append({"id":r["id"],"result":"manual_group_conflict"})
+                continue
+            r["split"]="train_extra"
+            r["visual_review"]="manual_image_and_title"
+            r["manual_review_batch"]="visual_62_v2"
+            r["source_note"]="Visually checked finished unwrapped product and named source; training only."
+            manual_accepted[r["category"]]+=1
+            report["items"].append({"id":r["id"],"category":r["category"],"result":"manual_train_extra"})
+            continue
         if r["id"] in REVIEW_BATCH_100["reject"]:
             r["split"]="excluded_visual_review"
             r["visual_review"]="manual_unsuitable"
@@ -345,6 +438,8 @@ def main():
     report["manual_accepted_this_run"]=dict(manual_accepted)
     report["manual_review_allowlist_size"]=len(REVIEWED_ACCEPT)+len(REVIEW_BATCH_100["accept"])
     report["manual_review_batch_100"]={k:len(v) for k,v in REVIEW_BATCH_100.items()}
+    report["manual_review_batch_62"]={k:len(v) for k,v in REVIEW_BATCH_62.items()}
+    report["manual_review_allowlist_size"]+=len(REVIEW_BATCH_62["accept"])
     MANIFEST.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Audit complete:",report["reviewed_items"],"weak training:",sum(accepted.values()),flush=True)
