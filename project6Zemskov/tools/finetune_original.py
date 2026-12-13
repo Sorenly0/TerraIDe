@@ -1,14 +1,14 @@
 import hashlib
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 from PIL import ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from classifier import Classifier, KEYS, MODELS, ROOT, CHECKPOINTS, decode_image, normalized
-from linear_head import validation_mask, softmax
+from linear_head import softmax
 from train import load_bank
 from audit_all_photos import group as audit_group
 
@@ -18,6 +18,41 @@ TEST = {"test", "new_test", "outside_test"}
 
 def group(row):
     return audit_group(row)
+
+
+def grouped_validation(rows):
+    by_class = defaultdict(lambda: defaultdict(list))
+    for i, row in enumerate(rows):
+        if row["split"] in TRAIN:
+            by_class[row["category"]][group(row)].append(i)
+    mask = np.zeros(len(rows), dtype=bool)
+    for category, groups in by_class.items():
+        if len(groups) < 2:
+            continue
+        target = max(1, round(.20 * sum(map(len, groups.values()))))
+        order = sorted(groups, key=lambda g: (
+            hashlib.sha256((category + ":" + g + ":group-val-v2").encode()).digest()
+        ))
+        chosen = []
+        size = 0
+        for g in order:
+            if len(chosen) >= len(groups) - 1:
+                break
+            if not chosen or abs(size + len(groups[g]) - target) < abs(size - target):
+                chosen.append(g)
+                size += len(groups[g])
+        for g in chosen:
+            mask[groups[g]] = True
+    return mask
+
+
+def group_weights(rows, weak_weight):
+    counts = Counter((r["category"], group(r)) for r in rows)
+    return np.array([
+        (1.0 if r["split"] in TRAIN else weak_weight) /
+        np.sqrt(counts[(r["category"], group(r))])
+        for r in rows
+    ], dtype=np.float64)
 
 
 def fit(x, y, w0, b0, epochs, validation=None, weights=None, learning_rate=.012):
@@ -45,7 +80,8 @@ def fit(x, y, w0, b0, epochs, validation=None, weights=None, learning_rate=.012)
             pv = softmax(xx @ w.T + b)
             nll = -np.log(np.maximum(pv[np.arange(len(yy)), yy], 1e-12))
             history.append({"epoch":epoch, "loss":float(np.mean([nll[yy==k].mean() for k in np.unique(yy)])),
-                            "correct":int((pv.argmax(axis=1)==yy).sum())})
+                            "correct":int((pv.argmax(axis=1)==yy).sum()),
+                            "macro_accuracy":float(np.mean([(pv.argmax(axis=1)[yy==k]==k).mean() for k in np.unique(yy)]))})
     return w.astype(np.float32), b.astype(np.float32), history
 
 
@@ -97,25 +133,44 @@ def main():
     encoder = model.encoder.encode
     x, y = [], []
     verified = np.array([r["split"] in TRAIN for r in train])
-    weights = np.where(verified, 1.0, .35)
-    mask = np.zeros(len(train), dtype=bool)
-    mask[verified] = validation_mask([r for r in train if r["split"] in TRAIN])
+    mask = grouped_validation(train)
     validation_groups = {(r["category"],group(r)) for r,v in zip(train,mask) if v}
     fit_mask = np.array([not v and (r["category"],group(r)) not in validation_groups for r,v in zip(train,mask)])
+    mirrored = {}
     for i,r in enumerate(train):
         photo,_ = decode_image((ROOT/r["image"]).read_bytes())
         x.append(encoder(photo)); y.append(KEYS.index(r["category"]))
+        if verified[i]:
+            mirrored[i] = encoder(ImageOps.mirror(photo))
         if i%50==0: print("Encoded",i,"/",len(train),flush=True)
     x,y = np.stack(x),np.asarray(y)
     if not mask.any() or set(y[fit_mask]) != set(range(len(KEYS))):
         raise ValueError("Insufficient independent validation groups")
     w0,b0 = baseline["linear_w"],baseline["linear_b"]
+    def training_views(selection, weak_weight, augment):
+        indices = np.flatnonzero(selection)
+        weights = group_weights([train[i] for i in indices], weak_weight)
+        features, labels, values = [], [], []
+        for i, weight in zip(indices, weights):
+            views = [x[i]]
+            if augment and i in mirrored:
+                views.append(mirrored[i])
+            for view in views:
+                features.append(view)
+                labels.append(y[i])
+                values.append(weight / len(views))
+        return np.stack(features), np.asarray(labels), np.asarray(values)
+
     hist = []
-    for rate in (.006,.012,.024):
-        _,_,h = fit(x[fit_mask],y[fit_mask],w0,b0,100,(x[mask],y[mask]),weights[fit_mask],rate)
-        hist.extend(dict(v,learning_rate=rate) for v in h)
-    selected = min(hist,key=lambda h:h["loss"])
-    w,b,_ = fit(x,y,w0,b0,selected["epoch"],weights=weights,learning_rate=selected["learning_rate"])
+    for weak_weight in (.15, .35, .55):
+        for augment in (False, True):
+            xf,yf,wf = training_views(fit_mask, weak_weight, augment)
+            for rate in (.003,.006,.012,.024):
+                _,_,h = fit(xf,yf,w0,b0,100,(x[mask],y[mask]),wf,rate)
+                hist.extend(dict(v,learning_rate=rate,weak_weight=weak_weight,augment=augment) for v in h)
+    selected = max(hist,key=lambda h:(h["macro_accuracy"],h["correct"],-h["loss"]))
+    xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"])
+    w,b,_ = fit(xa,ya,w0,b0,selected["epoch"],weights=wa,learning_rate=selected["learning_rate"])
     candidate = dict(baseline,linear_w=w,linear_b=b)
     images,vectors = {},{}
     for r in test:
@@ -134,11 +189,14 @@ def main():
     # Holdouts are never selected by the automatic screening model. Check overall class coverage.
     coverage = set().union(*(set(a["by_class"]) for a,b in pairs))
     per_class = {k: {"before":sum(a["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "after":sum(b["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "total":sum(a["by_class"].get(k,{}).get("total",0) for a,b in pairs)} for k in KEYS}
-    approved = bool(safe and improved)
+    class_safe = all(b["by_class"][k]["correct"] >= v["correct"] for a,b in pairs for k,v in a["by_class"].items())
+    approved = bool(safe and class_safe and improved)
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
-               "validation_choice":selected,"validation_history":hist}
-    report = {"promoted":approved,"no_regression":bool(safe),"improved":bool(improved),
+               "validation_choice":selected,"validation_history":hist,
+               "selection_metric":"group-disjoint validation macro accuracy, correct count, loss",
+               "training_views":len(xa),"group_weighting":"inverse square root of source group size"}
+    report = {"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
               "original_head_sha256":original_sha,"encoder_sha256":vision_sha,
               "training_by_class":dict(counts),"training_images":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),"test_class_coverage":len(coverage),"per_class":per_class,"fit":fitinfo,
               "baseline":old,"candidate":new}
