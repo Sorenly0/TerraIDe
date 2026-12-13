@@ -9705,5 +9705,49 @@
     "split": "outside_test",
     "group": "GOA Cheam Bpanegu",
     "commons_category": "Non-bakery everyday objects: cardboard, paper, wood, textiles, plastic and electronics"
+  },
+  {
+    "id": "91343395",
+    "category": "outside",
+    "title": "White Cupcake with a White Icing.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Cupcake_with_a_White_Icing.jpg",
+    "author": "TudorTulok",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/outside/91343395.jpg",
+    "split": "outside_train"
+  },
+  {
+    "id": "155139006",
+    "category": "outside",
+    "title": "Purchased a regular-sized Margherita pizza from Domino's Bali Arcade.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Purchased_a_regular-sized_Margherita_pizza_from_Domino%27s_Bali_Arcade.jpg",
+    "author": "Owais Al Qarni",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/outside/155139006.jpg",
+    "split": "outside_train"
+  },
+  {
+    "id": "41882039",
+    "category": "outside",
+    "title": "Pizza Margherita ().JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Pizza_Margherita_().JPG",
+    "author": "Lombroso",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image": "dataset/photos/outside/41882039.jpg",
+    "split": "outside_train"
+  },
+  {
+    "id": "154799608",
+    "category": "outside",
+    "title": "Pizza Margherita ピザ・マルゲリータ.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pizza_Margherita_%E3%83%94%E3%82%B6%E3%83%BB%E3%83%9E%E3%83%AB%E3%82%B2%E3%83%AA%E3%83%BC%E3%82%BF.jpg",
+    "author": "ノボホショコロトソ",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "image": "dataset/photos/outside/154799608.jpg",
+    "split": "outside_train"
   }
 ]

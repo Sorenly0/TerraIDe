@@ -1,3 +1,5 @@
+"""Сохранить визуальные образцы для проверки принадлежности каталогу."""
+from collections import defaultdict
 from pathlib import Path
 import json
 import sys
@@ -5,37 +7,41 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from classifier import Encoder, MODELS, ROOT, decode_image, normalized
+from classifier import Encoder, KEYS, MODELS, ROOT, decode_image, normalized
 
 
 def main():
-    manifest = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
-    rows = [
-        row for row in manifest
-        if row.get("category") == "outside"
-        and row.get("split") == "outside_train"
-        and row.get("image")
-    ]
-    if len(rows) < 6:
-        raise RuntimeError(
-            f"Нужно не менее 6 обучающих фотографий посторонних объектов, найдено {len(rows)}."
-        )
-
+    rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
+    known, outside = defaultdict(list), defaultdict(list)
     encoder = Encoder()
-    vectors = []
-    ids = []
-    for index, row in enumerate(rows, start=1):
+    for row in rows:
+        if not row.get("image"):
+            continue
+        if row["split"] in ("train", "train_extra") and row["category"] in KEYS:
+            bank = known
+        elif row["split"] == "outside_train" and row["category"] == "outside":
+            bank = outside
+        else:
+            continue
+        source = row.get("group") or row.get("author") or row["source"]
+        group = row["category"], source.strip().casefold()
         image, _ = decode_image((ROOT / row["image"]).read_bytes())
-        vectors.append(encoder.encode(image))
-        ids.append(row["id"])
-        if index % 5 == 0 or index == len(rows):
-            print(f"Посторонние объекты: {index}/{len(rows)}")
+        bank[group].append(encoder.encode(image))
 
-    bank = normalized(np.stack(vectors).astype(np.float32))
+    if len(outside) < 2 or {category for category, _ in known} != set(KEYS):
+        raise ValueError("Нужны образцы всех классов и хотя бы два источника вне каталога.")
+
+    def centers(bank):
+        # Серия снимков одной буханки или предмета даёт один голос.
+        return normalized(np.stack([np.mean(values, axis=0) for values in bank.values()]))
+
     temporary = MODELS / "outside_references.tmp.npz"
-    np.savez_compressed(temporary, ids=np.asarray(ids), vectors=bank)
+    np.savez_compressed(
+        temporary, known=centers(known), outside=centers(outside),
+        known_groups=np.asarray(list(known)), outside_groups=np.asarray(list(outside)),
+    )
     temporary.replace(MODELS / "outside_references.npz")
-    print(f"Сохранено отрицательных визуальных образцов: {len(ids)}")
+    print(f"Группы источников: выпечка — {len(known)}, посторонние объекты — {len(outside)}.")
 
 
 if __name__ == "__main__":

@@ -2,16 +2,16 @@
   "generated_by": "tools/dataset_report.py",
   "summary": {
     "classes": 24,
-    "image_rows": 626,
+    "image_rows": 630,
     "train_photos": 105,
     "train_extra_photos": 256,
     "training_photos": 361,
     "test_photos": 32,
     "new_test_photos": 16,
-    "outside_reference_photos": 26,
+    "outside_reference_photos": 30,
     "outside_test_photos": 31,
     "excluded_packaging_photos": 160,
-    "commons_photos": 413,
+    "commons_photos": 417,
     "missing_files": 0,
     "duplicate_ids": 0,
     "duplicate_paths": 0,
@@ -341,14 +341,14 @@
     }
   ],
   "sources": {
-    "Wikimedia Commons": 413,
+    "Wikimedia Commons": 417,
     "Other/legacy": 213
   },
   "licenses": {
-    "CC BY-SA 4.0": 156,
+    "CC BY-SA 4.0": 159,
     "CC0": 58,
     "CC BY 2.0": 53,
-    "CC BY 4.0": 18,
+    "CC BY 4.0": 19,
     "CC BY-SA 3.0": 233,
     "Public domain": 24,
     "CC BY-SA 2.0 fr": 1,

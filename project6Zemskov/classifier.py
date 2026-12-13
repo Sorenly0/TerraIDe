@@ -10,6 +10,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from bread_label import BreadLabelReader, refine_with_label
 from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
+from open_set import OUTSIDE_THRESHOLD, outside_score
 
 ROOT = Path(__file__).resolve().parent
 MODELS = ROOT / "models"
@@ -34,22 +35,6 @@ SIMILAR_CLASSES = (
 )
 MAX_BYTES = 20 * 1024 * 1024
 MAX_PIXELS = 32_000_000
-OUTSIDE_THRESHOLD = 0.18
-# Calibrated on held-out bread photos and non-bakery objects. These classes have
-# a clear validation gap: known examples score below the listed cutoff, while
-# the tested non-bakery objects predicted as the same class score above it.
-CLASS_OUTSIDE_THRESHOLDS = {
-    "baguette": 0.9995,
-    "baton": 0.9995,
-    "lavash": 0.9995,
-    "pita": 0.9995,
-    "toast": 0.995,
-    "saika": 0.90,
-    "pirozhok": 0.72,
-    "sushka": 0.50,
-    "donut": 0.98,
-    "vatrushka": 0.50,
-}
 
 
 def decode_image(data):
@@ -181,58 +166,28 @@ def load_bread_references():
 def load_outside_references():
     path = MODELS / "outside_references.npz"
     if not path.is_file():
-        return np.empty((0, 512), dtype=np.float32)
+        return None
     with np.load(path, allow_pickle=False) as archive:
-        return normalized(archive["vectors"].astype(np.float32))
-
-
-def robust_outside_similarity(vector, outside_references, neighbors=3):
-    """Use consensus from several negatives instead of one accidental nearest match."""
-    similarities = outside_references @ vector
-    count = min(neighbors, len(similarities))
-    if count == 0:
-        return float("-inf")
-    closest = np.partition(similarities, len(similarities) - count)[-count:]
-    return float(np.mean(closest))
+        if "known" not in archive:
+            return None
+        return {key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")}
 
 
 def score(vector, checkpoint, bank, references=None, outside_references=None):
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
-    if outside_references is not None and len(outside_references):
-        # A single unrelated object can look like bread in a frozen embedding.
-        # Require agreement among the three closest negative examples; otherwise
-        # a lone cardboard/paper photo can reject a real baguette or loaf.
-        other = max(other, robust_outside_similarity(vector, outside_references, neighbors=3))
-    scores = known.copy()
-    evidence = float(np.max(known))
+    outside = outside_score(vector, float(known.max()) - other, outside_references)
+    scores = known
     if checkpoint in ("adapted", "trained"):
         centers = bank["centers"] if checkpoint == "adapted" else bank["linear_centers"]
-        photo = centers @ vector
-        scores += 0.32 * photo
-        evidence = float(np.max(known + 0.24 * np.maximum(photo - 0.60, 0)))
-    margin = min(evidence - other, evidence - 0.16)
-    raw_outside = float(1 / (1 + np.exp(np.clip(65 * margin, -50, 50))))
+        scores = known + 0.32 * (centers @ vector)
     logits = (
         bank["linear_w"] @ vector + bank["linear_b"]
         if checkpoint == "trained"
         else 55 * scores
     )
     if checkpoint == "trained" and references is not None:
-        # Refine class logits before OOD rejection. A real rye loaf can have weak
-        # zero-shot evidence even when several independent Darnitsky references agree.
         logits = refine_bread_logits(vector, logits, references)
-        rye_support, wheat_support = darnitsky_catalog_scores(vector, references)
-        if rye_support >= 0.88 and wheat_support <= rye_support + 0.025:
-            raw_outside = min(raw_outside, OUTSIDE_THRESHOLD * 0.75)
-
-    predicted = KEYS[int(np.argmax(logits))]
-    class_threshold = CLASS_OUTSIDE_THRESHOLDS.get(predicted, OUTSIDE_THRESHOLD)
-
-    # Convert the class-calibrated cutoff back to the common UI threshold.
-    # For classes with a clean validation gap, this prevents a single negative
-    # reference from rejecting a real loaf while keeping strong OOD matches rejected.
-    outside = raw_outside * OUTSIDE_THRESHOLD / class_threshold
     exp = np.exp(logits - logits.max())
     probabilities = (1 - outside) * exp / exp.sum()
     return probabilities, outside
@@ -262,6 +217,10 @@ class Classifier:
     def predict(self, image):
         vector = self.encoder.encode(image)
         probabilities, outside = score(vector, "trained", self.bank, self.references, self.outside_references)
+        # Уверенность в конкретном изделии оценивается внутри каталога.
+        # Проценты в ответе снова учитывают долю «Вне каталога».
+        known_mass = 1 - outside
+        probabilities /= known_mass
         pair_uncertain = False
         label_text = None
         if outside < OUTSIDE_THRESHOLD:
@@ -275,7 +234,7 @@ class Classifier:
         close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
         status = (
             "outside" if outside >= OUTSIDE_THRESHOLD
-            else "uncertain" if best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
+            else "uncertain" if outside >= 0.35 or best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain
             else "known"
         )
         review_pair = next(
@@ -291,7 +250,7 @@ class Classifier:
                 {
                     "id": KEYS[index],
                     "name": CLASSES[index]["name"],
-                    "percent": round(100 * float(probabilities[index]), 2),
+                    "percent": round(100 * known_mass * float(probabilities[index]), 2),
                 }
                 for index in order
             ],
