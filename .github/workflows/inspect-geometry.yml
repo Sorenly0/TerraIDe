@@ -18,7 +18,7 @@ jobs:
           ref: main
       - name: Install Blender 5.0.1
         run: |
-          curl -fL --retry 3 https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          curl -fL --retry 3 https://mirror.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz -o /tmp/blender.tar.xz
           tar -xf /tmp/blender.tar.xz -C /tmp
           echo "/tmp/blender-5.0.1-linux-x64" >> "$GITHUB_PATH"
       - name: Inspect current scene geometry
