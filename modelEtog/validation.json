@@ -17,12 +17,12 @@
     "река": 115202,
     "корабль": 4594
   },
-  "mesh_faces": 303221,
+  "mesh_faces": 344412,
   "project": "Игра масштабов | Мир в кружке",
   "blender_version": "5.0.1",
-  "objects": 2406,
-  "mesh_objects": 1813,
-  "curve_objects": 583,
+  "objects": 3411,
+  "mesh_objects": 2726,
+  "curve_objects": 675,
   "collections": [
     "00 | Стол и окружение",
     "01 | Керамическая кружка",
@@ -30,7 +30,11 @@
     "04 | Миниатюрные острова",
     "05 | Пиратский корабль",
     "06 | Свет и камера",
-    "07 | Детали мира"
+    "07 | Детали мира",
+    "08 | Акулья бухта",
+    "09 | Вахта и оснастка",
+    "10 | Сигнальный остров",
+    "11 | Пальмовая отмель"
   ],
   "camera": "камера",
   "render_resolution": [
@@ -45,6 +49,19 @@
     "ship": true,
     "lighthouse": true,
     "crew": 5
+  },
+  "shark_cove": {
+    "sharks_at_surface": 1,
+    "fin_only_sharks": 8,
+    "additional_islands": 2,
+    "crew_heights": [
+      0.3719,
+      0.3719,
+      0.3608,
+      0.3608,
+      0.3719
+    ],
+    "finger_ray_hits": "Акула | голова и спина"
   },
   "viewports": [
     {
@@ -98,6 +115,6 @@
       "selection_outline": true
     }
   ],
-  "selectable_objects": 2406,
-  "selectable_collections": 7
+  "selectable_objects": 3411,
+  "selectable_collections": 11
 }
