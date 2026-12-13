@@ -19,8 +19,24 @@ data = {
         {"name": c.name, "hide_viewport": c.hide_viewport, "hide_select": c.hide_select}
         for c in bpy.data.collections
     ],
-    "viewports": []
+    "viewports": [],
+    "workspace_tools": []
 }
+for workspace in bpy.data.workspaces:
+    for mode in ("OBJECT", "EDIT_MESH", "SCULPT"):
+        try:
+            tool = workspace.tools.from_space_view3d_mode(mode, create=False)
+            data["workspace_tools"].append({
+                "workspace": workspace.name,
+                "mode": mode,
+                "tool": tool.idname if tool else None
+            })
+        except Exception as exc:
+            data["workspace_tools"].append({
+                "workspace": workspace.name,
+                "mode": mode,
+                "error": str(exc)
+            })
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type == "VIEW_3D":
@@ -36,4 +52,4 @@ for screen in bpy.data.screens:
                 "show_ortho_grid": overlay.show_ortho_grid,
             })
 (root / "object_inventory.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-print("objects", len(data["objects"]), "viewports", len(data["viewports"]))
+print("objects", len(data["objects"]), "viewports", len(data["viewports"]), "tools", len(data["workspace_tools"]))
