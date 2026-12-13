@@ -9,7 +9,7 @@
       "brioche": 3,
       "karavay": 2,
       "croissant": 3,
-      "vatrushka": 4,
+      "vatrushka": 5,
       "pirozhok": 3,
       "cinnamon": 3,
       "pretzel": 6,
@@ -18,13 +18,14 @@
       "pita": 3,
       "focaccia": 4,
       "toast": 3,
-      "plushka": 1,
+      "plushka": 2,
       "darnitsky": 1,
       "borodinsky": 1,
       "baton": 2,
       "bublik": 1,
       "kulich": 1,
-      "kalach": 1
+      "kalach": 1,
+      "poppy": 1
     },
     "results": {
       "test": {
@@ -1681,11 +1682,11 @@
       },
       "new_test": {
         "baseline": {
-          "test": 33,
+          "test": 36,
           "outside_test": 30,
-          "top1": 25,
-          "top3": 29,
-          "accepted_correct": 25,
+          "top1": 27,
+          "top3": 32,
+          "accepted_correct": 27,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -1734,7 +1735,7 @@
               "correct": 1
             },
             "plushka": {
-              "total": 1,
+              "total": 2,
               "correct": 1
             },
             "darnitsky": {
@@ -1758,8 +1759,8 @@
               "correct": 1
             },
             "vatrushka": {
-              "total": 3,
-              "correct": 1
+              "total": 4,
+              "correct": 2
             },
             "pita": {
               "total": 1,
@@ -1772,6 +1773,10 @@
             "kalach": {
               "total": 1,
               "correct": 0
+            },
+            "poppy": {
+              "total": 1,
+              "correct": 1
             }
           },
           "predictions": [
@@ -2236,6 +2241,48 @@
               "rejected": false,
               "darnitsky_support": 0.5842,
               "wheat_support": 0.6907
+            },
+            {
+              "id": "targeted_vatrushka_jam_arecooking",
+              "target": "vatrushka",
+              "first": "vatrushka",
+              "top3": [
+                "vatrushka",
+                "pirozhok",
+                "brioche"
+              ],
+              "outside_score": 0.0661,
+              "rejected": false,
+              "darnitsky_support": 0.5013,
+              "wheat_support": 0.561
+            },
+            {
+              "id": "targeted_plushka_saechka",
+              "target": "plushka",
+              "first": "cinnamon",
+              "top3": [
+                "cinnamon",
+                "poppy",
+                "plushka"
+              ],
+              "outside_score": 0.0256,
+              "rejected": false,
+              "darnitsky_support": 0.5256,
+              "wheat_support": 0.6749
+            },
+            {
+              "id": "targeted_poppy_iamcook5735",
+              "target": "poppy",
+              "first": "poppy",
+              "top3": [
+                "poppy",
+                "vatrushka",
+                "kulich"
+              ],
+              "outside_score": 0.3739,
+              "rejected": false,
+              "darnitsky_support": 0.4178,
+              "wheat_support": 0.61
             },
             {
               "id": "80791472",
@@ -2660,11 +2707,11 @@
           ]
         },
         "refined": {
-          "test": 33,
+          "test": 36,
           "outside_test": 30,
-          "top1": 25,
-          "top3": 30,
-          "accepted_correct": 25,
+          "top1": 27,
+          "top3": 33,
+          "accepted_correct": 27,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -2713,7 +2760,7 @@
               "correct": 1
             },
             "plushka": {
-              "total": 1,
+              "total": 2,
               "correct": 1
             },
             "darnitsky": {
@@ -2737,8 +2784,8 @@
               "correct": 1
             },
             "vatrushka": {
-              "total": 3,
-              "correct": 1
+              "total": 4,
+              "correct": 2
             },
             "pita": {
               "total": 1,
@@ -2751,6 +2798,10 @@
             "kalach": {
               "total": 1,
               "correct": 0
+            },
+            "poppy": {
+              "total": 1,
+              "correct": 1
             }
           },
           "predictions": [
@@ -3215,6 +3266,48 @@
               "rejected": false,
               "darnitsky_support": 0.5842,
               "wheat_support": 0.6907
+            },
+            {
+              "id": "targeted_vatrushka_jam_arecooking",
+              "target": "vatrushka",
+              "first": "vatrushka",
+              "top3": [
+                "vatrushka",
+                "brioche",
+                "cinnamon"
+              ],
+              "outside_score": 0.0661,
+              "rejected": false,
+              "darnitsky_support": 0.5013,
+              "wheat_support": 0.561
+            },
+            {
+              "id": "targeted_plushka_saechka",
+              "target": "plushka",
+              "first": "cinnamon",
+              "top3": [
+                "cinnamon",
+                "poppy",
+                "plushka"
+              ],
+              "outside_score": 0.0256,
+              "rejected": false,
+              "darnitsky_support": 0.5256,
+              "wheat_support": 0.6749
+            },
+            {
+              "id": "targeted_poppy_iamcook5735",
+              "target": "poppy",
+              "first": "poppy",
+              "top3": [
+                "poppy",
+                "vatrushka",
+                "kulich"
+              ],
+              "outside_score": 0.3739,
+              "rejected": false,
+              "darnitsky_support": 0.4178,
+              "wheat_support": 0.61
             },
             {
               "id": "80791472",
@@ -3651,7 +3744,7 @@
       "brioche": 3,
       "karavay": 2,
       "croissant": 3,
-      "vatrushka": 4,
+      "vatrushka": 5,
       "pirozhok": 3,
       "cinnamon": 3,
       "pretzel": 6,
@@ -3660,13 +3753,14 @@
       "pita": 3,
       "focaccia": 4,
       "toast": 3,
-      "plushka": 1,
+      "plushka": 2,
       "darnitsky": 1,
       "borodinsky": 1,
       "baton": 2,
       "bublik": 1,
       "kulich": 1,
-      "kalach": 1
+      "kalach": 1,
+      "poppy": 1
     },
     "results": {
       "test": {
@@ -5323,11 +5417,11 @@
       },
       "new_test": {
         "baseline": {
-          "test": 33,
+          "test": 36,
           "outside_test": 30,
-          "top1": 25,
-          "top3": 29,
-          "accepted_correct": 25,
+          "top1": 27,
+          "top3": 32,
+          "accepted_correct": 27,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -5376,7 +5470,7 @@
               "correct": 1
             },
             "plushka": {
-              "total": 1,
+              "total": 2,
               "correct": 1
             },
             "darnitsky": {
@@ -5400,8 +5494,8 @@
               "correct": 1
             },
             "vatrushka": {
-              "total": 3,
-              "correct": 1
+              "total": 4,
+              "correct": 2
             },
             "pita": {
               "total": 1,
@@ -5414,6 +5508,10 @@
             "kalach": {
               "total": 1,
               "correct": 0
+            },
+            "poppy": {
+              "total": 1,
+              "correct": 1
             }
           },
           "predictions": [
@@ -5880,6 +5978,48 @@
               "wheat_support": 0.6907
             },
             {
+              "id": "targeted_vatrushka_jam_arecooking",
+              "target": "vatrushka",
+              "first": "vatrushka",
+              "top3": [
+                "vatrushka",
+                "pirozhok",
+                "brioche"
+              ],
+              "outside_score": 0.0661,
+              "rejected": false,
+              "darnitsky_support": 0.5013,
+              "wheat_support": 0.561
+            },
+            {
+              "id": "targeted_plushka_saechka",
+              "target": "plushka",
+              "first": "cinnamon",
+              "top3": [
+                "cinnamon",
+                "poppy",
+                "plushka"
+              ],
+              "outside_score": 0.0256,
+              "rejected": false,
+              "darnitsky_support": 0.5256,
+              "wheat_support": 0.6749
+            },
+            {
+              "id": "targeted_poppy_iamcook5735",
+              "target": "poppy",
+              "first": "poppy",
+              "top3": [
+                "poppy",
+                "vatrushka",
+                "kulich"
+              ],
+              "outside_score": 0.3739,
+              "rejected": false,
+              "darnitsky_support": 0.4178,
+              "wheat_support": 0.61
+            },
+            {
               "id": "80791472",
               "target": "outside",
               "first": "saika",
@@ -6302,11 +6442,11 @@
           ]
         },
         "refined": {
-          "test": 33,
+          "test": 36,
           "outside_test": 30,
-          "top1": 25,
-          "top3": 29,
-          "accepted_correct": 25,
+          "top1": 27,
+          "top3": 32,
+          "accepted_correct": 27,
           "known_rejected": 0,
           "outside_rejected": 30,
           "by_class": {
@@ -6355,7 +6495,7 @@
               "correct": 1
             },
             "plushka": {
-              "total": 1,
+              "total": 2,
               "correct": 1
             },
             "darnitsky": {
@@ -6379,8 +6519,8 @@
               "correct": 1
             },
             "vatrushka": {
-              "total": 3,
-              "correct": 1
+              "total": 4,
+              "correct": 2
             },
             "pita": {
               "total": 1,
@@ -6393,6 +6533,10 @@
             "kalach": {
               "total": 1,
               "correct": 0
+            },
+            "poppy": {
+              "total": 1,
+              "correct": 1
             }
           },
           "predictions": [
@@ -6859,6 +7003,48 @@
               "wheat_support": 0.6907
             },
             {
+              "id": "targeted_vatrushka_jam_arecooking",
+              "target": "vatrushka",
+              "first": "vatrushka",
+              "top3": [
+                "vatrushka",
+                "pirozhok",
+                "brioche"
+              ],
+              "outside_score": 0.0661,
+              "rejected": false,
+              "darnitsky_support": 0.5013,
+              "wheat_support": 0.561
+            },
+            {
+              "id": "targeted_plushka_saechka",
+              "target": "plushka",
+              "first": "cinnamon",
+              "top3": [
+                "cinnamon",
+                "poppy",
+                "plushka"
+              ],
+              "outside_score": 0.0256,
+              "rejected": false,
+              "darnitsky_support": 0.5256,
+              "wheat_support": 0.6749
+            },
+            {
+              "id": "targeted_poppy_iamcook5735",
+              "target": "poppy",
+              "first": "poppy",
+              "top3": [
+                "poppy",
+                "vatrushka",
+                "kulich"
+              ],
+              "outside_score": 0.3739,
+              "rejected": false,
+              "darnitsky_support": 0.4178,
+              "wheat_support": 0.61
+            },
+            {
               "id": "80791472",
               "target": "outside",
               "first": "saika",
@@ -7287,15 +7473,15 @@
   "reference_groups": {
     "visual_brioche": 18,
     "visual_bublik": 10,
-    "visual_kalach": 18,
+    "visual_kalach": 19,
     "visual_karavay": 15,
     "visual_pirozhok": 15,
-    "visual_plushka": 9,
-    "visual_poppy": 13,
+    "visual_plushka": 16,
+    "visual_poppy": 14,
     "visual_pretzel": 19,
-    "visual_saika": 13,
+    "visual_saika": 14,
     "visual_sushka": 10,
-    "visual_vatrushka": 21
+    "visual_vatrushka": 23
   },
   "weights_changed": false
 }
