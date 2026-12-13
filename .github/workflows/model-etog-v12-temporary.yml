@@ -539,8 +539,7 @@ jobs:
                   if all(.045<v.x<.955 and .045<v.y<.955 and v.z>0 for v in pp):break
                   cam.data.lens*=.98
               report["camera_subject_frame"]=[round(min(v.x for v in pp),3),round(max(v.x for v in pp),3),round(min(v.y for v in pp),3),round(max(v.y for v in pp),3)]
-          s.cycles.use_denoising=True
-          s.cycles.samples=max(s.cycles.samples,64)
+
           # All objects linked to exactly one visible collection, no task collections left.
           # This changes only organization, never combines meshes.
           coll=bpy.data.collections.new("Модель")
@@ -586,7 +585,8 @@ jobs:
               for area in scr.areas:
                   if area.type=="OUTLINER":
                       area.spaces.active.display_mode="VIEW_LAYER"
-                      area.spaces.active.use_filter_object_children=True
+                      if hasattr(area.spaces.active,'use_filter_object_children'):area.spaces.active.use_filter_object_children=True
+            if hasattr(area.spaces.active,'use_filter_children'):area.spaces.active.use_filter_children=True
                       if hasattr(area.spaces.active,"use_filter_object_content"):area.spaces.active.use_filter_object_content=False
                   if area.type=="VIEW_3D":
                       area.spaces.active.overlay.show_relationship_lines=False
