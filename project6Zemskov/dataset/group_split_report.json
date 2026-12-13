@@ -1,25 +1,9 @@
 {
-  "moved_total": 1,
-  "moved_known": 1,
+  "moved_total": 0,
+  "moved_known": 0,
   "moved_outside": 0,
-  "moved_by_class": {
-    "brioche": {
-      "from_test": 0,
-      "from_new_test": 1,
-      "to_train_extra": 1
-    }
-  },
+  "moved_by_class": {},
   "remaining_overlaps": [],
   "grouping_rule": "category + normalized group/author; holdouts sharing a source with training are moved to training",
-  "moved": [
-    {
-      "id": "commons_b0697f6c699a0a48",
-      "category": "brioche",
-      "title": "Brioches Danesi.jpg",
-      "group": "dinabenedettoferrandina",
-      "from": "new_test",
-      "to": "train_extra",
-      "has_image": true
-    }
-  ]
+  "moved": []
 }

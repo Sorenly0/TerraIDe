@@ -1,7 +1,7 @@
 {
   "candidate_pages": 48,
-  "resolved": 24,
-  "already_present": 17,
+  "resolved": 1,
+  "already_present": 40,
   "failed": [
     {
       "page": "https://rv-a.ru/vatryshki-s-povidlom.html",
@@ -25,7 +25,7 @@
     },
     {
       "page": "https://hot-chocolate.ru/recipes/pechyonye-pirozhki-s-vishnej/",
-      "error": "no main image metadata"
+      "error": "<urlopen error timed out>"
     }
   ]
 }
