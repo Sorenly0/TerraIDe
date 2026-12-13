@@ -21,6 +21,10 @@ on:
       - 'project6Zemskov/dataset/commons_sources.json'
       - 'project6Zemskov/requirements.txt'
       - 'project6Zemskov/classes.json'
+      - 'project6Zemskov/targeted_bread.py'
+      - 'project6Zemskov/tools/import_targeted_photos.py'
+      - 'project6Zemskov/tools/build_targeted_bread.py'
+      - 'project6Zemskov/models/bread_shape_prompts.json'
 
 permissions:
   contents: write
@@ -64,6 +68,10 @@ jobs:
         continue-on-error: true
         run: python tools/import_unwrapped_web_photos.py
 
+      - name: Import named recipes with diverse fillings and ring shapes
+        working-directory: project6Zemskov
+        run: python tools/import_targeted_photos.py
+
       - name: Remove source-group leakage from held-out image splits
         working-directory: project6Zemskov
         run: python tools/enforce_group_disjoint_splits.py
@@ -80,6 +88,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/targeted_source_discovery.json
           git add project6Zemskov/dataset/manifest.json
           git add project6Zemskov/dataset/group_split_report.json
           git add project6Zemskov/dataset/photos
@@ -95,6 +104,14 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+
+      - name: Evaluate targeted visual and text refinement
+        working-directory: project6Zemskov
+        run: |
+          mkdir -p "$RUNNER_TEMP/bakery-text"
+          curl --fail --location --retry 3 'https://huggingface.co/Xenova/mobileclip_s2/resolve/main/onnx/text_model_int8.onnx' -o "$RUNNER_TEMP/bakery-text/text.onnx"
+          curl --fail --location --retry 3 'https://huggingface.co/Xenova/mobileclip_s2/resolve/main/tokenizer.json' -o "$RUNNER_TEMP/bakery-text/tokenizer.json"
+          python tools/build_targeted_bread.py "$RUNNER_TEMP/bakery-text/text.onnx" "$RUNNER_TEMP/bakery-text/tokenizer.json"
 
       - name: Train image-only candidate with source-balanced augmentation
         working-directory: project6Zemskov
@@ -127,6 +144,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/models/targeted_bread_candidate.npz project6Zemskov/models/targeted_bread_evaluation.json
+          if [ -f project6Zemskov/models/targeted_bread.npz ]; then
+            git add project6Zemskov/models/targeted_bread.npz
+          fi
           git add project6Zemskov/models/heads_augmented.npz
           git add project6Zemskov/models/evaluation_augmented.json
           git add project6Zemskov/models/promotion_augmented_result.json

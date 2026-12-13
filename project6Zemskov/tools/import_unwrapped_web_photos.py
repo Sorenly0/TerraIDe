@@ -269,7 +269,7 @@ def main():
             item["image_path"] = relative
             item["original_dimensions"] = list(dimensions)
             item["sha256"] = digest
-            item["status"] = "downloaded; visually pre-reviewed as unwrapped finished product"
+            item["status"] = ("downloaded from named recipe main-image metadata; visual review pending" if source.get("metadata_only") else "downloaded; visually pre-reviewed as unwrapped finished product")
             report["sources"].append(item)
             time.sleep(0.35)
         except Exception as exc:

@@ -70,7 +70,8 @@
       "a traditional Murom kalach bread shaped like a padlock, thick belly and a thin arched handle",
       "a large Russian kalach ring bread with a thick irregular body and soft pale crumb",
       "a sliced Russian kalach showing a soft white wheat crumb and golden crust",
-      "a traditional Russian cheese kalach, a round thick ring-shaped wheat bread with a baked golden crust"
+      "a traditional Russian cheese kalach, a round thick ring-shaped wheat bread with a baked golden crust",
+      "a baked braided Russian kalach wreath, one central opening, a thick continuous plaited ring dusted with sesame seeds"
     ]
   },
   {
@@ -143,10 +144,12 @@
     "id": "vatrushka",
     "name": "Ватрушка",
     "group": "Сдоба",
-    "description": "Открытая круглая булочка с углублением. В середине видна светлая творожная начинка, окружённая высоким ободком теста.",
+    "description": "Открытая круглая булочка с углублением и приподнятым ободком теста. Начинка может быть творожной, ягодной, фруктовой, из варенья или повидла; её цвет не является обязательным признаком.",
     "prompts": [
-      "a Russian vatrushka bun, round yeast pastry with a visible white cottage cheese center",
-      "vatrushki, round open sweet cheese buns with a broad golden bread rim"
+      "a traditional Russian vatrushka, round open-faced baked yeast bun with a raised dough rim and exposed filling in a central depression",
+      "round Russian vatrushka buns with red raspberry or cherry jam in the open center",
+      "Russian school vatrushka with brown apple butter or apricot jam in the center",
+      "round open vatrushka with white cottage cheese or berries in the center"
     ]
   },
   {
@@ -156,7 +159,8 @@
     "description": "Небольшое закрытое изделие с начинкой. Часто имеет овальную или лодочкообразную форму и защип вдоль шва.",
     "prompts": [
       "a Russian pirozhok, a small oval baked stuffed hand pie with a pinched seam",
-      "pirozhki, individual golden Russian buns with a closed savory filling"
+      "pirozhki, individual golden Russian buns with a closed savory filling",
+      "a baked Russian pirozhok hand pie with a closed seam and cherry filling visible only in a cut or bitten cross section"
     ]
   },
   {

@@ -2,11 +2,14 @@
   "pirozhok": [
     "a Russian baked pirozhok filled with cherry jam, one whole smooth oval bun and a half showing red fruit filling, white background",
     "small baked Russian piroshki with potato filling inside the pastry, one whole oval bun and one cut in half showing its cross section",
-    "a golden baked pirozhok bun completely enclosing its cabbage filling, cut in two"
+    "a golden baked pirozhok bun completely enclosing its cabbage filling, cut in two",
+    "closed baked oval or round Russian hand pies with a sealed top and berry filling visible only where cut open"
   ],
   "vatrushka": [
-    "traditional Russian vatrushka, round open-faced sweet bun with a visible pool of cottage cheese in the centre and a raised golden border",
-    "circular baked Eastern European vatrushka pastries with exposed white curd in the middle, seen from above"
+    "a traditional Russian vatrushka, round open-faced baked yeast bun with a raised dough rim and exposed filling in a central depression",
+    "round Russian vatrushka buns with red raspberry or cherry jam in the open center",
+    "Russian school vatrushka with brown apple butter or apricot jam in the center",
+    "round open vatrushka with white cottage cheese or berries in the center"
   ],
   "saika": [
     "plain white wheat bread roll without any filling called Russian saika, traditional golden brown yeast buns baked together and torn apart",
@@ -54,6 +57,19 @@
     "brioche hamburger bun, smooth puffy egg washed round bun with buttery light yellow crumb"
   ],
   "round_vatrushka": [
-    "Russian vatrushka, an open pastry with a round depression of exposed white cottage cheese filling in the middle and a rim of baked dough"
+    "a traditional Russian vatrushka, round open-faced baked yeast bun with a raised dough rim and exposed filling in a central depression",
+    "round Russian vatrushka buns with red raspberry or cherry jam in the open center",
+    "Russian school vatrushka with brown apple butter or apricot jam in the center",
+    "round open vatrushka with white cottage cheese or berries in the center"
+  ],
+  "kalach": [
+    "traditional Russian kalach bread, a thick continuous golden braided ring with one central hole and sesame seeds",
+    "a plaited round kalach wreath with a separate thin dough border and a glossy egg washed golden crust",
+    "traditional Moscow kalach with a thick belly and a single arched dough handle"
+  ],
+  "pretzel": [
+    "a traditional German Brezel pretzel with crossed thin ends attached to a thick belly, making three openings",
+    "a dark glossy Bavarian pretzel twisted in the middle with coarse salt, recognizable knot shape",
+    "small hard twisted pretzels with crossing arms and multiple openings"
   ]
 }

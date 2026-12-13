@@ -11,6 +11,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from bread_label import BreadLabelReader, refine_with_label
 from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
 from bread_shape import refine_loaf_shape, refine_with_shape
+from targeted_bread import refine_targeted
 from open_set import OUTSIDE_THRESHOLD, outside_score
 
 ROOT = Path(__file__).resolve().parent
@@ -30,7 +31,7 @@ SIMILAR_CLASSES = (
     SAIKA_NEIGHBORS,
     RYE_NEIGHBORS,
     FORM_LOAF_NEIGHBORS | {"darnitsky"},
-    frozenset({"bublik", "sushka", "donut", "pretzel"}),
+    frozenset({"bublik", "sushka", "donut", "pretzel", "kalach"}),
     frozenset({"lavash", "pita", "focaccia"}),
     frozenset({"saika", "pirozhok"}),
     frozenset({"saika", "brioche", "vatrushka"}),
@@ -168,6 +169,10 @@ def load_bread_references():
         references["shape_text"] = dict(archive)
     with np.load(MODELS / "round_saika_catalog.npz", allow_pickle=False) as archive:
         references["round_saika"] = archive["saika"]
+    targeted = MODELS / "targeted_bread.npz"
+    if targeted.is_file():
+        with np.load(targeted, allow_pickle=False) as archive:
+            references["targeted"] = dict(archive)
     return references
 
 
@@ -207,6 +212,8 @@ def score(vector, checkpoint, bank, references=None, outside_references=None):
             probabilities = refine_loaf_shape(
                 vector, probabilities, KEYS, references["shape_text"], references["round_saika"],
             )
+    if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD and references and "targeted" in references:
+        probabilities = refine_targeted(vector, probabilities, KEYS, references["targeted"])
     return probabilities, outside
 
 

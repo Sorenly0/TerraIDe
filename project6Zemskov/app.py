@@ -11,7 +11,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image
 
 WEB = ROOT / "web"
-BUILD_ID = "toast-round-buns-and-baguettes-2026-12-13-v9"
+BUILD_ID = "open-fillings-and-braided-kalach-2026-12-13-v10"
 
 
 class Handler(BaseHTTPRequestHandler):
