@@ -157,11 +157,24 @@ def load_outside_references():
         return normalized(archive["vectors"].astype(np.float32))
 
 
+def robust_outside_similarity(vector, outside_references, neighbors=3):
+    """Use consensus from several negatives instead of one accidental nearest match."""
+    similarities = outside_references @ vector
+    count = min(neighbors, len(similarities))
+    if count == 0:
+        return float("-inf")
+    closest = np.partition(similarities, len(similarities) - count)[-count:]
+    return float(np.mean(closest))
+
+
 def score(vector, checkpoint, bank, references=None, outside_references=None):
     known = bank["labels"] @ vector
     other = float(np.max(bank["other"] @ vector))
     if outside_references is not None and len(outside_references):
-        other = max(other, float(np.max(outside_references @ vector)))
+        # A single unrelated object can look like bread in a frozen embedding.
+        # Require agreement among the three closest negative examples; otherwise
+        # a lone cardboard/paper photo can reject a real baguette or loaf.
+        other = max(other, robust_outside_similarity(vector, outside_references, neighbors=3))
     scores = known.copy()
     evidence = float(np.max(known))
     if checkpoint in ("adapted", "trained"):
