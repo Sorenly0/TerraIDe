@@ -347,6 +347,9 @@ for obj in list(scene.objects):
     crew_part_report[sailor_name].append({
         "name": obj.name,
         "distance": round(distance, 4),
+        "center_z": round(center.z, 4),
+        "min_z_after": round(min(p.z for p in after), 4),
+        "max_z_after": round(max(p.z for p in after), 4),
         "height_before": round(max(p.z for p in before) - min(p.z for p in before), 4),
         "height_after": round(max(p.z for p in after) - min(p.z for p in after), 4),
     })
@@ -358,7 +361,9 @@ for sailor_name, objects in crew_groups.items():
     crew_report[sailor_name] = {
         "parts": len(objects),
         "height_after": round(z_extent(objects)[1] - z_extent(objects)[0], 4),
+        "z_range": [round(v, 4) for v in z_extent(objects)],
         "tallest_parts": sorted(crew_part_report[sailor_name], key=lambda p: p["height_after"], reverse=True)[:6],
+        "all_parts": crew_part_report[sailor_name] if sailor_name == "боцман" else [],
     }
 if set(crew_groups) != set(anchors):
     raise RuntimeError("Not all five sailors were scaled: " + repr({k: len(v) for k, v in crew_groups.items()}))
