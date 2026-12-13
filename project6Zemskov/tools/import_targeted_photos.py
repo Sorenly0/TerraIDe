@@ -6,6 +6,31 @@ from collections import defaultdict
 import import_unwrapped_web_photos as importer
 
 PAGES = [
+    ("vatrushka", "jam_arecooking", "https://arecooking.ru/vypechka/bulochki/vatrushki-s-povidlom", "Ватрушки с повидлом"),
+    ("vatrushka", "jam_swageda", "https://swageda.ru/pirozhki/vatrushki-s-povidlom", "Ватрушки с повидлом"),
+    ("vatrushka", "jam_iamcook5905", "https://www.iamcook.ru/showrecipe/5905", "Ватрушки с повидлом"),
+    ("vatrushka", "jam_ovkuse4169793", "https://ovkuse.ru/recipes/4169793", "Ватрушки школьные с яблочным повидлом"),
+    ("vatrushka", "jam_rva", "https://rv-a.ru/vatryshki-s-povidlom.html", "Ватрушки с повидлом"),
+    ("kalach", "braid_gastronom43240", "https://www.gastronom.ru/recipe/43240/sdobnyj-pletenyj-kalach", "Сдобный плетёный калач"),
+    ("saika", "swageda", "https://swageda.ru/domashniy-hleb/sayka", "Сайка"),
+    ("darnitsky", "iamcook3976", "https://www.iamcook.ru/showrecipe/3976", "Дарницкий хлеб"),
+    ("plushka", "saechka", "https://www.saechka.ru/recipes/recipe_plyushka_moskovskaya", "Плюшка Московская"),
+    ("plushka", "academy", "https://baking-academy.ru/keks-i-bulochki/plyushka-moskovkaya/", "Плюшка Московская"),
+    ("plushka", "academy2", "https://baking-academy.ru/keks-i-bulochki/moskovskaya-plyushka/", "Московская плюшка"),
+    ("plushka", "ovkuse11199774", "https://ovkuse.ru/recipes/11199774", "Плюшка Московская"),
+    ("plushka", "ovkuse14034620", "https://ovkuse.ru/recipes/14034620", "Плюшка Московская"),
+    ("plushka", "ovkuse15959112", "https://ovkuse.ru/recipes/15959112", "Плюшка Московская"),
+    ("plushka", "azbyka", "https://azbyka.ru/recept/moskovskaya-plyushka/", "Московская плюшка"),
+    ("plushka", "delovcusa", "https://delo-vcusa.ru/recept/plyushka-moskovskaya/", "Плюшка Московская"),
+    ("plushka", "mpovar", "https://mpovar.ru/pljushka-moskovskaja.html", "Плюшка Московская"),
+    ("poppy", "vkusnyblog", "https://www.vkusnyblog.com/recipe/bulochki-s-makom/", "Булочки с маком"),
+    ("poppy", "gastronom50554", "https://www.gastronom.ru/recipe/50554/bulochki-s-makom", "Булочки с маком"),
+    ("poppy", "iamcook5735", "https://www.iamcook.ru/showrecipe/5735", "Маленькие булочки с маком"),
+    ("poppy", "iamcook5876", "https://www.iamcook.ru/showrecipe/5876", "Булочки с маком"),
+    ("poppy", "kedem", "https://www.kedem.ru/recipe/pasha/bulochki-s-makom/", "Булочки с маком"),
+    ("poppy", "pechenuka", "https://pechenuka.ru/news/bulochki-s-makom-recept/", "Булочки с маком"),
+    ("poppy", "academy", "https://baking-academy.ru/bulochki/bulochka-s-makom-_11248/", "Булочка с маком"),
+    ("borodinsky", "swageda", "https://swageda.ru/domashniy-hleb/klassicheskiy-domashniy-borodinskiy-hleb-v-duhovke", "Бородинский хлеб"),
     ("vatrushka", "jam_iamcook", "https://www.iamcook.ru/showrecipe/8661", "Ватрушки с клубничным вареньем"),
     ("vatrushka", "raspberry_iamcook", "https://www.iamcook.ru/showrecipe/40520", "Ватрушки с малиновым вареньем"),
     ("vatrushka", "apricot_vkusnyashka", "https://vkusnyashka.org/torty_vypechka/116/", "Ватрушки с абрикосовым вареньем"),
@@ -46,10 +71,11 @@ class Metadata(HTMLParser):
 def main():
     rows = json.loads(importer.MANIFEST_PATH.read_text(encoding="utf-8"))
     present = {row["id"] for row in rows}
+    existing_pages = {row.get("source") for row in rows if row.get("image")}
     sources, failures = [], []
     for category, slug, page, title in PAGES:
         identifier = "targeted_" + category + "_" + slug
-        if identifier in present:
+        if identifier in present or page in existing_pages:
             continue
         try:
             request = Request(page, headers={"User-Agent": importer.USER_AGENT, "Accept": "text/html"})

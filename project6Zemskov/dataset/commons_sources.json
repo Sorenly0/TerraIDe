@@ -1,6 +1,6 @@
 {
   "source": "Wikimedia Commons",
-  "target_training_photos_per_class": 15,
+  "target_training_photos_per_class": 25,
   "license_policy": "Only CC0, public domain, CC BY and CC BY-SA files are imported. NC and ND licenses are rejected.",
   "classes": {
     "baton": {
@@ -68,7 +68,11 @@
         "Ciabatta klasická nebo s olivou 05.jpg",
         "Ciabatta klasická nebo s olivou 06.jpg",
         "Ciabatta klasická nebo s olivou 07.jpg",
-        "Ciabatta klasická nebo s olivou 08.jpg"
+        "Ciabatta klasická nebo s olivou 08.jpg",
+        "Black bread ciabatta.jpg",
+        "Ciabatta klasická nebo s olivou na řezu 09.jpg",
+        "Ciabattaport.jpg",
+        "Pain ciabatta aux olives.jpg"
       ]
     },
     "brioche": {
@@ -90,7 +94,14 @@
         "Brioche with sugar Aux Merveilleux de Fred.jpg",
         "Brioche-sans-oeuf-sans-beurre-vegane-vegetalienne.jpg",
         "Brioches (8690964077).jpg",
-        "Brioches au sucre de Provence.jpg"
+        "Brioches au sucre de Provence.jpg",
+        "Brioche (Joel Robuchon at The Mansion in the MGM Grand).jpg",
+        "Brioche Con Uvetta.jpg",
+        "Brioche.jpg",
+        "Brioches Danesi.jpg",
+        "Briochette (half-eaten) - Julien Plumart 2025-05-22.jpg",
+        "Briochette - Julien Plumart 2025-05-22.jpg",
+        "Briochepolonaise hk jp.jpg"
       ]
     },
     "borodinsky": {
@@ -267,7 +278,13 @@
         "Brezn (1938556787).jpg",
         "Bavarian pretzels🥨.jpg",
         "Dinkelbrezelchen.jpg",
-        "Bretzels Colmar.jpg"
+        "Bretzels Colmar.jpg",
+        "Auntie Anne's Pretzel 2 (16658708714).jpg",
+        "Bairisch \"BREZE\".jpg",
+        "Bretzels aux graines.jpg",
+        "Brezen fatti in casa.jpg",
+        "Brezen.jpg",
+        "Pretzels.jpg"
       ]
     },
     "lavash": {
@@ -284,7 +301,8 @@
         "Лавашик .jpg",
         "Traditional lavash bread making.jpg",
         "Lavash, Temple Fortune, London (4444275978).jpg",
-        "Lavash, Temple Fortune, London (4444279086).jpg"
+        "Lavash, Temple Fortune, London (4444279086).jpg",
+        "Lavash.jpg"
       ]
     },
     "pita": {
@@ -300,7 +318,8 @@
         "Pita (bread).JPG",
         "Pita Bread.JPG",
         "Pita Flatbread.jpg",
-        "Homemade pitas (3870590713).jpg"
+        "Homemade pitas (3870590713).jpg",
+        "Pita Bread.jpg"
       ]
     },
     "focaccia": {
@@ -358,7 +377,10 @@
         "Kalach (2).jpg",
         "Kalach (3).jpg",
         "Kalach (4).jpg",
-        "Kalach 01.jpg"
+        "Kalach 01.jpg",
+        "Kolacz-muromski.png",
+        "Калачи, кафе.jpg",
+        "Kolach.jpg"
       ]
     },
     "saika": {

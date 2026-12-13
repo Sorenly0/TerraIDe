@@ -10,6 +10,8 @@ on:
       - 'project6Zemskov/targeted_bread.py'
       - 'project6Zemskov/tools/build_targeted_bread.py'
       - 'project6Zemskov/dataset/manifest.json'
+      - 'project6Zemskov/dataset/commons_sources.json'
+      - 'project6Zemskov/tools/import_targeted_photos.py'
 
 permissions:
   contents: write
@@ -50,6 +52,29 @@ jobs:
           assert result[2] == probs[2]
           assert np.array_equal(refine_targeted(np.array([1., 0.]), probs, keys, {}), probs)
           PY
+      - name: Import selected openly licensed photos
+        working-directory: project6Zemskov
+        run: python tools/download_commons_dataset.py
+      - name: Import candidate photos for visual review
+        working-directory: project6Zemskov
+        run: python tools/import_targeted_photos.py
+      - name: Verify source independence and dataset files
+        working-directory: project6Zemskov
+        run: |
+          python tools/enforce_group_disjoint_splits.py
+          python tools/dataset_report.py --output dataset/dataset_quality_report.json --min-train 10 --fail-on-missing
+      - name: Publish new photos and dataset reports
+        run: |
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Import additional difficult bakery class photos"
+          fi
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
       - name: Evaluate reference photos with original weights
         working-directory: project6Zemskov
         run: python tools/build_targeted_bread.py

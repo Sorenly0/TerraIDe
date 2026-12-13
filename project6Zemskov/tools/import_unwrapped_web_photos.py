@@ -259,12 +259,13 @@ def main():
                 "rights_note": RIGHTS_NOTE,
                 "source_note": source["note"],
                 "image": relative,
-                "split": "train_extra",
+                "split": "pending_review" if source.get("metadata_only") else "train_extra",
             }
             rows.append(row)
             existing_ids.add(source["id"])
-            new_by_class[source["class_id"]].append(row)
-            added.append({"id": source["id"], "category": source["class_id"], "sha256": digest, "split": "train_extra"})
+            if row["split"] == "train_extra":
+                new_by_class[source["class_id"]].append(row)
+            added.append({"id": source["id"], "category": source["class_id"], "sha256": digest, "split": row["split"]})
             seen_batch.append(h)
             item["image_path"] = relative
             item["original_dimensions"] = list(dimensions)
