@@ -56,15 +56,44 @@ jobs:
           assert result[2] == probs[2]
           assert np.array_equal(refine_targeted(np.array([1., 0.]), probs, keys, {}), probs)
           PY
+      - name: Test photo counting with missing image fields
+        working-directory: project6Zemskov
+        run: |
+          PYTHONPATH=tools python - <<'PY'
+          from expand_all_classes import count_photos
+          rows = [{"category":"ciabatta","image":None,"split":"train"},
+                  {"category":"ciabatta","split":"train"},
+                  {"category":"ciabatta","image":"","split":"train_extra"},
+                  {"category":"ciabatta","image":"a.jpg","split":"train"},
+                  {"category":"ciabatta","image":"b.jpg","split":"pending_review"},
+                  {"category":"baguette","image":"c.jpg","split":"train"}]
+          assert count_photos(rows,"ciabatta",("train","train_extra")) == 1
+          assert count_photos(rows,"ciabatta",("test","new_test")) == 0
+          assert count_photos(rows,"ciabatta",("pending_review",)) == 1
+          PY
       - name: Import selected openly licensed photos
         working-directory: project6Zemskov
         run: python tools/download_commons_dataset.py
       - name: Import candidate photos for visual review
         working-directory: project6Zemskov
         run: python tools/import_targeted_photos.py
+      - name: Save curated imports before mass discovery
+        run: |
+          test "$(git hash-object project6Zemskov/models/heads.npz)" = "77ad33076470c83cbfd800c3b004f6d6228d9c67"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save curated bakery photos before bulk import"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
       - name: Expand all 24 bakery classes from licensed Commons sources
         working-directory: project6Zemskov
         timeout-minutes: 110
+        id: bulk_import
+        continue-on-error: true
         run: python tools/expand_all_classes.py
       - name: Verify source independence and dataset files
         working-directory: project6Zemskov
@@ -83,6 +112,9 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+      - name: Report bulk import failure after saving photos
+        if: steps.bulk_import.outcome == 'failure'
+        run: exit 1
       - name: Evaluate ring geometry on independent images
         working-directory: project6Zemskov
         run: python tools/check_ring_geometry.py

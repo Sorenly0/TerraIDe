@@ -32,7 +32,11 @@ def discover(details):
     if category:
         continuation={}
         for _ in range(3):
-            data=api(list="categorymembers",cmtitle="Category:"+category,cmtype="file",cmlimit=100,**continuation)
+            try:
+                data=api(list="categorymembers",cmtitle="Category:"+category,cmtype="file",cmlimit=100,**continuation)
+            except Exception as exc:
+                print("Category discovery failed",category,str(exc),flush=True)
+                break
             for x in data.get("query",{}).get("categorymembers",[]):
                 names[x["title"]]="category"
             continuation=data.get("continue",{})
@@ -50,6 +54,10 @@ def discover(details):
     return [(t.removeprefix("File:"),origin) for t,origin in names.items()
             if match.search(t) and not BAD.search(t) and re.search(r"\.(jpg|jpeg|png|webp)$",t,re.I)]
 
+def count_photos(rows, key, splits):
+    return sum(1 for r in rows if r.get('category') == key and r.get('image') and r.get('split') in splits)
+
+
 def main():
     conf=json.loads(CONFIG.read_text(encoding="utf-8"))
     rows=json.loads(commons.MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -61,10 +69,11 @@ def main():
     order=conf["priority"]+[k for k in conf["classes"] if k not in conf["priority"]]
     for key in order:
         cfg=conf["classes"][key]
-        train=sum(r["category"]==key and r.get("image") and r["split"] in ("train","train_extra") for r in rows)
-        test=sum(r["category"]==key and r.get("image") and r["split"] in ("test","new_test") for r in rows)
-        limit=max(0,conf["target_training"]-train)+max(0,conf["target_test"]-test)
-        entry={"training_before":train,"test_before":test,"downloaded":0,"errors":[]}
+        train=count_photos(rows,key,("train","train_extra"))
+        test=count_photos(rows,key,("test","new_test"))
+        pending=count_photos(rows,key,("pending_review",))
+        limit=max(0,max(0,conf["target_training"]-train)+max(0,conf["target_test"]-test)-pending)
+        entry={"training_before":train,"test_before":test,"pending_before":pending,"downloaded":0,"errors":[]}
         report["classes"][key]=entry
         if not limit: continue
         try:
