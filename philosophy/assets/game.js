@@ -2,7 +2,7 @@
 const rooms = [
   {
     name:"Рене Декарт", short:"Декарт", room:"Зеркальная", color:"#ffd096", symbol:"◈", method:"Методическое сомнение", mode:"mirror", source:3,
-    intro:"Сон бывает таким же убедительным, как явь. Попробуй найти то, что выдержит даже сомнение в собственных глазах.",
+    intro:"Даже во сне огонь кажется настоящим. Метод сомнения поможет найти то, в чём ты можешь быть уверен.",
     observation:"В зеркале отражается пламя. За стеклом есть рычаг, который меняет то, что ты видишь.",
     changed:"Линза Канта обнаруживает скрытый экран. Теперь ты знаешь, что пламя можно показать и без огня.",
     question:["Что остаётся достоверным, даже если отражение обмануло тебя?","Что ты можешь утверждать с уверенностью, пока сомневаешься в изображении?"],
@@ -13,7 +13,7 @@ const rooms = [
   },
   {
     name:"Бенедикт Спиноза", short:"Спиноза", room:"Библиотека", color:"#badd88", symbol:"◇", method:"Геометрический метод", mode:"order", source:0,
-    intro:"Я выстраиваю рассуждение как в геометрии. Разложи карточки так, чтобы было видно, какие посылки поддерживают вывод.",
+    intro:"Какая посылка связывает страх с опасностью? В геометрическом доказательстве мы обязаны обосновать каждый переход.",
     observation:"На столе три полоски. Две — посылки, третья — вывод. Цепочка начнётся с общего правила.",
     changed:"В свете искры Декарта на полке обнаружилась вторая колода. Она проверяет, что можно заключить по фотографии двери.",
     question:["Как связать три карточки в доказательство?","Где заканчивается вывод, если снимок показывает закрытую дверь?"],
@@ -24,7 +24,7 @@ const rooms = [
   },
   {
     name:"Готфрид Лейбниц", short:"Лейбниц", room:"Часовая", color:"#ff9a74", symbol:"❖", method:"Достаточное основание", mode:"switches", source:1,
-    intro:"Фонарь может гореть по разным причинам. Найди условия, которые вместе объяснят именно этот случай.",
+    intro:"У каждого факта есть достаточное основание. Почему этот фонарь горит, а соседний погас? Сравни условия.",
     observation:"Предохранитель цел. Для этой цепи нужны ток и замкнутый контакт. Медный звонок подключён отдельно.",
     changed:"Цепочка Спинозы проявила вторую схему. Ток уже подаётся, но выгорел предохранитель.",
     question:["Зажги на тумбочке светильники, отмечающие нужные условия.","Ток уже подаётся. Зажги светильники для двух оставшихся условий."],
@@ -35,7 +35,7 @@ const rooms = [
   },
   {
     name:"Иммануил Кант", short:"Кант", room:"Обсерватория", color:"#efb3ee", symbol:"✦", method:"Опыт и устройство познания", mode:"align", source:2,
-    intro:"Опыт даёт нам наблюдения. Чтобы связать их в одно событие, мы располагаем их во времени и пространстве. Посмотри на записи наблюдателя.",
+    intro:"Ты помнишь путь, потому что воспринимаешь события в пространстве и времени. Посмотри, как астроном восстанавливает путь звезды.",
     observation:"На карточке указано: звезда двигалась с востока к западу. На востоке её отметили раньше, на западе — позже.",
     changed:"Исправленные часы Лейбница помогли проверить время. Запись уточнена: сначала звезда была на западе, затем на востоке.",
     question:["Вставь наблюдения в рамку времени.","Исправь схему по часам Лейбница."],
@@ -46,7 +46,7 @@ const rooms = [
   },
   {
     name:"Карл Поппер", short:"Поппер", room:"Лаборатория", color:"#9fc7ff", symbol:"◎", method:"Критический рационализм", mode:"experiment", source:3,
-    intro:"У гипотезы должен быть риск оказаться ошибочной. Заранее назови результат, при котором от неё придётся отказаться.",
+    intro:"Мой критический рационализм начинается с вопроса «Что опровергло бы мою догадку?» Попробуй сперва на образцах.",
     observation:"Гипотеза утверждает, что каждый солнечный лист даёт светлое пятно. Источник света проверен. Три образца подписаны.",
     changed:"Обсерватория дала эталонную метку. Теперь проверяем конкретное обещание: все лунные листы имеют такую метку.",
     question:["Какой образец может опровергнуть гипотезу о солнечных листах?","Какой образец может опровергнуть правило о лунных листах?"],
@@ -94,6 +94,7 @@ const philosophicalNotes=[
     reflection:"Может ли человек понять текст, совсем не привнося в него собственный опыт, или понимание возникает именно во встрече разных горизонтов?"
   }
 ];
+// Keep both answer slots readable for saves from the longer conversations.
 const discussions=[
   [
     {
@@ -273,9 +274,9 @@ const discussions=[
           "reply": "Именно риск опровержения делает научную гипотезу проверяемой."
         },
         {
-          "approach": 3,
-          "text": "Соберу ещё наблюдения в разных условиях.",
-          "reply": "Это полезно, особенно если условия позволяют отличить предсказания конкурирующих гипотез."
+          "approach": 0,
+          "text": "Усомнюсь даже в самых убедительных наблюдениях.",
+          "reply": "Сомнение полезно. Теперь укажи, какой результат заставит тебя изменить мнение."
         },
         {
           "approach": 1,
@@ -450,6 +451,7 @@ const artifacts=[
 ];
 const roomDiscover=id=>state.discovered.includes(id);
 function hasCandelabrum(){return state.candelabrum===true&&state.candlePicked===true;}
+function hasInnerLight(){return active===5&&state.ending;}
 function candelabrumLit(){return hasCandelabrum()&&state.candleOn===true;}
 function redrawCurrent(){if(!$("corridor").hidden)corridor.redraw();else if(!$("interior").hidden)room.redraw();}
 function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
@@ -459,17 +461,17 @@ function sceneLit(){return false;}
 let calmCooldown=0,panicThoughtTime=0,panicThought="",lastPanicBand=-1,lastPanicRender=-1;
 let finalTrial=null,focusTime=0;
 const fearLines=[
-  "Ничего не вижу. Но пол под ногами всё ещё есть.",
-  "Сердце колотится. Это чувство, а не доказательство опасности.",
-  "Не буду додумывать, что прячется во мраке. Сначала соберу факты.",
-  "Я могу ошибаться в своих догадках. Достаточно сделать следующий шаг."
+  "Темно. Под ногами всё ещё пол.",
+  "Я боюсь. Чего именно?",
+  "Я слышу шаги. Свои?",
+  "Вдруг впереди обрыв?"
 ];
 const reasoningLines=[
-  "Я сомневаюсь, значит, мыслю. По крайней мере в этом я уверен.",
-  "Что мне известно? Пол существует, я стою на нём. Начну с этих посылок.",
-  "У страха есть причина: я не вижу окружения. Это не значит, что мне что-то угрожает.",
-  "Темнота ограничивает мой опыт, но не уничтожает сам мир.",
-  "Моя догадка об опасности — гипотеза. Пока у меня нет подтверждения."
+  "Я сомневаюсь. Значит, я мыслю.",
+  "Из страха ещё не следует, что рядом опасность.",
+  "Почему мне страшно? Я потерял ориентиры.",
+  "Я помню, где стоял, когда погас свет.",
+  "Если пол исчез, на чём я стою?"
 ];
 function currentThought(){
   return !modal.open&&!introLocked&&!transitioning&&panicThoughtTime>0?panicThought:"";
@@ -490,7 +492,7 @@ function renderPanic(){
   const status=$("trial-status");
   const trial=active===5?finalTrial:null;
   status.hidden=!trial;
-  const line=!trial?"":candelabrumLit()?"Испытание разума: погасить канделябр":trial.elapsed<8?"В темноте: "+Math.min(8,Math.floor(trial.elapsed))+" / 8 с":!trial.reasoned?"Сосредоточиться и обдумать ощущение":state.panic>35?"Удержать самообладание (тревога ≤ 35%)":"Рассуждение готово";
+  const line=!trial?"":candelabrumLit()?"Испытание разума: погасить канделябр":trial.elapsed<8?"В темноте: "+Math.min(8,Math.floor(trial.elapsed))+" / 8 с":!trial.reasoned?"Сосредоточиться и обдумать ощущение":state.panic>35?"Дыхание выравнивается…":"Рассуждение готово";
   if(status.textContent!==line)status.textContent=line;
 }
 function updatePanic(dt,nearLight=false){
@@ -498,7 +500,7 @@ function updatePanic(dt,nearLight=false){
   calmCooldown=Math.max(0,calmCooldown-dt);focusTime=Math.max(0,focusTime-dt);panicThoughtTime=Math.max(0,panicThoughtTime-dt);
   const known=state.path.length,lit=candelabrumLit(),safeLight=lit||nearLight;
   // Deliberate reasoning temporarily slows anxious escalation; it does not erase fear.
-  const growth=(12-known*.8)*(focusTime>0?.35:1);
+  const growth=finalTrial?.reasoned ? -12 : (12-known*.8)*(focusTime>0?.35:1);
   state.panic=Math.max(0,Math.min(100,(state.panic??0)+(safeLight?-22:growth)*dt));
   const band=safeLight?-1:Math.min(3,Math.floor(state.panic/25));
   if(band>lastPanicBand&&state.panic>=10&&!safeLight){
@@ -508,7 +510,7 @@ function updatePanic(dt,nearLight=false){
   if(finalTrial&&active===5){
     const pos=room.position();
     if(Math.hypot(pos.x-finalTrial.x,pos.y-finalTrial.y)>28){
-      finalTrial=null;sayThought("Лучше вернусь к знакомому месту, прежде чем продолжать испытание.");
+      finalTrial=null;sayThought("Вернусь к пьедесталу.");
     }else if(lit){
       finalTrial.elapsed=0;finalTrial.reasoned=false;
     }else{
@@ -528,8 +530,8 @@ function calmHero(){
   state.panic=Math.max(0,state.panic-22-known*3);calmCooldown=5;focusTime=5;
   if(trial){
     finalTrial.reasoned=true;
-    sayThought("Я знаю, где стою. Пламя погасло, но это не доказывает, что здесь появилась опасность.",6);
-  }else sayThought(Number.isInteger(lesson)?reasoningLines[lesson]:"Страх — это ощущение, а не доказательство. Я могу двигаться осторожно и проверять свои догадки.");
+    sayThought("Свечи погасли. Пол держит меня.",6);
+  }else sayThought(Number.isInteger(lesson)?reasoningLines[lesson]:"Проверю пол перед собой.");
   lastPanicBand=Math.min(3,Math.floor(state.panic/25));
   save();renderPanic();$(active===null?"hall-world":"world").focus({preventScroll:true});
 }
@@ -542,24 +544,24 @@ function beginFinalTrial(){
   const pos=room.position();
   finalTrial={x:pos.x,y:pos.y,elapsed:0,reasoned:false};
   calmCooldown=0;focusTime=0;renderPanic();
-  monologue(["Я уже стоял здесь при свете. Пол и окружающие предметы мне знакомы.",
-    "В начале пути я боялся темноты. Теперь попробую погасить свечи и рассудить, что действительно изменилось. Останусь на месте, которое уже проверил."]);
+  monologue(["Я вижу пол у пьедестала. В самом начале я боялся, что без света он исчезнет.",
+    "Проверю свою догадку. Останусь на месте, погашу свечи (F) и сосредоточусь (Q)."]);
 }
 function finalQuestion(feedback=""){
   if(!finalTrial||active!==5||candelabrumLit()||finalTrial.elapsed<8||!finalTrial.reasoned||state.panic>35)return;
   show("final-proof","Последнее испытание","Что я могу утверждать в темноте?",
-    '<p>Я ощущаю тревогу, но зрительных сведений стало меньше. Что из этого следует?</p>'+
+    '<p>Свечи погасли. Я всё ещё чувствую пол под ногами. Что показала проверка?</p>'+
     (feedback?'<p class="feedback">'+escapeHTML(feedback)+'</p>':"")+
     '<div class="dialog-answers">'+
     button("final-answer","Если я испытываю страх, значит, рядом обязательно есть опасность.","dialog-answer",'data-id="0"')+
-    button("final-answer","Я знаю, что боюсь; но без дополнительных оснований не могу утверждать ни наличие опасности, ни её отсутствие.","dialog-answer",'data-id="1"')+
+    button("final-answer","Пол подо мной остался. Я ошибся, когда решил, что в темноте он всегда исчезает.","dialog-answer",'data-id="1"')+
     button("final-answer","Если я ничего не вижу, значит, опасности точно нет.","dialog-answer",'data-id="2"')+
     '</div>');
 }
 function answerFinalProof(id){
   if(view!=="final-proof"||!modal.open||!finalTrial||active!==5||candelabrumLit()||finalTrial.elapsed<8||!finalTrial.reasoned||state.panic>35)return;
-  if(id!==1){finalQuestion("Ни страх, ни отсутствие видимых признаков не дают достаточного основания для такого вывода.");return;}
-  state.finalProof=true;finalTrial=null;save();renderPanic();ending();
+  if(id!==1){finalQuestion("Я проверил только место, где стою. Хватит ли одного такого случая, чтобы опровергнуть слово «всегда»?");return;}
+  state.finalProof=true;state.panic=0;clearThought();finalTrial=null;save();renderPanic();ending();
 }
 function discoverCurrentRoom(){
   if(active===null||state.discovered.includes(active))return;
@@ -649,9 +651,8 @@ function completeIntroFall(){
   redrawCurrent();
   introTimer=setTimeout(()=>{
     if(!introLocked||$("corridor").hidden)return;
-    monologue(["Ай! Откуда я упал? Последнее, что помню, — поздний вечер. Если это сон, у него подозрительно твёрдый пол.",
-      "Где я? Темно так, что даже собственных рук не видно. Сердце колотится, но это ещё не значит, что здесь опасно.",
-      "Слева вдалеке будто мерцает огонёк. Пойду осторожно. Если мои догадки верны, смогу осмотреться."]);
+    monologue(["Ай! Если это сон, у него подозрительно твёрдый пол.",
+      "Страшно сделать шаг. Вдруг там обрыв? Слева что-то мерцает. Проверю, куда ступаю."]);
   },350);
 }
 function startIntro(){
@@ -768,6 +769,7 @@ function enter(index,immediate=false) {
   $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
   $("room-tag").textContent=roomDiscover(index)?(r?.room??"Зал просветления"):"Неизвестная комната";
+  $("map").appendChild($("panic-hud"));
   room.enter(index);renderInventory();renderPanic();syncMusic();
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
@@ -777,6 +779,7 @@ function walkHall(arrival,immediate=false) {
   const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
   clearThought();room.stop();finalTrial=null;active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
+  $("hall-world").parentElement.appendChild($("panic-hud"));
   corridor.start(state.stage,arrival??fromRoom);renderInventory();renderPanic();syncMusic();
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
@@ -786,13 +789,16 @@ function popup(container,anchor,label,caption="") {
   if(el.hidden!==hidden)el.hidden=hidden;
   if(hidden)return;
   const screen=el.parentElement;
+  // Give the thought priority. Move the action, never the line above the head.
+  const below=caption==="Канделябр"||Boolean(currentThought());
+  el.classList.toggle("below-hero",below);
   const button=el.querySelector("button"), name=el.querySelector("span");
   if(button.textContent!==label)button.textContent=label;
   if(name.textContent!==caption)name.textContent=caption;
   const inset=Math.min(50,(el.offsetWidth/2+6)/Math.max(screen.clientWidth,1)*100);
   const top=(el.offsetHeight+8)/Math.max(screen.clientHeight,1)*100;
   el.style.left=Math.min(100-inset,Math.max(inset,anchor.x))+"%";
-  el.style.top=Math.min(97,Math.max(top,anchor.y))+"%";
+  el.style.top=(below?Math.min(100-top,64):Math.min(97,Math.max(top,anchor.y)))+"%";
 }
 function roomReport(x,y,item,anchor) {
   const objectNames=["Зеркало","Карточки","Схема цепи","Звёздная карта","Образцы"];
@@ -824,7 +830,7 @@ function hallInteract(item) {
     const pos=corridor.position();
     if(hasCandelabrum()||state.stage!==0||!inInteractionRange(item,pos.x,pos.y))return;
     state.candelabrum=true;state.candlePicked=true;state.candleOn=true;state.panic=Math.max(0,state.panic-30);save();renderPanic();renderInventory();redrawCurrent();
-    monologue("Наконец-то хоть немного света. Наверное, уже глубокая ночь. В доме ни души… по крайней мере, пока. Возьму канделябр с собой.");return;
+    monologue("А вот и пол. Я уже успел вообразить пропасть! На подсвечнике надпись «Собери пять искр разума. Что ты будешь знать, когда погаснет свет?»");return;
   }
   if(item.room!==undefined){enter(item.room);return;}
   if(item.to!==undefined){
@@ -924,53 +930,32 @@ function inspect(spot) {
   const r=rooms[active];
   monologue("Что тут на столе? "+(variant(active)?r.changed:r.observation));
 }
-const darkReplies=[
-  "Темнота лишает тебя зрительных впечатлений, но не способности сомневаться и мыслить. Начни с того, в чём не можешь усомниться.",
-  "Мрак не меняет связи между причинами. Чем лучше понимаешь свои страхи, тем меньше они властвуют над тобой.",
-  "У темноты есть основание, как и у твоего беспокойства. Отсутствие известной причины не доказывает, что причин нет.",
-  "Без света наш чувственный опыт ограничен. Но рассудок всё ещё может упорядочивать то немногое, что нам дано.",
-  "Ты предполагаешь, что темнота опасна. А какие наблюдения могли бы подтвердить или опровергнуть это предположение?"
-];
 const heroGreetings=[
-  "Вы кто такой? И почему в этом доме зеркала выглядят умнее меня?",
-  "Здравствуйте… Я вообще-то ищу выход, но, похоже, сначала придётся доказать, что он существует.",
-  "Вы часовщик? Или здесь время тоже требует философского объяснения?",
-  "Я уже нашёл три искры, но всё ещё не понимаю, где нахожусь. Может, вы знаете, как устроен этот мир?",
-  "Последняя проверка? Надеюсь, у вас тут гипотеза о том, что я выберусь из этого дома."
+  "В зеркале ещё одна свеча. А вдруг и та, что у меня в руке, мне снится?",
+  "Мне страшно. Значит ли это, что впереди опасность?",
+  "Когда горит свет, мне спокойнее. Почему он вообще загорается?",
+  "Как я найду дорогу, если свет погаснет?",
+  "Я решил, что в темноте пол исчезает. Как проверить такую догадку?"
 ];
-const heroReactions=[
-  "То есть я мыслю, следовательно, существую. Отлично. Осталось доказать существование выхода.",
-  "Правило, посылки, вывод. Похоже, аргумент «ну мне кажется» тут не прокатит.",
-  "У всего есть основание. Даже у моего падения? Пока подозреваю гравитацию.",
-  "Получается, разум не просто смотрит на мир, а упорядочивает то, что мы воспринимаем.",
-  "Значит, разум должен уметь не только строить теории, но и признавать, когда они неверны."
-];
-const dialogueDetails=[
-  ["Сомнение здесь — не цель, а инструмент: оно временно отстраняет убеждения, которые могут оказаться ошибочными.","Даже если я сомневаюсь, сам акт сомнения подтверждает, что мышление происходит. Это и есть отправная точка cogito.","Но из существования мыслящего субъекта ещё не следует, что все представления о внешнем мире верны."],
-  ["Геометрический метод начинается с определений и аксиом, а затем шаг за шагом выводит положения.","В «Этике» я говорю о единой субстанции — Боге, или Природе. Всё существующее связано с её необходимостью.","Свобода не означает беспричинный выбор. Она возрастает, когда мы понимаем причины своих желаний и поступков."],
-  ["Принцип достаточного основания требует спрашивать не только «что произошло?», но и «почему именно так, а не иначе?».","Событие может иметь ближайшую причину, но объяснение причины ещё не всегда раскрывает весь смысл и порядок факта.","Основание может существовать, даже если наш разум не способен полностью его обнаружить."],
-  ["Пространство и время у меня не просто свойства вещей: это априорные формы, через которые человеку дан чувственный опыт.","Рассудок связывает данные опыта с помощью категорий, например причинности. Поэтому опыт — не хаотичная сумма ощущений.","Мы познаём явления, но не можем просто снять все условия человеческого познания и увидеть вещи сами по себе."],
-  ["Теория научна, если можно указать условия, при которых она оказалась бы ошибочной.","Подтверждающие примеры сами по себе не доказывают универсальный закон: сколько бы белых лебедей мы ни увидели, это не докажет, что других не существует.","Но неудачный опыт тоже требует проверки: ошибка прибора или исходных условий может выглядеть как опровержение."]
+const insights=[
+  "Зеркало могло обмануть меня. Но пока я сомневаюсь, я мыслю и существую.",
+  "Чтобы из страха вывести опасность, пришлось бы доказать, что страх всегда говорит правду.",
+  "Теперь я могу объяснить, почему зажёгся фонарь. А что заставило меня вообразить обрыв?",
+  "Я могу вспомнить, где стоял до того, как погас свет. Место и время связывают мои впечатления.",
+  "Если хотя бы раз в темноте пол удержит меня, догадка «пол всегда исчезает» рухнет."
 ];
 function talk() {
   if(!rooms[active])return;
   const r=rooms[active], finished=state.ending;
-  const first=!state.metPhilosophers.includes(active);
-  if(first){state.metPhilosophers.push(active);save();}
+  if(!state.metPhilosophers.includes(active)){state.metPhilosophers.push(active);save();}
   discoverCurrentRoom();
   state.panic=Math.max(0,state.panic-18);renderPanic();
   dialogueIndex=0;
-  dialogue=finished?[{who:r.name,text:"Твой путь уже завершён. Наши беседы сохранены в журнале."}]:[
+  dialogue=finished||state.path.includes(active)?
+    [{who:r.name,text:"Я уже рассказал тебе всё, что знаю. Твои выводы остались в журнале."}]:[
     {hero:true,text:heroGreetings[active]},
-    ...(first||!candelabrumLit()?[{hero:true,text:candelabrumLit()?"Постойте… Вы всё это время стояли здесь в полной темноте? Вас это совсем не тревожит?":"Кто здесь? Вы спокойно стоите в этой темноте? Как вам вообще не страшно?"},{who:r.name,text:darkReplies[active]}]:[]),
     {who:r.name,text:"Я "+r.name+". "+r.intro,question:0},
-    {who:r.name,text:"",response:true},
-    {who:r.name,text:dialogueDetails[active][0]},
-    {who:r.name,text:dialogueDetails[active][1],question:1},
-    {who:r.name,text:"",response:true},
-    {who:r.name,text:dialogueDetails[active][2]},
-    {hero:true,text:heroReactions[active]},
-    ...(variant(active)?[{who:r.name,text:r.changed}]:[])
+    {who:r.name,text:"",response:true}
   ];
   renderDialogue();
 }
@@ -1085,10 +1070,10 @@ function check() {
   const priorFoundations=allFoundations();
   state.variants[active]=v;state.path.push(active);save();renderHouse();room.refresh(active);
   const keyNotice=!priorFoundations&&allFoundations()?'<p class="key-awarded" role="status">Подсказка. Ключ спрятан '+keyPlaces[keyRoom()]+'.</p>':"";
-  const finalNotice=hasAll()?'<p>Обе проверки завершены. Теперь доступна дверь в финальную галерею.</p>':"";
+  const finalNotice=hasAll()?'<p>Пять искр собраны. Пройди через «Порог понимания».</p>':"";
   const affected=rooms.filter((other,i)=>other.source===active&&!state.path.includes(i));
   const influence=affected.length?"Искра изменила детали в комнате «"+affected[0].room+"».":"";
-  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+(task?.note??r.hint)+'</p><p class="key-awarded">У входа появился предмет: '+artifacts[active][1]+'.</p>'+keyNotice+finalNotice+
+  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+insights[active]+'</p><p class="key-awarded">У входа можно взять предмет '+artifacts[active][1]+'.</p>'+keyNotice+finalNotice+
     (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("close","Продолжить в комнате","gold")+'</div>');
 }
 function escapeHTML(value) {
@@ -1097,7 +1082,7 @@ function escapeHTML(value) {
 function journal(savedId=null) {
   const entries=state.path.map((id,i)=>{
     const r=rooms[id];
-    return '<article class="entry"><div class="eyebrow">'+(i+1)+'. '+r.name+'</div><h3>'+r.reward+'</h3><p>'+(variant(id)?r.changed:r.observation)+'</p></article>';
+    return '<article class="entry"><div class="eyebrow">'+(i+1)+'. '+r.name+'</div><h3>'+r.reward+'</h3><p>'+insights[id]+'</p></article>';
   }).join("");
   const conversations=state.path.map(id=>{
     const choices=discussions[id].map((q,i)=>q.options[state.choices[id]?.[i]]).filter(Boolean);
@@ -1132,12 +1117,13 @@ function restartPrompt(returnToEnding=false) {
 function ending() {
   if(!hasAll()||active!==5||(!state.finalProof&&!state.ending))return;
   state.endingId=currentEnding();state.ending=true;save();renderHouse();
-  const first=rooms[state.path[0]], last=rooms[state.endingId];
+  const last=rooms[state.endingId];
   const route=state.path.map(id=>rooms[id].short).join(" → ");
   const result=choiceResult(state.path,state.choices);
   const reasons=["Ты искал несомненные основания и не принимал видимость за знание.","Ты предпочитал строгие посылки и логически обоснованные выводы.","Ты стремился выяснить причины и достаточные основания происходящего.","Ты обращал внимание на опыт и условия, в которых он становится знанием.","Ты выбирал критическую проверку и был готов пересматривать гипотезы."];
-  const reasoning=result.total?'<div class="ending-choices"><h3>Твой философский путь</h3><p>'+reasons[state.endingId]+'</p><p>Твои ответы: '+result.total+' из 10. Ближе всего тебе подход: <strong>'+last.method+'</strong>.</p><div class="approach-results">'+rooms.map((r,i)=>'<div class="approach-result'+(i===state.endingId?" winner":"")+'"><span>'+r.short+'</span><meter min="0" max="'+result.total+'" value="'+result.scores[i]+'"></meter><strong>'+result.scores[i]+'</strong></div>').join("")+'</div></div>':"<p>В этом сохранении ещё нет ответов в диалогах, поэтому финал определён маршрутом.</p>";
-  show("ending","Просветление · 5 из 5",last.ending[0],'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>Пять искр. Темнота осталась, и страх не обязан исчезать. Но теперь я умею отличать чувство от знания, сомневаться, обосновывать и проверять свои выводы. Возможно, просветление — не готовая истина, а способность мыслить самостоятельно.</p></div></div></div><div class="final-art" aria-hidden="true">'+last.symbol+'</div><p>'+first.opening+'</p><p>'+last.ending[1]+'</p><p class="result-route"><strong>Результат · 5 из 5 искр</strong><br>'+route+
+  const reasoning=result.total?'<div class="ending-choices"><h3>Твой философский путь</h3><p>'+reasons[state.endingId]+'</p><p>По твоим ответам тебе ближе всего подход «<strong>'+last.method+'</strong>».</p><div class="approach-results">'+rooms.map((r,i)=>'<div class="approach-result'+(i===state.endingId?" winner":"")+'"><span>'+r.short+'</span><meter min="0" max="'+result.total+'" value="'+result.scores[i]+'"></meter><strong>'+result.scores[i]+'</strong></div>').join("")+'</div></div>':"<p>В этом сохранении ещё нет ответов в диалогах, поэтому финал определён маршрутом.</p>";
+  const sparks=state.path.map((id,i)=>'<span style="color:'+rooms[id].color+';--delay:'+i*.14+'s">'+rooms[id].symbol+'</span>');
+  show("ending","Просветление · 5 из 5",last.ending[0],'<div class="enlightenment" style="--glow:'+last.color+'">'+sparks.slice(0,2).join("")+'<canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas>'+sparks.slice(2).join("")+'</div><p>«В начале я принял свой страх за знание. Теперь я знаю, где стою, и понимаю, как проверить следующий шаг».</p><p>Пять искр вспыхивают в тебе. Впервые ты видишь зал при погасших свечах.</p><p>' +last.ending[1]+'</p><p class="result-route"><strong>Результат · 5 из 5 искр</strong><br>'+route+
     '</p>'+reasoning+'<div class="actions">'+button("journal","Открыть журнал")+button("restart-question","Начать новый путь","gold")+'</div>');
   portrait(5,"player-portrait");
 }

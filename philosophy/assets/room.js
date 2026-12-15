@@ -13,7 +13,7 @@ function interactionDistance(p,x,y){
   const [a,b,w,h]=interactionBounds(p);
   return Math.hypot(x-Math.max(a,Math.min(a+w,x)),y-Math.max(b,Math.min(b+h,y)));
 }
-function interactionRange(p){return p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
+function interactionRange(p){return p.id===6?34:p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
 function inInteractionRange(p,x,y){return interactionDistance(p,x,y)<interactionRange(p);}
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true}), keys=new Set();
@@ -137,9 +137,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     camX-=shakeX;camY-=shakeY;shakeX=0;shakeY=0;
     if(immediate)shakeStrength=0;
     const width=viewWidth(), height=viewportHeight;
-    const horizontal=scene.art.width-width, vertical=scene.art.height-height;
-    const cx=horizontal<0?horizontal/2:clamp(x-width/2,0,horizontal);
-    const cy=vertical<0?vertical/2:clamp(y-height/2,0,vertical);
+    // The unlit space beyond the walls leaves room for centred speech at the edges.
+    const cx=x-width/2, cy=y-height/2;
     const blend=immediate||reduced.matches?1:1-Math.exp(-14*dt);
     camX+=(cx-camX)*blend;
     camY+=(cy-camY)*blend;
@@ -190,6 +189,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       fill(-6,-11,11,2,"#bd805a");fill(3,-9,2,4,"#bd805a");fill(-2,-9,2,2,"#f0cb87");
       fill(-7,-6,3,5,"#775748");
     }
+    return z-21;
   }
   function drawCandelabrum(px,py,time,lit,scale=1,target=ctx){
     const ctx=target;
@@ -223,7 +223,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const t=falling?Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration)):1;
     const h=falling?Math.max(0,y-camY-32)*(1-Math.pow(t,1.65)):0;
     heroCtx.setTransform(1,0,0,1,0,0);heroCtx.clearRect(0,0,48,48);
-    drawActor(24,30,time,false,"#6d9a7e",undefined,heroCtx);
+    const headY=drawActor(24,30,time,false,"#6d9a7e",undefined,heroCtx);
     if(!falling&&hasCandelabrum())drawCandelabrum(24+(heading[0]<0?-8:8),24,time,candelabrumLit(),.42,heroCtx);
     if(!falling&&heldArtifactId()!==null)drawHeldArtifact(heldArtifactId(),24+(heading[0]<0?10:-10),25);
     heroLayer.style.width=48/viewWidth()*100+"%";
@@ -241,7 +241,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     // The carried flame illuminates the carrier even when the head projects over a wall.
     // The wall clipping applies to the ground, not to the sprite above that ground.
-    const ownLight=!falling&&candelabrumLit();
+    const ownLight=!falling&&(candelabrumLit()||hasInnerLight());
     const sa=ownLight?26:Math.min(heroShade[3],maskAlpha(x,y-h),maskAlpha(x,y-h-5));
     heroCtx.globalCompositeOperation="source-atop";
     const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
@@ -259,10 +259,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
     thoughtLayer.hidden=!line;
     if(line){
-      // Use exactly the same world-to-screen projection as the hero sprite.
-      // No wall/viewport clamping or alternative side/below placement.
+      // Same sprite origin and animated crown, including walk and idle frames.
       thoughtLayer.style.left=(x-camX)/viewWidth()*100+"%";
-      thoughtLayer.style.top=(y-h-camY-25)/viewportHeight*100+"%";
+      thoughtLayer.style.top=(y-h-camY-30+headY)/viewportHeight*100+"%";
       thoughtLayer.style.opacity=String(thoughtOpacity());
     }else thoughtLayer.style.opacity="0";
     if(falling&&t>=1)completeIntroFall();
@@ -356,11 +355,11 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
     }
     // The mask is clipped to the walkable map; light cannot illuminate the void.
-    const darkRoom=true;
+    const innerLight=hasInnerLight();
     const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
     if(shade.width!==sw||shade.height!==sh){shade.width=sw;shade.height=sh;lightKey="";}
     const lights=scene.points.filter(p=>p.candelabrum&&!hasCandelabrum());
-    const nextLightKey=[sw,sh,darkRoom,Math.round(camX*2),Math.round(camY*2),candelabrumLit()?Math.round(x*2):"-",candelabrumLit()?Math.round(y*2):"-",...lights.map(p=>p.lampKey??"candle")].join("|");
+    const nextLightKey=[sw,sh,innerLight,Math.round(camX*2),Math.round(camY*2),(innerLight||candelabrumLit())?Math.round(x*2):"-",(innerLight||candelabrumLit())?Math.round(y*2):"-",...lights.map(p=>p.lampKey??"candle")].join("|");
     if(nextLightKey!==lightKey){
     lightKey=nextLightKey;visibilitySamples.clear();
     shadeCtx.setTransform(1,0,0,1,0,0);
@@ -386,7 +385,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     for(const p of lights){
       if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51);
     }
-    if(candelabrumLit())illuminate(x,y,100);
+    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?160:100);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
@@ -402,7 +401,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     paintHero(time,falling);
     if(canvas.id==="world"&&candelabrumLit()&&scene.points.some(p=>p.npc&&Math.hypot(x-p.x,y-p.y)<75&&maskAlpha(p.x,p.y-8)<242))discoverCurrentRoom();
     if(pendingDoor){report?.(x,y,null,null);activate(pendingDoor);return;}
-    const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
+    const anchor=overlay(at),reportKey=[!!currentThought(),at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
     }catch(error){console.error("Game frame:",error);lightKey="";}finally{painting=false;schedule();}
   }
