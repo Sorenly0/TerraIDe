@@ -457,19 +457,27 @@ function impactSound(){try{
   const noise=impactAudio.createBufferSource(),filter=impactAudio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=650;noise.buffer=buffer;noise.connect(filter);filter.connect(impactAudio.destination);noise.start(now);
 }catch{}}
 function finishIntro(){if(!introLocked||introFall||view!=="monologue")return;introLocked=false;state.introDone=true;save();}
-function startIntro(){
-  introLocked=true;
-  beginMusic();prepareImpact();clearTimeout(introTimer);
-  const duration=2600;
-  introFall={start:performance.now(),duration};walkHall();
-  introFall.start=performance.now();
+function completeIntroFall(){
+  if(!introFall)return;
+  clearTimeout(introTimer);
+  introFall=null;introImpact=performance.now();impactSound();
+  redrawCurrent();
   introTimer=setTimeout(()=>{
-    if(!introFall)return;introFall=null;introImpact=performance.now();impactSound();
-    redrawCurrent();
-    introTimer=setTimeout(()=>{if($("corridor").hidden)return;monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
+    if(!introLocked||$("corridor").hidden)return;
+    monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
       "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
-      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. На полке рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);},300);
-  },duration);
+      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. На полке рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);
+  },350);
+}
+function startIntro(){
+  clearTimeout(introTimer);introLocked=true;introImpact=-Infinity;
+  state.stage=0;corridor.reset();beginMusic();prepareImpact();
+  introFall={start:performance.now(),duration:2600};
+  walkHall(stages[0].spawn);
+  // Begin the clock after the scene has been built and its first frame painted.
+  if(introFall)introFall.start=performance.now();
+  // Safety fallback for background tabs or throttled animation frames.
+  introTimer=setTimeout(completeIntroFall,3100);
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
