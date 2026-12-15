@@ -37,7 +37,7 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
-  if(index===0)points.push({stage:0,x:111,y:353,shelfX:111,shelfY:332,candelabrum:true,name:"Канделябр"});
+  if(index===0)points.push({stage:0,x:111,y:365,shelfX:111,shelfY:344,lightX:111,lightY:323,supportBlock:[95,320,32,29],candelabrum:true,name:"Канделябр"});
   rect(0,0,960,700,"#201827");
   for(let i=0;i<3200;i++){
     const x=rand(960),y=rand(700);
@@ -57,10 +57,10 @@ function corridorArt(index) {
   ][index];
   const blocks=[];
   if(index===0){
-    oval(111,339,16,5,"#211728a8");
-    cabinet(97,320,28,19,["#302333","#765044","#c39976"]);
-    rect(95,329,32,4,"#bf9472");rect(98,333,26,2,"#493040");
-    blocks.push([95,320,32,19]);
+    oval(111,350,16,5,"#211728a8");
+    cabinet(97,320,28,29,["#302333","#765044","#c39976"]);
+    rect(95,341,32,4,"#bf9472");rect(98,345,26,2,"#493040");
+    blocks.push([95,320,32,29]);
   }
   const lampColor=["#ffc584","#c8b6ed","#f2ca8d"][index];
   const lampPalette=[
