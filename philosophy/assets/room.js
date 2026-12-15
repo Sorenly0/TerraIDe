@@ -95,7 +95,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     camX+=(cx-camX)*blend;
     camY+=(cy-camY)*blend;
   }
-  function resize() {
+  function resize(repaint=true) {
     if(!enabled)return;
     const {width,height}=canvas.parentElement.getBoundingClientRect();
     if(!width||!height)return;
@@ -106,6 +106,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     canvas.width=nextWidth;canvas.height=nextHeight;
     ctx.imageSmoothingEnabled=false;
     centerCamera(true);
+    if(repaint)redraw();
   }
   function drawActor(px,py,time,npc=false,color="#6d9a7e",hair) {
     const direction=npc?[0,1]:heading;
@@ -135,8 +136,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       fill(-7,-6,3,5,"#775748");
     }
   }
-  function drawCandelabrum(px,py,time,lit){
-    const fill=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(px+a,py+b,w,h);};
+  function drawCandelabrum(px,py,time,lit,scale=1){
+    const fill=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(px+Math.round(a*scale),py+Math.round(b*scale),Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));};
     fill(-8,0,16,3,"#503b43");fill(-6,-3,12,3,"#b68a50");fill(-2,-13,4,12,"#d1a961");
     fill(-9,-12,18,3,"#c49a58");fill(-9,-16,3,7,"#a77b48");fill(6,-16,3,7,"#a77b48");
     for(const dx of [-8,0,8]){
@@ -145,11 +146,12 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(lit){const flicker=Math.sin(time/130+dx)>0?1:0;fill(dx-2,top-7-flicker,4,5+flicker,"#eeb05b");fill(dx-1,top-5,2,3,"#fff1b1");}
     }
   }
-  function tick(time) {
+  function redraw(){if(!enabled||!scene)return;if(raf)cancelAnimationFrame(raf);raf=0;tick(performance.now(),true);}
+  function tick(time,paintOnly=false) {
     raf=0;if(!enabled)return;
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
     const oldX=x,oldY=y;
-    if(allowed()){
+    if(!paintOnly&&allowed()){
       const vector=[...keys].map(k=>travelKeys[k]).reduce(([a,b],[dx,dy])=>[a+dx,b+dy],[0,0]);
       const length=Math.hypot(...vector);
       if(length){
@@ -177,7 +179,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const at=closest();
     if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
     for(const p of scene.points){
-      if(p.candelabrum){if(!hasCandelabrum())drawCandelabrum(p.x,p.y,time,true);else continue;}
+      if(p.candelabrum&&hasCandelabrum())continue;
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
       if(p.artifact){
         const bob=Math.round(Math.sin(time/300)*2);
@@ -220,7 +222,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.clip();
     // A very faint ambient level keeps the layout and the hero's bearings visible.
     shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
-    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.67)":"rgba(16,12,28,.06)";
+    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.84)":"rgba(16,12,28,.06)";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.globalCompositeOperation="destination-out";
     function illuminate(px,py,radius,strength=1){
@@ -233,26 +235,26 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(darkRoom){
       for(const p of scene.points){
         if(p.lamp&&lampLit(p))illuminate(p.x,p.y-10,155);
-        if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-8,72);
+        if(p.candelabrum&&!hasCandelabrum())illuminate(p.shelfX,p.shelfY-8,78);
       }
     }
-    if(candelabrumLit())illuminate(x,y-8,94);
+    if(candelabrumLit())illuminate(x,y-8,100);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);
     // Keep the pickup readable even at minimum ambient lighting.
     for(const p of scene.points){
-      if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.x,p.y,time,true);
+      if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.shelfX,p.shelfY,time,true,.75);
       if(p.lamp){ctx.fillStyle=lampLit(p)?"#fff0b0":"#a68b66";ctx.fillRect(p.x-2,p.y-17,4,4);}
     }
     if(falling){
-      const t=Math.min(1,(performance.now()-introFall.start)/1250);
-      const h=185*(1-t*t);
+      const t=Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration));
+      const h=160*(1-Math.pow(t,1.8));
       ctx.save();ctx.translate(x,y-h);ctx.rotate((1-t)*Math.PI*4);
       drawActor(0,0,time);ctx.restore();
       ctx.fillStyle="rgba(20,15,28,.45)";ctx.beginPath();ctx.ellipse(x,y+3,8+t*4,4,0,Math.PI*2);ctx.fill();
     }else{
       drawActor(x,y,time);
-      if(candelabrumLit())drawCandelabrum(x+12,y-4,time,true);
+      if(candelabrumLit())drawCandelabrum(x+(heading[0]<0?-8:8),y-6,time,true,.42);
       if(typeof introImpact!=="undefined"&&canvas.id==="hall-world"&&performance.now()-introImpact<450){
         const t=(performance.now()-introImpact)/450;
         ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
@@ -294,19 +296,19 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   });
   window.addEventListener("keyup",event=>keys.delete(event.code));
   window.addEventListener("blur",()=>keys.clear());
-  if("ResizeObserver" in window)new ResizeObserver(resize).observe(canvas.parentElement);
+  if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
       scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
-      resize();centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
-      if(raf)cancelAnimationFrame(raf);
-      tick(performance.now());
+      resize(false);centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
+      redraw();
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
     pause(){keys.clear();path=[];},
     aim,
+    redraw,
     use(){const item=closest();if(item)activate(item);},
     position:()=>({x,y})
   };
@@ -339,6 +341,7 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey, showsArtifact=(
     refresh(id) {walker.start(sceneWithKey(current,id),walker.position());},
     background:id=>get(id).art,
     use:walker.use,
+    redraw:walker.redraw,
     stop:walker.stop,
     pause:walker.pause
   };
