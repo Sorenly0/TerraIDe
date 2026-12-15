@@ -481,3 +481,9 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 
 /* Pitch-black unlit game area; menus keep their existing color palette. */
 .hall-screen,.room-viewport{background:#000}
+
+/* The lantern has its own hand and toggle; a second item is independently equipped. */
+.inventory-slot.item-held{border-color:#b9e0a7;background:#34443a;box-shadow:inset 0 0 0 1px #b9e0a7}
+.held-use{flex:none;min-height:44px;font-size:var(--small-text);padding:6px 12px}
+.artifact-tools details{margin:8px 0}
+.artifact-tools .actions{flex-wrap:wrap}
