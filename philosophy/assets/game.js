@@ -439,7 +439,7 @@ const modal=$("modal");
 const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introLocked&&!transitioning,id=>allFoundations()&&!hasKey()&&keyRoom()===id,id=>state.path.includes(id)&&!state.inventory.includes(id));
 const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introLocked&&!transitioning,isOpenDoor);
 const accents=rooms.map(x=>x.color);
-let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[],introLocked=false,transitioning=false,transitionTimer=0,transitionLayer=null;
+let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[],introLocked=false,transitioning=false,transitionTimer=0,transitionLayer=null,transitionEpoch=0;
 const artifacts=[
   ["◈","Осколок зеркала","Сомневайся в изображении: спроси, что останется истинным, даже если чувства обманывают."],
   ["▤","Карточка аксиом","Начни с правила, добавь частный случай, затем выведи следствие."],
@@ -648,15 +648,50 @@ function renderHouse() {
 }
 function sceneTransition(change){
   if(transitioning)return;
-  transitioning=true;room.pause();corridor.pause();
-  if(!transitionLayer){transitionLayer=document.createElement("div");transitionLayer.className="scene-wipe";transitionLayer.setAttribute("aria-hidden","true");document.body.appendChild(transitionLayer);}
-  transitionLayer.className="scene-wipe cover";
-  transitionTimer=setTimeout(()=>{
-    try{change();}finally{
-      transitionLayer.className="scene-wipe reveal";
-      transitionTimer=setTimeout(()=>{transitionLayer.className="scene-wipe";transitioning=false;redrawCurrent();},280);
+  transitioning=true;
+  const epoch=++transitionEpoch;
+  room.pause();corridor.pause();
+  renderPanic();
+  $("hall-prompt").hidden=true;$("room-prompt").hidden=true;
+  if(!transitionLayer){
+    transitionLayer=document.createElement("div");
+    transitionLayer.className="scene-wipe";
+    transitionLayer.setAttribute("aria-hidden","true");
+    document.body.appendChild(transitionLayer);
+  }
+  const layer=transitionLayer;
+  const current=()=>transitioning&&epoch===transitionEpoch;
+  function animate(phase,animation,done){
+    let finished=false;
+    const complete=()=>{
+      if(finished)return;finished=true;
+      layer.removeEventListener("animationend",onEnd);
+      if(!current())return;
+      clearTimeout(transitionTimer);done();
+    };
+    function onEnd(event){if(event.target===layer&&event.animationName===animation)complete();}
+    layer.addEventListener("animationend",onEnd);
+    layer.className="scene-wipe "+phase;
+    // Fallback when animations are throttled or disabled.
+    transitionTimer=setTimeout(complete,440);
+  }
+  function finish(){
+    layer.className="scene-wipe";transitioning=false;
+    renderPanic();redrawCurrent();
+  }
+  animate("cover","scene-cover",()=>{
+    // Maintain a fully opaque screen throughout scene construction.
+    layer.className="scene-wipe covered";
+    try{change();}catch(error){console.error("Room transition:",error);}
+    let revealed=false;
+    function reveal(){
+      if(revealed||!current())return;revealed=true;
+      clearTimeout(transitionTimer);
+      animate("reveal","scene-reveal",finish);
     }
-  },280);
+    transitionTimer=setTimeout(reveal,120);
+    requestAnimationFrame(()=>requestAnimationFrame(reveal));
+  });
 }
 function enter(index,immediate=false) {
   if(index!==5&&!rooms[index]||index===5&&!state.finalOpen)return;
@@ -729,10 +764,12 @@ function hallInteract(item) {
       monologue("Ещё одна закрытая дверь. Нужно завершить оба испытания на этом этаже.");
       return;
     }
-    if(item.stage===0&&item.to===1){state.unlocked=true;$("key-state").hidden=true;}
-    if(item.to===2)state.finalOpen=true;
-    state.stage=item.to;save();
-    walkHall(transitions.find(d=>d.stage===item.to&&d.to===item.stage));
+    sceneTransition(()=>{
+      if(item.stage===0&&item.to===1){state.unlocked=true;$("key-state").hidden=true;}
+      if(item.to===2)state.finalOpen=true;
+      state.stage=item.to;save();
+      walkHall(transitions.find(d=>d.stage===item.to&&d.to===item.stage),true);
+    });
     return;
   }
   const index=hallFinds.indexOf(item);
@@ -758,7 +795,7 @@ function plan(index=state.stage) {
   show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
 }
 function home() {
-  clearTimeout(introTimer);introFall=null;introLocked=false;clearTimeout(transitionTimer);transitioning=false;if(transitionLayer)transitionLayer.className="scene-wipe";
+  clearTimeout(introTimer);introFall=null;introLocked=false;clearTimeout(transitionTimer);transitionEpoch++;transitioning=false;if(transitionLayer)transitionLayer.className="scene-wipe";
   if(modal.open)modal.close();
   room.stop();corridor.stop();active=null;
   $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();renderPanic();syncMusic();
