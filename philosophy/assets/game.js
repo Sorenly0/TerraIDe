@@ -461,7 +461,7 @@ function monologue(lines){monologueQueue=Array.isArray(lines)?[...lines]:[lines]
 function nextMonologue(){
   if(!monologueQueue.length){finishIntro();modal.close();redrawCurrent();return;}
   const line=monologueQueue.shift();
-  show("monologue","Внутренний голос","Мысли героя",'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>'+escapeHTML(line)+'</p></div></div></div><div class="actions">'+button("monologue-next",monologueQueue.length?"Дальше":"Продолжить","gold")+'</div>');
+  show("monologue","","",'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><p>'+escapeHTML(line)+'</p></div></div></div><div class="actions">'+button("monologue-next",monologueQueue.length?"Дальше":"Продолжить","gold")+'</div>');
   portrait(5,"player-portrait");
 }
 let impactAudio;
@@ -669,7 +669,7 @@ function variant(id) {
 function show(kind,kicker,title,body) {
   view=kind;
   $("modal-kicker").textContent=kicker;
-  $("modal-content").innerHTML='<section class="sheet"><h2 id="modal-title" tabindex="-1">'+title+'</h2>'+body+'</section>';
+  $("modal-content").innerHTML='<section class="sheet"><h2 id="modal-title" tabindex="-1"'+(kind==="monologue"?' class="visually-hidden"':'')+'>'+(kind==="monologue"?"Реплика":title)+'</h2>'+body+'</section>';
   if(!modal.open){room.pause();corridor.pause();modal.showModal();}
   $("modal-title").focus({preventScroll:true});
 }
