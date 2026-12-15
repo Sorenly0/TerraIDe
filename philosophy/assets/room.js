@@ -10,6 +10,7 @@ const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d"), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d");
   const renderScale=3;
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
@@ -186,10 +187,25 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       }
     }
     const falling=typeof introFall!=="undefined"&&introFall&&canvas.id==="hall-world";
-    if(typeof sceneLit==="function"&&!sceneLit(canvas.id)){
+    if(typeof sceneLit==="function"&&(canvas.id==="hall-world"||!sceneLit(canvas.id))){
       const glow=ctx.createRadialGradient(x,y,12,x,y,100);
       glow.addColorStop(0,"rgba(12,10,27,.14)");glow.addColorStop(.55,"rgba(12,10,27,.52)");glow.addColorStop(1,"rgba(12,10,27,.83)");
-      ctx.fillStyle=glow;ctx.fillRect(camX,camY,viewWidth(),viewportHeight);
+      if(canvas.id==="hall-world"){
+        if(shade.width!==canvas.width||shade.height!==canvas.height){shade.width=canvas.width;shade.height=canvas.height;}
+        shadeCtx.setTransform(renderScale,0,0,renderScale,-camX*renderScale,-camY*renderScale);
+        shadeCtx.globalCompositeOperation="source-over";shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
+        const dark=shadeCtx.createRadialGradient(x,y,12,x,y,100);
+        dark.addColorStop(0,"rgba(12,10,27,.14)");dark.addColorStop(.55,"rgba(12,10,27,.52)");dark.addColorStop(1,"rgba(12,10,27,.83)");
+        shadeCtx.fillStyle=dark;shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
+        shadeCtx.globalCompositeOperation="destination-out";
+        for(const p of scene.points.filter(p=>p.lamp&&lampLit(p))){
+          const light=shadeCtx.createRadialGradient(p.x,p.y-10,15,p.x,p.y-10,155);
+          light.addColorStop(0,"rgba(0,0,0,1)");light.addColorStop(.55,"rgba(0,0,0,.8)");light.addColorStop(1,"rgba(0,0,0,0)");
+          shadeCtx.fillStyle=light;shadeCtx.fillRect(p.x-155,p.y-165,310,310);
+        }
+        shadeCtx.globalCompositeOperation="source-over";
+        ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);
+      }else{ctx.fillStyle=glow;ctx.fillRect(camX,camY,viewWidth(),viewportHeight);}
       for(const p of scene.points.filter(p=>p.lamp)){
         ctx.fillStyle="#e9b879";ctx.fillRect(p.x-2,p.y-17,4,4);
       }
