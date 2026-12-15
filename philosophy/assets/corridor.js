@@ -37,6 +37,11 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
+  for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
+    const side=Math.abs(d.wall.turn)===1;
+    const x=d.x+(side?0:34),y=d.y+(side?-34:0);
+    points.push({lamp:true,stage:index,lampKey:"hall-"+index+"-"+d.x+"-"+d.y",x,y,name:"Светильник"});
+  }
   rect(0,0,960,700,"#201827");
   for(let i=0;i<3200;i++){
     const x=rand(960),y=rand(700);
