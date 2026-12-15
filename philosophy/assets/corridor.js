@@ -40,7 +40,7 @@ function corridorArt(index) {
   for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
     const side=Math.abs(d.wall.turn)===1;
     const x=d.x+(side?0:34),y=d.y+(side?-34:0);
-    points.push({lamp:true,stage:index,lampKey:"hall-"+index+"-"+d.x+"-"+d.y",x,y,name:"Светильник"});
+    points.push({lamp:true,stage:index,lampKey:"hall-"+index+"-"+d.x+"-"+d.y,x,y,name:"Светильник"});
   }
   rect(0,0,960,700,"#201827");
   for(let i=0;i<3200;i++){
@@ -67,7 +67,7 @@ function corridorArt(index) {
     ["#302536","#70513e","#d4a36b"]
   ][index];
   for(const [x,y] of fixtures){
-    light(x,y-15,58,lampColor+"66");
+
     oval(x,y+11,21,8,"#211728a8");
     cabinet(x-17,y-12,34,24,lampPalette);
     rect(x-11,y+3,22,7,"#3b2938");
@@ -79,8 +79,8 @@ function corridorArt(index) {
     g.moveTo(x-7,y-10);g.lineTo(x-5,y-20);g.lineTo(x+5,y-20);g.lineTo(x+7,y-10);
     g.closePath();g.fill();
     rect(x-7,y-11,14,2,"#ffe0a3");
-    light(x,y-16,30,lampColor+"70");
-    oval(x,y-17,3,2,"#fff0bf");
+
+    oval(x,y-17,3,2,"#a98c65");
     blocks.push([x-17,y-12,34,24]);
   }
   for(const door of points.filter(item=>item.wall)){
