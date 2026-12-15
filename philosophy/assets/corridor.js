@@ -120,6 +120,13 @@ function corridorArt(index) {
       cabinet(x,y,w,h,lampPalette);oval(cx,cy,9,8,"#9e7a54");ring(cx,cy,7,"#e2bf8c");line(cx,cy,cx+4,cy-4,"#f5d9ae");line(cx,cy,cx-3,cy-2,"#f5d9ae");
     }
   });
+  // Night windows between doors; purely decorative, no extra light or collision.
+  if(index<2){
+    const wy=fy+2;
+    for(const wx of [fx+Math.round(fw*.28),fx+Math.round(fw*.64)]){
+      if(!points.some(q=>q.wall&&Math.abs(q.wall.x-wx)<52&&Math.abs(q.wall.y-fy)<24))nightWindow(p,wx-18,wy,36,19);
+    }
+  }else nightWindow(p,fx+Math.round(fw/2)-20,fy+2,40,22);
   // Small wall inlays and carpet end ornaments add detail without collision clutter.
   if(index<2){
     for(let x=fx+28;x<fx+fw-20;x+=48){
