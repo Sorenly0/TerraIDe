@@ -432,3 +432,22 @@ summary,.readout,.device,.lamp-plaque,.dialog-step {font-size:var(--ui-text);}
   .player-turn .speaker {grid-template-columns:minmax(0,1fr) 70px;}
   .dialog-choices {padding:10px 12px;}
 }
+
+/* Narrative update: hero on the left, interlocutor on the right. */
+.player-turn{justify-content:flex-start}
+.player-turn .speaker{grid-template-columns:112px minmax(0,1fr);border-right:1px solid #86b39a;border-left:4px solid #a9d8b5}
+.player-turn .speaker canvas{grid-column:1;grid-row:1;justify-self:start}
+.player-turn .speech-text{grid-column:2;grid-row:1;text-align:left}
+.philosopher-turn{justify-content:flex-end}
+.philosopher-turn .speaker{grid-template-columns:minmax(0,1fr) 112px;border-left:1px solid var(--accent);border-right:4px solid var(--accent)}
+.philosopher-turn .speaker canvas{grid-column:2;grid-row:1;justify-self:end;transform:scaleX(-1)}
+.philosopher-turn .speech-text{grid-column:1;grid-row:1;text-align:right}
+.module::after{display:none!important}.module canvas{opacity:1!important}
+.inventory{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;background:#1c192b;border-top:1px solid #66536b;z-index:5;overflow-x:auto}
+.inventory[hidden]{display:none}
+.inventory-label{color:#ebc58d;font-weight:bold;font-size:var(--small-text);margin-right:8px;white-space:nowrap}
+.inventory-slot{min-width:76px;max-width:145px;flex:0 1 122px;display:grid;place-items:center;gap:2px;min-height:60px;padding:4px 8px;border:1px solid #9a795d;background:#30283b;color:#f3d09c;border-radius:6px}
+.inventory-slot span{font-size:23px;line-height:1}.inventory-slot small{font-size:12px;line-height:1.15;text-align:center}
+.inventory-slot:disabled{opacity:.42;border-color:#55485e;cursor:default}
+.floor-plan .plan-point{min-width:36px}
+@media(max-width:700px){.player-turn .speaker{grid-template-columns:70px minmax(0,1fr)}.philosopher-turn .speaker{grid-template-columns:minmax(0,1fr) 70px}.inventory{justify-content:flex-start}.inventory-slot{min-width:66px}.inventory-label{display:none}}
