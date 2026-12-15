@@ -333,10 +333,10 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
     if(candelabrumLit()||hasInnerLight()){
-      const glow=ctx.createRadialGradient(x,y-10,0,x,y-10,82);
+      const glow=ctx.createRadialGradient(x,y-10,0,x,y-10,41);
       glow.addColorStop(0,hasInnerLight()?"#fff8b54d":"#ffb7512e");
       glow.addColorStop(1,"#fac16c00");
-      ctx.fillStyle=glow;ctx.fillRect(x-82,y-92,164,164);
+      ctx.fillStyle=glow;ctx.fillRect(x-41,y-51,82,82);
     }
     const at=allowed()?closest():undefined;
     // Never leave an unmasked frame on the visible canvas when crossing a doorway.
@@ -435,9 +435,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
     }
     for(const p of lights){
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),25.5);
     }
-    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?190:126);
+    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?95:63);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
