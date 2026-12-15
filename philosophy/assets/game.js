@@ -307,7 +307,7 @@ const discussions=[
   ]
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],heldArtifact:null,artifactEvidence:{},candelabrum:false,candlePicked:false,candleOn:false});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],heldArtifact:null,artifactEvidence:{},panic:0,metPhilosophers:[],candelabrum:false,candlePicked:false,candleOn:false});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
@@ -355,6 +355,8 @@ function load() {
       visited:Array.isArray(data.visited)?data.visited:[...data.path],
       discovered:Array.isArray(data.discovered)?data.discovered:[...data.path],
       introDone:data.introDone===true||data.path.length>0||data.keyFound===true,
+      panic:Math.max(0,Math.min(100,Number(data.panic)||0)),
+      metPhilosophers:Array.isArray(data.metPhilosophers)?data.metPhilosophers.filter(i=>Number.isInteger(i)&&i>=0&&i<5):[...data.path],
       candelabrum:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
       candlePicked:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
       candleOn:data.candleOn===true,
@@ -450,17 +452,55 @@ function hasCandelabrum(){return state.candelabrum===true&&state.candlePicked===
 function candelabrumLit(){return hasCandelabrum()&&state.candleOn===true;}
 function redrawCurrent(){if(!$("corridor").hidden)corridor.redraw();else if(!$("interior").hidden)room.redraw();}
 function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
-function hallLightOn(stage){
-  const k="hall-main-"+stage;
-  if(Object.prototype.hasOwnProperty.call(state.lit,k))return !!state.lit[k];
-  return Object.keys(state.lit).some(key=>(key.startsWith("hall-"+stage+"-")||key.startsWith("wall-"+stage+"-"))&&state.lit[key]);
+// The only real light is the portable candelabrum.
+function lampLit(){return false;}
+function sceneLit(){return false;}
+let calmCooldown=0,panicThoughtTime=0,panicThought="",lastPanicBand=-1,lastPanicRender=-1;
+const fearLines=[
+  "Ничего не вижу. Но пол под ногами всё ещё есть.",
+  "Сердце колотится. Это чувство, а не доказательство опасности.",
+  "Не буду додумывать, что прячется во мраке. Сначала соберу факты.",
+  "Я могу ошибаться в своих догадках. Достаточно сделать следующий шаг."
+];
+const reasoningLines=[
+  "Я сомневаюсь, значит, мыслю. По крайней мере в этом я уверен.",
+  "Что мне известно? Пол существует, я стою на нём. Начну с этих посылок.",
+  "У страха есть причина: я не вижу окружения. Это не значит, что мне что-то угрожает.",
+  "Темнота ограничивает мой опыт, но не уничтожает сам мир.",
+  "Моя догадка об опасности — гипотеза. Пока у меня нет подтверждения."
+];
+function renderPanic(){
+  const el=$("panic-hud");if(!el)return;
+  el.hidden=!$("home").hidden||introLocked||transitioning;
+  const n=Math.round(state.panic??0);
+  if(n!==lastPanicRender){$("panic-value").textContent=n+"%";$("panic-meter").value=n;lastPanicRender=n;}
+  const button=$("calm-button");button.disabled=calmCooldown>0||n===0||modal.open;
+  const message=$("panic-thought"),line=panicThoughtTime>0?panicThought:"";
+  if(message.textContent!==line)message.textContent=line;
 }
-function lampLit(p){return p.stage!==undefined?hallLightOn(p.stage):!!state.lit["room-"+active];}
-function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:hallLightOn(state.stage);}
-function toggleLamp(k){
-  const match=/^hall-main-(\d+)$/.exec(k);
-  state.lit[k]=!(match?hallLightOn(Number(match[1])):state.lit[k]);
-  save();redrawCurrent();return state.lit[k];
+function updatePanic(dt){
+  if(introLocked||transitioning||modal.open||!$("home").hidden)return;
+  calmCooldown=Math.max(0,calmCooldown-dt);panicThoughtTime=Math.max(0,panicThoughtTime-dt);
+  state.panic=Math.max(0,Math.min(100,(state.panic??0)+(candelabrumLit()?-22:7)*dt));
+  const band=candelabrumLit()?-1:Math.min(3,Math.floor(state.panic/25));
+  if(band>lastPanicBand&&state.panic>=10&&!candelabrumLit()){
+    panicThought=fearLines[band];panicThoughtTime=4;
+    lastPanicBand=band;
+  }else if(band<lastPanicBand)lastPanicBand=band;
+  renderPanic();
+}
+function calmHero(){
+  if(introLocked||transitioning||modal.open||calmCooldown>0||state.panic<=0||!$("home").hidden)return;
+  const known=state.path.length,lesson=state.path.at(-1);
+  state.panic=Math.max(0,state.panic-22-known*3);calmCooldown=5;
+  panicThought=Number.isInteger(lesson)?reasoningLines[lesson]:"Страх — это ощущение, а не доказательство. Я могу двигаться осторожно и проверять свои догадки.";
+  panicThoughtTime=4;lastPanicBand=Math.min(3,Math.floor(state.panic/25));
+  save();renderPanic();$(active===null?"hall-world":"world").focus({preventScroll:true});
+}
+function discoverCurrentRoom(){
+  if(active===null||state.discovered.includes(active))return;
+  state.discovered.push(active);save();
+  $("room-tag").textContent=rooms[active]?.room??"Зал просветления";
 }
 const artifactEffects=[
   {0:"Поднёс осколок к зеркалу. Отражение меняется, а настоящее пламя остаётся прежним. Значит, изображение само по себе ничего не доказывает.",1:"Сравнил отражение карточки с самой карточкой. Отражение не добавляет новой посылки к доказательству.",4:"В осколке видно, что отблеск и свечение самого образца — разные вещи. Надо проверять именно образец."},
@@ -546,13 +586,13 @@ function completeIntroFall(){
   introTimer=setTimeout(()=>{
     if(!introLocked||$("corridor").hidden)return;
     monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
-      "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
-      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. На полке рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);
+      "Где я? Темно так, что даже собственных рук не видно. Сердце колотится, но это ещё не значит, что здесь опасно.",
+      "Слева вдалеке будто мерцает огонёк. Пойду осторожно. Если мои догадки верны, смогу осмотреться."]);
   },350);
 }
 function startIntro(){
   clearTimeout(introTimer);introLocked=true;introImpact=-Infinity;
-  state.stage=0;state.candelabrum=false;state.candlePicked=false;state.candleOn=false;save();corridor.reset();beginMusic();prepareImpact();
+  state.stage=0;state.candelabrum=false;state.candlePicked=false;state.candleOn=false;state.panic=0;calmCooldown=0;panicThoughtTime=0;lastPanicBand=-1;save();corridor.reset();beginMusic();prepareImpact();
   introFall={start:performance.now(),duration:1300};
   walkHall(stages[0].spawn);
   // Begin the clock after the scene has been built and its first frame painted.
@@ -627,7 +667,7 @@ function enter(index,immediate=false) {
   $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
   $("room-tag").textContent=roomDiscover(index)?(r?.room??"Зал просветления"):"Неизвестная комната";
-  room.enter(index);renderInventory();syncMusic();
+  room.enter(index);renderInventory();renderPanic();syncMusic();
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function walkHall(arrival,immediate=false) {
@@ -636,7 +676,7 @@ function walkHall(arrival,immediate=false) {
   const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
   room.stop();active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
-  corridor.start(state.stage,arrival??fromRoom);renderInventory();syncMusic();
+  corridor.start(state.stage,arrival??fromRoom);renderInventory();renderPanic();syncMusic();
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function popup(container,anchor,label,caption="") {
@@ -655,8 +695,8 @@ function popup(container,anchor,label,caption="") {
 }
 function roomReport(x,y,item,anchor) {
   const objectNames=["Зеркало","Карточки","Схема цепи","Звёздная карта","Образцы"];
-  const name=item?.lamp?"Светильник":item?.npc?(roomDiscover(active)?rooms[active]?.name:"Незнакомец"):item?.id===6?"Ключ":item?.id===8?(artifacts[active]?.[1]??"Предмет"):item?.id===5?"Источник света":objectNames[active]??"Предмет";
-  popup("room-prompt",item?.wall?null:anchor,item?.lamp?(lampLit(item)?"Выключить":"Включить"):item?.npc?"Поговорить":item?.artifact?"Подобрать":"Осмотреть",name);
+  const name=item?.npc?(!candelabrumLit()?"Голос в темноте":roomDiscover(active)?rooms[active]?.name:"Незнакомец"):item?.id===6?"Ключ":item?.id===8?(artifacts[active]?.[1]??"Предмет"):item?.id===5?"Источник света":objectNames[active]??"Предмет";
+  popup("room-prompt",item?.wall?null:anchor,item?.npc?"Поговорить":item?.artifact?"Подобрать":"Осмотреть",name);
 }
 function isOpenDoor(item) {
   if(item.stage===0&&item.to===1)return state.unlocked;
@@ -668,7 +708,7 @@ function hallReport(stage,item,anchor) {
   if(zone.textContent!==label)zone.textContent=label;
   const locked=item?.wall&&!isOpenDoor(item);
   const keyDoor=locked&&item.stage===0&&item.to===1;
-  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,item?.candelabrum?"Подобрать":item?.lamp?(lampLit(item)?"Выключить":"Включить"):keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
+  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,item?.candelabrum?"Подобрать":keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
     keyDoor?"Дверь":item?.name??"");
 }
 function hallInteract(item) {
@@ -676,10 +716,9 @@ function hallInteract(item) {
   if(item.candelabrum){
     const pos=corridor.position();
     if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
-    state.candelabrum=true;state.candlePicked=true;state.candleOn=true;save();renderInventory();redrawCurrent();
+    state.candelabrum=true;state.candlePicked=true;state.candleOn=true;state.panic=Math.max(0,state.panic-30);save();renderPanic();renderInventory();redrawCurrent();
     monologue("Наконец-то хоть немного света. Свечи ещё горят… Буду носить его с собой. Вдруг за следующим поворотом ещё темнее.");return;
   }
-  if(item.lamp){toggleLamp(item.lampKey);return;}
   if(item.room!==undefined){enter(item.room);return;}
   if(item.to!==undefined){
     if(item.to===1&&state.stage===0&&!hasKey()){
@@ -722,7 +761,7 @@ function home() {
   clearTimeout(introTimer);introFall=null;introLocked=false;clearTimeout(transitionTimer);transitioning=false;if(transitionLayer)transitionLayer.className="scene-wipe";
   if(modal.open)modal.close();
   room.stop();corridor.stop();active=null;
-  $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();syncMusic();
+  $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();renderPanic();syncMusic();
   $("primary").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function variant(id) {
@@ -759,15 +798,10 @@ function portrait(id,canvasId="portrait") {
 }
 function inspect(spot) {
   if(active===null)return;
-  if(spot===7){
-    const wasKnown=roomDiscover(active);const on=toggleLamp("room-"+active);
-    if(on&&!wasKnown){state.discovered.push(active);save();}
-    $("room-tag").textContent=roomDiscover(active)?(rooms[active]?.room??"Зал просветления"):"Неизвестная комната";
-    if(on&&!wasKnown)monologue(active===5?"Вот он, зал просветления. Кажется, теперь я наконец могу собрать всё, что понял.":"Вот и свет. Судя по всему, это "+rooms[active].room.toLowerCase()+". И кто-то здесь есть...");
-    return;
-  }
   if(spot===3){walkHall();return;}
-  if(!sceneLit("world")&&!candelabrumLit()){monologue("В темноте ничего толком не разглядеть. Включу канделябр или светильник у входа.");return;}
+  if(spot===2){talk();return;}
+  if(!candelabrumLit()){monologue("В темноте ничего толком не разглядеть. Нужен свет.");return;}
+  discoverCurrentRoom();
   if(spot===5){ending();return;}
   if(spot===8&&state.path.includes(active)&&!state.inventory.includes(active)){
     state.inventory.push(active);save();renderInventory();room.refresh(active);
@@ -778,10 +812,16 @@ function inspect(spot) {
     monologue("А вот и ключ! Значит, за четвёртой дверью есть ещё что-то. Заберу его.");
     return;
   }
-  if(spot===2){talk();return;}
   const r=rooms[active];
   monologue("Что тут на столе? "+(variant(active)?r.changed:r.observation));
 }
+const darkReplies=[
+  "Темнота лишает тебя зрительных впечатлений, но не способности сомневаться и мыслить. Начни с того, в чём не можешь усомниться.",
+  "Мрак не меняет связи между причинами. Чем лучше понимаешь свои страхи, тем меньше они властвуют над тобой.",
+  "У темноты есть основание, как и у твоего беспокойства. Отсутствие известной причины не доказывает, что причин нет.",
+  "Без света наш чувственный опыт ограничен. Но рассудок всё ещё может упорядочивать то немногое, что нам дано.",
+  "Ты предполагаешь, что темнота опасна. А какие наблюдения могли бы подтвердить или опровергнуть это предположение?"
+];
 const heroGreetings=[
   "Вы кто такой? И почему в этом доме зеркала выглядят умнее меня?",
   "Здравствуйте… Я вообще-то ищу выход, но, похоже, сначала придётся доказать, что он существует.",
@@ -806,9 +846,14 @@ const dialogueDetails=[
 function talk() {
   if(!rooms[active])return;
   const r=rooms[active], finished=state.ending;
+  const first=!state.metPhilosophers.includes(active);
+  if(first){state.metPhilosophers.push(active);save();}
+  discoverCurrentRoom();
+  state.panic=Math.max(0,state.panic-18);renderPanic();
   dialogueIndex=0;
   dialogue=finished?[{who:r.name,text:"Твой путь уже завершён. Наши беседы сохранены в журнале."}]:[
     {hero:true,text:heroGreetings[active]},
+    ...(first||!candelabrumLit()?[{hero:true,text:candelabrumLit()?"Постойте… Вы всё это время стояли здесь в полной темноте? Вас это совсем не тревожит?":"Кто здесь? Вы спокойно стоите в этой темноте? Как вам вообще не страшно?"},{who:r.name,text:darkReplies[active]}]:[]),
     {who:r.name,text:"Я "+r.name+". "+r.intro,question:0},
     {who:r.name,text:"",response:true},
     {who:r.name,text:dialogueDetails[active][0]},
@@ -1003,6 +1048,7 @@ document.addEventListener("click",event=>{
     case "map-tab":plan(id);break;
     case "monologue-next":nextMonologue();break;
     case "candle-item":toggleCandelabrum();break;
+    case "calm":calmHero();break;
     case "puzzle-item":useArtifact(id,true);break;
     case "puzzle-candle":if(view==="puzzle"&&modal.open){toggleCandelabrum();puzzle();}break;
     case "item":selectArtifact(id);break;
@@ -1048,11 +1094,12 @@ document.addEventListener("click",event=>{
       state=fresh();state.reflections=reflections;
       save();home();corridor.reset();startIntro();break;
     }
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки. Светильники включаются клавишей E или кнопкой «Включить». Канделябр включается отдельно клавишей F или нажатием на его ячейку. Выбери другой предмет в инвентаре, чтобы взять его в свободную руку. У рабочего стола используй кнопку «Применить» или R. Находки также можно применять непосредственно во время испытаний. Ключ открывает дверь рядом с героем.</p>');break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки. Канделябр — единственный источник света. Найди его в первом коридоре. После подбора его можно зажечь или погасить клавишей F или нажатием на ячейку. В темноте растёт тревога. Клавиша Q или кнопка «Сосредоточиться» помогает снизить её посредством рассуждения; изученные философские подходы усиливают эффект. Выбери другой предмет в инвентаре, чтобы взять его в свободную руку. У рабочего стола используй кнопку «Применить» или R. Находки также можно применять непосредственно во время испытаний. Ключ открывает дверь рядом с героем.</p>');break;
   }
 });
 document.addEventListener("keydown",event=>{
   if(event.repeat)return;
+  if(!modal.open&&event.code==="KeyQ"&&$("home").hidden){event.preventDefault();calmHero();return;}
   if(event.code==="KeyF"&&$("home").hidden&&(!modal.open||view==="puzzle")){event.preventDefault();toggleCandelabrum();if(modal.open)puzzle();return;}
   if(!modal.open&&event.code==="KeyR"&&$("home").hidden){event.preventDefault();useArtifact();return;}
   if(!modal.open)return;
@@ -1075,7 +1122,7 @@ document.addEventListener("input",event=>{
     preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();redrawCurrent();
   }
 });
-modal.addEventListener("close",()=>{finishIntro();redrawCurrent();if($("home").hidden)$(active===null?"hall-world":"world").focus({preventScroll:true});});
+modal.addEventListener("close",()=>{finishIntro();renderPanic();redrawCurrent();if($("home").hidden)$(active===null?"hall-world":"world").focus({preventScroll:true});});
 document.addEventListener("visibilitychange",()=>{syncMusic();if(!document.hidden)redrawCurrent();});
 saveSettings();
 landscape();
