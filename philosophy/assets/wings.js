@@ -96,16 +96,18 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
     p.rect(x-7,36,14,height-72,base[0]);
     p.line(x,40,x,height-40,trim+"70");
     for(const pos of [0.15,0.38,0.62,0.85].map(part=>Math.round(height*part))) {
-      p.light(x,pos,51,trim+"45");p.oval(x,pos,5,3,trim);
+      p.oval(x,pos,5,3,trim);
     }
   }
   // Room names appear in the interface only after discovering the room.
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
+  p.rect(center+39,y+facing[1]*5-4,14,9,base[0]);p.oval(center+46,y+facing[1]*5,5,3,trim);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
+    wallLights:[...([.20,.50,.80].flatMap(f=>[[28,Math.round(height*f)],[width-28,Math.round(height*f)]])),[center,height/2]],
     points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}},
-      {id:7,lamp:true,x:center+42,y:y+facing[1]*44,name:"Светильник"}],
+      {id:7,lamp:true,wallFixture:true,x:center+46,y:y+facing[1]*25,flameX:center+46,flameY:y+facing[1]*5,lightX:center+46,lightY:y+facing[1]*12,name:"Светильник"}],
     spawn:{x:center,y:y+facing[1]*50,facing}
   };
 }
