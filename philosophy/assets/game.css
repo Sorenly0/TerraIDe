@@ -575,3 +575,15 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 @media(max-width:650px){
  .floor-plan .plan-point{min-width:16px;min-height:16px}
 }
+html:has(.interior:not([hidden])){scrollbar-gutter:auto}
+.world-prompt:after{left:calc(var(--tip,50%) - 4px)}
+.chat-log{scrollbar-width:thin}
+@media(max-width:650px){
+ .sheet:has(.chat-log){padding:12px}
+ .chat-log .speaker p,.chat-log .speaker strong,.chat-log + .dialog-answers button{font-size:16px}
+ .chat-log .speaker .speech-text{text-align:left}
+ .chat-log .speaker{max-width:100%}
+ .chat-log + .dialog-answers{gap:6px}
+ .chat-log + .dialog-answers button{padding:7px;gap:8px}
+ .chat-log + .dialog-answers .answer-number{width:24px;height:26px;font-size:15px}
+}

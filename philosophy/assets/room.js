@@ -13,7 +13,7 @@ function interactionDistance(p,x,y){
   const [a,b,w,h]=interactionBounds(p);
   return Math.hypot(x-Math.max(a,Math.min(a+w,x)),y-Math.max(b,Math.min(b+h,y)));
 }
-function interactionRange(p){return p.id===6?34:p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
+function interactionRange(p){return p.npc?38:p.id===6?34:p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
 function inInteractionRange(p,x,y){return interactionDistance(p,x,y)<interactionRange(p);}
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true}), keys=new Set();
@@ -31,6 +31,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const tile=20, radius=6;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function canStand(px,py) {
+    if(scene.points.some(p=>p.npc&&Math.abs(px-p.x)<19&&Math.abs(py-p.y+3)<29))return false;
     return [[-radius,-radius],[radius,-radius],[-radius,radius],[radius,radius]].every(([dx,dy])=>{
       const a=px+dx,b=py+dy;
       return scene.floor.some(([left,top,w,h])=>a>=left&&a<left+w&&b>=top&&b<top+h)&&
@@ -73,7 +74,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   function pointVisible(p){
     if(!p)return false;
     if(p.candelabrum&&!hasCandelabrum())return true;
-    if(p.npc&&Math.hypot(x-p.x,y-p.y)<26)return true;
+    if(p.npc&&inInteractionRange(p,x,y))return true;
     const samples=[[p.x,p.y],[p.x,p.y-8]];
     if(p.hit||p.supportBlock){
       const [bx,by,bw,bh]=interactionBounds(p);
@@ -111,12 +112,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(!point||!pointVisible(point))return null;
     if(point.candelabrum)return {x:(point.shelfX-camX)/viewWidth()*100,y:(point.shelfY-camY-30)/viewportHeight*100};
     const anchor=point.wall??(point.hit?{x:point.hit[0]+point.hit[2]/2,y:point.hit[1]}:point);
-    return {x:(anchor.x-camX)/viewWidth()*100,y:(anchor.y-camY-12)/viewportHeight*100};
+    const top=Math.min(y-32,anchor.y-(point.npc?40:15));
+    const bottom=Math.max(y+15,point.y+14);
+    return {x:(anchor.x-camX)/viewWidth()*100,y:(top-camY)/viewportHeight*100,bottom:(bottom-camY)/viewportHeight*100};
   }
   function aim(itemOrPoint) {
     if(!enabled||!allowed()||!itemOrPoint)return;
     keys.clear();path=[];
-    if(!itemOrPoint.wall&&(itemOrPoint.hit||itemOrPoint.supportBlock)){
+    if(!itemOrPoint.wall&&(itemOrPoint.npc||itemOrPoint.hit||itemOrPoint.supportBlock)){
       if(inInteractionRange(itemOrPoint,x,y))return true;
       // Try reachable walkable grid cells around every edge, nearest first.
       const [a,b,w,h]=interactionBounds(itemOrPoint),reach=interactionRange(itemOrPoint);
@@ -329,18 +332,47 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.save();ctx.setTransform(renderScale,0,0,renderScale,0,0);
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
+    if(candelabrumLit()||hasInnerLight()){
+      const glow=ctx.createRadialGradient(x,y-10,0,x,y-10,82);
+      glow.addColorStop(0,hasInnerLight()?"#fff8b54d":"#ffb7512e");
+      glow.addColorStop(1,"#fac16c00");
+      ctx.fillStyle=glow;ctx.fillRect(x-82,y-92,164,164);
+    }
     const at=allowed()?closest():undefined;
     // Never leave an unmasked frame on the visible canvas when crossing a doorway.
     const pendingDoor=allowed()&&(x!==oldX||y!==oldY)&&threshold(at)?at:null;
     for(const p of scene.points){
       if(p.candelabrum&&hasCandelabrum())continue;
-      if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
+      if(p.npc){
+        if(p===at&&candelabrumLit()){
+          ctx.strokeStyle="#ffe3a2";ctx.lineWidth=1;
+          ctx.beginPath();ctx.ellipse(p.x,p.y-1,12,5,0,0,Math.PI*2);ctx.stroke();
+        }
+        drawActor(p.x,p.y-6,time,true,p.color,p.hair);
+      }
       if(p.artifact){
-        const bob=Math.round(Math.sin(time/300)*2);
+        const bob=reduced.matches?0:Math.round(Math.sin(time/300)*2);
         ctx.fillStyle="#674b48";ctx.fillRect(p.x-8,p.y+1,16,3);
-        ctx.fillStyle="#f1c47f";ctx.fillRect(p.x-5,p.y-11+bob,10,9);
-        ctx.fillStyle="#fff1b0";ctx.fillRect(p.x-2,p.y-14+bob,4,3);
-        ctx.fillStyle="#87644e";ctx.fillRect(p.x-2,p.y-8+bob,4,3);
+        ctx.save();ctx.translate(p.x,p.y-10+bob);
+        const pixel=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h);};
+        const gold="#ffd083",shade="#744133";
+        if(active===0){
+          for(let i=0;i<12;i++)pixel(-5+Math.floor(i/2),i-6,10-Math.floor(i*.75),1,i%6<2?"#effaff":"#88bed4");
+        }else if(active===1){
+          pixel(-7,-5,14,11,shade);pixel(-6,-4,12,9,"#fff0bd");
+          for(const v of [-2,0,2])pixel(-4,v,v===2?5:8,1,shade);
+        }else if(active===2){
+          for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);pixel(-2,-7,4,4,gold);}
+          pixel(-4,-4,8,8,gold);pixel(-2,-2,4,4,shade);
+        }else if(active===3){
+          ctx.rotate(-.72);pixel(-1,1,3,9,gold);ctx.rotate(.72);
+          ctx.beginPath();ctx.arc(-2,-2,5,0,Math.PI*2);ctx.fillStyle="#9bd5ea";ctx.fill();
+          ctx.strokeStyle=gold;ctx.stroke();pixel(-5,-5,3,2,"white");
+        }else{
+          pixel(-7,0,12,5,"#16132a");pixel(2,-6,3,8,"#16132a");pixel(4,-6,4,2,gold);
+          pixel(-5,1,6,2,"#5b5774");pixel(2,-6,1,1,"white");
+        }
+        ctx.restore();
       }
       if(p.lamp&&!p.wallFixture){
         const lit=typeof lampLit==="function"&&lampLit(p);
@@ -348,7 +380,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         ctx.fillStyle=lit?"#ffcd79":"#615263";ctx.fillRect(p.x-3,p.y-18,6,4);
         ctx.fillStyle="#543a45";ctx.fillRect(p.x-6,p.y-7,12,2);
       }
-      if(p===at&&!pendingDoor&&(!p.npc||candelabrumLit())) {
+      if(p===at&&!pendingDoor&&!p.npc) {
         ctx.strokeStyle="#ffe3a2";ctx.lineWidth=2;
         if(p.wall){
           const side=Math.abs(p.wall.turn)===1;
@@ -370,7 +402,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
       for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
     }
-    // The mask is clipped to the walkable map; light cannot illuminate the void.
+    // Include the door frames in the mask, independently of floor collision.
     const innerLight=hasInnerLight();
     const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
     if(shade.width!==sw||shade.height!==sh){shade.width=sw;shade.height=sh;lightKey="";}
@@ -385,13 +417,17 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.fillStyle="#000";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.save();shadeCtx.beginPath();
-    for(const [left,top,w,h] of scene.floor)shadeCtx.rect(left,top,w,h);
+    for(const [left,top,w,h] of scene.floor)shadeCtx.rect(left-8,top-8,w+16,h+16);
+    for(const {wall} of scene.points)if(wall){
+      const [a,b]=Math.abs(wall.turn)===1?[13,29]:[29,13];
+      shadeCtx.rect(wall.x-a,wall.y-b,2*a,2*b);
+    }
     shadeCtx.clip();
     // No ambient light: only real sources can remove the opaque black mask.
     shadeCtx.globalCompositeOperation="destination-out";
     function illuminate(px,py,radius){
       // Furniture keeps its movement collision but does not block light.
-      // The floor clip above is the only light boundary; walls and void remain black.
+
       const g=shadeCtx.createRadialGradient(px,py,0,px,py,radius);
       g.addColorStop(0,"rgba(0,0,0,1)");
       g.addColorStop(.55,"rgba(0,0,0,.85)");
@@ -401,7 +437,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     for(const p of lights){
       if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51);
     }
-    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?160:100);
+    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?190:126);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;

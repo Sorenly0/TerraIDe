@@ -42,6 +42,11 @@ function housePainter(width,height) {
     rect(x+3,y+4,w,h,"#21172998");rect(x,y,w,h,palette[0]);
     rect(x+2,y+2,w-4,h-4,palette[1]);
     rect(x+2,y+2,w-4,1,palette[2]);
+    if(h>=25){
+      rect(x+2,y+h-8,w-4,6,"#21162890");
+      rect(x+2,y+h-9,w-4,1,palette[2]);
+      for(const u of [.25,.75])rect(x+Math.round(w*u)-2,y+h-6,4,2,"#ebbf82");
+    }
   }
   return {art,g,rand,rect,line,oval,ring,light,text,boards,carpet,cabinet};
 }
@@ -106,6 +111,8 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
   // Room names appear in the interface only after discovering the room.
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
+  for(const dx of [-22,18])p.rect(center+dx,y-7,4,14,"#ac8267");
+  for(let i=0;i<5;i++)p.rect(center-i,y+(southEntrance?1:-1)*(3-i),2*i+1,1,"#342438");
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
     points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}}],
@@ -219,7 +226,10 @@ function paintRoom(id) {
       furniture(x,45,40,40);oval(x+20,62,14,11,"#9b7499");oval(x+20,61,11,8,"#d7b5bb");
       line(x+13,62,x+24,54,"#ffe5d9");
     }
-    furniture(40,174,80,40);oval(81,190,24,10,"#af819d");line(59,189,94,179,"#efc6c8");
+    furniture(40,174,80,40);oval(74,190,22,12,"#704056");oval(74,189,21,11,"#deb076");
+    oval(74,189,18,9,"#8197b6");oval(75,187,16,6,"#b1c3d8");
+    line(62,190,72,182,"#fff5d9");line(67,192,78,183,"#fff5d9");
+    rect(100,185,10,15,"#392139");rect(104,184,2,12,"#edc887");oval(105,184,4,3,"#cd5d4e");
     furniture(420,174,80,40);oval(459,190,24,10,"#af819d");
   }else if(id===1){
     for(const x of [40,140,240,340,440]){
@@ -237,18 +247,31 @@ function paintRoom(id) {
       line(x,y,x+r*.37,y-5,trim);line(x,y,x-5,y-r*.32,"#ffe2b7");
     }
     furniture(40,178,60,40);furniture(440,178,60,40);
+    for(const xx of [52,70,88]){
+      rect(xx-5,201,11,3,"#b78c60");rect(xx-1,190,3,11,"#e6c180");
+      oval(xx,189,5,6,"#de9752");oval(xx,188,3,4,"#ffebaa");light(xx,189,14,"#ffc8624a");
+    }
   }else if(id===3){
     carpet(160,48,228,172,cloth,trim+"78");
     for(const x of [85,194,280,360,454])for(const y of [75,123,162,203])oval(x+Math.sin(x)*11,y+Math.cos(y)*9,1,1,"#f8d3ed");
     for(const radius of [26,45,65])ring(272,117,radius,trim+"8a");
     for(let a=0;a<8;a++){const an=a*Math.PI/4;line(272,117,272+65*Math.cos(an),117+65*Math.sin(an),trim+"65");}
-    furniture(230,96,80,40);line(248,125,298,100,"#f0c9df");line(248,128,298,103,"#ada0d4");oval(297,100,8,5,"#dba6dd");
+    furniture(230,96,80,40);
+    rect(237,101,64,26,"#383756");ring(267,114,10,"#947ca4");
+    for(const [a,b] of [[245,108],[260,116],[277,109],[286,120],[294,107]]){
+      rect(a-2,b,5,1,"#ffeaba");rect(a,b-2,1,5,"#ffeaba");
+    }
+    line(248,125,298,100,"#f0c9df");line(248,128,298,103,"#ada0d4");oval(297,100,8,5,"#dba6dd");
     furniture(40,62,80,40);furniture(420,175,80,40);
   }else{
     furniture(40,60,100,60);furniture(160,60,100,60);furniture(400,60,100,60);
     for(const x of [60,180,430]){
       for(let i=0;i<3;i++){oval(x+i*16,86,6,8,"#95d9d7");oval(x+i*16,83,4,6,"#d9f1dc");}
       rect(x-9,94,52,7,"#294458");
+      if(x===180)for(let i=0;i<3;i++){
+        rect(x+i*16-3,75,6,4,"#bb8659");oval(x+i*16,89,5,4,["#60be91","#de9b52","#a57bd5"][i]);
+        rect(x+i*16-3,85,1,5,"#f5f8ef");
+      }
     }
     furniture(40,177,80,40);furniture(435,177,65,40);
     carpet(174,144,193,51,cloth,trim+"78");

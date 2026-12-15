@@ -793,16 +793,19 @@ function popup(container,anchor,label,caption="") {
   if(el.hidden!==hidden)el.hidden=hidden;
   if(hidden)return;
   const screen=el.parentElement;
-  // Give the thought priority. Move the action, never the line above the head.
-  const below=label==="Подобрать"||Boolean(currentThought());
-  el.classList.toggle("below-hero",below);
+
+
   const button=el.querySelector("button"), name=el.querySelector("span");
   if(button.textContent!==label)button.textContent=label;
   if(name.textContent!==caption)name.textContent=caption;
   const inset=Math.min(50,(el.offsetWidth/2+6)/Math.max(screen.clientWidth,1)*100);
   const top=(el.offsetHeight+8)/Math.max(screen.clientHeight,1)*100;
-  el.style.left=Math.min(100-inset,Math.max(inset,anchor.x))+"%";
-  el.style.top=(below?Math.min(100-top,64):Math.min(97,Math.max(top,anchor.y)))+"%";
+  const below=label==="Подобрать"||Boolean(currentThought())||anchor.y<top+3;
+  el.classList.toggle("below-hero",below);
+  const left=Math.min(100-inset,Math.max(inset,anchor.x));
+  el.style.left=left+"%";
+  el.style.setProperty("--tip",Math.max(10,Math.min(el.offsetWidth-10,el.offsetWidth/2+(anchor.x-left)*screen.clientWidth/100))+"px");
+  el.style.top=(below?Math.min(100-top,anchor.bottom??64):Math.min(97,Math.max(top,anchor.y)))+"%";
 }
 const stationNames=["Стол с зеркалом","Стол с карточками","Стол со схемой цепи","Стол со звёздной картой","Стол с образцами"];
 const npcName=()=>state.metPhilosophers.includes(active)?rooms[active].name:"Незнакомец";
@@ -1012,6 +1015,15 @@ function renderDialogue() {
   messages.forEach((m,i)=>portrait(m.hero?5:active,"chat-face-"+i));
   const chat=modal.querySelector(".chat-log");
   chat.scrollTop=chat.scrollHeight;
+  // Keep a new reply in view across changes of orientation, unless reading history.
+  const observer=new ResizeObserver(()=>{
+    if(!chat.isConnected){observer.disconnect();return;}
+    chat.scrollTop=chat.scrollHeight;
+  });
+  observer.observe(chat);
+  chat.addEventListener("scroll",()=>{
+    if(chat.scrollHeight-chat.scrollTop-chat.clientHeight>2)observer.disconnect();
+  });
   modal.scrollTop=0;
 }
 function chooseDialogue(id) {
