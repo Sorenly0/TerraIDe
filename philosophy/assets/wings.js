@@ -106,23 +106,11 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
   // Room names appear in the interface only after discovering the room.
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
-  p.rect(center+39,y+facing[1]*5-4,14,9,base[0]);p.oval(center+46,y+facing[1]*5,5,3,trim);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
-    points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}},
-      {id:7,lamp:true,wallFixture:true,x:center+46,y:y+facing[1]*25,flameX:center+46,flameY:y+facing[1]*5,lightX:center+46,lightY:y+facing[1]*12,name:"Светильник"}],
+    points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}}],
     spawn:{x:center,y:y+facing[1]*50,facing}
   };
-}
-
-function bedsideLights(p) {
-  p.cabinet(46,179,48,34,["#30243a","#754c40","#e6a278"]);
-  for(const x of [55,70,85]){
-    
-    p.oval(x,195,6,7,"#78564b");
-    p.oval(x,191,5,5,"#f0ba79");
-    p.oval(x,190,3,2,"#ffe5a2");
-  }
 }
 
 function decorateChamber(p,scene,id,size,trim,base) {
@@ -136,7 +124,7 @@ function decorateChamber(p,scene,id,size,trim,base) {
     for(let i=0;i<7;i++){const a=i*Math.PI*2/7,lx=x+Math.cos(a)*10,ly=y-9+Math.sin(a)*8;line(x,y,lx,ly,"#6b9561");oval(lx,ly,5,3,i%2?"#789c6b":"#9dba79");}
     scene.blocks.push([x-12,y-17,24,29]);
   }
-  function candle(x,y){oval(x,y+4,6,3,"#a87d58");rect(x-2,y-6,4,10,"#e8c99e");oval(x,y-8,2,4,"#ffe7a0");}
+  function candle(x,y){oval(x,y+4,6,3,"#a87d58");rect(x-3,y-5,6,9,"#76939a");rect(x-2,y-7,4,3,"#b58d67");}
   function book(x,y,color){rect(x,y,14,9,"#291f2b");rect(x+1,y+1,12,7,color);rect(x+10,y+2,3,5,"#e2ca9c");}
   function gear(x,y,r){oval(x,y,r,r,"#735440");ring(x,y,r,accent);ring(x,y,r*.54,"#e5bf80");for(let i=0;i<10;i++){const a=i*Math.PI/5;oval(x+Math.cos(a)*r,y+Math.sin(a)*r,2,2,accent);}oval(x,y,3,3,base[0]);}
   function star(x,y,r){line(x-r,y,x+r,y,accent);line(x,y-r,x,y+r,accent);oval(x,y,2,2,"#f7e3b2");}
@@ -248,7 +236,7 @@ function paintRoom(id) {
       for(let j=0;j<12;j++){const a=j*Math.PI/6;oval(x+Math.cos(a)*r*.57,y+Math.sin(a)*r*.57,2,2,trim);}
       line(x,y,x+r*.37,y-5,trim);line(x,y,x-5,y-r*.32,"#ffe2b7");
     }
-    furniture(40,178,60,40);bedsideLights(p);furniture(440,178,60,40);
+    furniture(40,178,60,40);furniture(440,178,60,40);
   }else if(id===3){
     carpet(160,48,228,172,cloth,trim+"78");
     for(const x of [85,194,280,360,454])for(const y of [75,123,162,203])oval(x+Math.sin(x)*11,y+Math.cos(y)*9,1,1,"#f8d3ed");
