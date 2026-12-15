@@ -96,6 +96,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const blend=immediate||reduced.matches?1:1-Math.exp(-14*dt);
     camX+=(cx-camX)*blend;
     camY+=(cy-camY)*blend;
+    if(Math.abs(cx-camX)<.35)camX=cx;
+    if(Math.abs(cy-camY)<.35)camY=cy;
   }
   function resize(repaint=true) {
     if(!enabled)return;
