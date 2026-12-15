@@ -211,7 +211,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         }
       }
     }
-    const falling=typeof introFall!=="undefined"&&introFall&&canvas.id==="hall-world";
+    const falling=canvas.id==="hall-world"&&introFall!==null;
     // The mask is clipped to the walkable map; light cannot illuminate the void.
     const darkRoom=canvas.id==="hall-world"||!sceneLit(canvas.id);
     const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
@@ -257,16 +257,18 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(p.lamp){ctx.fillStyle=lampLit(p)?"#fff0b0":"#a68b66";ctx.fillRect(p.x-2,p.y-17,4,4);}
     }
     if(falling){
+      // Start inside the visible camera rectangle, regardless of viewport size.
       const t=Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration));
-      const h=160*(1-Math.pow(t,1.8));
-      ctx.save();ctx.translate(x,y-h);ctx.rotate((1-t)*Math.PI*4);
-      drawActor(0,0,time);ctx.restore();
+      const h=Math.max(0,y-camY-32)*(1-Math.pow(t,1.65));
       ctx.fillStyle="rgba(20,15,28,.45)";ctx.beginPath();ctx.ellipse(x,y+3,8+t*4,4,0,Math.PI*2);ctx.fill();
+      ctx.save();ctx.translate(x,y-h-8);ctx.rotate((1-t)*Math.PI*4);
+      drawActor(0,8,time);ctx.restore();
+      if(t>=1)completeIntroFall();
     }else{
       drawActor(x,y,time);
       if(candelabrumLit())drawCandelabrum(x+(heading[0]<0?-8:8),y-6,time,true,.42);
-      if(typeof introImpact!=="undefined"&&canvas.id==="hall-world"&&performance.now()-introImpact<450){
-        const t=(performance.now()-introImpact)/450;
+      if(canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
+        const t=(time-introImpact)/450;
         ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
         for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
       }
@@ -274,7 +276,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.restore();
     const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
-    raf=requestAnimationFrame(tick);
+    if(enabled&&!raf)raf=requestAnimationFrame(tick);
   }
   canvas.addEventListener("pointerdown",event=>{
     if(!enabled||!allowed())return;
