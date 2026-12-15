@@ -970,7 +970,7 @@ document.addEventListener("change",event=>{
 });
 document.addEventListener("input",event=>{
   if(event.target.id==="setting-brightness"){
-    preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();
+    preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();redrawCurrent();
   }
 });
 modal.addEventListener("close",()=>{finishIntro();redrawCurrent();if($("home").hidden)$(active===null?"hall-world":"world").focus({preventScroll:true});});
