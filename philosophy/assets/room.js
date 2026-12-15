@@ -19,6 +19,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, walking=false, heading=[0,1];
+  let shakeX=0,shakeY=0,shakeStrength=0;
   const tile=20, radius=6;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function canStand(px,py) {
@@ -113,6 +114,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     return path.length>0;
   }
   function centerCamera(immediate,dt=0) {
+    // Remove the previous shake before smoothing the real camera position.
+    camX-=shakeX;camY-=shakeY;shakeX=0;shakeY=0;
+    if(immediate)shakeStrength=0;
     const width=viewWidth(), height=viewportHeight;
     const horizontal=scene.art.width-width, vertical=scene.art.height-height;
     const cx=horizontal<0?horizontal/2:clamp(x-width/2,0,horizontal);
@@ -216,7 +220,10 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       heroShade=Array.from(shadeCtx.getImageData(sx,sy,1,1).data);
       heroShadeKey=sampleKey;
     }
-    const [sr,sg,sb,sa]=heroShade;
+    // The carried flame illuminates the carrier even when the head projects over a wall.
+    // The wall clipping applies to the ground, not to the sprite above that ground.
+    const ownLight=!falling&&candelabrumLit();
+    const sa=ownLight?26:Math.min(heroShade[3],maskAlpha(x,y-h),maskAlpha(x,y-h-5));
     heroCtx.globalCompositeOperation="source-atop";
     const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
     if(brightness<1){
@@ -255,7 +262,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     painting=true;lastPaint=performance.now();
     try{
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
-    if(!paintOnly&&allowed())updatePanic(dt);
+    if(!paintOnly&&allowed())updatePanic(dt,!candelabrumLit()&&maskAlpha(x,y)<160);
     const oldX=x,oldY=y;
     if(!paintOnly&&allowed()){
       const vector=[...keys].map(k=>travelKeys[k]).reduce(([a,b],[dx,dy])=>[a+dx,b+dy],[0,0]);
@@ -275,6 +282,12 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     walking=Math.hypot(x-oldX,y-oldY)>.01;gait=walking?gait+Math.hypot(x-oldX,y-oldY)*.18:0;
     centerCamera(false,dt);
+    const shakeTarget=reduced.matches||!allowed()?0:Math.pow(Math.max(0,Math.min(1,((state.panic??0)-55)/45)),1.6)*2.1;
+    shakeStrength+=(shakeTarget-shakeStrength)*(1-Math.exp(-7*Math.max(0,dt)));
+    if(shakeStrength<.015)shakeStrength=0;
+    shakeX=shakeStrength*(.65*Math.sin(time*.037)+.35*Math.sin(time*.061));
+    shakeY=shakeStrength*(.7*Math.sin(time*.043)+.3*Math.cos(time*.071));
+    camX+=shakeX;camY+=shakeY;
     ctx.setTransform(1,0,0,1,0,0);
     ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.save();ctx.setTransform(renderScale,0,0,renderScale,0,0);
@@ -407,7 +420,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
+      scene=next;shakeStrength=0;walking=false;gait=0;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
