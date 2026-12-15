@@ -167,6 +167,13 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
     for(const p of scene.points){
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
+      if(p.artifact){
+        const bob=Math.round(Math.sin(time/300)*2);
+        ctx.fillStyle="#674b48";ctx.fillRect(p.x-8,p.y+1,16,3);
+        ctx.fillStyle="#f1c47f";ctx.fillRect(p.x-5,p.y-11+bob,10,9);
+        ctx.fillStyle="#fff1b0";ctx.fillRect(p.x-2,p.y-14+bob,4,3);
+        ctx.fillStyle="#87644e";ctx.fillRect(p.x-2,p.y-8+bob,4,3);
+      }
       if(p.lamp){
         const lit=typeof lampLit==="function"&&lampLit(p);
         ctx.fillStyle=lit?"#fff0b0":"#a88a65";ctx.fillRect(p.x-5,p.y-15,10,8);
@@ -275,14 +282,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   };
 }
 
-function ArchiveRoom(canvas, inspect, report, allowed, showsKey) {
+function ArchiveRoom(canvas, inspect, report, allowed, showsKey, showsArtifact=()=>false) {
   const walker=walkingScene(canvas,p=>inspect(p.id),report,allowed,houseViewHeight,p=>p.id===3);
   let current;
   const cache=[];
   function get(id){return cache[id]??(cache[id]=paintRoom(id));}
   function sceneWithKey(base,id){
     const spot=roomKeySpots[id];
-    if(!spot||!showsKey(id))return base;
+    if(!spot||!showsKey(id))return withArtifact(base,id);
     const point=placeInChamber(spot,chamberMetrics(id).offset);
     const art=document.createElement("canvas");
     art.width=base.art.width;art.height=base.art.height;
@@ -290,7 +297,12 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey) {
     const [x,y]=point.hit;
     g.fillStyle="#f6cf86";g.fillRect(x,y+3,13,2);g.fillRect(x+10,y+4,2,4);
     g.strokeStyle="#fff0ac";g.strokeRect(x-2,y,6,6);
-    return {...base,art,points:[...base.points,point]};
+    return withArtifact({...base,art,points:[...base.points,point]},id);
+  }
+  function withArtifact(base,id){
+    if(!showsArtifact(id))return base;
+    const p={id:8,artifact:true,x:base.spawn.x-42,y:base.spawn.y,name:"Философский предмет"};
+    return {...base,points:[...base.points,p]};
   }
   return {
     enter(id) {current=get(id);walker.start(sceneWithKey(current,id),current.spawn);},
