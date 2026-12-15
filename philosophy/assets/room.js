@@ -8,10 +8,11 @@ const houseViewHeight=260;
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
-  const ctx=canvas.getContext("2d"), keys=new Set();
+  const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true}), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-  const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d");
-  const renderScale=2, lightScale=1;
+  const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d",{willReadFrequently:true});
+  const renderScale=1, lightScale=1;
+  let heroLayer=null,heroCtx=null,watchdog=0,lastPaint=0,painting=false;
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
@@ -112,7 +113,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     centerCamera(true);
     if(repaint)redraw();
   }
-  function drawActor(px,py,time,npc=false,color="#6d9a7e",hair) {
+  function drawActor(px,py,time,npc=false,color="#6d9a7e",hair,target=ctx) {
+    const ctx=target;
     const direction=npc?[0,1]:heading;
     const bob=!reduced.matches?Math.round(Math.sin(time/(npc?380:300))*(npc ? .65 : 1)):0;
     const z=py+bob;
@@ -140,7 +142,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       fill(-7,-6,3,5,"#775748");
     }
   }
-  function drawCandelabrum(px,py,time,lit,scale=1){
+  function drawCandelabrum(px,py,time,lit,scale=1,target=ctx){
+    const ctx=target;
     const fill=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(px+Math.round(a*scale),py+Math.round(b*scale),Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));};
     fill(-8,0,16,3,"#503b43");fill(-6,-3,12,3,"#b68a50");fill(-2,-13,4,12,"#d1a961");
     fill(-9,-12,18,3,"#c49a58");fill(-9,-16,3,7,"#a77b48");fill(6,-16,3,7,"#a77b48");
@@ -150,9 +153,44 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(lit){const flicker=Math.sin(time/130+dx)>0?1:0;fill(dx-2,top-7-flicker,4,5+flicker,"#eeb05b");fill(dx-1,top-5,2,3,"#fff1b1");}
     }
   }
-  function redraw(){if(!enabled||!scene)return;lightKey="";lastReportKey="";if(!raf)raf=requestAnimationFrame(tick);}
+  function ensureHero(){
+    if(heroLayer)return;
+    heroLayer=document.createElement("canvas");heroLayer.width=48;heroLayer.height=48;
+    heroLayer.className="hero-sprite";heroLayer.setAttribute("aria-hidden","true");
+    heroCtx=heroLayer.getContext("2d",{willReadFrequently:true});
+    canvas.parentElement.appendChild(heroLayer);
+  }
+  function paintHero(time,falling){
+    ensureHero();
+    const t=falling?Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration)):1;
+    const h=falling?Math.max(0,y-camY-32)*(1-Math.pow(t,1.65)):0;
+    heroCtx.setTransform(1,0,0,1,0,0);heroCtx.clearRect(0,0,48,48);
+    drawActor(24,30,time,false,"#6d9a7e",undefined,heroCtx);
+    if(!falling&&candelabrumLit())drawCandelabrum(24+(heading[0]<0?-8:8),24,time,true,.42,heroCtx);
+    heroLayer.style.width=48/viewWidth()*100+"%";
+    heroLayer.style.height=48/viewportHeight*100+"%";
+    heroLayer.style.left=(x-camX-24)/viewWidth()*100+"%";
+    heroLayer.style.top=(y-h-camY-30)/viewportHeight*100+"%";
+    heroLayer.style.transform=falling?"rotate("+((1-t)*720)+"deg)":"none";
+    heroLayer.style.opacity=String(Math.min(1,Math.max(.15,preferences.brightness/100)));
+    heroLayer.hidden=false;
+    if(falling&&t>=1)completeIntroFall();
+  }
+  function schedule(){if(enabled&&!raf)raf=requestAnimationFrame(tick);}
+  function redraw(){if(!enabled||!scene)return;lightKey="";lastReportKey="";schedule();}
+  function startWatchdog(){
+    if(watchdog)clearInterval(watchdog);
+    watchdog=setInterval(()=>{
+      if(!enabled||document.hidden||painting)return;
+      if(performance.now()-lastPaint>180){
+        if(raf)cancelAnimationFrame(raf);raf=0;tick(performance.now());
+      }
+    },120);
+  }
   function tick(time,paintOnly=false) {
-    raf=0;if(!enabled)return;
+    raf=0;if(!enabled||painting)return;
+    painting=true;lastPaint=performance.now();
+    try{
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
     const oldX=x,oldY=y;
     if(!paintOnly&&allowed()){
@@ -181,7 +219,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
     const at=allowed()?closest():undefined;
-    if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
+    if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();painting=false;activate(at);return;}
     for(const p of scene.points){
       if(p.candelabrum&&hasCandelabrum())continue;
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
@@ -256,27 +294,21 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.shelfX,p.shelfY,time,true,.75);
       if(p.lamp){ctx.fillStyle=lampLit(p)?"#fff0b0":"#a68b66";ctx.fillRect(p.x-2,p.y-17,4,4);}
     }
-    if(falling){
-      // Start inside the visible camera rectangle, regardless of viewport size.
-      const t=Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration));
-      const h=Math.max(0,y-camY-32)*(1-Math.pow(t,1.65));
-      ctx.fillStyle="rgba(20,15,28,.45)";ctx.beginPath();ctx.ellipse(x,y+3,8+t*4,4,0,Math.PI*2);ctx.fill();
-      ctx.save();ctx.translate(x,y-h-8);ctx.rotate((1-t)*Math.PI*4);
-      drawActor(0,8,time);ctx.restore();
-      if(t>=1)completeIntroFall();
-    }else{
-      drawActor(x,y,time);
-      if(candelabrumLit())drawCandelabrum(x+(heading[0]<0?-8:8),y-6,time,true,.42);
-      if(canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
-        const t=(time-introImpact)/450;
-        ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
-        for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
-      }
+    if(!falling&&canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
+      const t=(time-introImpact)/450;
+      ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
     }
     ctx.restore();
+    // Brightness is painted into the scene instead of filtering the entire DOM subtree.
+    const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
+    ctx.setTransform(1,0,0,1,0,0);
+    if(brightness<1){ctx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";ctx.fillRect(0,0,canvas.width,canvas.height);}
+    else if(brightness>1){ctx.globalCompositeOperation="screen";ctx.fillStyle="rgba(255,230,200,"+((brightness-1)*.18)+")";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation="source-over";}
+    paintHero(time,falling);
     const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
-    if(enabled&&!raf)raf=requestAnimationFrame(tick);
+    }catch(error){console.error("Game frame:",error);lightKey="";}finally{painting=false;schedule();}
   }
   canvas.addEventListener("pointerdown",event=>{
     if(!enabled||!allowed())return;
@@ -316,9 +348,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
-      if(raf)cancelAnimationFrame(raf);raf=0;tick(performance.now(),true);
+      if(raf)cancelAnimationFrame(raf);raf=0;ensureHero();startWatchdog();tick(performance.now(),true);
     },
-    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
+    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;clearInterval(watchdog);watchdog=0;if(heroLayer)heroLayer.hidden=true;},
     pause(){keys.clear();path=[];},
     aim,
     redraw,
