@@ -16,7 +16,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
-  let path=[], gait=0, heading=[0,1];
+  let path=[], gait=0, walking=false, heading=[0,1];
   const tile=20, radius=6;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   function canStand(px,py) {
@@ -116,14 +116,17 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   function drawActor(px,py,time,npc=false,color="#6d9a7e",hair,target=ctx) {
     const ctx=target;
     const direction=npc?[0,1]:heading;
-    const bob=!reduced.matches?Math.round(Math.sin(time/(npc?380:300))*(npc ? .65 : 1)):0;
+    const step=!npc&&walking&&!reduced.matches?Math.sin(gait):0;
+    const bob=!reduced.matches?(walking&&!npc?-Math.round(Math.abs(step)*2):Math.round(Math.sin(time/(npc?380:300))*(npc?.65:1))):0;
     const z=py+bob;
     const fill=(a,b,c,d,t)=>{ctx.fillStyle=t;ctx.fillRect(px+a,z+b,c,d);};
     ctx.fillStyle="#17132387";ctx.beginPath();ctx.ellipse(px,py+3,8,4,0,0,Math.PI*2);ctx.fill();
-    const stride=npc?0:Math.sin(gait)*1.15;
-    fill(-5,0,4,4+stride,"#292239");fill(1,0,4,4-stride,"#292239");
+    const stride=Math.round(step*3), swing=Math.round(step*2);
+    const leftFoot=direction[1]===0?stride:0,rightFoot=-leftFoot;
+    fill(-5+leftFoot,-1,4,5+Math.max(0,stride),"#292239");fill(1+rightFoot,-1,4,5+Math.max(0,-stride),"#292239");
     fill(-7,-9,14,10,color);fill(-5,-13,10,12,color);
-    fill(direction[0]<0?-6:4,-7,3,4,"#e1a788");
+    fill(-8,-9+swing,3,5,color);fill(-8,-5+swing,3,3,"#e1a788");
+    fill(5,-9-swing,3,5,color);fill(5,-5-swing,3,3,"#e1a788");
     fill(-6,-20,12,10,hair??(npc?"#ccb5a5":"#44303b"));
     fill(-5,-20,10,5,hair??(npc?"#e3c9aa":"#9c674e"));
     if(hair){fill(-7,-16,3,10,hair);fill(4,-16,3,10,hair);}
@@ -136,7 +139,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(!npc){
       fill(-7,-12,14,3,"#304d52");fill(-6,-9,3,9,"#29424b");fill(3,-9,3,9,"#29424b");
       fill(-5,-1,10,2,"#473744");fill(0,-2,3,3,"#dfb76d");
-      fill(-5,3,5,2,"#513b36");fill(1,3,5,2,"#513b36");
+      fill(-5+leftFoot,3+Math.max(0,stride),5,2,"#513b36");fill(1+rightFoot,3+Math.max(0,-stride),5,2,"#513b36");
       fill(-6,-21,10,3,"#a77356");fill(3,-20,4,4,"#714a41");
       fill(-6,-11,11,2,"#bd805a");fill(3,-9,2,4,"#bd805a");fill(-2,-9,2,2,"#f0cb87");
       fill(-7,-6,3,5,"#775748");
@@ -166,7 +169,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const h=falling?Math.max(0,y-camY-32)*(1-Math.pow(t,1.65)):0;
     heroCtx.setTransform(1,0,0,1,0,0);heroCtx.clearRect(0,0,48,48);
     drawActor(24,30,time,false,"#6d9a7e",undefined,heroCtx);
-    if(!falling&&candelabrumLit())drawCandelabrum(24+(heading[0]<0?-8:8),24,time,true,.42,heroCtx);
+    if(!falling&&hasCandelabrum())drawCandelabrum(24+(heading[0]<0?-8:8),24,time,candelabrumLit(),.42,heroCtx);
     heroLayer.style.width=48/viewWidth()*100+"%";
     heroLayer.style.height=48/viewportHeight*100+"%";
     heroLayer.style.left=(x-camX-24)/viewWidth()*100+"%";
@@ -204,14 +207,12 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         heading=vector;
       }else if(path.length){
         const [px,py]=path[0], dx=px-x,dy=py-y,distance=Math.hypot(dx,dy);
-        if(distance<=200*dt){
-          x=px;y=py;path.shift();
-        }else{
-          x+=dx/distance*200*dt;y+=dy/distance*200*dt;heading=[dx,dy];
-        }
+        if(distance>0)heading=[dx,dy];
+        const nx=distance<=200*dt?px:x+dx/distance*200*dt,ny=distance<=200*dt?py:y+dy/distance*200*dt;
+        if(canStand(nx,ny)){x=nx;y=ny;if(distance<=200*dt)path.shift();}else path=[];
       }
     }
-    gait=x===oldX&&y===oldY?0:gait+dt*17;
+    walking=Math.hypot(x-oldX,y-oldY)>.01;gait=walking?gait+Math.hypot(x-oldX,y-oldY)*.18:0;
     centerCamera(false,dt);
     ctx.setTransform(1,0,0,1,0,0);
     ctx.fillStyle="#17141f";ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -230,7 +231,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         ctx.fillStyle="#fff1b0";ctx.fillRect(p.x-2,p.y-14+bob,4,3);
         ctx.fillStyle="#87644e";ctx.fillRect(p.x-2,p.y-8+bob,4,3);
       }
-      if(p.lamp){
+      if(p.lamp&&!p.wallFixture){
         const lit=typeof lampLit==="function"&&lampLit(p);
         ctx.fillStyle=lit?"#fff0b0":"#a88a65";ctx.fillRect(p.x-5,p.y-15,10,8);
         ctx.fillStyle=lit?"#ffcd79":"#615263";ctx.fillRect(p.x-3,p.y-18,6,4);
@@ -269,30 +270,57 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.clip();
     // A very faint ambient level keeps the layout and the hero's bearings visible.
     shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
-    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.84)":"rgba(16,12,28,.06)";
+    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.84)":"rgba(16,12,28,.68)";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.globalCompositeOperation="destination-out";
     function illuminate(px,py,radius,strength=1){
+      // Visibility polygon: each ray stops at the nearest solid object.
+      const obstacles=scene.blocks.filter(([bx,by,bw,bh])=>
+        Math.hypot(px-clamp(px,bx,bx+bw),py-clamp(py,by,by+bh))<radius&&
+        !(px>=bx&&px<=bx+bw&&py>=by&&py<=by+bh));
+      const angles=[];
+      for(let i=0;i<48;i++)angles.push(i*Math.PI/24);
+      const addAngle=a=>{angles.push((a+Math.PI*2)%(Math.PI*2));};
+      for(const [bx,by,bw,bh] of obstacles)for(const [cx,cy] of [[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh]]){
+        const a=Math.atan2(cy-py,cx-px);addAngle(a-.001);addAngle(a);addAngle(a+.001);
+      }
+      angles.sort((a,b)=>a-b);
+      shadeCtx.save();shadeCtx.beginPath();
+      angles.forEach((angle,i)=>{
+        const dx=Math.cos(angle),dy=Math.sin(angle);let dist=radius;
+        for(const [bx,by,bw,bh] of obstacles){
+          let near=0,far=dist;
+          for(const [origin,dir,min,max] of [[px,dx,bx,bx+bw],[py,dy,by,by+bh]]){
+            if(Math.abs(dir)<1e-8){if(origin<min||origin>max){near=Infinity;break;}continue;}
+            const t1=(min-origin)/dir,t2=(max-origin)/dir;
+            near=Math.max(near,Math.min(t1,t2));far=Math.min(far,Math.max(t1,t2));
+          }
+          if(near<=far&&far>=0)dist=Math.min(dist,near);
+        }
+        const ex=px+dx*dist,ey=py+dy*dist;
+        if(i===0)shadeCtx.moveTo(ex,ey);else shadeCtx.lineTo(ex,ey);
+      });
+      shadeCtx.closePath();shadeCtx.clip();
       const g=shadeCtx.createRadialGradient(px,py,0,px,py,radius);
       g.addColorStop(0,"rgba(0,0,0,"+strength+")");
       g.addColorStop(.55,"rgba(0,0,0,"+(strength*.85)+")");
       g.addColorStop(1,"rgba(0,0,0,0)");
       shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
+      shadeCtx.restore();
     }
-    if(darkRoom){
-      for(const p of lights){
-        if(p.lamp&&lampLit(p))illuminate(p.x,p.y-10,155);
-        if(p.candelabrum&&!hasCandelabrum())illuminate(p.shelfX,p.shelfY-8,78);
-      }
+    for(const p of lights){
+      if(p.lamp&&lampLit(p))illuminate(p.lightX??p.x,p.lightY??p.y-10,canvas.id==="hall-world"?155:240);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-9,78);
     }
-    if(candelabrumLit())illuminate(x,y-8,100);
+    if(!darkRoom)for(const [lx,ly] of scene.wallLights??[])illuminate(lx,ly,280,.9);
+    if(candelabrumLit())illuminate(x,y,100);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
     // Keep the pickup readable even at minimum ambient lighting.
     for(const p of scene.points){
       if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.shelfX,p.shelfY,time,true,.75);
-      if(p.lamp){ctx.fillStyle=lampLit(p)?"#fff0b0":"#a68b66";ctx.fillRect(p.x-2,p.y-17,4,4);}
+      if(p.lamp){const lx=p.flameX??p.x,ly=p.flameY??p.y-17;ctx.fillStyle=lampLit(p)?"#fff0b0":"#665568";ctx.fillRect(lx-2,ly,4,4);}
     }
     if(!falling&&canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
       const t=(time-introImpact)/450;
