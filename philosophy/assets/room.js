@@ -17,7 +17,6 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const visibilitySamples=new Map();
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const staticVisibility=new Map();
-  let mainSource=null;
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, walking=false, heading=[0,1];
@@ -29,19 +28,6 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       return scene.floor.some(([left,top,w,h])=>a>=left&&a<left+w&&b>=top&&b<top+h)&&
         !scene.blocks.some(([left,top,w,h])=>a>=left&&a<left+w&&b>=top&&b<top+h);
     });
-  }
-  function findMainSource(){
-    const [fx,fy,fw,fh]=scene.floor[0];
-    const mx=fx+fw/2,my=fy+fh/2;
-    let best=null,score=Infinity;
-    for(let py=fy+12;py<=fy+fh-12;py+=8)for(let px=fx+12;px<=fx+fw-12;px+=8){
-      if(!canStand(px,py))continue;
-      if(scene.blocks.some(([bx,by,bw,bh])=>px>=bx-10&&px<=bx+bw+10&&py>=by-10&&py<=by+bh+10))continue;
-      const d=Math.hypot(px-mx,py-my);
-      if(d<score){score=d;best=[px,py];}
-    }
-    const [lx,ly]=best??[mx,my];
-    return {x:lx,y:ly,radius:Math.hypot(Math.max(lx-fx,fx+fw-lx),Math.max(ly-fy,fy+fh-ly))*1.18};
   }
   function route(tx,ty) {
     const cols=Math.ceil(scene.art.width/tile), rows=Math.ceil(scene.art.height/tile);
@@ -79,7 +65,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   function pointVisible(p){
     if(!p)return false;
     if(p.candelabrum&&!hasCandelabrum())return true;
-    if(p.lamp&&lampLit(p))return true;
+    if(p.npc&&Math.hypot(x-p.x,y-p.y)<26)return true;
     const samples=[[p.x,p.y],[p.x,p.y-8]];
     if(p.hit){
       const [bx,by,bw,bh]=p.hit;
@@ -87,7 +73,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     return samples.some(([px,py])=>maskAlpha(px,py)<242);
   }
-  function canInteract(p){return !!p&&(p.wall||p.lamp||pointVisible(p));}
+  function canInteract(p){return !!p&&(p.wall||p.npc||pointVisible(p));}
   function closest() {
     let nearest, best=Infinity;
     for(const point of scene.points){
@@ -96,6 +82,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       const side=wall&&Math.abs(wall.turn)===1;
       const [left,top,w,h]=point.hit??[point.x,point.y,0,0];
       const distance=Math.hypot(x-clamp(x,left,left+w),y-clamp(y,top,top+h));
+      if(!point.wall&&!point.npc&&!point.candelabrum&&!pointVisible(point))continue;
       const inThreshold=wall&&(side?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<28:
         Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<28);
       if((distance<(point.candelabrum?17:point.hit?20:26)||inThreshold)&&distance<best){nearest=point;best=distance;}
@@ -260,6 +247,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     painting=true;lastPaint=performance.now();
     try{
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
+    if(!paintOnly&&allowed())updatePanic(dt);
     const oldX=x,oldY=y;
     if(!paintOnly&&allowed()){
       const vector=[...keys].map(k=>travelKeys[k]).reduce(([a,b],[dx,dy])=>[a+dx,b+dy],[0,0]);
@@ -302,7 +290,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         ctx.fillStyle=lit?"#ffcd79":"#615263";ctx.fillRect(p.x-3,p.y-18,6,4);
         ctx.fillStyle="#543a45";ctx.fillRect(p.x-6,p.y-7,12,2);
       }
-      if(p===at) {
+      if(p===at&&(!p.npc||candelabrumLit())) {
         ctx.strokeStyle="#ffe3a2";ctx.lineWidth=2;
         if(p.wall){
           const side=Math.abs(p.wall.turn)===1;
@@ -325,7 +313,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
     }
     // The mask is clipped to the walkable map; light cannot illuminate the void.
-    const darkRoom=!sceneLit(canvas.id);
+    const darkRoom=true;
     const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
     if(shade.width!==sw||shade.height!==sh){shade.width=sw;shade.height=sh;lightKey="";}
     const lights=scene.points.filter(p=>p.candelabrum&&!hasCandelabrum());
@@ -387,9 +375,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       shadeCtx.restore();
     }
     for(const p of lights){
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),115,1,false,p.supportBlock??null);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51,1,false,p.supportBlock??null);
     }
-    if(!darkRoom&&mainSource)illuminate(mainSource.x,mainSource.y,mainSource.radius,1,false,null,true);
     if(candelabrumLit())illuminate(x,y,100,1,true);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
@@ -404,6 +391,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.setTransform(1,0,0,1,0,0);
     if(brightness<1){ctx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";ctx.fillRect(0,0,canvas.width,canvas.height);}
     paintHero(time,falling);
+    if(canvas.id==="world"&&candelabrumLit()&&scene.points.some(p=>p.npc&&Math.hypot(x-p.x,y-p.y)<75&&maskAlpha(p.x,p.y-8)<242))discoverCurrentRoom();
     const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
     }catch(error){console.error("Game frame:",error);lightKey="";}finally{painting=false;schedule();}
@@ -443,7 +431,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;mainSource=findMainSource();x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
