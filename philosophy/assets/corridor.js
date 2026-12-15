@@ -135,6 +135,6 @@ function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
     redraw:walker.redraw,
     go:item=>item?.stage===stage&&walker.aim(item),
     use:walker.use,
-    position:()=>position
+    position:walker.position
   };
 }
