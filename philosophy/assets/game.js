@@ -457,7 +457,7 @@ function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)re
 function lampLit(){return false;}
 function sceneLit(){return false;}
 let calmCooldown=0,panicThoughtTime=0,panicThought="",lastPanicBand=-1,lastPanicRender=-1;
-let finalTrial=null;
+let finalTrial=null,focusTime=0;
 const fearLines=[
   "Ничего не вижу. Но пол под ногами всё ещё есть.",
   "Сердце колотится. Это чувство, а не доказательство опасности.",
@@ -490,13 +490,15 @@ function renderPanic(){
   const line=!trial?"":candelabrumLit()?"Испытание разума: погасить канделябр":trial.elapsed<8?"В темноте: "+Math.min(8,Math.floor(trial.elapsed))+" / 8 с":!trial.reasoned?"Сосредоточиться и обдумать ощущение":state.panic>35?"Удержать самообладание (тревога ≤ 35%)":"Рассуждение готово";
   if(status.textContent!==line)status.textContent=line;
 }
-function updatePanic(dt){
+function updatePanic(dt,nearLight=false){
   if(introLocked||transitioning||modal.open||!$("home").hidden)return;
-  calmCooldown=Math.max(0,calmCooldown-dt);panicThoughtTime=Math.max(0,panicThoughtTime-dt);
-  const known=state.path.length,lit=candelabrumLit();
-  state.panic=Math.max(0,Math.min(100,(state.panic??0)+(lit?-22:12-known*.8)*dt));
-  const band=lit?-1:Math.min(3,Math.floor(state.panic/25));
-  if(band>lastPanicBand&&state.panic>=10&&!lit){
+  calmCooldown=Math.max(0,calmCooldown-dt);focusTime=Math.max(0,focusTime-dt);panicThoughtTime=Math.max(0,panicThoughtTime-dt);
+  const known=state.path.length,lit=candelabrumLit(),safeLight=lit||nearLight;
+  // Deliberate reasoning temporarily slows anxious escalation; it does not erase fear.
+  const growth=(12-known*.8)*(focusTime>0?.35:1);
+  state.panic=Math.max(0,Math.min(100,(state.panic??0)+(safeLight?-22:growth)*dt));
+  const band=safeLight?-1:Math.min(3,Math.floor(state.panic/25));
+  if(band>lastPanicBand&&state.panic>=10&&!safeLight){
     if(panicThoughtTime<=0)sayThought(fearLines[band]);
     lastPanicBand=band;
   }else if(band<lastPanicBand)lastPanicBand=band;
@@ -520,7 +522,7 @@ function calmHero(){
   const trial=finalTrial&&active===5&&!candelabrumLit();
   if(state.panic<=0&&!trial)return;
   const known=state.path.length,lesson=state.path.at(-1);
-  state.panic=Math.max(0,state.panic-22-known*3);calmCooldown=5;
+  state.panic=Math.max(0,state.panic-22-known*3);calmCooldown=5;focusTime=5;
   if(trial){
     finalTrial.reasoned=true;
     sayThought("Я знаю, где стою. Пламя погасло, но это не доказывает, что здесь появилась опасность.",6);
@@ -536,7 +538,7 @@ function beginFinalTrial(){
   }
   const pos=room.position();
   finalTrial={x:pos.x,y:pos.y,elapsed:0,reasoned:false};
-  calmCooldown=0;renderPanic();
+  calmCooldown=0;focusTime=0;renderPanic();
   monologue(["Я уже стоял здесь при свете. Пол и окружающие предметы мне знакомы.",
     "В начале пути я боялся темноты. Теперь попробую погасить свечи и рассудить, что действительно изменилось. Останусь на месте, которое уже проверил."]);
 }
@@ -644,14 +646,14 @@ function completeIntroFall(){
   redrawCurrent();
   introTimer=setTimeout(()=>{
     if(!introLocked||$("corridor").hidden)return;
-    monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
+    monologue(["Ай! Откуда я упал? Последнее, что помню, — поздний вечер. Если это сон, у него подозрительно твёрдый пол.",
       "Где я? Темно так, что даже собственных рук не видно. Сердце колотится, но это ещё не значит, что здесь опасно.",
       "Слева вдалеке будто мерцает огонёк. Пойду осторожно. Если мои догадки верны, смогу осмотреться."]);
   },350);
 }
 function startIntro(){
   clearTimeout(introTimer);introLocked=true;introImpact=-Infinity;
-  state.stage=0;state.candelabrum=false;state.candlePicked=false;state.candleOn=false;state.panic=0;finalTrial=null;calmCooldown=0;panicThoughtTime=0;lastPanicBand=-1;save();corridor.reset();beginMusic();prepareImpact();
+  state.stage=0;state.candelabrum=false;state.candlePicked=false;state.candleOn=false;state.panic=0;finalTrial=null;calmCooldown=0;focusTime=0;panicThoughtTime=0;lastPanicBand=-1;save();corridor.reset();beginMusic();prepareImpact();
   introFall={start:performance.now(),duration:1300};
   walkHall(stages[0].spawn);
   // Begin the clock after the scene has been built and its first frame painted.
@@ -668,13 +670,15 @@ function landscape() {
   const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#161428");sky.addColorStop(.62,"#48415f");sky.addColorStop(1,"#1c202f");
   g.fillStyle=sky;g.fillRect(0,0,w,h);
   const light=g.createRadialGradient(723,108,12,723,108,220);
-  light.addColorStop(0,"#e4c08a45");light.addColorStop(1,"transparent");g.fillStyle=light;g.fillRect(490,0,460,350);
+  light.addColorStop(0,"#a9c5ed40");light.addColorStop(1,"transparent");g.fillStyle=light;g.fillRect(490,0,460,350);
   let seed=300;
   function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*n;}
   for(let i=0;i<340;i++){
     const x=rnd(w),y=rnd(h*.67),size=i%19===0?2.2:1;
     g.fillStyle=i%4?"#f3dab095":"#fae6da50";g.fillRect(x,y,size,size);
   }
+  g.beginPath();g.arc(723,108,31,0,Math.PI*2);g.fillStyle="#e4e6d9";g.fill();
+  g.beginPath();g.arc(735,99,29,0,Math.PI*2);g.fillStyle="#292942";g.fill();
   for(let j=0;j<4;j++){
     g.beginPath();g.moveTo(0,h);
     for(let x=0;x<=w;x+=5)g.lineTo(x,305+45*j+31*Math.sin(x*.007+j)+23*Math.cos(x*.014-j));
@@ -811,7 +815,7 @@ function hallInteract(item) {
     const pos=corridor.position();
     if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
     state.candelabrum=true;state.candlePicked=true;state.candleOn=true;state.panic=Math.max(0,state.panic-30);save();renderPanic();renderInventory();redrawCurrent();
-    monologue("Наконец-то хоть немного света. Свечи ещё горят… Буду носить его с собой. Вдруг за следующим поворотом ещё темнее.");return;
+    monologue("Наконец-то хоть немного света. За окнами ночь, а в доме ни души… по крайней мере, я пока никого не встретил. Возьму канделябр с собой.");return;
   }
   if(item.room!==undefined){enter(item.room);return;}
   if(item.to!==undefined){
@@ -848,7 +852,7 @@ function plan(index=state.stage) {
     return button("seek",(known?d.name:"?")+(visited?" ✓":""),"plan-point",
       'data-marker="'+id+'" style="'+place(d.x,d.y+(d.wall.turn===2?-20:20))+';--accent:'+d.color+'" '+(index!==state.stage||$("corridor").hidden?"disabled":""));
   }).join("");
-  const avatar=index===state.stage?'<span class="plan-avatar" style="'+place(position.x,position.y)+'" aria-label="Герой здесь"></span>':"";
+  const avatar=index===state.stage&&!$("corridor").hidden?'<span class="plan-avatar" style="'+place(position.x,position.y)+'" aria-label="Герой здесь"></span>':"";
   const tabs=stages.map((item,i)=>i<=(state.finalOpen?2:state.unlocked?1:0)?button("map-tab",item.label+" · "+item.name,"outline",'data-id="'+i+'" aria-pressed="'+(i===index)+'"'):"").join("");
   const status=index===0?(state.unlocked?"Четвёртая дверь открыта.":hasKey()?"Ключ у героя.":allFoundations()?"Ключ спрятан "+keyPlaces[keyRoom()]+".":"За три искры откроется подсказка о ключе."):index===1?(state.unlocked?"Два углублённых испытания.":"Коридор пока закрыт."):state.finalOpen?"Путь к залу просветления открыт.":"Вход откроется после пяти искр.";
   show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
