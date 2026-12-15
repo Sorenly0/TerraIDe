@@ -307,7 +307,7 @@ const discussions=[
   ]
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],candelabrum:false,candleOn:false});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],candelabrum:false,candlePicked:false,candleOn:false});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
@@ -355,7 +355,8 @@ function load() {
       visited:Array.isArray(data.visited)?data.visited:[...data.path],
       discovered:Array.isArray(data.discovered)?data.discovered:[...data.path],
       introDone:data.introDone===true||data.path.length>0||data.keyFound===true,
-      candelabrum:data.candelabrum===true||(!("candelabrum" in data)&&(data.stage>0||data.path.length>0)),
+      candelabrum:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
+      candlePicked:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
       candleOn:data.candleOn===true,
       inventory:Array.isArray(data.inventory)?data.inventory:[...data.path],
       finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
@@ -376,25 +377,43 @@ try{
   const saved=JSON.parse(localStorage.getItem("philosophy.settings"));
   if(saved)preferences={music:saved.music!==false,brightness:Math.min(135,Math.max(15,Number(saved.brightness)||100))};
 }catch{}
-let audio, musicClock, beat=0;
-function syncMusic() {
+let audio,musicClock,beat=0,musicTheme="",musicNotes=new Set();
+const themes={
+  home:{tempo:680,type:"sine",notes:[48,55,60,63,55,60,58,55,46,53,58,62,53,58,55,53]},
+  hall0:{tempo:620,type:"sine",notes:[45,52,57,60,52,57,55,52,43,50,55,59,50,55,53,50]},
+  hall1:{tempo:500,type:"triangle",notes:[50,57,62,65,57,62,64,57,48,55,60,64,55,60,62,55]},
+  hall2:{tempo:720,type:"sine",notes:[48,55,60,67,64,60,55,60,53,60,65,69,67,65,60,65]},
+  room0:{tempo:630,type:"triangle",notes:[57,64,69,72,64,69,67,64,53,60,65,69,60,65,64,60]},
+  room1:{tempo:540,type:"sine",notes:[48,52,55,60,55,52,57,60,50,53,57,62,57,53,59,62]},
+  room2:{tempo:390,type:"triangle",notes:[50,57,62,57,53,60,65,60,52,59,64,59,48,55,60,55]},
+  room3:{tempo:750,type:"sine",notes:[48,60,67,72,74,67,60,67,45,57,64,69,72,64,57,64]},
+  room4:{tempo:440,type:"triangle",notes:[45,52,57,64,59,57,52,55,47,54,59,66,61,59,54,57]},
+  room5:{tempo:780,type:"sine",notes:[48,55,60,64,67,64,60,55,53,60,65,69,72,69,65,60]}
+};
+function stopTheme(){
+  clearInterval(musicClock);musicClock=null;
+  for(const tone of musicNotes){try{tone.stop();}catch{}}
+  musicNotes.clear();
+}
+function syncMusic(){
   if(!preferences.music||document.hidden||!$("exit-screen").hidden){
-    clearInterval(musicClock);musicClock=null;
-    if(audio?.state==="running")audio.suspend().catch(()=>{});
-    return;
+    stopTheme();if(audio?.state==="running")audio.suspend().catch(()=>{});return;
   }
-  if(!audio||musicClock)return;
-  audio.resume().catch(()=>{});
-  const chords=[[146.83,220,293.66,349.23],[130.81,196,261.63,329.63],[116.54,174.61,233.08,293.66],[130.81,196,261.63,311.13]];
+  if(!audio)return;
+  const name=!$("home").hidden?"home":active===null?"hall"+state.stage:"room"+active;
+  if(musicClock&&name===musicTheme)return;
+  stopTheme();musicTheme=name;beat=0;audio.resume().catch(()=>{});
+  const theme=themes[name]??themes.home;
   function note(){
-    const now=audio.currentTime, chord=chords[Math.floor(beat/8)%chords.length];
-    const tone=audio.createOscillator(), gain=audio.createGain();
-    tone.type="sine";tone.frequency.value=chord[[0,2,1,3,2,1,3,2][beat%8]];
-    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.037,now+.07);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+2.6);
-    tone.connect(gain);gain.connect(audio.destination);tone.start(now);tone.stop(now+2.7);beat++;
+    const now=audio.currentTime, midi=theme.notes[beat%theme.notes.length];
+    const tone=audio.createOscillator(),gain=audio.createGain(),length=theme.tempo/1000*2.7;
+    tone.type=theme.type;tone.frequency.value=440*Math.pow(2,(midi-69)/12);
+    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.026,now+.07);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+length);
+    tone.connect(gain);gain.connect(audio.destination);musicNotes.add(tone);tone.onended=()=>musicNotes.delete(tone);
+    tone.start(now);tone.stop(now+length+.02);beat++;
   }
-  note();musicClock=setInterval(note,650);
+  note();musicClock=setInterval(note,theme.tempo);
 }
 function beginMusic() {
   if(!preferences.music)return;
@@ -413,10 +432,10 @@ function settings() {
 
 const $=id=>document.getElementById(id);
 const modal=$("modal");
-const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introLocked,id=>allFoundations()&&!hasKey()&&keyRoom()===id,id=>state.path.includes(id)&&!state.inventory.includes(id));
-const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introLocked,isOpenDoor);
+const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introLocked&&!transitioning,id=>allFoundations()&&!hasKey()&&keyRoom()===id,id=>state.path.includes(id)&&!state.inventory.includes(id));
+const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introLocked&&!transitioning,isOpenDoor);
 const accents=rooms.map(x=>x.color);
-let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[],introLocked=false;
+let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[],introLocked=false,transitioning=false,transitionTimer=0,transitionLayer=null;
 const artifacts=[
   ["◈","Осколок зеркала","Сомневайся в изображении: спроси, что останется истинным, даже если чувства обманывают."],
   ["▤","Карточка аксиом","Начни с правила, добавь частный случай, затем выведи следствие."],
@@ -425,12 +444,12 @@ const artifacts=[
   ["◎","Чёрный лебедь","Ищи достоверный контрпример, а не только подтверждения."]
 ];
 const roomDiscover=id=>state.discovered.includes(id);
-function hasCandelabrum(){return state.candelabrum===true;}
+function hasCandelabrum(){return state.candelabrum===true&&state.candlePicked===true;}
 function candelabrumLit(){return hasCandelabrum()&&state.candleOn===true;}
 function redrawCurrent(){if(!$("corridor").hidden)corridor.redraw();else if(!$("interior").hidden)room.redraw();}
-function toggleCandelabrum(){if(!hasCandelabrum()||introFall)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
+function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
 function lampLit(p){return !!state.lit[p.lampKey??("room-"+active)];}
-function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>k.startsWith("hall-"+state.stage+"-")&&state.lit[k]);}
+function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>(k.startsWith("hall-"+state.stage+"-")||k.startsWith("wall-"+state.stage+"-"))&&state.lit[k]);}
 function toggleLamp(k){state.lit[k]=!state.lit[k];save();redrawCurrent();return state.lit[k];}
 function renderInventory(){
   const el=$("inventory");if(!el)return;
@@ -471,13 +490,13 @@ function completeIntroFall(){
 }
 function startIntro(){
   clearTimeout(introTimer);introLocked=true;introImpact=-Infinity;
-  state.stage=0;corridor.reset();beginMusic();prepareImpact();
-  introFall={start:performance.now(),duration:2600};
+  state.stage=0;state.candelabrum=false;state.candlePicked=false;state.candleOn=false;save();corridor.reset();beginMusic();prepareImpact();
+  introFall={start:performance.now(),duration:1300};
   walkHall(stages[0].spawn);
   // Begin the clock after the scene has been built and its first frame painted.
   if(introFall)introFall.start=performance.now();
   // Safety fallback for background tabs or throttled animation frames.
-  introTimer=setTimeout(completeIntroFall,3100);
+  introTimer=setTimeout(completeIntroFall,1800);
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
@@ -525,28 +544,42 @@ function renderHouse() {
   }).join("");
   $("modules").querySelectorAll("canvas").forEach((c,i)=>c.getContext("2d").drawImage(room.background(i),0,0,c.width,c.height));
 }
-function enter(index) {
+function sceneTransition(change){
+  if(transitioning)return;
+  transitioning=true;room.pause();corridor.pause();
+  if(!transitionLayer){transitionLayer=document.createElement("div");transitionLayer.className="scene-wipe";transitionLayer.setAttribute("aria-hidden","true");document.body.appendChild(transitionLayer);}
+  transitionLayer.className="scene-wipe cover";
+  transitionTimer=setTimeout(()=>{
+    try{change();}finally{
+      transitionLayer.className="scene-wipe reveal";
+      transitionTimer=setTimeout(()=>{transitionLayer.className="scene-wipe";transitioning=false;redrawCurrent();},280);
+    }
+  },280);
+}
+function enter(index,immediate=false) {
   if(index!==5&&!rooms[index]||index===5&&!state.finalOpen)return;
+  if(!immediate&&!$("corridor").hidden){sceneTransition(()=>enter(index,true));return;}
   if(modal.open)modal.close();
   corridor.stop();active=index;picks=[];mirror=false;advanced=false;if(!state.visited.includes(index)){state.visited.push(index);save();}
   $("home").hidden=true;$("corridor").hidden=true;$("interior").hidden=false;
   $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
   $("room-tag").textContent=roomDiscover(index)?(r?.room??"Зал просветления"):"Неизвестная комната";
-  room.enter(index);renderInventory();
+  room.enter(index);renderInventory();syncMusic();
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
-function walkHall(arrival) {
+function walkHall(arrival,immediate=false) {
+  if(!immediate&&!introLocked&&$("home").hidden){sceneTransition(()=>walkHall(arrival,true));return;}
   if(modal.open)modal.close();
   const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
   room.stop();active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
-  corridor.start(state.stage,arrival??fromRoom);renderInventory();
+  corridor.start(state.stage,arrival??fromRoom);renderInventory();syncMusic();
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function popup(container,anchor,label,caption="") {
   const el=$(container);
-  const hidden=!anchor||introLocked||modal.open;
+  const hidden=!anchor||introLocked||modal.open||transitioning;
   if(el.hidden!==hidden)el.hidden=hidden;
   if(hidden)return;
   const screen=el.parentElement;
@@ -577,11 +610,11 @@ function hallReport(stage,item,anchor) {
     keyDoor?"Дверь":item?.name??"");
 }
 function hallInteract(item) {
-  if(introLocked||modal.open)return;
+  if(introLocked||modal.open||transitioning)return;
   if(item.candelabrum){
     const pos=corridor.position();
     if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
-    state.candelabrum=true;state.candleOn=true;save();renderInventory();redrawCurrent();
+    state.candelabrum=true;state.candlePicked=true;state.candleOn=true;save();renderInventory();redrawCurrent();
     monologue("Канделябр у меня, и свечи всё ещё горят. Нажму на него в инвентаре или клавишу F, если захочу погасить или снова зажечь свет.");return;
   }
   if(item.lamp){toggleLamp(item.lampKey);return;}
@@ -624,10 +657,10 @@ function plan(index=state.stage) {
   show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
 }
 function home() {
-  clearTimeout(introTimer);introFall=null;introLocked=false;
+  clearTimeout(introTimer);introFall=null;introLocked=false;clearTimeout(transitionTimer);transitioning=false;if(transitionLayer)transitionLayer.className="scene-wipe";
   if(modal.open)modal.close();
   room.stop();corridor.stop();active=null;
-  $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();
+  $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();syncMusic();
   $("primary").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function variant(id) {
@@ -890,7 +923,7 @@ function ending() {
 }
 document.addEventListener("click",event=>{
   const target=event.target.closest("[data-action]");
-  if(!target||target.disabled)return;
+  if(!target||target.disabled||transitioning)return;
   if(introLocked&&(!modal.open||view!=="monologue")&&target.dataset.action!=="menu")return;
   const id=Number(target.dataset.id);
   switch(target.dataset.action){
