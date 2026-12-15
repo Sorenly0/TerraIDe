@@ -13,6 +13,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d",{willReadFrequently:true});
   const renderScale=1, lightScale=1;
   let heroLayer=null,heroCtx=null,watchdog=0,lastPaint=0,painting=false;
+  let heroShadeKey="",heroShade=[16,12,28,214];
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const staticVisibility=new Map();
   const viewWidth=()=>canvas.width/renderScale;
@@ -176,12 +177,31 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroLayer.style.left=(x-camX-24)/viewWidth()*100+"%";
     heroLayer.style.top=(y-h-camY-30)/viewportHeight*100+"%";
     heroLayer.style.transform=falling?"rotate("+((1-t)*720)+"deg)":"none";
-    heroLayer.style.opacity=String(Math.min(1,Math.max(.15,preferences.brightness/100)));
+    // Sample the shadow mask at the hero's body, including shadows behind furniture.
+    const sx=Math.max(0,Math.min(shade.width-1,Math.round((x-camX)*lightScale)));
+    const sy=Math.max(0,Math.min(shade.height-1,Math.round((y-h-10-camY)*lightScale)));
+    const sampleKey=lightKey+"|"+sx+"|"+sy;
+    if(sampleKey!==heroShadeKey){
+      heroShade=Array.from(shadeCtx.getImageData(sx,sy,1,1).data);
+      heroShadeKey=sampleKey;
+    }
+    const [sr,sg,sb,sa]=heroShade;
+    heroCtx.globalCompositeOperation="source-atop";
+    heroCtx.fillStyle="rgba("+sr+","+sg+","+sb+","+(sa/255)+")";
+    heroCtx.fillRect(0,0,48,48);
+    const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
+    if(brightness<1){
+      heroCtx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";heroCtx.fillRect(0,0,48,48);
+    }else if(brightness>1){
+      heroCtx.fillStyle="rgba(255,230,200,"+((brightness-1)*.18)+")";heroCtx.fillRect(0,0,48,48);
+    }
+    heroCtx.globalCompositeOperation="source-over";
+    heroLayer.style.opacity="1";
     heroLayer.hidden=false;
     if(falling&&t>=1)completeIntroFall();
   }
   function schedule(){if(enabled&&!raf)raf=requestAnimationFrame(tick);}
-  function redraw(){if(!enabled||!scene)return;lightKey="";lastReportKey="";schedule();}
+  function redraw(){if(!enabled||!scene)return;lightKey="";heroShadeKey="";lastReportKey="";schedule();}
   function startWatchdog(){
     if(watchdog)clearInterval(watchdog);
     watchdog=setInterval(()=>{
@@ -379,7 +399,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";staticVisibility.clear();lastReportKey="";lastReportTime=-Infinity;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
