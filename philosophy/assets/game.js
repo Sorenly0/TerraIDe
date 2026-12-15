@@ -307,7 +307,7 @@ const discussions=[
   ]
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{}});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[]});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
@@ -351,6 +351,11 @@ function load() {
       new Set(data.path).size===data.path.length&&data.variants&&typeof data.variants==="object"&&
       typeof data.ending==="boolean"&&(!data.ending||data.path.length===rooms.length))return {...data,
       choices:cleanChoices(data.choices),
+      lit:data.lit&&typeof data.lit==="object"?data.lit:Object.fromEntries(data.path.map(id=>["room-"+id,true])),
+      visited:Array.isArray(data.visited)?data.visited:[...data.path],
+      discovered:Array.isArray(data.discovered)?data.discovered:[...data.path],
+      introDone:data.introDone===true||data.path.length>0||data.keyFound===true,
+      inventory:Array.isArray(data.inventory)?data.inventory:[...data.path],
       finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
       reflections:Object.fromEntries(philosophicalNotes.map((_,i)=>[i,typeof data.reflections?.[i]==="string"?data.reflections[i].slice(0,1200):""])),
       keyFound:data.keyFound===true||data.unlocked===true||data.ending,
@@ -367,7 +372,7 @@ let dialogue=[], dialogueIndex=0;
 let preferences={music:true,brightness:100};
 try{
   const saved=JSON.parse(localStorage.getItem("philosophy.settings"));
-  if(saved)preferences={music:saved.music!==false,brightness:Math.min(135,Math.max(60,Number(saved.brightness)||100))};
+  if(saved)preferences={music:saved.music!==false,brightness:Math.min(135,Math.max(15,Number(saved.brightness)||100))};
 }catch{}
 let audio, musicClock, beat=0;
 function syncMusic() {
@@ -400,15 +405,62 @@ function saveSettings() {
 function settings() {
   show("settings","Дом философии","Настройки",
     '<label class="setting-row"><span>Фоновая музыка</span><input id="setting-music" type="checkbox" '+(preferences.music?"checked":"")+'></label>'+
-    '<label class="setting-row"><span>Яркость</span><input id="setting-brightness" type="range" min="60" max="135" value="'+preferences.brightness+'"><output id="brightness-value">'+preferences.brightness+'%</output></label>'+
+    '<label class="setting-row"><span>Яркость</span><input id="setting-brightness" type="range" min="15" max="135" value="'+preferences.brightness+'"><output id="brightness-value">'+preferences.brightness+'%</output></label>'+
     '<div class="actions">'+button("close","Готово","gold")+'</div>');
 }
 
 const $=id=>document.getElementById(id);
 const modal=$("modal");
-const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open,id=>allFoundations()&&!hasKey()&&keyRoom()===id);
-const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open,isOpenDoor);
+const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introFall,id=>allFoundations()&&!hasKey()&&keyRoom()===id);
+const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introFall,isOpenDoor);
 const accents=rooms.map(x=>x.color);
+let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[];
+const artifacts=[
+  ["◈","Осколок зеркала","Сомневайся в изображении: спроси, что останется истинным, даже если чувства обманывают."],
+  ["▤","Карточка аксиом","Начни с правила, добавь частный случай, затем выведи следствие."],
+  ["⚙","Шестерёнка","Найди достаточные условия события. Не путай причину с соседним явлением."],
+  ["✦","Линза","Различай сами наблюдения и порядок, который им придаёт рассудок."],
+  ["◎","Чёрный лебедь","Ищи достоверный контрпример, а не только подтверждения."]
+];
+const roomDiscover=id=>state.discovered.includes(id);
+function lampLit(p){return !!state.lit[p.lampKey??("room-"+active)];}
+function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>k.startsWith("hall-"+state.stage+"-")&&state.lit[k]);}
+function toggleLamp(k){state.lit[k]=!state.lit[k];save();return state.lit[k];}
+function renderInventory(){
+  const el=$("inventory");if(!el)return;
+  el.innerHTML='<span class="inventory-label">Предметы</span>'+artifacts.map((a,i)=>'<button class="inventory-slot" data-action="item" data-id="'+i+'" '+(state.inventory.includes(i)?'title="'+a[1]+'"':'disabled title="Пустой слот"')+'><span>'+ (state.inventory.includes(i)?a[0]:"·")+'</span><small>'+(state.inventory.includes(i)?a[1]:"—")+'</small></button>').join("")+
+    '<button class="inventory-slot" data-action="key-item" '+(hasKey()?'title="Ключ"':'disabled title="Ключ не найден"')+'><span>'+(hasKey()?"⚿":"·")+'</span><small>'+(hasKey()?(state.unlocked?"Ключ (исп.)":"Ключ"):"—")+'</small></button>';
+  el.hidden=!$("home").hidden;
+}
+function monologue(lines){monologueQueue=Array.isArray(lines)?[...lines]:[lines];nextMonologue();}
+function nextMonologue(){
+  if(!monologueQueue.length){modal.close();return;}
+  const line=monologueQueue.shift();
+  show("monologue","Внутренний голос","Мысли героя",'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>'+escapeHTML(line)+'</p></div></div></div><div class="actions">'+button("monologue-next",monologueQueue.length?"Дальше":"Продолжить","gold")+'</div>');
+  portrait(5,"player-portrait");
+}
+let impactAudio;
+function prepareImpact(){try{impactAudio??=new (window.AudioContext||window.webkitAudioContext)();impactAudio.resume().catch(()=>{});}catch{}}
+function impactSound(){try{
+  if(!impactAudio)return;const now=impactAudio.currentTime,osc=impactAudio.createOscillator(),gain=impactAudio.createGain();
+  osc.type="triangle";osc.frequency.setValueAtTime(135,now);osc.frequency.exponentialRampToValueAtTime(35,now+.22);
+  gain.gain.setValueAtTime(.32,now);gain.gain.exponentialRampToValueAtTime(.001,now+.32);
+  osc.connect(gain);gain.connect(impactAudio.destination);osc.start(now);osc.stop(now+.34);
+  const buffer=impactAudio.createBuffer(1,Math.floor(impactAudio.sampleRate*.13),impactAudio.sampleRate),samples=buffer.getChannelData(0);
+  for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(1-i/samples.length)*.28;
+  const noise=impactAudio.createBufferSource(),filter=impactAudio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=650;noise.buffer=buffer;noise.connect(filter);filter.connect(impactAudio.destination);noise.start(now);
+}catch{}}
+function startIntro(){
+  beginMusic();prepareImpact();clearTimeout(introTimer);
+  introFall={start:performance.now()};walkHall();
+  introTimer=setTimeout(()=>{
+    if(!introFall)return;introFall=null;introImpact=performance.now();impactSound();
+    state.introDone=true;save();
+    monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
+      "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
+      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. Для начала — включить свет."]);
+  },1250);
+}
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
   return '<button data-action="'+action+'" class="'+style+'" '+attributes+'>'+text+'</button>';
@@ -439,7 +491,7 @@ function landscape() {
 function renderHouse() {
   const count=state.path.length;
   $("score").textContent=count+" / 5";
-  $("new-game").hidden=!(count||state.finds.length||state.keyFound||state.ending||Object.keys(state.choices).length);
+  $("new-game").hidden=false;
   $("key-state").hidden=!hasKey()||state.unlocked;
   $("sparks").innerHTML=rooms.map((r,i)=>'<i class="'+(i<count?"lit":"")+'"></i>').join("");
   const finalRoom=state.ending?rooms[currentEnding()]:null;
@@ -448,22 +500,22 @@ function renderHouse() {
   $("roof-light").textContent=finalRoom?.symbol??"✷";
   $("roof-light").classList.toggle("ready",count===5);
   $("house-status").textContent=finalRoom?finalRoom.ending[0]+" · Путь завершён.":hasAll()?"Открыт путь к залу просветления.":hasKey()?"Получен ключ от второго коридора.":allFoundations()?"Ключ спрятан "+keyPlaces[keyRoom()]+".":count?rooms[state.path[0]].opening:"";
-  $("house-route").textContent=count?state.path.map(i=>rooms[i].short).join(" → "):"";
+  if($("house-route"))$("house-route").textContent="";renderInventory();
   $("modules").innerHTML=rooms.map((r,i)=>{
     const n=state.path.indexOf(i);
-    return '<div class="module'+(n!==-1?" done":"")+'" style="--accent:'+r.color+'"><canvas width="272" height="142" aria-hidden="true"></canvas><span class="module-state" aria-hidden="true">'+(n===-1?r.symbol:n+1)+'</span><span class="module-label"><strong>'+r.room+'</strong><small>'+r.short+'</small></span></div>';
+    return '<div class="module'+(n!==-1?" done":"")+'" style="--accent:'+r.color+'"><canvas width="272" height="142" aria-hidden="true"></canvas></div>';
   }).join("");
   $("modules").querySelectorAll("canvas").forEach((c,i)=>c.getContext("2d").drawImage(room.background(i),0,0,c.width,c.height));
 }
 function enter(index) {
   if(index!==5&&!rooms[index]||index===5&&!state.finalOpen)return;
   if(modal.open)modal.close();
-  corridor.stop();active=index;picks=[];mirror=false;advanced=false;
+  corridor.stop();active=index;picks=[];mirror=false;advanced=false;if(!state.visited.includes(index)){state.visited.push(index);save();}
   $("home").hidden=true;$("corridor").hidden=true;$("interior").hidden=false;
   $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
-  $("room-tag").textContent=r?.name??"Финал";
-  room.enter(index);
+  $("room-tag").textContent=roomDiscover(index)?(r?.room??"Зал просветления"):"Неизвестная комната";
+  room.enter(index);renderInventory();
   $("world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function walkHall(arrival) {
@@ -471,7 +523,7 @@ function walkHall(arrival) {
   const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
   room.stop();active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
-  corridor.start(state.stage,arrival??fromRoom);
+  corridor.start(state.stage,arrival??fromRoom);renderInventory();
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
 }
 function popup(container,anchor,label,caption="") {
@@ -489,8 +541,8 @@ function popup(container,anchor,label,caption="") {
 }
 function roomReport(x,y,item,anchor) {
   const objectNames=["Зеркало","Карточки","Схема цепи","Звёздная карта","Образцы"];
-  const name=item?.npc?rooms[active]?.name:item?.id===6?"Ключ":objectNames[active]??"Предмет";
-  popup("room-prompt",item?.wall?null:anchor,item?.npc?"Поговорить":"Осмотреть",name);
+  const name=item?.lamp?"Светильник":item?.npc?(roomDiscover(active)?rooms[active]?.name:"Незнакомец"):item?.id===6?"Ключ":item?.id===5?"Источник света":objectNames[active]??"Предмет";
+  popup("room-prompt",item?.wall?null:anchor,item?.lamp?(lampLit(item)?"Выключить":"Включить"):item?.npc?"Поговорить":"Осмотреть",name);
 }
 function isOpenDoor(item) {
   if(item.stage===0&&item.to===1)return state.unlocked;
@@ -502,20 +554,19 @@ function hallReport(stage,item,anchor) {
   if(zone.textContent!==label)zone.textContent=label;
   const locked=item?.wall&&!isOpenDoor(item);
   const keyDoor=locked&&item.stage===0&&item.to===1;
-  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
+  popup("hall-prompt",item&&(!item.wall||locked)?anchor:null,item?.lamp?(lampLit(item)?"Выключить":"Включить"):keyDoor?(hasKey()?"Отпереть":"Осмотреть"):locked?"Проверить дверь":"Осмотреть",
     keyDoor?"Дверь":item?.name??"");
 }
 function hallInteract(item) {
+  if(item.lamp){toggleLamp(item.lampKey);return;}
   if(item.room!==undefined){enter(item.room);return;}
   if(item.to!==undefined){
     if(item.to===1&&state.stage===0&&!hasKey()){
-      show("locked",stages[0].name,"Дверь под ключ",
-        allFoundations()?'<p>Подходящий ключ спрятан '+keyPlaces[keyRoom()]+'. Вернись в комнату и осмотри мебель.</p>':
-        '<p>Для четвёртой двери нужен ключ, спрятанный в одной из комнат. Пройди три испытания, чтобы получить подсказку. Пройдено '+foundations.filter(i=>state.path.includes(i)).length+' из 3.</p>');
+      monologue(allFoundations()?"Ключ спрятан "+keyPlaces[keyRoom()]+". Придётся вернуться.":"Заперто. Похоже, для ключа нужно пройти три испытания. Пока у меня "+foundations.filter(i=>state.path.includes(i)).length+" из 3 искр.");
       return;
     }
     if(item.to===2&&!hasAll()){
-      show("locked",stages[1].name,"Порог понимания закрыт",'<p>Заверши оба углублённых испытания и вернись к этой двери.</p>');
+      monologue("Ещё одна закрытая дверь. Нужно завершить оба испытания на этом этаже.");
       return;
     }
     if(item.stage===0&&item.to===1){state.unlocked=true;$("key-state").hidden=true;}
@@ -526,27 +577,28 @@ function hallInteract(item) {
   }
   const index=hallFinds.indexOf(item);
   if(!state.finds.includes(index)){state.finds.push(index);save();}
-  show("find","Находки в доме",item.name,'<div class="paper"><p>'+item.description+'</p></div><div class="actions">'+button("close","Продолжить прогулку","gold")+'</div>');
+  monologue("Так, "+item.name+". "+item.description);
 }
 let mapTab=0;
 function plan(index=state.stage) {
-  mapTab=index;
+  index=Math.min(Math.max(0,index),state.finalOpen?2:state.unlocked?1:0);mapTab=index;
   const place=(x,y)=>'left:'+x/9.6+'%;top:'+y/7+'%';
   const stage=stages[index];
   const position=corridor.position();
   const tiles=stage.floor.map(([x,y,w,h])=>'<span class="plan-path" style="'+place(x,y)+';width:'+w/9.6+'%;height:'+h/7+'%"></span>').join("");
   const doors=[...hallDoors,...transitions].filter(d=>d.stage===index).map((d)=>{
-    const visited=state.path.includes(d.room);
+    const visited=state.path.includes(d.room), known=d.room===undefined||roomDiscover(d.room);
     const id=d.to!==undefined?"pass-"+d.to:"room-"+d.room;
-    return button("seek",d.name+(visited?" ✓":""),"plan-point",
+    return button("seek",(known?d.name:"?")+(visited?" ✓":""),"plan-point",
       'data-marker="'+id+'" style="'+place(d.x,d.y+(d.wall.turn===2?-20:20))+';--accent:'+d.color+'" '+(index!==state.stage||$("corridor").hidden?"disabled":""));
   }).join("");
   const avatar=index===state.stage?'<span class="plan-avatar" style="'+place(position.x,position.y)+'" aria-label="Герой здесь"></span>':"";
-  const tabs=stages.map((item,i)=>button("map-tab",item.label+" · "+item.name,"outline",'data-id="'+i+'" aria-pressed="'+(i===index)+'"')).join("");
+  const tabs=stages.map((item,i)=>i<=(state.finalOpen?2:state.unlocked?1:0)?button("map-tab",item.label+" · "+item.name,"outline",'data-id="'+i+'" aria-pressed="'+(i===index)+'"'):"").join("");
   const status=index===0?(state.unlocked?"Четвёртая дверь открыта.":hasKey()?"Ключ у героя.":allFoundations()?"Ключ спрятан "+keyPlaces[keyRoom()]+".":"За три искры откроется подсказка о ключе."):index===1?(state.unlocked?"Два углублённых испытания.":"Коридор пока закрыт."):state.finalOpen?"Путь к залу просветления открыт.":"Вход откроется после пяти искр.";
   show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
 }
 function home() {
+  clearTimeout(introTimer);introFall=null;
   if(modal.open)modal.close();
   room.stop();corridor.stop();active=null;
   $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();
@@ -579,19 +631,47 @@ function portrait(id,canvasId="portrait") {
   if(id===0)fill(19,27,10,1,hair);
   if(id===4){fill(17,21,15,1,"#403339");fill(17,22,1,3,"#403339");fill(31,22,1,3,"#403339");}
   fill(15,36,7,4,"#efcb99");fill(24,36,7,4,"#efcb99");
+  if(id===5){
+    fill(9,37,8,10,"#29464d");fill(29,37,8,10,"#29464d");fill(11,10,22,6,"#a77356");
+    fill(13,15,4,10,"#714a41");fill(29,15,4,8,"#714a41");fill(15,34,15,4,"#bd805a");fill(26,37,4,7,"#bd805a");fill(20,43,5,3,"#e3b978");
+  }
 }
 function inspect(spot) {
   if(active===null)return;
+  if(spot===7){
+    const wasKnown=roomDiscover(active);const on=toggleLamp("room-"+active);
+    if(on&&!wasKnown){state.discovered.push(active);save();}
+    $("room-tag").textContent=roomDiscover(active)?(rooms[active]?.room??"Зал просветления"):"Неизвестная комната";
+    if(on&&!wasKnown)monologue(active===5?"Вот он, зал просветления. Кажется, теперь я наконец могу собрать всё, что понял.":"Вот и свет. Судя по всему, это "+rooms[active].room.toLowerCase()+". И кто-то здесь есть...");
+    return;
+  }
+  if(spot===3){walkHall();return;}
+  if(!sceneLit("world")){monologue("В темноте ничего толком не разглядеть. Включу светильник у входа.");return;}
   if(spot===5){ending();return;}
   if(spot===6&&allFoundations()&&!hasKey()&&keyRoom()===active){
-    show("key","Находка","Ключ от четвёртой двери",'<p>Этот ключ подходит к двери во второй коридор.</p><div class="actions">'+button("take-key","Забрать ключ","gold")+'</div>');
+    state.keyFound=true;save();renderHouse();room.refresh(active);
+    monologue("А вот и ключ! Значит, за четвёртой дверью есть ещё что-то. Заберу его.");
     return;
   }
   if(spot===3){walkHall();return;}
   if(spot===2){talk();return;}
   const r=rooms[active];
-  show("observe",r.room,"На столе",'<div class="paper"><p>'+(variant(active)?r.changed:r.observation)+'</p></div><div class="actions">'+button("close","Закрыть","gold")+'</div>');
+  monologue("Что тут на столе? "+(variant(active)?r.changed:r.observation));
 }
+const heroGreetings=[
+  "Вы кто такой? И почему в этом доме зеркала выглядят умнее меня?",
+  "Здравствуйте… Я вообще-то ищу выход, но, похоже, сначала придётся доказать, что он существует.",
+  "Вы часовщик? Или здесь время тоже требует философского объяснения?",
+  "Я уже нашёл три искры, но всё ещё не понимаю, где нахожусь. Может, вы знаете, как устроен этот мир?",
+  "Последняя проверка? Надеюсь, у вас тут гипотеза о том, что я выберусь из этого дома."
+];
+const heroReactions=[
+  "То есть я мыслю, следовательно, существую. Отлично. Осталось доказать существование выхода.",
+  "Правило, посылки, вывод. Похоже, аргумент «ну мне кажется» тут не прокатит.",
+  "У всего есть основание. Даже у моего падения? Пока подозреваю гравитацию.",
+  "Получается, разум не просто смотрит на мир, а упорядочивает то, что мы воспринимаем.",
+  "Значит, разум должен уметь не только строить теории, но и признавать, когда они неверны."
+];
 const dialogueDetails=[
   ["Сомнение здесь — не цель, а инструмент: оно временно отстраняет убеждения, которые могут оказаться ошибочными.","Даже если я сомневаюсь, сам акт сомнения подтверждает, что мышление происходит. Это и есть отправная точка cogito.","Но из существования мыслящего субъекта ещё не следует, что все представления о внешнем мире верны."],
   ["Геометрический метод начинается с определений и аксиом, а затем шаг за шагом выводит положения.","В «Этике» я говорю о единой субстанции — Боге, или Природе. Всё существующее связано с её необходимостью.","Свобода не означает беспричинный выбор. Она возрастает, когда мы понимаем причины своих желаний и поступков."],
@@ -604,18 +684,24 @@ function talk() {
   const r=rooms[active], finished=state.ending;
   dialogueIndex=0;
   dialogue=finished?[{who:r.name,text:"Твой путь уже завершён. Наши беседы сохранены в журнале."}]:[
-    {who:r.name,text:r.intro,question:0},
+    {hero:true,text:heroGreetings[active]},
+    {who:r.name,text:"Я "+r.name+". "+r.intro,question:0},
     {who:r.name,text:"",response:true},
     {who:r.name,text:dialogueDetails[active][0]},
     {who:r.name,text:dialogueDetails[active][1],question:1},
     {who:r.name,text:"",response:true},
     {who:r.name,text:dialogueDetails[active][2]},
+    {hero:true,text:heroReactions[active]},
     ...(variant(active)?[{who:r.name,text:r.changed}]:[])
   ];
   renderDialogue();
 }
 function renderDialogue() {
   const r=rooms[active], line=dialogue[dialogueIndex], last=dialogueIndex===dialogue.length-1;
+  if(line.hero){
+    show("talk",r.method,r.name,'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>'+escapeHTML(line.text)+'</p></div></div></div><div class="actions">'+button("next-line",last?(state.path.includes(active)?"Завершить беседу":"К испытанию"):"Дальше","gold")+'</div>');
+    portrait(5,"player-portrait");modal.scrollTop=0;return;
+  }
   const question=line.question===undefined?null:discussions[active][line.question];
   const choices=question?'<div class="dialog-choices"><p class="question">'+question.prompt+'</p><div class="dialog-answers">'+
     question.options.map((option,i)=>button("dialog-answer",'<span class="answer-number">'+(i+1)+'</span><span>'+option.text+'</span>',"dialog-answer",'data-id="'+i+'"')).join("")+'</div></div>':"";
@@ -712,12 +798,12 @@ function check() {
   }
   if(active>=3&&!advanced){advanced=true;picks=[];deepPuzzle();return;}
   const priorFoundations=allFoundations();
-  state.variants[active]=v;state.path.push(active);save();renderHouse();
+  state.variants[active]=v;state.path.push(active);if(!state.inventory.includes(active))state.inventory.push(active);save();renderHouse();
   const keyNotice=!priorFoundations&&allFoundations()?'<p class="key-awarded" role="status">Подсказка. Ключ спрятан '+keyPlaces[keyRoom()]+'.</p>':"";
   const finalNotice=hasAll()?'<p>Обе проверки завершены. Теперь доступна дверь в финальную галерею.</p>':"";
   const affected=rooms.filter((other,i)=>other.source===active&&!state.path.includes(i));
   const influence=affected.length?"Искра изменила детали в комнате «"+affected[0].room+"».":"";
-  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+(task?.note??r.hint)+'</p>'+keyNotice+finalNotice+
+  show("spark",r.name,r.reward,'<div class="final-art" aria-hidden="true">'+r.symbol+'</div><p>'+(task?.note??r.hint)+'</p><p class="key-awarded">В инвентарь добавлен предмет: '+artifacts[active][1]+'.</p>'+keyNotice+finalNotice+
     (influence?'<p>'+influence+'</p>':'')+'<div class="actions">'+button("close","Продолжить в комнате","gold")+'</div>');
 }
 function escapeHTML(value) {
@@ -774,14 +860,17 @@ document.addEventListener("click",event=>{
   if(!target||target.disabled)return;
   const id=Number(target.dataset.id);
   switch(target.dataset.action){
-    case "play": beginMusic();walkHall();break;
+    case "play": if(state.introDone){beginMusic();walkHall();}else startIntro();break;
     case "menu":home();break;
-    case "new-game":restartPrompt();break;
+    case "new-game":if(state.introDone||state.path.length)restartPrompt();else {corridor.reset();startIntro();}break;
     case "settings":settings();break;
     case "exit": save();$("main-menu").hidden=true;$("exit-screen").hidden=false;syncMusic();window.close();break;
     case "restore-menu": $("exit-screen").hidden=true;$("main-menu").hidden=false;$("primary").focus();break;
     case "plan":plan();break;
     case "map-tab":plan(id);break;
+    case "monologue-next":nextMonologue();break;
+    case "item":if(state.inventory.includes(id)){const a=artifacts[id];monologue(a[1]+". "+a[2]);}break;
+    case "key-item":if(hasKey())monologue(state.unlocked?"Этим ключом я уже отпер проход.":"Ключ от четвёртой двери. Нужно подойти к ней и нажать «Отпереть».");break;
     case "seek": {
       if(mapTab!==state.stage||$("corridor").hidden)break;
       const marker=target.dataset.marker;
@@ -816,13 +905,15 @@ document.addEventListener("click",event=>{
     case "restart":{
       const reflections=state.reflections??{};
       state=fresh();state.reflections=reflections;
-      save();home();corridor.reset();break;
+      save();home();corridor.reset();startIntro();break;
     }
     case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
   }
 });
 document.addEventListener("keydown",event=>{
-  if(event.repeat||view!=="talk"||!modal.open||state.ending)return;
+  if(event.repeat||!modal.open)return;
+  if(view==="monologue"&&event.code==="Space"){event.preventDefault();nextMonologue();return;}
+  if(view!=="talk"||state.ending)return;
   if(dialogue[dialogueIndex]?.question!==undefined){
     if(/^[123]$/.test(event.key)){event.preventDefault();chooseDialogue(Number(event.key)-1);}
     return;
