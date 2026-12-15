@@ -15,12 +15,26 @@ function interactionDistance(p,x,y){
 }
 function interactionRange(p){return p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
 function inInteractionRange(p,x,y){return interactionDistance(p,x,y)<interactionRange(p);}
+// Keep the entire subtitle inside the projected floor and the visible viewport.
+function thoughtPlacement(bounds,headX,headY,feetY,w,h){
+  const [l,t,r,b]=bounds;
+  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  let left=clamp(headX-w/2,l,r-w),top=headY-h-6;
+  if(top<t){
+    // At the upper wall, use the closest free space beside the head, or below the sprite.
+    if(headX+w+18<=r){left=headX+18;top=clamp(headY-h/2,t,b-h);}
+    else if(headX-w-18>=l){left=headX-w-18;top=clamp(headY-h/2,t,b-h);}
+    else top=feetY+8;
+  }
+  return {left:clamp(left,l,r-w),top:clamp(top,t,b-h)};
+}
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true}), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d",{willReadFrequently:true});
   const renderScale=1, lightScale=1;
   let heroLayer=null,heroCtx=null,thoughtLayer=null,watchdog=0,lastPaint=0,painting=false;
+  let thoughtMeasureKey="",thoughtWidth=0,thoughtHeight=0;
   let heroShadeKey="",heroShade=[0,0,0,255];
   const visibilitySamples=new Map();
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
@@ -256,12 +270,45 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroLayer.style.opacity="1";
     heroLayer.hidden=false;
     const line=falling?"":currentThought();
-    thoughtLayer.hidden=!line;
-    if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
-    if(line){
-      const center=(x-camX)/viewWidth()*100;
-      thoughtLayer.style.left=Math.max(24,Math.min(76,center))+"%";
-      thoughtLayer.style.top=Math.max(15,(y-h-camY-30)/viewportHeight*100)+"%";
+    if(!line){
+      thoughtLayer.hidden=true;thoughtLayer.style.opacity="0";
+      if(thoughtLayer.textContent)thoughtLayer.textContent="";
+      thoughtMeasureKey="";
+    }else{
+      const host=canvas.parentElement;
+      const vw=host.clientWidth,vh=host.clientHeight,sx=vw/viewWidth(),sy=vh/viewportHeight;
+      const floor=scene.floor.find(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)??scene.floor[0];
+      const [fx,fy,fw,fh]=floor;
+      const bounds=[Math.max(4,(fx-camX)*sx+4),Math.max(4,(fy-camY)*sy+4),
+        Math.min(vw-4,(fx+fw-camX)*sx-4),Math.min(vh-4,(fy+fh-camY)*sy-4)];
+      const availableW=bounds[2]-bounds[0],availableH=bounds[3]-bounds[1];
+      if(availableW<20||availableH<20){thoughtLayer.hidden=true;thoughtMeasureKey="";}
+      else{
+        const maxW=Math.max(20,Math.floor(Math.min(600,vw*.58,availableW)));
+        const key=line+"|"+maxW+"|"+Math.floor(availableH)+"|"+vw+"|"+vh;
+        thoughtLayer.hidden=false;
+        if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
+        if(key!==thoughtMeasureKey){
+          thoughtLayer.style.maxWidth=maxW+"px";
+          thoughtLayer.style.fontSize="";
+          thoughtWidth=thoughtLayer.offsetWidth;thoughtHeight=thoughtLayer.offsetHeight;
+          // A narrow gallery may need a little smaller text rather than clipping a sentence.
+          if(thoughtHeight>availableH){
+            let font=Math.min(34,Math.max(21,vw*.0215));
+            while(thoughtHeight>availableH&&font>12){
+              font-=1;thoughtLayer.style.fontSize=font+"px";
+              thoughtWidth=thoughtLayer.offsetWidth;thoughtHeight=thoughtLayer.offsetHeight;
+            }
+          }
+          thoughtMeasureKey=key;
+        }
+        if(thoughtHeight>availableH||thoughtWidth>availableW){thoughtLayer.hidden=true;thoughtMeasureKey="";}
+        else{
+          const pos=thoughtPlacement(bounds,(x-camX)*sx,(y-h-camY-23)*sy,(y-h-camY+6)*sy,thoughtWidth,thoughtHeight);
+          thoughtLayer.style.left=pos.left+"px";thoughtLayer.style.top=pos.top+"px";
+          thoughtLayer.style.opacity=String(thoughtOpacity());
+        }
+      }
     }
     if(falling&&t>=1)completeIntroFall();
   }
@@ -445,7 +492,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
       if(raf)cancelAnimationFrame(raf);raf=0;ensureHero();startWatchdog();tick(performance.now(),true);
     },
-    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;clearInterval(watchdog);watchdog=0;if(heroLayer)heroLayer.hidden=true;if(thoughtLayer)thoughtLayer.hidden=true;},
+    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;clearInterval(watchdog);watchdog=0;if(heroLayer)heroLayer.hidden=true;if(thoughtLayer){thoughtLayer.hidden=true;thoughtLayer.style.opacity="0";thoughtLayer.textContent="";thoughtMeasureKey="";}},
     pause(){keys.clear();path=[];},
     aim,
     redraw,
