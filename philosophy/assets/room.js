@@ -52,6 +52,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   function closest() {
     let nearest, best=Infinity;
     for(const point of scene.points){
+      if(point.candelabrum&&hasCandelabrum())continue;
       const wall=point.wall;
       const side=wall&&Math.abs(wall.turn)===1;
       const [left,top,w,h]=point.hit??[point.x,point.y,0,0];
@@ -134,6 +135,16 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       fill(-7,-6,3,5,"#775748");
     }
   }
+  function drawCandelabrum(px,py,time,lit){
+    const fill=(a,b,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(px+a,py+b,w,h);};
+    fill(-8,0,16,3,"#503b43");fill(-6,-3,12,3,"#b68a50");fill(-2,-13,4,12,"#d1a961");
+    fill(-9,-12,18,3,"#c49a58");fill(-9,-16,3,7,"#a77b48");fill(6,-16,3,7,"#a77b48");
+    for(const dx of [-8,0,8]){
+      const top=dx===0?-23:-19;
+      fill(dx-2,top,4,7,"#ead3a6");fill(dx-1,top-2,2,2,"#5d4141");
+      if(lit){const flicker=Math.sin(time/130+dx)>0?1:0;fill(dx-2,top-7-flicker,4,5+flicker,"#eeb05b");fill(dx-1,top-5,2,3,"#fff1b1");}
+    }
+  }
   function tick(time) {
     raf=0;if(!enabled)return;
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
@@ -166,6 +177,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const at=closest();
     if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
     for(const p of scene.points){
+      if(p.candelabrum){if(!hasCandelabrum())drawCandelabrum(p.x,p.y,time,true);else continue;}
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
       if(p.artifact){
         const bob=Math.round(Math.sin(time/300)*2);
@@ -194,28 +206,43 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       }
     }
     const falling=typeof introFall!=="undefined"&&introFall&&canvas.id==="hall-world";
-    if(typeof sceneLit==="function"&&(canvas.id==="hall-world"||!sceneLit(canvas.id))){
-      const glow=ctx.createRadialGradient(x,y,12,x,y,100);
-      glow.addColorStop(0,"rgba(12,10,27,.14)");glow.addColorStop(.55,"rgba(12,10,27,.52)");glow.addColorStop(1,"rgba(12,10,27,.83)");
-      if(canvas.id==="hall-world"){
-        if(shade.width!==canvas.width||shade.height!==canvas.height){shade.width=canvas.width;shade.height=canvas.height;}
-        shadeCtx.setTransform(renderScale,0,0,renderScale,-camX*renderScale,-camY*renderScale);
-        shadeCtx.globalCompositeOperation="source-over";shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
-        const dark=shadeCtx.createRadialGradient(x,y,12,x,y,100);
-        dark.addColorStop(0,"rgba(12,10,27,.14)");dark.addColorStop(.55,"rgba(12,10,27,.52)");dark.addColorStop(1,"rgba(12,10,27,.83)");
-        shadeCtx.fillStyle=dark;shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
-        shadeCtx.globalCompositeOperation="destination-out";
-        for(const p of scene.points.filter(p=>p.lamp&&lampLit(p))){
-          const light=shadeCtx.createRadialGradient(p.x,p.y-10,15,p.x,p.y-10,155);
-          light.addColorStop(0,"rgba(0,0,0,1)");light.addColorStop(.55,"rgba(0,0,0,.8)");light.addColorStop(1,"rgba(0,0,0,0)");
-          shadeCtx.fillStyle=light;shadeCtx.fillRect(p.x-155,p.y-165,310,310);
-        }
-        shadeCtx.globalCompositeOperation="source-over";
-        ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);
-      }else{ctx.fillStyle=glow;ctx.fillRect(camX,camY,viewWidth(),viewportHeight);}
-      for(const p of scene.points.filter(p=>p.lamp)){
-        ctx.fillStyle="#e9b879";ctx.fillRect(p.x-2,p.y-17,4,4);
+    // The mask is clipped to the walkable map; light cannot illuminate the void.
+    const darkRoom=canvas.id==="hall-world"||!sceneLit(canvas.id);
+    if(shade.width!==canvas.width||shade.height!==canvas.height){shade.width=canvas.width;shade.height=canvas.height;}
+    shadeCtx.setTransform(1,0,0,1,0,0);
+    shadeCtx.globalCompositeOperation="source-over";
+    shadeCtx.clearRect(0,0,shade.width,shade.height);
+    shadeCtx.setTransform(renderScale,0,0,renderScale,-camX*renderScale,-camY*renderScale);
+    shadeCtx.fillStyle="rgba(13,11,24,.94)";
+    shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
+    shadeCtx.save();shadeCtx.beginPath();
+    for(const [left,top,w,h] of scene.floor)shadeCtx.rect(left,top,w,h);
+    shadeCtx.clip();
+    // A very faint ambient level keeps the layout and the hero's bearings visible.
+    shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
+    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.67)":"rgba(16,12,28,.06)";
+    shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
+    shadeCtx.globalCompositeOperation="destination-out";
+    function illuminate(px,py,radius,strength=1){
+      const g=shadeCtx.createRadialGradient(px,py,0,px,py,radius);
+      g.addColorStop(0,"rgba(0,0,0,"+strength+")");
+      g.addColorStop(.55,"rgba(0,0,0,"+(strength*.85)+")");
+      g.addColorStop(1,"rgba(0,0,0,0)");
+      shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
+    }
+    if(darkRoom){
+      for(const p of scene.points){
+        if(p.lamp&&lampLit(p))illuminate(p.x,p.y-10,155);
+        if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-8,72);
       }
+    }
+    if(candelabrumLit())illuminate(x,y-8,94);
+    shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
+    ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);
+    // Keep the pickup readable even at minimum ambient lighting.
+    for(const p of scene.points){
+      if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.x,p.y,time,true);
+      if(p.lamp){ctx.fillStyle=lampLit(p)?"#fff0b0":"#a68b66";ctx.fillRect(p.x-2,p.y-17,4,4);}
     }
     if(falling){
       const t=Math.min(1,(performance.now()-introFall.start)/1250);
@@ -225,6 +252,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       ctx.fillStyle="rgba(20,15,28,.45)";ctx.beginPath();ctx.ellipse(x,y+3,8+t*4,4,0,Math.PI*2);ctx.fill();
     }else{
       drawActor(x,y,time);
+      if(candelabrumLit())drawCandelabrum(x+12,y-4,time,true);
       if(typeof introImpact!=="undefined"&&canvas.id==="hall-world"&&performance.now()-introImpact<450){
         const t=(performance.now()-introImpact)/450;
         ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
@@ -240,6 +268,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const bounds=canvas.getBoundingClientRect();
     const px=camX+(event.clientX-bounds.left)*viewWidth()/bounds.width,py=camY+(event.clientY-bounds.top)*viewportHeight/bounds.height;
     const point=scene.points.find(p=>{
+      if(p.candelabrum&&hasCandelabrum())return false;
       if(p.wall){
         const side=Math.abs(p.wall.turn)===1;
         return Math.abs(p.wall.x-px)<(side?14:26)&&Math.abs(p.wall.y-py)<(side?26:14)||
@@ -272,7 +301,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize();centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
-      if(!raf)raf=requestAnimationFrame(tick);
+      if(raf)cancelAnimationFrame(raf);
+      tick(performance.now());
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
     pause(){keys.clear();path=[];},
