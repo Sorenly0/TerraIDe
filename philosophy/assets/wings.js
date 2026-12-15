@@ -84,6 +84,17 @@ const roomKeySpots=[
   {id:6,x:430,y:200,hit:[446,187,18,10]}
 ];
 
+// Night outside the windows is decorative; it contributes no ambient light.
+function nightWindow(p,x,y,w=42,h=24){
+  p.rect(x-3,y-3,w+6,h+6,"#211a2d");
+  p.rect(x-1,y-1,w+2,h+2,"#8d7783");
+  p.rect(x,y,w,h,"#171f39");
+  p.oval(x+w-9,y+7,4,4,"#d1d9e3");p.oval(x+w-7,y+6,3,3,"#171f39");
+  for(const [a,b] of [[4,4],[12,8],[20,3],[28,13],[7,15]])if(a<w-2&&b<h-3)p.rect(x+a,y+b,1,1,"#a9b9d6");
+  for(let i=0;i<5;i++){const xx=x+3+i*(w-6)/5,hh=5+(i*7)%7;p.rect(xx,y+h-hh,4,hh,"#22283d");}
+  p.rect(x+w/2-1,y,2,h,"#776475");p.rect(x,y+h/2-1,w,2,"#776475");
+  p.rect(x-3,y+h,w+6,3,"#b49783");
+}
 function chamberShell(p, base, trim, name, southEntrance, size) {
   const {width,height}=size, center=width/2;
   const y=southEntrance?height-20:20, facing=southEntrance?[0,-1]:[0,1];
@@ -103,6 +114,9 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
   for(const yy of [Math.round(height*.24),Math.round(height*.76)])for(const xx of [25,width-25]){
     p.rect(xx-3,yy-12,6,24,base[0]);p.rect(xx-2,yy-10,4,20,trim);p.rect(xx-1,yy-7,2,14,base[2]);
   }
+  // Windows sit against the wall, not in the movement path.
+  const wy=southEntrance?22:height-49;
+  nightWindow(p,Math.round(width*.25)-21,wy);nightWindow(p,Math.round(width*.75)-21,wy);
   // Room names appear in the interface only after discovering the room.
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
