@@ -5,6 +5,7 @@ const travelKeys = {
   ArrowUp:[0,-1], KeyW:[0,-1], ArrowDown:[0,1], KeyS:[0,1]
 };
 const houseViewHeight=260;
+const candelabrumRadius=63;
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
 // Shared interaction geometry: measure from the visible object's footprint.
@@ -435,9 +436,9 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
     }
     for(const p of lights){
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),25.5);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),candelabrumRadius);
     }
-    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?95:63);
+    if(innerLight||candelabrumLit())illuminate(x,y,innerLight?95:candelabrumRadius);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
