@@ -472,6 +472,7 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 /* Roguelike room wipe, left to right, with a fully covered scene swap. */
 .scene-wipe{position:fixed;inset:0;z-index:10000;background:#100d19;pointer-events:none;visibility:hidden;transform:scaleX(0);transform-origin:left center}
 .scene-wipe.cover{visibility:visible;animation:scene-cover .28s ease-in-out both}
+.scene-wipe.covered{visibility:visible;transform:scaleX(1);animation:none}
 .scene-wipe.reveal{visibility:visible;transform-origin:right center;animation:scene-reveal .28s ease-in-out both}
 @keyframes scene-cover{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes scene-reveal{from{transform:scaleX(1)}to{transform:scaleX(0)}}
