@@ -307,7 +307,7 @@ const discussions=[
   ]
 ];
 const key="philosophy.house.v1";
-const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],candelabrum:false,candlePicked:false,candleOn:false});
+const fresh=()=>({path:[],variants:{},ending:false,finds:[],unlocked:false,finalOpen:false,keyFound:false,stage:0,reflections:{},choices:{},lit:{},visited:[],discovered:[],introDone:false,inventory:[],heldArtifact:null,artifactEvidence:{},candelabrum:false,candlePicked:false,candleOn:false});
 const foundations=[0,1,2];
 const allFoundations=()=>foundations.every(id=>state.path.includes(id));
 const hasKey=()=>state.keyFound;
@@ -358,7 +358,9 @@ function load() {
       candelabrum:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
       candlePicked:data.candlePicked===true||(data.candelabrum===true&&(data.stage>0||data.path.length>0)),
       candleOn:data.candleOn===true,
-      inventory:Array.isArray(data.inventory)?data.inventory:[...data.path],
+      inventory:[...new Set((Array.isArray(data.inventory)?data.inventory:data.path).filter(id=>Number.isInteger(id)&&id>=0&&id<5))],
+      heldArtifact:Number.isInteger(data.heldArtifact)&&(data.inventory??data.path).includes(data.heldArtifact)?data.heldArtifact:null,
+      artifactEvidence:Object.fromEntries(Object.entries(data.artifactEvidence??{}).filter(([id,ids])=>rooms[id]&&Array.isArray(ids)).map(([id,ids])=>[id,[...new Set(ids.filter(i=>Number.isInteger(i)&&i>=0&&i<5))]])),
       finds:Array.isArray(data.finds)?[...new Set(data.finds.filter(i=>Number.isInteger(i)&&hallFinds[i]))]:[],
       reflections:Object.fromEntries(philosophicalNotes.map((_,i)=>[i,typeof data.reflections?.[i]==="string"?data.reflections[i].slice(0,1200):""])),
       keyFound:data.keyFound===true||data.unlocked===true||data.ending,
@@ -451,10 +453,61 @@ function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)re
 function lampLit(p){return !!state.lit[p.lampKey??("room-"+active)];}
 function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>(k.startsWith("hall-"+state.stage+"-")||k.startsWith("wall-"+state.stage+"-"))&&state.lit[k]);}
 function toggleLamp(k){state.lit[k]=!state.lit[k];save();redrawCurrent();return state.lit[k];}
+const artifactEffects=[
+  {0:"Поднёс осколок к зеркалу. Отражение меняется, а настоящее пламя остаётся прежним. Значит, изображение само по себе ничего не доказывает.",1:"Сравнил отражение карточки с самой карточкой. Отражение не добавляет новой посылки к доказательству.",4:"В осколке видно, что отблеск и свечение самого образца — разные вещи. Надо проверять именно образец."},
+  {1:"Разложу карточки: общее правило, частный случай, вывод. Без первой посылки цепочка не держится.",2:"На карточке можно записать каждое условие отдельно. Если одного необходимого условия нет, объяснение неполное.",3:"Сначала установлю, что именно наблюдалось, а потом — какой вывод допускают эти записи."},
+  {2:"Шестерёнка подходит к механизму контакта. Теперь можно отдельно проверить остальные условия, а звонок здесь ни при чём.",3:"Сверю записи с ходом механизма. Важно, какое наблюдение было раньше, а какое позже."},
+  {0:"Линза помогает разглядеть устройство за отражающей поверхностью. То, что выглядит пламенем, может оказаться только изображением.",3:"Через линзу видны отметки направления и времени. Нужно связать наблюдения в правильной последовательности.",4:"Под линзой легче отличить метку самого листа от блика. Проверю принадлежность образца к нужной группе."},
+  {0:"Фигурка напоминает: одного убедительного изображения мало, чтобы объявить все отражения истинными.",4:"Чёрный лебедь — напоминание о контрпримере. Достаточно одного подходящего образца, который нарушает общее правило."}
+];
+const artifactThoughts=[
+  "Осколок зеркала… С его помощью можно сравнить отражение с тем, что находится передо мной.",
+  "Карточка аксиом. Попробую разложить рассуждение на посылки и вывод.",
+  "Шестерёнка. Возможно, она подойдёт к одному из механизмов.",
+  "Линза. Пригодится, чтобы внимательнее рассмотреть мелкие детали.",
+  "Чёрный лебедь. Даже одного исключения может быть достаточно, чтобы разрушить общее правило."
+];
+function heldArtifactId(){return Number.isInteger(state.heldArtifact)&&state.inventory.includes(state.heldArtifact)?state.heldArtifact:null;}
+function selectArtifact(id){
+  if(introLocked||transitioning||!state.inventory.includes(id))return;
+  state.heldArtifact=heldArtifactId()===id?null:id;save();renderInventory();redrawCurrent();
+  if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});
+}
+function evidenceText(id,roomId){
+  if(id===1&&roomId===1&&variant(1))return "На снимке дверь закрыта, но фотография сохраняет лишь один момент. Значит, вывод должен относиться именно к этому моменту.";
+  if(id===3&&roomId===3&&variant(3))return "Исправленные отметки показывают, что первой была запись на западе. Сопоставлю их с временем наблюдения.";
+  if(id===3&&roomId===3)return "На востоке отметка сделана раньше, на западе позже. Линза помогает сопоставить направление и время наблюдения.";
+  return artifactEffects[id]?.[roomId];
+}
+function useArtifact(id=heldArtifactId(),inPuzzle=false){
+  if(!Number.isInteger(id)||!state.inventory.includes(id)||introLocked||transitioning)return;
+  if(inPuzzle&&(view!=="puzzle"||!modal.open))return;
+  state.heldArtifact=id;save();renderInventory();redrawCurrent();
+  const note=active!==null&&active<5?evidenceText(id,active):null;
+  if(!note){if(inPuzzle)puzzle(artifactThoughts[id]);else monologue(artifactThoughts[id]);return;}
+  if(!inPuzzle&&room.nearest()?.id!==0){
+    monologue("Надо подойти к рабочему столу. Там я смогу как следует проверить эту находку.");return;
+  }
+  state.artifactEvidence??={};state.artifactEvidence[active]??=[];
+  if(!state.artifactEvidence[active].includes(id))state.artifactEvidence[active].push(id);
+  save();
+  if(inPuzzle){
+    if(!advanced&&active===0&&(id===0||id===3))mirror=true;
+    if(!advanced&&active===1&&id===1&&picks.length===0)picks=[rooms[active].solution[variant(active)][0]];
+    if(!advanced&&active===2&&id===2){
+      const contact=variant(active)?0:2;
+      if(!picks.includes(contact))picks.push(contact);
+    }
+    puzzle(note);
+  }else monologue(note);
+}
+function usedEvidence(){
+  return (state.artifactEvidence?.[active]??[]).map(id=>evidenceText(id,active)).filter(Boolean);
+}
 function renderInventory(){
   const el=$("inventory");if(!el)return;
-  el.innerHTML='<span class="inventory-label">Предметы</span><button class="inventory-slot candle-slot'+(candelabrumLit()?' candle-on':'')+'" data-action="candle-item" aria-pressed="'+candelabrumLit()+'" '+(hasCandelabrum()?'title="Включить / выключить канделябр (F)"':'disabled title="Канделябр ещё не подобран"')+'><span>'+(hasCandelabrum()?"🕯":"·")+'</span><small>'+(hasCandelabrum()?(candelabrumLit()?"Канделябр • горит":"Канделябр • погашен"):"—")+'</small></button>'+artifacts.map((a,i)=>'<button class="inventory-slot" data-action="item" data-id="'+i+'" '+(state.inventory.includes(i)?'title="'+a[1]+'"':'disabled title="Пустой слот"')+'><span>'+ (state.inventory.includes(i)?a[0]:"·")+'</span><small>'+(state.inventory.includes(i)?a[1]:"—")+'</small></button>').join("")+
-    '<button class="inventory-slot" data-action="key-item" '+(hasKey()?'title="Ключ"':'disabled title="Ключ не найден"')+'><span>'+(hasKey()?"⚿":"·")+'</span><small>'+(hasKey()?(state.unlocked?"Ключ (исп.)":"Ключ"):"—")+'</small></button>';
+  el.innerHTML='<span class="inventory-label">Предметы</span><button class="inventory-slot candle-slot'+(candelabrumLit()?' candle-on':'')+'" data-action="candle-item" aria-pressed="'+candelabrumLit()+'" '+(hasCandelabrum()?'title="Включить / выключить канделябр (F)"':'disabled title="Канделябр ещё не подобран"')+'><span>'+(hasCandelabrum()?"🕯":"·")+'</span><small>'+(hasCandelabrum()?(candelabrumLit()?"Канделябр • горит":"Канделябр • погашен"):"—")+'</small></button>'+artifacts.map((a,i)=>'<button class="inventory-slot'+(heldArtifactId()===i?' item-held':'')+'" data-action="item" data-id="'+i+'" aria-pressed="'+(heldArtifactId()===i)+'" '+(state.inventory.includes(i)?'title="'+a[1]+' — взять в свободную руку"':'disabled title="Пустой слот"')+'><span>'+ (state.inventory.includes(i)?a[0]:"·")+'</span><small>'+(state.inventory.includes(i)?a[1]:"—")+'</small></button>').join("")+
+    '<button class="inventory-slot" data-action="key-item" '+(hasKey()?'title="Ключ"':'disabled title="Ключ не найден"')+'><span>'+(hasKey()?"⚿":"·")+'</span><small>'+(hasKey()?(state.unlocked?"Ключ (исп.)":"Ключ"):"—")+'</small></button>'+button("use-held","Применить","outline held-use",heldArtifactId()===null?"disabled title=\"Сначала выберите предмет\"":"title=\"Применить выбранный предмет (R)\"");
   el.hidden=!$("home").hidden;
 }
 function monologue(lines){monologueQueue=Array.isArray(lines)?[...lines]:[lines];nextMonologue();}
@@ -615,7 +668,7 @@ function hallInteract(item) {
     const pos=corridor.position();
     if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
     state.candelabrum=true;state.candlePicked=true;state.candleOn=true;save();renderInventory();redrawCurrent();
-    monologue("Канделябр у меня, и свечи всё ещё горят. Нажму на него в инвентаре или клавишу F, если захочу погасить или снова зажечь свет.");return;
+    monologue("Наконец-то хоть немного света. Свечи ещё горят… Буду носить его с собой. Вдруг за следующим поворотом ещё темнее.");return;
   }
   if(item.lamp){toggleLamp(item.lampKey);return;}
   if(item.room!==undefined){enter(item.room);return;}
@@ -709,7 +762,7 @@ function inspect(spot) {
   if(spot===5){ending();return;}
   if(spot===8&&state.path.includes(active)&&!state.inventory.includes(active)){
     state.inventory.push(active);save();renderInventory();room.refresh(active);
-    monologue("Заберу "+artifacts[active][1].toLowerCase()+". "+artifacts[active][2]);return;
+    monologue(artifactThoughts[active]+" Заберу с собой.");return;
   }
   if(spot===6&&allFoundations()&&!hasKey()&&keyRoom()===active){
     state.keyFound=true;save();renderHouse();room.refresh(active);
@@ -794,11 +847,15 @@ function advanceDialogue() {
   picks=[];mirror=false;advanced=false;puzzle();
 }
 function artifactHelp(){
-  return state.inventory.length?'<div class="artifact-tools"><p>Использовать находку:</p><div class="actions">'+state.inventory.map(id=>button("puzzle-item",artifacts[id][0]+" "+artifacts[id][1],"outline",'data-id="'+id+'"')).join("")+'</div></div>':"";
+  const notes=usedEvidence();
+  return '<div class="artifact-tools">'+(notes.length?'<details><summary>Мои наблюдения</summary>'+notes.map(note=>'<p>'+escapeHTML(note)+'</p>').join("")+'</details>':"")+
+    '<div class="actions">'+(hasCandelabrum()?button("puzzle-candle",candelabrumLit()?"Канделябр · горит":"Канделябр · погашен","outline",'aria-pressed="'+candelabrumLit()+'"'):"")+
+    state.inventory.map(id=>button("puzzle-item",artifacts[id][0]+" "+artifacts[id][1],heldArtifactId()===id?"selected":"outline",'data-id="'+id+'"')).join("")+'</div></div>';
 }
 function puzzle(feedback="") {
   if(advanced){deepPuzzle(feedback);return;}
   const r=rooms[active], v=variant(active), labels=r.options[v], answer=r.solution[v];
+  if(active===0&&(state.artifactEvidence?.[0]??[]).some(id=>id===0||id===3))mirror=true;
   const multi=r.mode==="order"||r.mode==="align";
   const checked=r.mode==="switches"?picks.length>0:multi?picks.length===answer.length:picks.length===1;
   const options='<div class="tiles">'+labels.map((label,i)=>button("pick",label,picks.includes(i)?"selected":"",'data-id="'+i+'" aria-pressed="'+picks.includes(i)+'" '+(r.mode==="mirror"&&!mirror||multi&&picks.length===answer.length&&!picks.includes(i)?"disabled":""))).join("")+'</div>';
@@ -937,12 +994,14 @@ document.addEventListener("click",event=>{
     case "map-tab":plan(id);break;
     case "monologue-next":nextMonologue();break;
     case "candle-item":toggleCandelabrum();break;
-    case "puzzle-item":if(view==="puzzle"&&state.inventory.includes(id))puzzle("Я вспомнил: "+artifacts[id][2]+" Здесь стоит "+(advanced?(active===3?"сопоставить наблюдения во времени и пространстве.":"искать проверяемый контрпример."):(rooms[active].hint.charAt(0).toLowerCase()+rooms[active].hint.slice(1))));break;
-    case "item":if(state.inventory.includes(id)){const a=artifacts[id];monologue(a[1]+". "+a[2]);}break;
+    case "puzzle-item":useArtifact(id,true);break;
+    case "puzzle-candle":if(view==="puzzle"&&modal.open){toggleCandelabrum();puzzle();}break;
+    case "item":selectArtifact(id);break;
+    case "use-held":if(!modal.open)useArtifact();break;
     case "key-item":if(hasKey()){
       const pos=corridor.position(),door=transitions[0];
       if(active===null&&state.stage===0&&!state.unlocked&&Math.hypot(pos.x-door.x,pos.y-door.y)<65)hallInteract(door);
-      else monologue(state.unlocked?"Этим ключом я уже отпер проход.":"Ключ от четвёртой двери. Нужно подойти к ней и нажать «Отпереть» или на сам ключ.");
+      else monologue(state.unlocked?"Этим ключом я уже отпер проход.":"Кажется, этот ключ подходит к четвёртой двери. Надо добраться до неё и проверить.");
     }break;
     case "seek": {
       if(mapTab!==state.stage||$("corridor").hidden)break;
@@ -980,12 +1039,13 @@ document.addEventListener("click",event=>{
       state=fresh();state.reflections=reflections;
       save();home();corridor.reset();startIntro();break;
     }
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки. Светильники включаются клавишей E или кнопкой «Включить». Предметы внизу можно использовать как подсказки, а ключом — открыть дверь рядом с героем.</p>');break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки. Светильники включаются клавишей E или кнопкой «Включить». Канделябр включается отдельно клавишей F или нажатием на его ячейку. Выбери другой предмет в инвентаре, чтобы взять его в свободную руку. У рабочего стола используй кнопку «Применить» или R. Находки также можно применять непосредственно во время испытаний. Ключ открывает дверь рядом с героем.</p>');break;
   }
 });
 document.addEventListener("keydown",event=>{
   if(event.repeat)return;
-  if(!modal.open&&event.code==="KeyF"&&$("home").hidden){event.preventDefault();toggleCandelabrum();return;}
+  if(event.code==="KeyF"&&$("home").hidden&&(!modal.open||view==="puzzle")){event.preventDefault();toggleCandelabrum();if(modal.open)puzzle();return;}
+  if(!modal.open&&event.code==="KeyR"&&$("home").hidden){event.preventDefault();useArtifact();return;}
   if(!modal.open)return;
   if(view==="monologue"&&event.code==="Space"){event.preventDefault();nextMonologue();return;}
   if(view!=="talk"||state.ending)return;
