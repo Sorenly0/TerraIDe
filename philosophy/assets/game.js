@@ -474,7 +474,10 @@ const reasoningLines=[
 function currentThought(){
   return !modal.open&&!introLocked&&!transitioning&&panicThoughtTime>0?panicThought:"";
 }
-function sayThought(line,seconds=5){panicThought=line;panicThoughtTime=seconds;}
+const thoughtFadeSeconds=.7;
+function thoughtOpacity(){return Math.max(0,Math.min(1,panicThoughtTime/thoughtFadeSeconds));}
+function clearThought(){panicThought="";panicThoughtTime=0;}
+function sayThought(line,seconds=5){panicThought=line;panicThoughtTime=Math.max(0,seconds)+thoughtFadeSeconds;}
 function renderPanic(){
   const el=$("panic-hud");if(!el)return;
   el.hidden=!$("home").hidden||introLocked||transitioning;
@@ -760,7 +763,7 @@ function enter(index,immediate=false) {
   if(index!==5&&!rooms[index]||index===5&&!state.finalOpen)return;
   if(!immediate&&!$("corridor").hidden){sceneTransition(()=>enter(index,true));return;}
   if(modal.open)modal.close();
-  corridor.stop();finalTrial=null;active=index;picks=[];mirror=false;advanced=false;if(!state.visited.includes(index)){state.visited.push(index);save();}
+  clearThought();corridor.stop();finalTrial=null;active=index;picks=[];mirror=false;advanced=false;if(!state.visited.includes(index)){state.visited.push(index);save();}
   $("home").hidden=true;$("corridor").hidden=true;$("interior").hidden=false;
   $("interior").style.setProperty("--accent",accents[index]??"#ffd697");
   const r=rooms[index];
@@ -772,7 +775,7 @@ function walkHall(arrival,immediate=false) {
   if(!immediate&&!introLocked&&$("home").hidden){sceneTransition(()=>walkHall(arrival,true));return;}
   if(modal.open)modal.close();
   const fromRoom=[...hallDoors,...transitions].find(door=>door.room===active);
-  room.stop();finalTrial=null;active=null;
+  clearThought();room.stop();finalTrial=null;active=null;
   $("home").hidden=true;$("interior").hidden=true;$("corridor").hidden=false;
   corridor.start(state.stage,arrival??fromRoom);renderInventory();renderPanic();syncMusic();
   $("hall-world").focus({preventScroll:true});window.scrollTo(0,0);
@@ -866,7 +869,7 @@ function plan(index=state.stage) {
 function home() {
   clearTimeout(introTimer);introFall=null;introLocked=false;clearTimeout(transitionTimer);transitionEpoch++;transitioning=false;if(transitionLayer)transitionLayer.className="scene-wipe";
   if(modal.open)modal.close();
-  room.stop();corridor.stop();finalTrial=null;active=null;
+  clearThought();room.stop();corridor.stop();finalTrial=null;active=null;
   $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();renderPanic();syncMusic();
   $("primary").focus({preventScroll:true});window.scrollTo(0,0);
 }
