@@ -13,7 +13,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d",{willReadFrequently:true});
   const renderScale=1, lightScale=1;
   let heroLayer=null,heroCtx=null,watchdog=0,lastPaint=0,painting=false;
-  let heroShadeKey="",heroShade=[16,12,28,214];
+  let heroShadeKey="",heroShade=[0,0,0,255];
+  const visibilitySamples=new Map();
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const staticVisibility=new Map();
   const viewWidth=()=>canvas.width/renderScale;
@@ -53,6 +54,26 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(canStand(tx,ty))result.push([tx,ty]);
     return result;
   }
+  function maskAlpha(px,py){
+    if(!lightKey)return 255;
+    const sx=Math.floor((px-camX)*lightScale),sy=Math.floor((py-camY)*lightScale);
+    if(sx<0||sy<0||sx>=shade.width||sy>=shade.height)return 255;
+    const key=sx+"|"+sy;
+    if(!visibilitySamples.has(key))visibilitySamples.set(key,shadeCtx.getImageData(sx,sy,1,1).data[3]);
+    return visibilitySamples.get(key);
+  }
+  function pointVisible(p){
+    if(!p)return false;
+    if(p.candelabrum&&!hasCandelabrum())return true;
+    if(p.lamp&&lampLit(p))return true;
+    const samples=[[p.x,p.y],[p.x,p.y-8]];
+    if(p.hit){
+      const [bx,by,bw,bh]=p.hit;
+      samples.push([clamp(x,bx,bx+bw),by-2],[clamp(x,bx,bx+bw),by+bh+2],[bx-2,clamp(y,by,by+bh)],[bx+bw+2,clamp(y,by,by+bh)]);
+    }
+    return samples.some(([px,py])=>maskAlpha(px,py)<242);
+  }
+  function canInteract(p){return !!p&&(p.wall||p.lamp||pointVisible(p));}
   function closest() {
     let nearest, best=Infinity;
     for(const point of scene.points){
@@ -79,7 +100,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     return {x:x+normal[0],y:y+normal[1]};
   }
   function overlay(point) {
-    if(!point)return null;
+    if(!point||!pointVisible(point))return null;
     if(point.candelabrum)return {x:(point.shelfX-camX)/viewWidth()*100,y:(point.shelfY-camY-30)/viewportHeight*100};
     const anchor=point.wall??(point.hit?{x:point.hit[0]+point.hit[2]/2,y:point.hit[1]}:point);
     return {x:(anchor.x-camX)/viewWidth()*100,y:(anchor.y-camY-12)/viewportHeight*100};
@@ -187,14 +208,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     const [sr,sg,sb,sa]=heroShade;
     heroCtx.globalCompositeOperation="source-atop";
-    heroCtx.fillStyle="rgba("+sr+","+sg+","+sb+","+(sa/255)+")";
-    heroCtx.fillRect(0,0,48,48);
     const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
     if(brightness<1){
       heroCtx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";heroCtx.fillRect(0,0,48,48);
     }else if(brightness>1){
       heroCtx.fillStyle="rgba(255,230,200,"+((brightness-1)*.18)+")";heroCtx.fillRect(0,0,48,48);
     }
+    heroCtx.fillStyle="rgba(0,0,0,"+(sa/255)+")";
+    heroCtx.fillRect(0,0,48,48);
     heroCtx.globalCompositeOperation="source-over";
     heroLayer.style.opacity="1";
     heroLayer.hidden=false;
@@ -236,7 +257,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     walking=Math.hypot(x-oldX,y-oldY)>.01;gait=walking?gait+Math.hypot(x-oldX,y-oldY)*.18:0;
     centerCamera(false,dt);
     ctx.setTransform(1,0,0,1,0,0);
-    ctx.fillStyle="#17141f";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.save();ctx.setTransform(renderScale,0,0,renderScale,0,0);
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
@@ -272,6 +293,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       }
     }
     const falling=canvas.id==="hall-world"&&introFall!==null;
+    // Brighten only the underlying artwork, never the darkness mask.
+    const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
+    if(brightness>1){ctx.globalCompositeOperation="screen";ctx.fillStyle="rgba(255,230,200,"+((brightness-1)*.18)+")";ctx.fillRect(camX,camY,viewWidth(),viewportHeight);ctx.globalCompositeOperation="source-over";}
+    if(!falling&&canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
+      const t=(time-introImpact)/450;
+      ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
+      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
+    }
     // The mask is clipped to the walkable map; light cannot illuminate the void.
     const darkRoom=canvas.id==="hall-world"||!sceneLit(canvas.id);
     const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
@@ -279,20 +308,17 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const lights=scene.points.filter(p=>(p.lamp&&lampLit(p))||(p.candelabrum&&!hasCandelabrum()));
     const nextLightKey=[sw,sh,darkRoom,Math.round(camX*2),Math.round(camY*2),candelabrumLit()?Math.round(x*2):"-",candelabrumLit()?Math.round(y*2):"-",...lights.map(p=>p.lampKey??"candle")].join("|");
     if(nextLightKey!==lightKey){
-    lightKey=nextLightKey;
+    lightKey=nextLightKey;visibilitySamples.clear();
     shadeCtx.setTransform(1,0,0,1,0,0);
     shadeCtx.globalCompositeOperation="source-over";
     shadeCtx.clearRect(0,0,shade.width,shade.height);
     shadeCtx.setTransform(lightScale,0,0,lightScale,-camX*lightScale,-camY*lightScale);
-    shadeCtx.fillStyle="rgba(13,11,24,.94)";
+    shadeCtx.fillStyle="#000";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.save();shadeCtx.beginPath();
     for(const [left,top,w,h] of scene.floor)shadeCtx.rect(left,top,w,h);
     shadeCtx.clip();
-    // A very faint ambient level keeps the layout and the hero's bearings visible.
-    shadeCtx.clearRect(camX,camY,viewWidth(),viewportHeight);
-    shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.84)":"rgba(16,12,28,.68)";
-    shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
+    // No ambient light: only real sources can remove the opaque black mask.
     shadeCtx.globalCompositeOperation="destination-out";
     function illuminate(px,py,radius,strength=1,moving=false){
       // Visibility polygon: each ray stops at the nearest solid object.
@@ -337,29 +363,22 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     for(const p of lights){
       if(p.lamp&&lampLit(p))illuminate(p.lightX??p.x,p.lightY??p.y-10,canvas.id==="hall-world"?155:240);
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-9,78);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-9,115);
     }
-    if(!darkRoom)for(const [lx,ly] of scene.wallLights??[])illuminate(lx,ly,280,.9);
+    if(!darkRoom)for(const [lx,ly] of scene.wallLights??[])illuminate(lx,ly,280,1);
     if(candelabrumLit())illuminate(x,y,100,1,true);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
-    // Keep the pickup readable even at minimum ambient lighting.
+    // Only actual luminous sources remain visible on top of the shadow mask.
     for(const p of scene.points){
       if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.shelfX,p.shelfY,time,true,.75);
-      if(p.lamp){const lx=p.flameX??p.x,ly=p.flameY??p.y-17;ctx.fillStyle=lampLit(p)?"#fff0b0":"#665568";ctx.fillRect(lx-2,ly,4,4);}
-    }
-    if(!falling&&canvas.id==="hall-world"&&time>=introImpact&&time-introImpact<450){
-      const t=(time-introImpact)/450;
-      ctx.fillStyle="rgba(225,194,155,"+(1-t)+")";
-      for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillRect(x+Math.cos(a)*t*28,y+Math.sin(a)*t*12,3,3);}
+      if(p.lamp&&lampLit(p)){const lx=p.flameX??p.x,ly=p.flameY??p.y-17;ctx.fillStyle="#fff0b0";ctx.fillRect(lx-2,ly,4,4);}
     }
     ctx.restore();
-    // Brightness is painted into the scene instead of filtering the entire DOM subtree.
-    const brightness=Math.max(.15,Math.min(1.35,preferences.brightness/100));
+    // Lower brightness after masking; higher brightness was applied before masking.
     ctx.setTransform(1,0,0,1,0,0);
     if(brightness<1){ctx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";ctx.fillRect(0,0,canvas.width,canvas.height);}
-    else if(brightness>1){ctx.globalCompositeOperation="screen";ctx.fillStyle="rgba(255,230,200,"+((brightness-1)*.18)+")";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation="source-over";}
     paintHero(time,falling);
     const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
@@ -370,6 +389,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const bounds=canvas.getBoundingClientRect();
     const px=camX+(event.clientX-bounds.left)*viewWidth()/bounds.width,py=camY+(event.clientY-bounds.top)*viewportHeight/bounds.height;
     const point=scene.points.find(p=>{
+      if(!pointVisible(p))return false;
       if(p.candelabrum)return !hasCandelabrum()&&((Math.abs(p.shelfX-px)<20&&Math.abs(p.shelfY-12-py)<28)||(Math.abs(p.x-px)<15&&Math.abs(p.y-py)<15));
       if(p.wall){
         const side=Math.abs(p.wall.turn)===1;
@@ -391,7 +411,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       event.preventDefault();keys.add(event.code);
     }
     if(["Enter","KeyE"].includes(event.code)&&!event.repeat&&(event.target===canvas||event.target===document.body)){
-      const point=closest();if(point){event.preventDefault();activate(point);}
+      const point=closest();if(canInteract(point)){event.preventDefault();activate(point);}
     }
   });
   window.addEventListener("keyup",event=>keys.delete(event.code));
@@ -399,7 +419,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();lastReportKey="";lastReportTime=-Infinity;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
@@ -409,7 +429,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     pause(){keys.clear();path=[];},
     aim,
     redraw,
-    use(){if(!enabled||!allowed())return;const item=closest();if(item)activate(item);},
+    use(){if(!enabled||!allowed())return;const item=closest();if(canInteract(item))activate(item);},
     position:()=>({x,y})
   };
 }
