@@ -37,12 +37,7 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
-  if(index===0)points.push({stage:0,x:111,y:378,shelfX:111,shelfY:351,candelabrum:true,name:"Канделябр"});
-  for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
-    const side=Math.abs(d.wall.turn)===1;
-    const x=d.x+(side?0:34),y=d.y+(side?-34:0);
-    points.push({lamp:true,stage:index,lampKey:"hall-"+index+"-"+d.x+"-"+d.y,x,y,name:"Светильник"});
-  }
+  if(index===0)points.push({stage:0,x:111,y:353,shelfX:111,shelfY:332,candelabrum:true,name:"Канделябр"});
   rect(0,0,960,700,"#201827");
   for(let i=0;i<3200;i++){
     const x=rand(960),y=rand(700);
@@ -56,16 +51,16 @@ function corridorArt(index) {
   if(index===1)carpet(210,328,535,40,"#4d4269","#c193b5");
   if(index===2)carpet(451,180,78,291,"#755347","#edc285");
   const fixtures=[
-    [[145,338],[315,422],[500,338],[685,422],[820,338]],
-    [[220,278],[400,402],[580,278],[760,402]],
-    [[438,185],[542,300],[438,420]]
+    [[164,332,0,1],[364,332,0,1],[564,332,0,1],[715,428,0,-1],[845,428,0,-1]],
+    [[220,272,0,1],[294,272,0,1],[646,408,0,-1],[760,408,0,-1]],
+    [[437,185,1,0],[543,300,-1,0],[437,420,1,0]]
   ][index];
   const blocks=[];
   if(index===0){
-    oval(111,358,16,5,"#211728a8");
-    cabinet(97,339,28,19,["#302333","#765044","#c39976"]);
-    rect(95,348,32,4,"#bf9472");rect(98,352,26,2,"#493040");
-    blocks.push([97,339,28,19]);
+    oval(111,339,16,5,"#211728a8");
+    cabinet(97,320,28,19,["#302333","#765044","#c39976"]);
+    rect(95,329,32,4,"#bf9472");rect(98,333,26,2,"#493040");
+    blocks.push([95,320,32,19]);
   }
   const lampColor=["#ffc584","#c8b6ed","#f2ca8d"][index];
   const lampPalette=[
@@ -73,7 +68,9 @@ function corridorArt(index) {
     ["#28253b","#514366","#b99acb"],
     ["#302536","#70513e","#d4a36b"]
   ][index];
-  for(const [x,y] of fixtures){
+  for(const [x,y,nx,ny] of fixtures){
+    const bx=nx?17:17,by=12;
+    points.push({lamp:true,wallFixture:true,stage:index,lampKey:"wall-"+index+"-"+x+"-"+y,x:x+nx*(bx+12),y:y+ny*(by+12),flameX:x,flameY:y-20,lightX:x+nx*(bx+1),lightY:y+ny*(by+1),name:"Светильник"});
 
     oval(x,y+11,21,8,"#211728a8");
     cabinet(x-17,y-12,34,24,lampPalette);
@@ -100,18 +97,19 @@ function corridorArt(index) {
     rect(-17,0,34,5,door.color+"b0");
     line(0,-5,0,6,"#402936");
     rect(-4,2,2,2,door.color);rect(2,2,2,2,door.color);
-    light(0,10,31,door.color+"47");g.restore();
+    g.restore();
 
   }
   const propColors=["#d8bd89","#adc679","#e0a2b2","#efc68c","#d9bc98","#b7cbd5","#b1a2ce","#deb893","#c9b0db","#9ebbd1","#e4c18e"];
   hallFinds.forEach((item,i)=>{
     if(item.stage!==index)return;
     const x=item.x,y=item.y-14,c=propColors[i];
+    blocks.push([x-11,y-3,22,10]);
     oval(x,y+6,11,7,"#261e34");oval(x,y+4,9,5,"#8c606d");
     if(item.icon==="boat"){line(x-6,y+3,x+6,y+3,c);line(x,y+1,x,y-8,c);line(x,y-8,x-5,y,c);}
     else if(item.icon==="clock"){ring(x,y-2,6,c);line(x,y-2,x+3,y-3,c);line(x,y-2,x,y-6,c);}
     else if(item.icon==="razor"){line(x-6,y+3,x+6,y-4,c);line(x-4,y+5,x+7,y-2,c);}
-    else if(item.icon==="cave"){ring(x,y-2,7,c);line(x-7,y+5,x-7,y-2,c);line(x+7,y+5,x+7,y-2,c);light(x,y-4,8,c+"70");}
+    else if(item.icon==="cave"){ring(x,y-2,7,c);line(x-7,y+5,x-7,y-2,c);line(x+7,y+5,x+7,y-2,c);}
     else if(item.icon==="induction"){rect(x-7,y-5,3,10,c);rect(x-2,y-2,3,7,c);rect(x+3,y-7,3,12,c);line(x-8,y+6,x+9,y+6,c);}
     else if(item.icon==="veil"){line(x-8,y-5,x,y+5,c);line(x,y+5,x+8,y-5,c);line(x-8,y-5,x+8,y-5,c);ring(x,y-1,3,c);}
     else{oval(x,y-1,7,4,c);oval(x+4,y-4,3,4,c);rect(x+5,y-5,3,2,"#bd896e");}
