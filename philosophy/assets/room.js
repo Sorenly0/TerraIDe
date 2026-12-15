@@ -11,7 +11,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const ctx=canvas.getContext("2d"), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d");
-  const renderScale=3;
+  const renderScale=2, lightScale=1;
+  let lightKey="",lastReportKey="",lastReportTime=-Infinity;
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, heading=[0,1];
@@ -59,7 +60,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       const distance=Math.hypot(x-clamp(x,left,left+w),y-clamp(y,top,top+h));
       const inThreshold=wall&&(side?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<28:
         Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<28);
-      if((distance<(point.hit?20:26)||inThreshold)&&distance<best){nearest=point;best=distance;}
+      if((distance<(point.candelabrum?17:point.hit?20:26)||inThreshold)&&distance<best){nearest=point;best=distance;}
     }
     return nearest;
   }
@@ -76,6 +77,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   }
   function overlay(point) {
     if(!point)return null;
+    if(point.candelabrum)return {x:(point.shelfX-camX)/viewWidth()*100,y:(point.shelfY-camY-30)/viewportHeight*100};
     const anchor=point.wall??(point.hit?{x:point.hit[0]+point.hit[2]/2,y:point.hit[1]}:point);
     return {x:(anchor.x-camX)/viewWidth()*100,y:(anchor.y-camY-12)/viewportHeight*100};
   }
@@ -146,7 +148,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(lit){const flicker=Math.sin(time/130+dx)>0?1:0;fill(dx-2,top-7-flicker,4,5+flicker,"#eeb05b");fill(dx-1,top-5,2,3,"#fff1b1");}
     }
   }
-  function redraw(){if(!enabled||!scene)return;if(raf)cancelAnimationFrame(raf);raf=0;tick(performance.now(),true);}
+  function redraw(){if(!enabled||!scene)return;lightKey="";lastReportKey="";if(!raf)raf=requestAnimationFrame(tick);}
   function tick(time,paintOnly=false) {
     raf=0;if(!enabled)return;
     const dt=lastTime?Math.min(.04,(time-lastTime)/1000):.016;lastTime=time;
@@ -176,7 +178,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.save();ctx.setTransform(renderScale,0,0,renderScale,0,0);
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
-    const at=closest();
+    const at=allowed()?closest():undefined;
     if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();activate(at);return;}
     for(const p of scene.points){
       if(p.candelabrum&&hasCandelabrum())continue;
@@ -210,11 +212,16 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const falling=typeof introFall!=="undefined"&&introFall&&canvas.id==="hall-world";
     // The mask is clipped to the walkable map; light cannot illuminate the void.
     const darkRoom=canvas.id==="hall-world"||!sceneLit(canvas.id);
-    if(shade.width!==canvas.width||shade.height!==canvas.height){shade.width=canvas.width;shade.height=canvas.height;}
+    const sw=Math.max(1,Math.ceil(viewWidth()*lightScale)),sh=Math.max(1,Math.ceil(viewportHeight*lightScale));
+    if(shade.width!==sw||shade.height!==sh){shade.width=sw;shade.height=sh;lightKey="";}
+    const lights=scene.points.filter(p=>(p.lamp&&lampLit(p))||(p.candelabrum&&!hasCandelabrum()));
+    const nextLightKey=[sw,sh,darkRoom,Math.round(camX*2),Math.round(camY*2),candelabrumLit()?Math.round(x*2):"-",candelabrumLit()?Math.round(y*2):"-",...lights.map(p=>p.lampKey??"candle")].join("|");
+    if(nextLightKey!==lightKey){
+    lightKey=nextLightKey;
     shadeCtx.setTransform(1,0,0,1,0,0);
     shadeCtx.globalCompositeOperation="source-over";
     shadeCtx.clearRect(0,0,shade.width,shade.height);
-    shadeCtx.setTransform(renderScale,0,0,renderScale,-camX*renderScale,-camY*renderScale);
+    shadeCtx.setTransform(lightScale,0,0,lightScale,-camX*lightScale,-camY*lightScale);
     shadeCtx.fillStyle="rgba(13,11,24,.94)";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.save();shadeCtx.beginPath();
@@ -233,14 +240,15 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
     }
     if(darkRoom){
-      for(const p of scene.points){
+      for(const p of lights){
         if(p.lamp&&lampLit(p))illuminate(p.x,p.y-10,155);
         if(p.candelabrum&&!hasCandelabrum())illuminate(p.shelfX,p.shelfY-8,78);
       }
     }
     if(candelabrumLit())illuminate(x,y-8,100);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
-    ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);
+    }
+    ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
     // Keep the pickup readable even at minimum ambient lighting.
     for(const p of scene.points){
       if(p.candelabrum&&!hasCandelabrum())drawCandelabrum(p.shelfX,p.shelfY,time,true,.75);
@@ -262,7 +270,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       }
     }
     ctx.restore();
-    report?.(x,y,at,overlay(at));
+    const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
+    if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
     raf=requestAnimationFrame(tick);
   }
   canvas.addEventListener("pointerdown",event=>{
@@ -270,7 +279,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const bounds=canvas.getBoundingClientRect();
     const px=camX+(event.clientX-bounds.left)*viewWidth()/bounds.width,py=camY+(event.clientY-bounds.top)*viewportHeight/bounds.height;
     const point=scene.points.find(p=>{
-      if(p.candelabrum&&hasCandelabrum())return false;
+      if(p.candelabrum)return !hasCandelabrum()&&((Math.abs(p.shelfX-px)<20&&Math.abs(p.shelfY-12-py)<28)||(Math.abs(p.x-px)<15&&Math.abs(p.y-py)<15));
       if(p.wall){
         const side=Math.abs(p.wall.turn)===1;
         return Math.abs(p.wall.x-px)<(side?14:26)&&Math.abs(p.wall.y-py)<(side?26:14)||
@@ -299,17 +308,17 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
-      resize(false);centerCamera(true);const near=closest();report?.(x,y,near,overlay(near));
-      redraw();
+      resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
+      if(raf)cancelAnimationFrame(raf);raf=0;tick(performance.now(),true);
     },
     stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;},
     pause(){keys.clear();path=[];},
     aim,
     redraw,
-    use(){const item=closest();if(item)activate(item);},
+    use(){if(!enabled||!allowed())return;const item=closest();if(item)activate(item);},
     position:()=>({x,y})
   };
 }
