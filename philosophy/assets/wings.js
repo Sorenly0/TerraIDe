@@ -104,7 +104,8 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
   p.rect(center-18,y-4,36,8,trim);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
-    points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}}],
+    points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}},
+      {id:7,lamp:true,x:center+42,y:y+facing[1]*44,name:"Светильник"}],
     spawn:{x:center,y:y+facing[1]*50,facing}
   };
 }
