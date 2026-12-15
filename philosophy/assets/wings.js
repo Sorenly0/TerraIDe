@@ -105,7 +105,7 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
   p.rect(center+39,y+facing[1]*5-4,14,9,base[0]);p.oval(center+46,y+facing[1]*5,5,3,trim);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
-    wallLights:[...([.20,.50,.80].flatMap(f=>[[28,Math.round(height*f)],[width-28,Math.round(height*f)]])),[center,height/2]],
+    wallLights:[.15,.38,.62,.85].flatMap(f=>[[38,Math.round(height*f)],[width-38,Math.round(height*f)]]),
     points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}},
       {id:7,lamp:true,wallFixture:true,x:center+46,y:y+facing[1]*25,flameX:center+46,flameY:y+facing[1]*5,lightX:center+46,lightY:y+facing[1]*12,name:"Светильник"}],
     spawn:{x:center,y:y+facing[1]*50,facing}
@@ -115,7 +115,7 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
 function bedsideLights(p) {
   p.cabinet(46,179,48,34,["#30243a","#754c40","#e6a278"]);
   for(const x of [55,70,85]){
-    p.light(x,193,24,"#ffc88368");
+    
     p.oval(x,195,6,7,"#78564b");
     p.oval(x,191,5,5,"#f0ba79");
     p.oval(x,190,3,2,"#ffe5a2");
@@ -133,7 +133,7 @@ function decorateChamber(p,scene,id,size,trim,base) {
     for(let i=0;i<7;i++){const a=i*Math.PI*2/7,lx=x+Math.cos(a)*10,ly=y-9+Math.sin(a)*8;line(x,y,lx,ly,"#6b9561");oval(lx,ly,5,3,i%2?"#789c6b":"#9dba79");}
     scene.blocks.push([x-12,y-17,24,29]);
   }
-  function candle(x,y){oval(x,y+4,6,3,"#a87d58");rect(x-2,y-6,4,10,"#e8c99e");light(x,y-8,25,"#ffc87945");oval(x,y-8,2,4,"#ffe7a0");}
+  function candle(x,y){oval(x,y+4,6,3,"#a87d58");rect(x-2,y-6,4,10,"#e8c99e");oval(x,y-8,2,4,"#ffe7a0");}
   function book(x,y,color){rect(x,y,14,9,"#291f2b");rect(x+1,y+1,12,7,color);rect(x+10,y+2,3,5,"#e2ca9c");}
   function gear(x,y,r){oval(x,y,r,r,"#735440");ring(x,y,r,accent);ring(x,y,r*.54,"#e5bf80");for(let i=0;i<10;i++){const a=i*Math.PI/5;oval(x+Math.cos(a)*r,y+Math.sin(a)*r,2,2,accent);}oval(x,y,3,3,base[0]);}
   function star(x,y,r){line(x-r,y,x+r,y,accent);line(x,y-r,x,y+r,accent);oval(x,y,2,2,"#f7e3b2");}
@@ -144,7 +144,7 @@ function decorateChamber(p,scene,id,size,trim,base) {
     else if(id===2){gear(x+18,y+18,10);gear(x+37,y+23,8);}
     else if(id===3){rect(x+5,y+5,44,28,"#28263b");ring(x+27,y+19,10,accent);for(const [dx,dy] of [[10,9],[18,26],[28,11],[43,19]])star(x+dx,y+dy,3);line(x+10,y+9,x+28,y+11,accent);line(x+28,y+11,x+43,y+19,accent);}
     else if(id===4){for(let i=0;i<3;i++){const px=x+12+i*15;rect(px-3,y+8,6,12,"#d4e4cb");oval(px,y+23,6,7,["#6bb7c1","#b293c6","#a7be80"][i]);oval(px,y+19,4,3,"#f3e8c0");}rect(x+5,y+31,44,3,"#c7ab8a");}
-    else{oval(x+27,y+21,13,11,"#b78d59");oval(x+27,y+17,8,7,"#ffdf9a");light(x+27,y+15,34,"#ffd18459");}
+    else{oval(x+27,y+21,13,11,"#b78d59");oval(x+27,y+17,8,7,"#ffdf9a");}
   }
   const rugColor=["#693c51","#364b3c","#66403b","#40345e","#304a60","#634350"][id];
   for(const x of [75,w-119])carpet(x,Math.round(h*.32),44,Math.round(h*.36),rugColor,trim+"70");
@@ -180,7 +180,7 @@ function paintFinalRoom() {
   p.g.save();p.g.translate(offset.x,offset.y);
   p.carpet(140,62,260,170,"#624050","#c0986e");
   for(const x of [70,474])for(const y of [63,122,182,231]){
-    p.oval(x,y,8,5,"#ad7954");p.oval(x,y-1,4,4,"#ffe2a0");p.light(x,y,43,"#ffcb7778");
+    p.oval(x,y,8,5,"#ad7954");p.oval(x,y-1,4,4,"#ffe2a0");
   }
   for(const r of [25,43,52])p.ring(270,104,r,"#f4cc83");
   for(let i=0;i<5;i++){
@@ -188,7 +188,7 @@ function paintFinalRoom() {
     const x=270+42*Math.cos(a),y=104+42*Math.sin(a);
     p.oval(x,y,5,5,"#ffe1a4");
   }
-  p.light(270,104,65,"#ffc77b80");
+  
   p.cabinet(245,88,50,34,["#2a2131","#a77962","#ffda97"]);
   p.text(270,105,"✷","#ffe4a9",16);
   p.g.restore();
@@ -257,7 +257,7 @@ function paintRoom(id) {
     furniture(40,60,100,60);furniture(160,60,100,60);furniture(400,60,100,60);
     for(const x of [60,180,430]){
       for(let i=0;i<3;i++){oval(x+i*16,86,6,8,"#95d9d7");oval(x+i*16,83,4,6,"#d9f1dc");}
-      rect(x-9,94,52,7,"#294458");light(x+10,92,23,"#83e9e576");
+      rect(x-9,94,52,7,"#294458");
     }
     furniture(40,177,80,40);furniture(435,177,65,40);
     carpet(174,144,193,51,cloth,trim+"78");
