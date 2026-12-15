@@ -456,9 +456,9 @@ function startIntro(){
   introTimer=setTimeout(()=>{
     if(!introFall)return;introFall=null;introImpact=performance.now();impactSound();
     state.introDone=true;save();
-    monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
+    introTimer=setTimeout(()=>{if($("corridor").hidden)return;monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
       "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
-      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. Для начала — включить свет."]);
+      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. Для начала — включить свет."]);},300);
   },1250);
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
@@ -653,7 +653,6 @@ function inspect(spot) {
     monologue("А вот и ключ! Значит, за четвёртой дверью есть ещё что-то. Заберу его.");
     return;
   }
-  if(spot===3){walkHall();return;}
   if(spot===2){talk();return;}
   const r=rooms[active];
   monologue("Что тут на столе? "+(variant(active)?r.changed:r.observation));
@@ -870,7 +869,11 @@ document.addEventListener("click",event=>{
     case "map-tab":plan(id);break;
     case "monologue-next":nextMonologue();break;
     case "item":if(state.inventory.includes(id)){const a=artifacts[id];monologue(a[1]+". "+a[2]);}break;
-    case "key-item":if(hasKey())monologue(state.unlocked?"Этим ключом я уже отпер проход.":"Ключ от четвёртой двери. Нужно подойти к ней и нажать «Отпереть».");break;
+    case "key-item":if(hasKey()){
+      const pos=corridor.position(),door=transitions[0];
+      if(active===null&&state.stage===0&&!state.unlocked&&Math.hypot(pos.x-door.x,pos.y-door.y)<65)hallInteract(door);
+      else monologue(state.unlocked?"Этим ключом я уже отпер проход.":"Ключ от четвёртой двери. Нужно подойти к ней и нажать «Отпереть» или на сам ключ.");
+    }break;
     case "seek": {
       if(mapTab!==state.stage||$("corridor").hidden)break;
       const marker=target.dataset.marker;
@@ -907,7 +910,7 @@ document.addEventListener("click",event=>{
       state=fresh();state.reflections=reflections;
       save();home();corridor.reset();startIntro();break;
     }
-    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки.</p>');break;
+    case "guide":show("guide","Управление","Как играть",'<p>В коридоре стрелки или WASD двигают героя. Нажми на пол или дверь, чтобы подойти к ней. В открытые двери герой входит сам. У предметов и закрытых дверей появляется кнопка осмотра. План помогает найти дорогу.</p><p>Пройди три комнаты, найди ключ по подсказке и отопри четвёртую дверь. Выбирай ответы в беседах с философами. Их реакции и твои решения влияют на финал. Обычные реплики листай кнопкой «Дальше», варианты выбирай мышью или клавишами 1–3. После двух углублённых испытаний откроется финальная галерея. В журнале сохраняются искры и находки. Светильники включаются клавишей E или кнопкой «Включить». Предметы внизу можно использовать как подсказки, а ключом — открыть дверь рядом с героем.</p>');break;
   }
 });
 document.addEventListener("keydown",event=>{
