@@ -99,13 +99,16 @@ function chamberShell(p, base, trim, name, southEntrance, size) {
       p.oval(x,pos,5,3,trim);
     }
   }
+  // Inlaid frames and corner ornaments are flat wall decorations.
+  for(const yy of [Math.round(height*.24),Math.round(height*.76)])for(const xx of [25,width-25]){
+    p.rect(xx-3,yy-12,6,24,base[0]);p.rect(xx-2,yy-10,4,20,trim);p.rect(xx-1,yy-7,2,14,base[2]);
+  }
   // Room names appear in the interface only after discovering the room.
   p.rect(center-24,y-7,48,14,"#261d2e");
   p.rect(center-18,y-4,36,8,trim);
   p.rect(center+39,y+facing[1]*5-4,14,9,base[0]);p.oval(center+46,y+facing[1]*5,5,3,trim);
   return {
     art:p.art,floor:[[20,20,width-40,height-40]],blocks:[],
-    wallLights:[.15,.38,.62,.85].flatMap(f=>[[38,Math.round(height*f)],[width-38,Math.round(height*f)]]),
     points:[{id:3,x:center,y:y+facing[1]*23,wall:{x:center,y,turn:southEntrance?2:0}},
       {id:7,lamp:true,wallFixture:true,x:center+46,y:y+facing[1]*25,flameX:center+46,flameY:y+facing[1]*5,lightX:center+46,lightY:y+facing[1]*12,name:"Светильник"}],
     spawn:{x:center,y:y+facing[1]*50,facing}
