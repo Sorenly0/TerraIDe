@@ -272,7 +272,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroLayer.style.opacity="1";
     heroLayer.hidden=false;
     const line=falling?"":currentThought();
-    if(thoughtLayer.textContent!==line)thoughtLayer.innerHTML=speech(line);
+    if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
     thoughtLayer.hidden=!line;
     if(line){
       // Same sprite origin and animated crown, including walk and idle frames.
