@@ -16,7 +16,6 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   let heroShadeKey="",heroShade=[0,0,0,255];
   const visibilitySamples=new Map();
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
-  const staticVisibility=new Map();
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, walking=false, heading=[0,1];
@@ -273,7 +272,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     ctx.translate(-camX,-camY);
     ctx.drawImage(scene.art,0,0);
     const at=allowed()?closest():undefined;
-    if(allowed()&&(x!==oldX||y!==oldY)&&threshold(at)){ctx.restore();painting=false;activate(at);return;}
+    // Never leave an unmasked frame on the visible canvas when crossing a doorway.
+    const pendingDoor=allowed()&&(x!==oldX||y!==oldY)&&threshold(at)?at:null;
     for(const p of scene.points){
       if(p.candelabrum&&hasCandelabrum())continue;
       if(p.npc)drawActor(p.x,p.y-6,time,true,p.color,p.hair);
@@ -290,7 +290,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         ctx.fillStyle=lit?"#ffcd79":"#615263";ctx.fillRect(p.x-3,p.y-18,6,4);
         ctx.fillStyle="#543a45";ctx.fillRect(p.x-6,p.y-7,12,2);
       }
-      if(p===at&&(!p.npc||candelabrumLit())) {
+      if(p===at&&!pendingDoor&&(!p.npc||candelabrumLit())) {
         ctx.strokeStyle="#ffe3a2";ctx.lineWidth=2;
         if(p.wall){
           const side=Math.abs(p.wall.turn)===1;
@@ -331,53 +331,19 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.clip();
     // No ambient light: only real sources can remove the opaque black mask.
     shadeCtx.globalCompositeOperation="destination-out";
-    function illuminate(px,py,radius,strength=1,moving=false,ignoreBlock=null,central=false){
-      // Visibility polygon: each ray stops at the nearest solid object.
-      const cacheKey=[px,py,radius,ignoreBlock?.join(",")??""].join("|");
-      let polygon=moving?null:staticVisibility.get(cacheKey);
-      if(!polygon){
-      const obstacles=scene.blocks.filter(([bx,by,bw,bh])=>
-        !(ignoreBlock&&bx===ignoreBlock[0]&&by===ignoreBlock[1]&&bw===ignoreBlock[2]&&bh===ignoreBlock[3])&&
-        Math.hypot(px-clamp(px,bx,bx+bw),py-clamp(py,by,by+bh))<radius&&
-        !(px>=bx&&px<=bx+bw&&py>=by&&py<=by+bh));
-      const angles=[];
-      for(let i=0;i<48;i++)angles.push(i*Math.PI/24);
-      const addAngle=a=>{angles.push((a+Math.PI*2)%(Math.PI*2));};
-      for(const [bx,by,bw,bh] of obstacles)for(const [cx,cy] of [[bx,by],[bx+bw,by],[bx,by+bh],[bx+bw,by+bh]]){
-        const a=Math.atan2(cy-py,cx-px);addAngle(a-.001);addAngle(a);addAngle(a+.001);
-      }
-      angles.sort((a,b)=>a-b);
-      polygon=angles.map(angle=>{
-        const dx=Math.cos(angle),dy=Math.sin(angle);let dist=radius;
-        for(const [bx,by,bw,bh] of obstacles){
-          let near=0,far=dist;
-          for(const [origin,dir,min,max] of [[px,dx,bx,bx+bw],[py,dy,by,by+bh]]){
-            if(Math.abs(dir)<1e-8){if(origin<min||origin>max){near=Infinity;break;}continue;}
-            const t1=(min-origin)/dir,t2=(max-origin)/dir;
-            near=Math.max(near,Math.min(t1,t2));far=Math.min(far,Math.max(t1,t2));
-          }
-          if(near<=far&&far>=0)dist=Math.min(dist,near+Math.min(3,Math.max(0,far-near)));
-        }
-        const ex=px+dx*dist,ey=py+dy*dist;
-        return [ex,ey];
-      });
-      if(!moving)staticVisibility.set(cacheKey,polygon);
-      }
-      shadeCtx.save();shadeCtx.beginPath();
-      polygon.forEach(([ex,ey],i)=>{if(i===0)shadeCtx.moveTo(ex,ey);else shadeCtx.lineTo(ex,ey);});
-      shadeCtx.closePath();shadeCtx.clip();
+    function illuminate(px,py,radius){
+      // Furniture keeps its movement collision but does not block light.
+      // The floor clip above is the only light boundary; walls and void remain black.
       const g=shadeCtx.createRadialGradient(px,py,0,px,py,radius);
-      g.addColorStop(0,"rgba(0,0,0,"+strength+")");
-      g.addColorStop(central?.72:.55,"rgba(0,0,0,"+(strength*(central?.99:.85))+")");
-      if(central)g.addColorStop(.90,"rgba(0,0,0,"+(strength*.88)+")");
+      g.addColorStop(0,"rgba(0,0,0,1)");
+      g.addColorStop(.55,"rgba(0,0,0,.85)");
       g.addColorStop(1,"rgba(0,0,0,0)");
       shadeCtx.fillStyle=g;shadeCtx.fillRect(px-radius,py-radius,radius*2,radius*2);
-      shadeCtx.restore();
     }
     for(const p of lights){
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51,1,false,p.supportBlock??null);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),51);
     }
-    if(candelabrumLit())illuminate(x,y,100,1,true);
+    if(candelabrumLit())illuminate(x,y,100);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
@@ -392,6 +358,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(brightness<1){ctx.fillStyle="rgba(0,0,0,"+(1-brightness)+")";ctx.fillRect(0,0,canvas.width,canvas.height);}
     paintHero(time,falling);
     if(canvas.id==="world"&&candelabrumLit()&&scene.points.some(p=>p.npc&&Math.hypot(x-p.x,y-p.y)<75&&maskAlpha(p.x,p.y-8)<242))discoverCurrentRoom();
+    if(pendingDoor){report?.(x,y,null,null);activate(pendingDoor);return;}
     const anchor=overlay(at),reportKey=[at?.name??at?.id??at?.room??at?.to??"",anchor?Math.round(anchor.x*4):"",anchor?Math.round(anchor.y*4):"",at?.lamp?lampLit(at):"",allowed()].join("|");
     if(reportKey!==lastReportKey||time-lastReportTime>150){lastReportKey=reportKey;lastReportTime=time;report?.(x,y,at,anchor);}
     }catch(error){console.error("Game frame:",error);lightKey="";}finally{painting=false;schedule();}
@@ -431,7 +398,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";staticVisibility.clear();visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";heroShadeKey="";visibilitySamples.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
