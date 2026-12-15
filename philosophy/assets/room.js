@@ -14,6 +14,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const renderScale=1, lightScale=1;
   let heroLayer=null,heroCtx=null,watchdog=0,lastPaint=0,painting=false;
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
+  const staticVisibility=new Map();
   const viewWidth=()=>canvas.width/renderScale;
   let scene, x=0, y=0, camX=0, camY=0, enabled=false, raf=0, lastTime=0;
   let path=[], gait=0, walking=false, heading=[0,1];
@@ -273,8 +274,11 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.fillStyle=darkRoom?"rgba(16,12,28,.84)":"rgba(16,12,28,.68)";
     shadeCtx.fillRect(camX,camY,viewWidth(),viewportHeight);
     shadeCtx.globalCompositeOperation="destination-out";
-    function illuminate(px,py,radius,strength=1){
+    function illuminate(px,py,radius,strength=1,moving=false){
       // Visibility polygon: each ray stops at the nearest solid object.
+      const cacheKey=[px,py,radius].join("|");
+      let polygon=moving?null:staticVisibility.get(cacheKey);
+      if(!polygon){
       const obstacles=scene.blocks.filter(([bx,by,bw,bh])=>
         Math.hypot(px-clamp(px,bx,bx+bw),py-clamp(py,by,by+bh))<radius&&
         !(px>=bx&&px<=bx+bw&&py>=by&&py<=by+bh));
@@ -285,8 +289,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
         const a=Math.atan2(cy-py,cx-px);addAngle(a-.001);addAngle(a);addAngle(a+.001);
       }
       angles.sort((a,b)=>a-b);
-      shadeCtx.save();shadeCtx.beginPath();
-      angles.forEach((angle,i)=>{
+      polygon=angles.map(angle=>{
         const dx=Math.cos(angle),dy=Math.sin(angle);let dist=radius;
         for(const [bx,by,bw,bh] of obstacles){
           let near=0,far=dist;
@@ -298,8 +301,12 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
           if(near<=far&&far>=0)dist=Math.min(dist,near);
         }
         const ex=px+dx*dist,ey=py+dy*dist;
-        if(i===0)shadeCtx.moveTo(ex,ey);else shadeCtx.lineTo(ex,ey);
+        return [ex,ey];
       });
+      if(!moving)staticVisibility.set(cacheKey,polygon);
+      }
+      shadeCtx.save();shadeCtx.beginPath();
+      polygon.forEach(([ex,ey],i)=>{if(i===0)shadeCtx.moveTo(ex,ey);else shadeCtx.lineTo(ex,ey);});
       shadeCtx.closePath();shadeCtx.clip();
       const g=shadeCtx.createRadialGradient(px,py,0,px,py,radius);
       g.addColorStop(0,"rgba(0,0,0,"+strength+")");
@@ -313,7 +320,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-9,78);
     }
     if(!darkRoom)for(const [lx,ly] of scene.wallLights??[])illuminate(lx,ly,280,.9);
-    if(candelabrumLit())illuminate(x,y,100);
+    if(candelabrumLit())illuminate(x,y,100,1,true);
     shadeCtx.restore();shadeCtx.globalCompositeOperation="source-over";
     }
     ctx.imageSmoothingEnabled=true;ctx.drawImage(shade,camX,camY,viewWidth(),viewportHeight);ctx.imageSmoothingEnabled=false;
@@ -372,7 +379,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   if("ResizeObserver" in window)new ResizeObserver(()=>resize(true)).observe(canvas.parentElement);
   return {
     start(next,point) {
-      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";lastReportKey="";lastReportTime=-Infinity;
+      scene=next;x=point.x;y=point.y;enabled=true;lastTime=0;lightKey="";staticVisibility.clear();lastReportKey="";lastReportTime=-Infinity;
       if(point.facing)heading=point.facing;
       keys.clear();path=[];
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
