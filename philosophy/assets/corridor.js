@@ -70,7 +70,7 @@ function corridorArt(index) {
   ][index];
   for(const [x,y,nx,ny] of fixtures){
     const bx=nx?17:17,by=12;
-    points.push({lamp:true,wallFixture:true,stage:index,lampKey:"wall-"+index+"-"+x+"-"+y,x:x+nx*(bx+12),y:y+ny*(by+12),flameX:x,flameY:y-20,lightX:x+nx*(bx+1),lightY:y+ny*(by+1),name:"Светильник"});
+    points.push({lamp:true,wallFixture:true,stage:index,lampKey:"hall-main-"+index,x:x+nx*(bx+12),y:y+ny*(by+12),flameX:x,flameY:y-20,lightX:x+nx*(bx+1),lightY:y+ny*(by+1),name:"Светильник"});
 
     oval(x,y+11,21,8,"#211728a8");
     cabinet(x-17,y-12,34,24,lampPalette);
@@ -114,6 +114,44 @@ function corridorArt(index) {
     else if(item.icon==="veil"){line(x-8,y-5,x,y+5,c);line(x,y+5,x+8,y-5,c);line(x-8,y-5,x+8,y-5,c);ring(x,y-1,3,c);}
     else{oval(x,y-1,7,4,c);oval(x+4,y-4,3,4,c);rect(x+5,y-5,3,2,"#bd896e");}
   });
+  // Furniture is placed along the perimeter; reserved door and interaction zones stay clear.
+  const [fx,fy,fw,fh]=stage.floor[0];
+  const decorCandidates=index===0?
+    [[260,322],[458,322],[660,322],[802,322],[210,414],[425,414],[570,414],[780,414],[94,402]]:
+    index===1?[[175,264],[390,264],[470,264],[550,264],[710,264],[250,392],[350,392],[470,392],[700,392]]:
+    [[425,160],[425,248],[425,332],[425,468],[533,220],[533,390],[533,470]];
+  function canDecor(b){
+    const [x,y,w,h]=b;
+    return x>=fx&&y>=fy&&x+w<=fx+fw&&y+h<=fy+fh&&
+      !blocks.some(([a,c,d,e])=>x<a+d+8&&x+w+8>a&&y<c+e+8&&y+h+8>c)&&
+      !points.some(q=>Math.hypot(q.x-Math.max(x,Math.min(x+w,q.x)),q.y-Math.max(y,Math.min(y+h,q.y)))<17)&&
+      Math.hypot(stage.spawn.x-Math.max(x,Math.min(x+w,stage.spawn.x)),stage.spawn.y-Math.max(y,Math.min(y+h,stage.spawn.y)))>19;
+  }
+  decorCandidates.forEach(([x,y],i)=>{
+    const kind=i%5,w=kind===1?18:kind===3?26:24,h=kind===3?19:20;
+    const b=[x,y,w,h];if(!canDecor(b))return;
+    blocks.push(b);
+    const cx=x+w/2,cy=y+h/2;
+    oval(cx+2,cy+6,w/2+2,7,"#21182990");
+    if(kind===0){
+      cabinet(x,y,w,h,lampPalette);for(let j=0;j<4;j++)rect(x+3+j*5,y+5,4,10,["#bd8e65","#9aaf7b","#b67e91","#8298ae"][j]);line(x+2,y+16,x+w-2,y+16,"#d4af87");
+    }else if(kind===1){
+      oval(cx,cy+4,8,7,"#9f6b55");oval(cx,cy+1,7,5,"#5d4140");for(let j=0;j<5;j++){const a=j*Math.PI*2/5;line(cx,cy,cx+Math.cos(a)*7,cy-5+Math.sin(a)*6,"#82a275");oval(cx+Math.cos(a)*7,cy-5+Math.sin(a)*6,4,3,"#a4b67f");}
+    }else if(kind===2){
+      cabinet(x,y,w,h,lampPalette);oval(cx,cy,9,7,"#725267");oval(cx,cy-2,7,5,"#b5a0bc");line(cx-4,cy,cx+4,cy-4,"#f0d9c5");
+    }else if(kind===3){
+      cabinet(x,y,w,h,lampPalette);rect(x+3,y+6,w-6,9,"#574353");line(x+3,y+7,x+w-3,y+7,"#c8a47a");rect(cx-2,y+7,4,5,"#e1ba7d");
+    }else{
+      cabinet(x,y,w,h,lampPalette);oval(cx,cy,9,8,"#9e7a54");ring(cx,cy,7,"#e2bf8c");line(cx,cy,cx+4,cy-4,"#f5d9ae");line(cx,cy,cx-3,cy-2,"#f5d9ae");
+    }
+  });
+  // Small wall inlays and carpet end ornaments add detail without collision clutter.
+  if(index<2){
+    for(let x=fx+28;x<fx+fw-20;x+=48){
+      if(!points.some(q=>q.wall&&Math.abs(q.wall.x-x)<31)){rect(x-9,fy,18,3,"#b38b76");rect(x-3,fy+3,6,2,"#d6b38d");}
+      rect(x-7,fy+fh-4,14,2,"#a77b72");
+    }
+  }else for(let y=fy+40;y<fy+fh-32;y+=45){rect(fx, y,3,14,"#bd956c");rect(fx+fw-3,y,3,14,"#bd956c");}
   return {art:p.art,floor:stage.floor,blocks,points};
 }
 function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
