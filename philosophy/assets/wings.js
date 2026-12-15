@@ -184,7 +184,7 @@ function paintFinalRoom() {
   p.text(270,105,"✷","#ffe4a9",16);
   p.g.restore();
   scene.blocks.push([245+offset.x,88+offset.y,50,34]);
-  scene.points.push(placeInChamber({id:5,x:270,y:150},offset));
+  scene.points.push(placeInChamber({id:5,x:270,y:150,hit:[245,88,50,34]},offset));
   return scene;
 }
 function paintRoom(id) {
