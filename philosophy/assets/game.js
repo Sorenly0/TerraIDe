@@ -413,10 +413,10 @@ function settings() {
 
 const $=id=>document.getElementById(id);
 const modal=$("modal");
-const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introFall,id=>allFoundations()&&!hasKey()&&keyRoom()===id,id=>state.path.includes(id)&&!state.inventory.includes(id));
-const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introFall,isOpenDoor);
+const room=ArchiveRoom($("world"),inspect,roomReport,()=>active!==null&&!modal.open&&!introLocked,id=>allFoundations()&&!hasKey()&&keyRoom()===id,id=>state.path.includes(id)&&!state.inventory.includes(id));
+const corridor=HouseCorridor($("hall-world"),hallInteract,hallReport,()=>!modal.open&&!introLocked,isOpenDoor);
 const accents=rooms.map(x=>x.color);
-let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[];
+let introFall=null,introImpact=-Infinity,introTimer=0,monologueQueue=[],introLocked=false;
 const artifacts=[
   ["◈","Осколок зеркала","Сомневайся в изображении: спроси, что останется истинным, даже если чувства обманывают."],
   ["▤","Карточка аксиом","Начни с правила, добавь частный случай, затем выведи следствие."],
@@ -440,7 +440,7 @@ function renderInventory(){
 }
 function monologue(lines){monologueQueue=Array.isArray(lines)?[...lines]:[lines];nextMonologue();}
 function nextMonologue(){
-  if(!monologueQueue.length){modal.close();return;}
+  if(!monologueQueue.length){finishIntro();modal.close();redrawCurrent();return;}
   const line=monologueQueue.shift();
   show("monologue","Внутренний голос","Мысли героя",'<div class="conversation-row player-turn"><div class="speaker"><canvas id="player-portrait" width="45" height="47" aria-hidden="true"></canvas><div class="speech-text"><strong>Ты</strong><p>'+escapeHTML(line)+'</p></div></div></div><div class="actions">'+button("monologue-next",monologueQueue.length?"Дальше":"Продолжить","gold")+'</div>');
   portrait(5,"player-portrait");
@@ -456,14 +456,16 @@ function impactSound(){try{
   for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(1-i/samples.length)*.28;
   const noise=impactAudio.createBufferSource(),filter=impactAudio.createBiquadFilter();filter.type="lowpass";filter.frequency.value=650;noise.buffer=buffer;noise.connect(filter);filter.connect(impactAudio.destination);noise.start(now);
 }catch{}}
+function finishIntro(){if(!introLocked||introFall||view!=="monologue")return;introLocked=false;state.introDone=true;save();}
 function startIntro(){
+  introLocked=true;
   beginMusic();prepareImpact();clearTimeout(introTimer);
   const duration=2600;
   introFall={start:performance.now(),duration};walkHall();
   introFall.start=performance.now();
   introTimer=setTimeout(()=>{
     if(!introFall)return;introFall=null;introImpact=performance.now();impactSound();
-    state.introDone=true;save();
+    redrawCurrent();
     introTimer=setTimeout(()=>{if($("corridor").hidden)return;monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
       "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
       "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. На полке рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);},300);
@@ -536,8 +538,9 @@ function walkHall(arrival) {
 }
 function popup(container,anchor,label,caption="") {
   const el=$(container);
-  el.hidden=!anchor;
-  if(!anchor)return;
+  const hidden=!anchor||introLocked||modal.open;
+  if(el.hidden!==hidden)el.hidden=hidden;
+  if(hidden)return;
   const screen=el.parentElement;
   const button=el.querySelector("button"), name=el.querySelector("span");
   if(button.textContent!==label)button.textContent=label;
@@ -566,8 +569,10 @@ function hallReport(stage,item,anchor) {
     keyDoor?"Дверь":item?.name??"");
 }
 function hallInteract(item) {
+  if(introLocked||modal.open)return;
   if(item.candelabrum){
-    if(hasCandelabrum())return;
+    const pos=corridor.position();
+    if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
     state.candelabrum=true;state.candleOn=true;save();renderInventory();redrawCurrent();
     monologue("Канделябр у меня, и свечи всё ещё горят. Нажму на него в инвентаре или клавишу F, если захочу погасить или снова зажечь свет.");return;
   }
@@ -611,7 +616,7 @@ function plan(index=state.stage) {
   show("plan","Дом философии","План дома",'<div class="actions map-tabs">'+tabs+'</div><p>'+status+' <span class="map-legend">● Герой</span></p><div class="floor-plan">'+tiles+doors+avatar+'</div>');
 }
 function home() {
-  clearTimeout(introTimer);introFall=null;
+  clearTimeout(introTimer);introFall=null;introLocked=false;
   if(modal.open)modal.close();
   room.stop();corridor.stop();active=null;
   $("corridor").hidden=true;$("interior").hidden=true;$("home").hidden=false;renderHouse();
@@ -878,6 +883,7 @@ function ending() {
 document.addEventListener("click",event=>{
   const target=event.target.closest("[data-action]");
   if(!target||target.disabled)return;
+  if(introLocked&&(!modal.open||view!=="monologue")&&target.dataset.action!=="menu")return;
   const id=Number(target.dataset.id);
   switch(target.dataset.action){
     case "play": if(state.introDone){beginMusic();walkHall();}else startIntro();break;
@@ -959,7 +965,7 @@ document.addEventListener("input",event=>{
     preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();
   }
 });
-modal.addEventListener("close",redrawCurrent);
+modal.addEventListener("close",()=>{finishIntro();redrawCurrent();if($("home").hidden)$(active===null?"hall-world":"world").focus({preventScroll:true});});
 document.addEventListener("visibilitychange",()=>{syncMusic();if(!document.hidden)redrawCurrent();});
 saveSettings();
 landscape();
