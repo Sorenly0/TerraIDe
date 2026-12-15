@@ -427,10 +427,11 @@ const artifacts=[
 const roomDiscover=id=>state.discovered.includes(id);
 function hasCandelabrum(){return state.candelabrum===true;}
 function candelabrumLit(){return hasCandelabrum()&&state.candleOn===true;}
-function toggleCandelabrum(){if(!hasCandelabrum()||introFall)return;state.candleOn=!state.candleOn;save();renderInventory();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
+function redrawCurrent(){if(!$("corridor").hidden)corridor.redraw();else if(!$("interior").hidden)room.redraw();}
+function toggleCandelabrum(){if(!hasCandelabrum()||introFall)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
 function lampLit(p){return !!state.lit[p.lampKey??("room-"+active)];}
 function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>k.startsWith("hall-"+state.stage+"-")&&state.lit[k]);}
-function toggleLamp(k){state.lit[k]=!state.lit[k];save();return state.lit[k];}
+function toggleLamp(k){state.lit[k]=!state.lit[k];save();redrawCurrent();return state.lit[k];}
 function renderInventory(){
   const el=$("inventory");if(!el)return;
   el.innerHTML='<span class="inventory-label">Предметы</span><button class="inventory-slot candle-slot'+(candelabrumLit()?' candle-on':'')+'" data-action="candle-item" aria-pressed="'+candelabrumLit()+'" '+(hasCandelabrum()?'title="Включить / выключить канделябр (F)"':'disabled title="Канделябр ещё не подобран"')+'><span>'+(hasCandelabrum()?"🕯":"·")+'</span><small>'+(hasCandelabrum()?(candelabrumLit()?"Канделябр • горит":"Канделябр • погашен"):"—")+'</small></button>'+artifacts.map((a,i)=>'<button class="inventory-slot" data-action="item" data-id="'+i+'" '+(state.inventory.includes(i)?'title="'+a[1]+'"':'disabled title="Пустой слот"')+'><span>'+ (state.inventory.includes(i)?a[0]:"·")+'</span><small>'+(state.inventory.includes(i)?a[1]:"—")+'</small></button>').join("")+
@@ -457,14 +458,16 @@ function impactSound(){try{
 }catch{}}
 function startIntro(){
   beginMusic();prepareImpact();clearTimeout(introTimer);
-  introFall={start:performance.now()};walkHall();
+  const duration=2600;
+  introFall={start:performance.now(),duration};walkHall();
+  introFall.start=performance.now();
   introTimer=setTimeout(()=>{
     if(!introFall)return;introFall=null;introImpact=performance.now();impactSound();
     state.introDone=true;save();
     introTimer=setTimeout(()=>{if($("corridor").hidden)return;monologue(["Ай! Кажется, я только что упал с неба. Если это сон, у него подозрительно твёрдый пол.",
       "Где я вообще? Двери, полная темнота и ни одной таблички «выход». Прекрасно.",
-      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. Рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);},300);
-  },1250);
+      "На стене что-то про просветление. Не знаю, кто меня сюда отправил, но попробую разобраться своим умом. На полке рядом что-то мерцает. Канделябр! Подберу его и попробую осветить дорогу."]);},300);
+  },duration);
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 function button(action,text,style="outline",attributes=""){
@@ -565,8 +568,8 @@ function hallReport(stage,item,anchor) {
 function hallInteract(item) {
   if(item.candelabrum){
     if(hasCandelabrum())return;
-    state.candelabrum=true;state.candleOn=false;save();renderInventory();
-    monologue("Канделябр у меня. Нажму на него в инвентаре или клавишу F — тогда свет будет двигаться вместе со мной.");return;
+    state.candelabrum=true;state.candleOn=true;save();renderInventory();redrawCurrent();
+    monologue("Канделябр у меня, и свечи всё ещё горят. Нажму на него в инвентаре или клавишу F, если захочу погасить или снова зажечь свет.");return;
   }
   if(item.lamp){toggleLamp(item.lampKey);return;}
   if(item.room!==undefined){enter(item.room);return;}
@@ -956,7 +959,8 @@ document.addEventListener("input",event=>{
     preferences.brightness=Number(event.target.value);$("brightness-value").textContent=preferences.brightness+"%";saveSettings();
   }
 });
-document.addEventListener("visibilitychange",syncMusic);
+modal.addEventListener("close",redrawCurrent);
+document.addEventListener("visibilitychange",()=>{syncMusic();if(!document.hidden)redrawCurrent();});
 saveSettings();
 landscape();
 renderHouse();
