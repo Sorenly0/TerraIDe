@@ -37,7 +37,7 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
-  if(index===0)points.push({stage:0,x:154,y:380,candelabrum:true,name:"Канделябр"});
+  if(index===0)points.push({stage:0,x:111,y:368,shelfX:111,shelfY:351,candelabrum:true,name:"Канделябр"});
   for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
     const side=Math.abs(d.wall.turn)===1;
     const x=d.x+(side?0:34),y=d.y+(side?-34:0);
@@ -61,6 +61,12 @@ function corridorArt(index) {
     [[438,185],[542,300],[438,420]]
   ][index];
   const blocks=[];
+  if(index===0){
+    oval(111,358,16,5,"#211728a8");
+    cabinet(97,339,28,19,["#302333","#765044","#c39976"]);
+    rect(95,348,32,4,"#bf9472");rect(98,352,26,2,"#493040");
+    blocks.push([97,339,28,19]);
+  }
   const lampColor=["#ffc584","#c8b6ed","#f2ca8d"][index];
   const lampPalette=[
     ["#2c2031","#674438","#c38d60"],
@@ -126,6 +132,7 @@ function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
     stop:walker.stop,
     reset(){stage=0;position=stages[0].spawn;},
     pause:walker.pause,
+    redraw:walker.redraw,
     go:item=>item?.stage===stage&&walker.aim(item),
     use:walker.use,
     position:()=>position
