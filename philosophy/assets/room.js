@@ -320,12 +320,13 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     shadeCtx.clip();
     // No ambient light: only real sources can remove the opaque black mask.
     shadeCtx.globalCompositeOperation="destination-out";
-    function illuminate(px,py,radius,strength=1,moving=false){
+    function illuminate(px,py,radius,strength=1,moving=false,ignoreBlock=null){
       // Visibility polygon: each ray stops at the nearest solid object.
-      const cacheKey=[px,py,radius].join("|");
+      const cacheKey=[px,py,radius,ignoreBlock?.join(",")??""].join("|");
       let polygon=moving?null:staticVisibility.get(cacheKey);
       if(!polygon){
       const obstacles=scene.blocks.filter(([bx,by,bw,bh])=>
+        !(ignoreBlock&&bx===ignoreBlock[0]&&by===ignoreBlock[1]&&bw===ignoreBlock[2]&&bh===ignoreBlock[3])&&
         Math.hypot(px-clamp(px,bx,bx+bw),py-clamp(py,by,by+bh))<radius&&
         !(px>=bx&&px<=bx+bw&&py>=by&&py<=by+bh));
       const angles=[];
@@ -363,7 +364,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     }
     for(const p of lights){
       if(p.lamp&&lampLit(p))illuminate(p.lightX??p.x,p.lightY??p.y-10,canvas.id==="hall-world"?155:240);
-      if(p.candelabrum&&!hasCandelabrum())illuminate(p.x,p.y-9,115);
+      if(p.candelabrum&&!hasCandelabrum())illuminate(p.lightX??p.shelfX,p.lightY??(p.shelfY-21),115,1,false,p.supportBlock??null);
     }
     if(!darkRoom)for(const [lx,ly] of scene.wallLights??[])illuminate(lx,ly,280,1);
     if(candelabrumLit())illuminate(x,y,100,1,true);
