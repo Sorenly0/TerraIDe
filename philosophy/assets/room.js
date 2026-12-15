@@ -7,6 +7,14 @@ const travelKeys = {
 const houseViewHeight=260;
 const directions = [[1,0],[-1,0],[0,1],[0,-1]];
 
+// Shared interaction geometry: measure from the visible object's footprint.
+function interactionBounds(p){return p.hit??p.supportBlock??[p.x,p.y,0,0];}
+function interactionDistance(p,x,y){
+  const [a,b,w,h]=interactionBounds(p);
+  return Math.hypot(x-Math.max(a,Math.min(a+w,x)),y-Math.max(b,Math.min(b+h,y)));
+}
+function interactionRange(p){return p.candelabrum?17:(p.hit||p.supportBlock)?20:26;}
+function inInteractionRange(p,x,y){return interactionDistance(p,x,y)<interactionRange(p);}
 function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoor=()=>false) {
   const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true}), keys=new Set();
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,8 +75,8 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     if(p.candelabrum&&!hasCandelabrum())return true;
     if(p.npc&&Math.hypot(x-p.x,y-p.y)<26)return true;
     const samples=[[p.x,p.y],[p.x,p.y-8]];
-    if(p.hit){
-      const [bx,by,bw,bh]=p.hit;
+    if(p.hit||p.supportBlock){
+      const [bx,by,bw,bh]=interactionBounds(p);
       samples.push([clamp(x,bx,bx+bw),by-2],[clamp(x,bx,bx+bw),by+bh+2],[bx-2,clamp(y,by,by+bh)],[bx+bw+2,clamp(y,by,by+bh)]);
     }
     return samples.some(([px,py])=>maskAlpha(px,py)<242);
@@ -80,12 +88,11 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       if(point.candelabrum&&hasCandelabrum())continue;
       const wall=point.wall;
       const side=wall&&Math.abs(wall.turn)===1;
-      const [left,top,w,h]=point.hit??[point.x,point.y,0,0];
-      const distance=Math.hypot(x-clamp(x,left,left+w),y-clamp(y,top,top+h));
+      const distance=interactionDistance(point,x,y);
       if(!point.wall&&!point.npc&&!point.candelabrum&&!pointVisible(point))continue;
       const inThreshold=wall&&(side?Math.abs(x-wall.x)<44&&Math.abs(y-wall.y)<28:
         Math.abs(y-wall.y)<44&&Math.abs(x-wall.x)<28);
-      if((distance<(point.candelabrum?17:point.hit?20:26)||inThreshold)&&distance<best){nearest=point;best=distance;}
+      if((distance<interactionRange(point)||inThreshold)&&distance<best){nearest=point;best=distance;}
     }
     return nearest;
   }
@@ -108,9 +115,21 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   }
   function aim(itemOrPoint) {
     if(!enabled||!allowed()||!itemOrPoint)return;
+    keys.clear();path=[];
+    if(!itemOrPoint.wall&&(itemOrPoint.hit||itemOrPoint.supportBlock)){
+      if(inInteractionRange(itemOrPoint,x,y))return true;
+      // Try reachable walkable grid cells around every edge, nearest first.
+      const [a,b,w,h]=interactionBounds(itemOrPoint),reach=interactionRange(itemOrPoint);
+      const candidates=[];
+      for(let py=Math.floor((b-reach)/tile)*tile+tile/2;py<=b+h+reach;py+=tile)
+        for(let px=Math.floor((a-reach)/tile)*tile+tile/2;px<=a+w+reach;px+=tile)
+          if(canStand(px,py)&&inInteractionRange(itemOrPoint,px,py))candidates.push([px,py]);
+      candidates.sort((a,b)=>Math.hypot(x-a[0],y-a[1])-Math.hypot(x-b[0],y-b[1]));
+      for(const [px,py] of candidates){const next=route(px,py);if(next.length){path=next;return true;}}
+      return false;
+    }
     const point=doorTarget(itemOrPoint);
     path=route(point.x,point.y);
-    keys.clear();
     return path.length>0;
   }
   function centerCamera(immediate,dt=0) {
@@ -391,14 +410,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     const px=camX+(event.clientX-bounds.left)*viewWidth()/bounds.width,py=camY+(event.clientY-bounds.top)*viewportHeight/bounds.height;
     const point=scene.points.find(p=>{
       if(!pointVisible(p))return false;
-      if(p.candelabrum)return !hasCandelabrum()&&((Math.abs(p.shelfX-px)<20&&Math.abs(p.shelfY-12-py)<28)||(Math.abs(p.x-px)<15&&Math.abs(p.y-py)<15));
+      if(p.candelabrum)return !hasCandelabrum()&&(interactionDistance(p,px,py)<5||Math.abs(p.shelfX-px)<20&&Math.abs(p.shelfY-12-py)<28);
       if(p.wall){
         const side=Math.abs(p.wall.turn)===1;
         return Math.abs(p.wall.x-px)<(side?14:26)&&Math.abs(p.wall.y-py)<(side?26:14)||
           Math.abs(p.x-px)<15&&Math.abs(p.y-py)<20;
       }
-      if(p.hit){
-        const [left,top,w,h]=p.hit;
+      if(p.hit||p.supportBlock){
+        const [left,top,w,h]=interactionBounds(p);
         return px>=left-4&&px<=left+w+4&&py>=top-4&&py<=top+h+4;
       }
       return Math.abs(p.x-px)<19&&Math.abs(p.y-py)<30;
