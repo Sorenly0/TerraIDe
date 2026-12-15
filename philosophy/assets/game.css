@@ -535,3 +535,43 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
  .panic-hud{padding:2px 6px}
  .hall-screen .panic-hud,.room-viewport .panic-hud{top:3px}
 }
+
+/* The scrollable transcript belongs to one conversation. */
+.chat-log{max-height:43dvh;overflow-y:auto;padding:4px 10px 2px 0;scrollbar-color:#bb9d76 #211c2d;overscroll-behavior:contain}
+.chat-log .speaker{width:fit-content;max-width:90%;gap:12px;padding:12px 16px;grid-template-columns:52px minmax(0,1fr)}
+.chat-log .philosopher-turn .speaker{grid-template-columns:minmax(0,1fr) 52px}
+.chat-log .speaker canvas{width:52px;height:55px}
+.chat-log .speaker p,.chat-log .speaker strong,.chat-log + .dialog-answers button{font-size:clamp(17px,1.38vw,22px);margin:0;line-height:1.36}
+.chat-log .speaker p+p{margin-top:8px}
+.chat-log .conversation-row:last-child{margin-bottom:0}
+.sheet:has(.chat-log) h2{font-size:clamp(24px,2.3vw,36px);margin-bottom:12px}
+.chat-log + .dialog-answers button{min-height:40px;padding:8px 12px}
+.clue{color:#ffda8a;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.paper .clue{color:#70360c}
+.floor-plan{margin:16px auto;width:100%;container-type:inline-size}
+.plan-block{position:absolute;background:#37283a;border:1px solid #876473}
+.floor-plan .plan-point{min-width:0;max-width:none;min-height:0;width:clamp(14px,4.8cqw,32px);height:clamp(14px,4.8cqw,32px);font:700 clamp(10px,3cqw,16px)/1 sans-serif;padding:0;border-radius:50%;display:grid;place-items:center;opacity:1}
+.floor-plan .door-pin{border-radius:4px;background:#38273e;border-width:2px}
+.floor-plan .plan-avatar{box-shadow:0 0 0 1px #fff,0 0 7px #ffd578;z-index:2}
+.map-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:6px}
+.map-index .plan-label{display:flex;align-items:center;text-align:left;gap:8px;padding:7px;background:#211c2c;border:1px solid #554359;border-radius:6px;font-size:clamp(14px,1.3vw,18px);min-height:38px}
+.map-index b{min-width:24px;text-align:center}
+.plan-label:enabled:hover,.plan-point:enabled:hover{background:#544258;border-color:#ffdc99}
+.plan-label:disabled{opacity:.85}
+.map-tabs button[aria-pressed=true]{color:#241e29;background:#edc789}
+@media(max-width:650px){
+ .chat-log .speaker{max-width:98%;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px}
+ .chat-log .philosopher-turn .speaker{grid-template-columns:minmax(0,1fr) 34px}
+ .chat-log .speaker canvas{width:34px;height:36px}
+ .chat-log{max-height:36dvh}
+ .map-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .map-index .plan-label{padding:5px;gap:3px;overflow-wrap:anywhere}
+}
+.sheet:has(.floor-plan){padding-block:12px}
+.sheet:has(.floor-plan) h2{font-size:clamp(24px,2.2vw,36px);margin:0}
+.sheet:has(.floor-plan) p{font-size:clamp(15px,1.3vw,19px);margin:8px 0}
+.map-tabs{margin-top:8px}
+.map-tabs button{padding:7px 12px;min-height:38px;font-size:clamp(14px,1.25vw,18px)}
+@media(max-width:650px){
+ .floor-plan .plan-point{min-width:16px;min-height:16px}
+}

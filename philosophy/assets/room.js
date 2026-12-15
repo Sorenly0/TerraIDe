@@ -175,7 +175,13 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     fill(-6,-20,12,10,hair??(npc?"#ccb5a5":"#44303b"));
     fill(-5,-20,10,5,hair??(npc?"#e3c9aa":"#9c674e"));
     if(hair){fill(-7,-16,3,10,hair);fill(4,-16,3,10,hair);}
-    if(direction[1]>=0){
+    const side=!npc&&Math.abs(direction[0])>Math.abs(direction[1]);
+    if(side){
+      const sign=Math.sign(direction[0]);
+      fill(sign>0?0:-6,-16,6,6,"#dca886");
+      fill(sign>0?6:-7,-13,1,2,"#dca886");
+      fill(sign>0?4:-5,-15,1,2,"#3c2933");
+    }else if(direction[1]>=0){
       fill(-4,-16,8,6,"#dca886");
       if(!reduced.matches&&(time%4200)>4070)fill(-3,-14,6,1,"#694b4b");
       else {fill(-3,-15,1,2,"#3c2933");fill(2,-15,1,2,"#3c2933");}
@@ -185,9 +191,19 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       fill(-7,-12,14,3,"#304d52");fill(-6,-9,3,9,"#29424b");fill(3,-9,3,9,"#29424b");
       fill(-5,-1,10,2,"#473744");fill(0,-2,3,3,"#dfb76d");
       fill(-5+leftFoot,3+Math.max(0,stride),5,2,"#513b36");fill(1+rightFoot,3+Math.max(0,-stride),5,2,"#513b36");
-      fill(-6,-21,10,3,"#a77356");fill(3,-20,4,4,"#714a41");
+      fill(-6,-21,10,3,"#a77356");fill(side&&direction[0]>0?-7:3,-20,4,4,"#714a41");
       fill(-6,-11,11,2,"#bd805a");fill(3,-9,2,4,"#bd805a");fill(-2,-9,2,2,"#f0cb87");
-      fill(-7,-6,3,5,"#775748");
+      if(side){
+        const right=direction[0]>0;
+        fill(right?-6:-2,-11,8,10,"#304d52");
+        fill(right?-5:0,-9+swing,5,6,"#6d9a7e");
+        fill(right?-4:1,-3+swing,3,2,"#e1a788");
+        fill(right?-8:5,-8,3,6,"#775748");
+        fill(right?-3:0,-20,4,3,"#a77356");
+      }else if(direction[1]<0){
+        fill(-5,-10,10,9,"#503536");fill(-4,-9,8,6,"#976348");
+        fill(-3,-8,6,2,"#c68d5b");fill(-1,-6,2,2,"#f4c377");
+      }else fill(-7,-6,3,5,"#775748");
     }
     return z-21;
   }
@@ -256,7 +272,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroLayer.style.opacity="1";
     heroLayer.hidden=false;
     const line=falling?"":currentThought();
-    if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
+    if(thoughtLayer.textContent!==line)thoughtLayer.innerHTML=speech(line);
     thoughtLayer.hidden=!line;
     if(line){
       // Same sprite origin and animated crown, including walk and idle frames.
@@ -450,6 +466,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     pause(){keys.clear();path=[];},
     aim,
     redraw,
+    mapScene:()=>scene,
     nearest:()=>enabled&&scene?closest():null,
     use(){if(!enabled||!allowed())return;const item=closest();if(canInteract(item))activate(item);},
     position:()=>({x,y})
@@ -483,6 +500,8 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey, showsArtifact=(
     refresh(id) {walker.start(sceneWithKey(current,id),walker.position());},
     background:id=>get(id).art,
     nearest:walker.nearest,
+    mapScene:walker.mapScene,
+    go:walker.aim,
     position:walker.position,
     use:walker.use,
     redraw:walker.redraw,

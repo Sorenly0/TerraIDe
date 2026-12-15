@@ -160,6 +160,8 @@ function HouseCorridor(canvas, activate, report, allowed, autoDoor) {
       walker.start(scenes[index],point??position);
     },
     stop:walker.stop,
+    mapScene:index=>scenes[index]??(scenes[index]=corridorArt(index)),
+    nearest:walker.nearest,
     reset(){stage=0;position=stages[0].spawn;},
     pause:walker.pause,
     redraw:walker.redraw,
