@@ -33,7 +33,7 @@ const hallFinds = [
   {stage:1,x:690,y:310, name:"Проблема индукции Юма", icon:"induction", description:"Из того, что солнце вставало каждый день в прошлом, логически не следует, что оно обязательно взойдёт завтра. Ожидание регулярности опирается на привычку и опыт, но не превращается в строгую дедукцию. Как обосновать переход от наблюдавшихся случаев к ещё не наблюдавшимся?"},
   {stage:2,x:510,y:365, name:"Завеса неведения", icon:"veil", description:"Ролз предлагает выбирать принципы справедливого общества, не зная заранее, какое место займёшь в нём сам: богатого или бедного, сильного или уязвимого. Такая мысленная позиция должна ослабить личную предвзятость. Какие правила ты выбрал бы, не зная, кем окажешься?"}
 ];
-const corridorClock={stage:0,x:330,y:354,name:"Часы",timepiece:true,hour:2,minute:17};
+const corridorClock={stage:0,x:330,y:354,hit:[314,320,32,22],name:"Часы",timepiece:true,hour:2,minute:17};
 
 function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
@@ -97,7 +97,8 @@ function corridorArt(index) {
   hallFinds.forEach((item,i)=>{
     if(item.stage!==index)return;
     const x=item.x,y=item.y-14,c=propColors[i];
-    blocks.push([x-11,y-3,22,10]);
+    item.hit=[x-11,y-3,22,10];
+    blocks.push(item.hit);
     oval(x,y+6,11,7,"#261e34");oval(x,y+4,9,5,"#8c606d");
     if(item.icon==="boat"){line(x-6,y+3,x+6,y+3,c);line(x,y+1,x,y-8,c);line(x,y-8,x-5,y,c);}
     else if(item.icon==="clock"){ring(x,y-2,6,c);line(x,y-2,x+3,y-3,c);line(x,y-2,x,y-6,c);}
