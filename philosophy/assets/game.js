@@ -813,13 +813,13 @@ function hallInteract(item) {
   if(introLocked||modal.open||transitioning)return;
   if(item.timepiece){
     const pos=corridor.position();
-    if(item.stage!==state.stage||!candelabrumLit()||Math.hypot(pos.x-item.x,pos.y-item.y)>=26)return;
+    if(item.stage!==state.stage||!candelabrumLit()||!inInteractionRange(item,pos.x,pos.y))return;
     const time=String(item.hour).padStart(2,"0")+":"+String(item.minute).padStart(2,"0");
     sayThought(time,5);redrawCurrent();return;
   }
   if(item.candelabrum){
     const pos=corridor.position();
-    if(hasCandelabrum()||state.stage!==0||Math.hypot(pos.x-item.x,pos.y-item.y)>=17)return;
+    if(hasCandelabrum()||state.stage!==0||!inInteractionRange(item,pos.x,pos.y))return;
     state.candelabrum=true;state.candlePicked=true;state.candleOn=true;state.panic=Math.max(0,state.panic-30);save();renderPanic();renderInventory();redrawCurrent();
     monologue("Наконец-то хоть немного света. Наверное, уже глубокая ночь. В доме ни души… по крайней мере, пока. Возьму канделябр с собой.");return;
   }
