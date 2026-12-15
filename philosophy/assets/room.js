@@ -186,6 +186,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroCtx=heroLayer.getContext("2d",{willReadFrequently:true});
     canvas.parentElement.appendChild(heroLayer);
   }
+  function drawHeldArtifact(id,px,py){
+    const fill=(a,b,w,h,color)=>{heroCtx.fillStyle=color;heroCtx.fillRect(px+a,py+b,w,h);};
+    if(id===0){fill(-3,-6,6,8,"#a6c8cf");fill(-2,-5,2,4,"#e8f4e3");fill(1,-2,2,4,"#607991");}
+    if(id===1){fill(-4,-6,8,7,"#efd9aa");fill(-2,-4,4,1,"#73534a");fill(-2,-2,3,1,"#73534a");}
+    if(id===2){fill(-3,-5,6,6,"#d1a15e");fill(-4,-3,8,2,"#b58a54");fill(-1,-6,2,8,"#b58a54");fill(-1,-3,2,2,"#413344");}
+    if(id===3){fill(-3,-7,7,6,"#adcedd");fill(-2,-6,4,3,"#d5e8df");fill(-3,-1,2,5,"#b48752");}
+    if(id===4){fill(-4,-3,7,5,"#292538");fill(0,-7,3,6,"#383145");fill(2,-7,3,2,"#d6a467");}
+  }
   function paintHero(time,falling){
     ensureHero();
     const t=falling?Math.max(0,Math.min(1,(time-introFall.start)/introFall.duration)):1;
@@ -193,6 +201,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroCtx.setTransform(1,0,0,1,0,0);heroCtx.clearRect(0,0,48,48);
     drawActor(24,30,time,false,"#6d9a7e",undefined,heroCtx);
     if(!falling&&hasCandelabrum())drawCandelabrum(24+(heading[0]<0?-8:8),24,time,candelabrumLit(),.42,heroCtx);
+    if(!falling&&heldArtifactId()!==null)drawHeldArtifact(heldArtifactId(),24+(heading[0]<0?10:-10),25);
     heroLayer.style.width=48/viewWidth()*100+"%";
     heroLayer.style.height=48/viewportHeight*100+"%";
     heroLayer.style.left=(x-camX-24)/viewWidth()*100+"%";
@@ -430,6 +439,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     pause(){keys.clear();path=[];},
     aim,
     redraw,
+    nearest:()=>enabled&&scene?closest():null,
     use(){if(!enabled||!allowed())return;const item=closest();if(canInteract(item))activate(item);},
     position:()=>({x,y})
   };
@@ -461,6 +471,7 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey, showsArtifact=(
     enter(id) {current=get(id);walker.start(sceneWithKey(current,id),current.spawn);},
     refresh(id) {walker.start(sceneWithKey(current,id),walker.position());},
     background:id=>get(id).art,
+    nearest:walker.nearest,
     use:walker.use,
     redraw:walker.redraw,
     stop:walker.stop,
