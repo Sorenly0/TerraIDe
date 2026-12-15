@@ -505,3 +505,6 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 .scene-wipe{background:#080812}
 .hero-thought{text-shadow:0 2px 3px #000,0 -1px 3px #000,2px 0 3px #000,-2px 0 3px #000,0 0 8px #000}
 .panic-hud:has(meter:optimum){border-color:#6b596b}
+
+/* Hero speech uses measured room-relative coordinates, not fixed screen percentages. */
+.hero-thought{transform:none;margin:0;box-sizing:border-box;max-width:none;opacity:1;overflow-wrap:anywhere;white-space:normal}
