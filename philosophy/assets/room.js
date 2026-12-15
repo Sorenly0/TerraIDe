@@ -12,7 +12,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const shade=document.createElement("canvas"),shadeCtx=shade.getContext("2d",{willReadFrequently:true});
   const renderScale=1, lightScale=1;
-  let heroLayer=null,heroCtx=null,watchdog=0,lastPaint=0,painting=false;
+  let heroLayer=null,heroCtx=null,thoughtLayer=null,watchdog=0,lastPaint=0,painting=false;
   let heroShadeKey="",heroShade=[0,0,0,255];
   const visibilitySamples=new Map();
   let lightKey="",lastReportKey="",lastReportTime=-Infinity;
@@ -185,6 +185,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroLayer.className="hero-sprite";heroLayer.setAttribute("aria-hidden","true");
     heroCtx=heroLayer.getContext("2d",{willReadFrequently:true});
     canvas.parentElement.appendChild(heroLayer);
+    thoughtLayer=document.createElement("p");thoughtLayer.className="hero-thought";thoughtLayer.hidden=true;thoughtLayer.setAttribute("aria-live","polite");canvas.parentElement.appendChild(thoughtLayer);
   }
   function drawHeldArtifact(id,px,py){
     const fill=(a,b,w,h,color)=>{heroCtx.fillStyle=color;heroCtx.fillRect(px+a,py+b,w,h);};
@@ -228,6 +229,14 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
     heroCtx.globalCompositeOperation="source-over";
     heroLayer.style.opacity="1";
     heroLayer.hidden=false;
+    const line=falling?"":currentThought();
+    thoughtLayer.hidden=!line;
+    if(thoughtLayer.textContent!==line)thoughtLayer.textContent=line;
+    if(line){
+      const center=(x-camX)/viewWidth()*100;
+      thoughtLayer.style.left=Math.max(24,Math.min(76,center))+"%";
+      thoughtLayer.style.top=Math.max(15,(y-h-camY-30)/viewportHeight*100)+"%";
+    }
     if(falling&&t>=1)completeIntroFall();
   }
   function schedule(){if(enabled&&!raf)raf=requestAnimationFrame(tick);}
@@ -404,7 +413,7 @@ function walkingScene(canvas, activate, report, allowed, viewportHeight, autoDoo
       resize(false);centerCamera(true);const near=allowed()?closest():undefined;report?.(x,y,near,overlay(near));
       if(raf)cancelAnimationFrame(raf);raf=0;ensureHero();startWatchdog();tick(performance.now(),true);
     },
-    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;clearInterval(watchdog);watchdog=0;if(heroLayer)heroLayer.hidden=true;},
+    stop(){enabled=false;keys.clear();cancelAnimationFrame(raf);raf=0;clearInterval(watchdog);watchdog=0;if(heroLayer)heroLayer.hidden=true;if(thoughtLayer)thoughtLayer.hidden=true;},
     pause(){keys.clear();path=[];},
     aim,
     redraw,
@@ -441,6 +450,7 @@ function ArchiveRoom(canvas, inspect, report, allowed, showsKey, showsArtifact=(
     refresh(id) {walker.start(sceneWithKey(current,id),walker.position());},
     background:id=>get(id).art,
     nearest:walker.nearest,
+    position:walker.position,
     use:walker.use,
     redraw:walker.redraw,
     stop:walker.stop,
