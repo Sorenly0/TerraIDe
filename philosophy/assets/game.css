@@ -500,3 +500,8 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 .hero-thought{position:absolute;z-index:4;pointer-events:none;transform:translate(-50%,-100%);width:max-content;max-width:min(48%,600px);text-align:center;font-size:clamp(21px,2.15vw,34px);line-height:1.24;font-weight:600;color:#fff0d9;background:none;border:0;text-shadow:0 2px 3px #000,0 -1px 3px #000,2px 0 3px #000,-2px 0 3px #000;padding:0 4px 8px;overflow-wrap:break-word}
 .hero-thought[hidden]{display:none!important}
 @media(max-width:700px){.panic-hud{top:120px;width:min(270px,calc(100vw - 24px));padding:10px;font-size:18px}.panic-gauge button{font-size:16px;min-height:36px}.hero-thought{font-size:20px;max-width:65%}}
+
+/* Nighttime visual polish; the gameplay world remains black beyond candlelight. */
+.scene-wipe{background:#080812}
+.hero-thought{text-shadow:0 2px 3px #000,0 -1px 3px #000,2px 0 3px #000,-2px 0 3px #000,0 0 8px #000}
+.panic-hud:has(meter:optimum){border-color:#6b596b}
