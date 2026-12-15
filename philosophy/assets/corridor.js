@@ -33,10 +33,13 @@ const hallFinds = [
   {stage:1,x:690,y:310, name:"Проблема индукции Юма", icon:"induction", description:"Из того, что солнце вставало каждый день в прошлом, логически не следует, что оно обязательно взойдёт завтра. Ожидание регулярности опирается на привычку и опыт, но не превращается в строгую дедукцию. Как обосновать переход от наблюдавшихся случаев к ещё не наблюдавшимся?"},
   {stage:2,x:510,y:365, name:"Завеса неведения", icon:"veil", description:"Ролз предлагает выбирать принципы справедливого общества, не зная заранее, какое место займёшь в нём сам: богатого или бедного, сильного или уязвимого. Такая мысленная позиция должна ослабить личную предвзятость. Какие правила ты выбрал бы, не зная, кем окажешься?"}
 ];
+const corridorClock={stage:0,x:330,y:354,name:"Часы",timepiece:true,hour:2,minute:17};
+
 function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
+  if(index===0)points.push(corridorClock);
   if(index===0)points.push({stage:0,x:111,y:365,shelfX:111,shelfY:344,lightX:111,lightY:323,supportBlock:[95,320,32,29],candelabrum:true,name:"Канделябр"});
   rect(0,0,960,700,"#201827");
   for(let i=0;i<3200;i++){
@@ -56,6 +59,21 @@ function corridorArt(index) {
     cabinet(97,320,28,29,["#302333","#765044","#c39976"]);
     rect(95,341,32,4,"#bf9472");rect(98,345,26,2,"#493040");
     blocks.push([95,320,32,29]);
+    // A readable clock on a solid cabinet along the upper wall.
+    cabinet(314,320,32,22,["#302333","#765044","#c39976"]);
+    oval(330,340,16,5,"#211728a8");
+    rect(318,322,24,17,"#44303a");
+    rect(321,320,18,3,"#b78d59");
+    oval(330,330,10,10,"#b78d59");
+    oval(330,330,8,8,"#e8d4a9");
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;rect(Math.round(330+Math.sin(a)*6),Math.round(330-Math.cos(a)*6),1,1,"#73534a");
+    }
+    const ha=(corridorClock.hour+corridorClock.minute/60)*Math.PI/6,ma=corridorClock.minute*Math.PI/30;
+    line(330,330,Math.round(330+Math.sin(ha)*4),Math.round(330-Math.cos(ha)*4),"#49323b");
+    line(330,330,Math.round(330+Math.sin(ma)*6),Math.round(330-Math.cos(ma)*6),"#49323b");
+    rect(329,329,2,2,"#49323b");
+    blocks.push([314,320,32,22]);
   }
   const lampPalette=[
     ["#2c2031","#674438","#c38d60"],
@@ -120,13 +138,6 @@ function corridorArt(index) {
       cabinet(x,y,w,h,lampPalette);oval(cx,cy,9,8,"#9e7a54");ring(cx,cy,7,"#e2bf8c");line(cx,cy,cx+4,cy-4,"#f5d9ae");line(cx,cy,cx-3,cy-2,"#f5d9ae");
     }
   });
-  // Night windows between doors; purely decorative, no extra light or collision.
-  if(index<2){
-    const wy=fy+2;
-    for(const wx of [fx+Math.round(fw*.28),fx+Math.round(fw*.64)]){
-      if(!points.some(q=>q.wall&&Math.abs(q.wall.x-wx)<52&&Math.abs(q.wall.y-fy)<24))nightWindow(p,wx-18,wy,36,19);
-    }
-  }else nightWindow(p,fx+Math.round(fw/2)-20,fy+2,40,22);
   // Small wall inlays and carpet end ornaments add detail without collision clutter.
   if(index<2){
     for(let x=fx+28;x<fx+fw-20;x+=48){
