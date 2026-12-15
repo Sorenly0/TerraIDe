@@ -16,7 +16,7 @@ const transitions=[
   {stage:2,x:490,y:150,wall:{x:490,y:120,turn:0},room:5,name:"Зал просветления",color:"#f3d78a"}
 ];
 const stages=[
-  {name:"Коридор основ",label:"I",floor:[[80,320,820,120]],spawn:{x:169,y:390},color:["#513847","#6a4b55","#77535d","#835d69"]},
+  {name:"Коридор основ",label:"I",floor:[[80,320,820,120]],spawn:{x:200,y:390},color:["#513847","#6a4b55","#77535d","#835d69"]},
   {name:"Коридор проверки",label:"II",floor:[[140,260,680,160]],spawn:{x:170,y:350},color:["#30354e","#454361","#514d71","#5e537c"]},
   {name:"Финальная галерея",label:"III",floor:[[420,120,140,420]],spawn:{x:490,y:510},color:["#514134","#66513e","#755d47","#83644b"]}
 ];
@@ -50,11 +50,6 @@ function corridorArt(index) {
   if(index===0)carpet(161,367,665,29,"#634057","#c0907e");
   if(index===1)carpet(210,328,535,40,"#4d4269","#c193b5");
   if(index===2)carpet(451,180,78,291,"#755347","#edc285");
-  const fixtures=[
-    [[164,332,0,1],[364,332,0,1],[564,332,0,1],[715,428,0,-1],[845,428,0,-1]],
-    [[220,272,0,1],[294,272,0,1],[646,408,0,-1],[760,408,0,-1]],
-    [[437,185,1,0],[543,300,-1,0],[437,420,1,0]]
-  ][index];
   const blocks=[];
   if(index===0){
     oval(111,350,16,5,"#211728a8");
@@ -62,31 +57,11 @@ function corridorArt(index) {
     rect(95,341,32,4,"#bf9472");rect(98,345,26,2,"#493040");
     blocks.push([95,320,32,29]);
   }
-  const lampColor=["#ffc584","#c8b6ed","#f2ca8d"][index];
   const lampPalette=[
     ["#2c2031","#674438","#c38d60"],
     ["#28253b","#514366","#b99acb"],
     ["#302536","#70513e","#d4a36b"]
   ][index];
-  for(const [x,y,nx,ny] of fixtures){
-    const bx=nx?17:17,by=12;
-    points.push({lamp:true,wallFixture:true,stage:index,lampKey:"hall-main-"+index,x:x+nx*(bx+12),y:y+ny*(by+12),flameX:x,flameY:y-20,lightX:x+nx*(bx+1),lightY:y+ny*(by+1),name:"Светильник"});
-
-    oval(x,y+11,21,8,"#211728a8");
-    cabinet(x-17,y-12,34,24,lampPalette);
-    rect(x-11,y+3,22,7,"#3b2938");
-    rect(x-2,y+5,4,2,lampColor);
-    oval(x,y-4,5,3,"#d4ac7c");
-    line(x,y-5,x,y-11,"#d7b181");
-    g.fillStyle=lampColor;
-    g.beginPath();
-    g.moveTo(x-7,y-10);g.lineTo(x-5,y-20);g.lineTo(x+5,y-20);g.lineTo(x+7,y-10);
-    g.closePath();g.fill();
-    rect(x-7,y-11,14,2,"#ffe0a3");
-
-    oval(x,y-17,3,2,"#a98c65");
-    blocks.push([x-17,y-12,34,24]);
-  }
   for(const door of points.filter(item=>item.wall)){
     const {x,y,turn}=door.wall;
     g.save();g.translate(x,y);g.rotate(turn*Math.PI/2);
