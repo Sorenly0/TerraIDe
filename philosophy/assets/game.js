@@ -450,9 +450,18 @@ function hasCandelabrum(){return state.candelabrum===true&&state.candlePicked===
 function candelabrumLit(){return hasCandelabrum()&&state.candleOn===true;}
 function redrawCurrent(){if(!$("corridor").hidden)corridor.redraw();else if(!$("interior").hidden)room.redraw();}
 function toggleCandelabrum(){if(!hasCandelabrum()||introLocked||transitioning)return;state.candleOn=!state.candleOn;save();renderInventory();redrawCurrent();if(!modal.open)$(active===null?"hall-world":"world").focus({preventScroll:true});}
-function lampLit(p){return !!state.lit[p.lampKey??("room-"+active)];}
-function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:Object.keys(state.lit).some(k=>(k.startsWith("hall-"+state.stage+"-")||k.startsWith("wall-"+state.stage+"-"))&&state.lit[k]);}
-function toggleLamp(k){state.lit[k]=!state.lit[k];save();redrawCurrent();return state.lit[k];}
+function hallLightOn(stage){
+  const k="hall-main-"+stage;
+  if(Object.prototype.hasOwnProperty.call(state.lit,k))return !!state.lit[k];
+  return Object.keys(state.lit).some(key=>(key.startsWith("hall-"+stage+"-")||key.startsWith("wall-"+stage+"-"))&&state.lit[key]);
+}
+function lampLit(p){return p.stage!==undefined?hallLightOn(p.stage):!!state.lit["room-"+active];}
+function sceneLit(canvasId){return canvasId==="world"?!!state.lit["room-"+active]:hallLightOn(state.stage);}
+function toggleLamp(k){
+  const match=/^hall-main-(\d+)$/.exec(k);
+  state.lit[k]=!(match?hallLightOn(Number(match[1])):state.lit[k]);
+  save();redrawCurrent();return state.lit[k];
+}
 const artifactEffects=[
   {0:"Поднёс осколок к зеркалу. Отражение меняется, а настоящее пламя остаётся прежним. Значит, изображение само по себе ничего не доказывает.",1:"Сравнил отражение карточки с самой карточкой. Отражение не добавляет новой посылки к доказательству.",4:"В осколке видно, что отблеск и свечение самого образца — разные вещи. Надо проверять именно образец."},
   {1:"Разложу карточки: общее правило, частный случай, вывод. Без первой посылки цепочка не держится.",2:"На карточке можно записать каждое условие отдельно. Если одного необходимого условия нет, объяснение неполное.",3:"Сначала установлю, что именно наблюдалось, а потом — какой вывод допускают эти записи."},
