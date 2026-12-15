@@ -487,3 +487,7 @@ body:has(.interior:not([hidden])) .interior:not([hidden]){flex:1 1 0;height:auto
 .held-use{flex:none;min-height:44px;font-size:var(--small-text);padding:6px 12px}
 .artifact-tools details{margin:8px 0}
 .artifact-tools .actions{flex-wrap:wrap}
+
+/* Reason rather than horror: a compact, non-modal anxiety indicator. */
+.panic-hud{position:fixed;left:16px;bottom:104px;z-index:6;max-width:min(420px,calc(100vw - 32px));padding:10px 12px;border:1px solid #6b596b;border-radius:8px;background:#1a1725e8;color:#e5d9c7;font-size:14px}
+.panic-hud[hidden]{display:none!important}.panic-gauge{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.panic-gauge meter{width:100px;height:12px;accent-color:#d6af7b}.panic-gauge button{font-size:13px;padding:5px 8px;min-height:28px}.panic-hud p{margin:6px 0 0;line-height:1.35;color:#e6d3b0}.panic-hud p:empty{display:none}
