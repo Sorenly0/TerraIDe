@@ -16,7 +16,7 @@ const transitions=[
   {stage:2,x:490,y:150,wall:{x:490,y:120,turn:0},room:5,name:"Зал просветления",color:"#f3d78a"}
 ];
 const stages=[
-  {name:"Коридор основ",label:"I",floor:[[80,320,820,120]],spawn:{x:130,y:380},color:["#513847","#6a4b55","#77535d","#835d69"]},
+  {name:"Коридор основ",label:"I",floor:[[80,320,820,120]],spawn:{x:169,y:390},color:["#513847","#6a4b55","#77535d","#835d69"]},
   {name:"Коридор проверки",label:"II",floor:[[140,260,680,160]],spawn:{x:170,y:350},color:["#30354e","#454361","#514d71","#5e537c"]},
   {name:"Финальная галерея",label:"III",floor:[[420,120,140,420]],spawn:{x:490,y:510},color:["#514134","#66513e","#755d47","#83644b"]}
 ];
@@ -37,7 +37,7 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
-  if(index===0)points.push({stage:0,x:111,y:368,shelfX:111,shelfY:351,candelabrum:true,name:"Канделябр"});
+  if(index===0)points.push({stage:0,x:111,y:378,shelfX:111,shelfY:351,candelabrum:true,name:"Канделябр"});
   for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
     const side=Math.abs(d.wall.turn)===1;
     const x=d.x+(side?0:34),y=d.y+(side?-34:0);
