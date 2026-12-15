@@ -37,6 +37,7 @@ function corridorArt(index) {
   const p=housePainter(960,700),{g,rect,ring,oval,light,line,text,boards,carpet,cabinet,rand}=p;
   const stage=stages[index];
   const points=[...hallDoors,...transitions,...hallFinds].filter(item=>item.stage===index);
+  if(index===0)points.push({stage:0,x:154,y:380,candelabrum:true,name:"Канделябр"});
   for(const d of [...hallDoors,...transitions].filter(item=>item.stage===index)){
     const side=Math.abs(d.wall.turn)===1;
     const x=d.x+(side?0:34),y=d.y+(side?-34:0);
