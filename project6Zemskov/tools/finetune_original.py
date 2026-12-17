@@ -127,13 +127,13 @@ def evaluate(model, rows, images, vectors, bank, mode, split):
         order = [r["id"] for r in result["ranking"]]
         target = row["category"]
         status = result["status"]
-        predictions.append({"id":row["id"], "target":target, "first":order[0], "top3":order[:3], "status":status, "outside":result["outside"]})
+        predictions.append({"id":row["id"], "target":target, "first":order[0] if order else None, "top3":order[:3], "status":status, "outside":result["outside"]})
         if target == "outside":
             counts["outside_test"] += 1
             counts["outside_rejected"] += int(status=="outside")
             continue
         counts["test"] += 1
-        good = order[0] == target
+        good = bool(order) and order[0] == target
         counts["top1"] += int(good)
         counts["top3"] += int(target in order[:3])
         counts["accepted_correct"] += int(good and status=="known")
@@ -242,7 +242,7 @@ def main():
             model.encoder.encode = lambda image, vector=x[i]: vector
             result = model.predict(validation_photos[i], "trained")
             target = train[i]["category"]
-            good = result["ranking"][0]["id"] == target
+            good = bool(result["ranking"]) and result["ranking"][0]["id"] == target
             by_class[target].append(good)
             if i in fresh_indices: fresh_by_class[target].append(good)
             accepted += int(good and result["status"] == "known")

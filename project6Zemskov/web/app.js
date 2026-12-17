@@ -29,20 +29,13 @@ function showResult(result) {
       ? "По фото трудно определить вид"
       : result.ranking[0].name;
 
-  const pairHints = {
-    saika_baton: "Снимите изделие целиком сверху. У батона часто видны косые надрезы, у сайки — округлые доли или светлый бок.",
-    kalach_pretzel: "Покажите изделие целиком сверху: у калача часто одно отверстие или ручка, у классического брецеля — перекрещённые концы. Посыпка и цвет корки сами по себе не определяют класс.",
-    darnitsky_borodinsky: "Снимите корку и мякиш крупным планом. У бородинского часто заметен кориандр на корке, у дарницкого корка обычно гладкая."
-  };
   const note = result.status === "outside"
-    ? "Объект не подтверждён как выпечка из каталога. Ближайшие совпадения не считаются распознаванием."
+    ? "Совпадений нет. На фото не удалось подтвердить выпечку из каталога."
     : result.status === "uncertain"
-      ? result.similar_pair
-        ? `Модель затрудняется различить «${result.ranking[0].name}» и «${result.ranking[1].name}». ${pairHints[result.review_pair] || "Попробуйте фото целого изделия и среза."}`
-        : "Модель не набрала достаточной уверенности. Посмотрите оценки вариантов ниже."
+      ? "Совпадение не подтверждено. Попробуйте снять изделие целиком при хорошем освещении."
       : "Наиболее вероятный класс изделия.";
 
-  const ranking = result.status === "outside" ? [] : result.ranking.slice(0, 3);
+  const ranking = result.status === "known" ? result.ranking.slice(0, 3) : [];
   $("result").innerHTML = `
     <p class="eyebrow">Результат распознавания</p>
     <h2>${esc(title)}</h2>
@@ -59,6 +52,11 @@ function showResult(result) {
 async function classify(file, label, ticket) {
   if (!file || ticket !== sequence) return;
 
+  $("result").hidden = true;
+  $("result").replaceChildren();
+  $("result-placeholder").hidden = false;
+  $("loaded").hidden = true;
+  $("empty").hidden = false;
   if (!file.size || file.size > 20 * 1024 * 1024) {
     $("feedback").textContent = "Выберите непустое изображение размером до 20 МБ.";
     return;

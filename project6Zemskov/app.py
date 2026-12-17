@@ -12,7 +12,7 @@ from PIL import Image
 from classifier import Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
-BUILD_ID = "bakery-app-v15"
+BUILD_ID = "bakery-app-v16"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
                 "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice", "verified_training", "weak_training")},
                 "recipe_features": report.get("recipe_features"),
                 "training_rows": report.get("training_rows"),
-                "evaluation_kind": report.get("evaluation_kind", "")
+                "evaluation_kind": report.get("evaluation_kind", "") if report.get("app_version") == BUILD_ID and report.get("active_head_sha256") == self.server.active_weights_sha else ""
             })
         if path == "/api/version":
             return self.send_json(200, {"version": BUILD_ID})
@@ -89,6 +89,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("Неизвестный чекпоинт.")
             photo, fmt = decode_image(self.rfile.read(length))
             result = self.server.classifier.predict(photo, checkpoint)
+            if result["status"] != "known":
+                result.update(ranking=[], similar_pair=False, review_pair=None, label_text=None)
             result.update(format=fmt, width=photo.width, height=photo.height, classifier_version=BUILD_ID)
             photo.thumbnail((920, 680), Image.Resampling.LANCZOS)
             preview = BytesIO()

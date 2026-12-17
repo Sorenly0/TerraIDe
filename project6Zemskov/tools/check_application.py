@@ -42,8 +42,12 @@ def main():
                     code,data=get("/api/predict?checkpoint="+mode,buf.getvalue())
                     assert code==200,(mode,fmt,code,data[:200])
                     result=json.loads(data)
-                    assert result["checkpoint"]==mode and len(result["ranking"])==24
-                    assert abs(sum(r["percent"] for r in result["ranking"])+result["outside"]-100)<.3
+                    assert result["checkpoint"]==mode
+                    if result["status"]=="known":
+                        assert len(result["ranking"])==24
+                        assert abs(sum(r["percent"] for r in result["ranking"])+result["outside"]-100)<.3
+                    else:
+                        assert result["ranking"]==[] and result["label_text"] is None
                     checks.append({"format":fmt,"mode":mode,"status":result["status"]})
             assert get("/api/predict?checkpoint=invalid",buf.getvalue())[0]==400
             assert get("/api/predict",b"not an image")[0]==400

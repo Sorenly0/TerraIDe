@@ -6,7 +6,7 @@ OUTSIDE_THRESHOLD = 0.5
 
 def image_support(vector, references):
     scores = references @ vector
-    return float(np.partition(scores, len(scores) - 2)[-2:].mean())
+    return float(np.sort(scores)[-2:].mean())
 
 
 def outside_score(vector, known_text, other_text, references):
@@ -21,9 +21,18 @@ def outside_score(vector, known_text, other_text, references):
         if outside >= 0.50:
             photo_margin = known - outside + 0.045 + 2 * min(semantic_margin, 0.0)
             margin = min(margin, photo_margin)
-        if known < 0.38:
-            # Ни похожего фото, ни выраженного текстового признака выпечки.
-            margin = min(margin, max(known - 0.38, semantic_margin - 0.055))
+        # Сходства с посторонним описанием недостаточно для выбора изделия.
+        # Если нет поддержки двух фото, требуем явного перевеса описания выпечки.
+        margin = min(margin, max(known - 0.50, semantic_margin - 0.025))
+        if known < 0.60:
+            margin = min(margin, semantic_margin)
+    else:
+        margin = min(margin, semantic_margin - 0.025)
+
+    # Фрукты и другие бытовые объекты не входят в каталог даже при близкой форме.
+    if references and "non_bakery" in references:
+        unrelated = float(np.max(references["non_bakery"] @ vector))
+        margin = min(margin, known_text - unrelated - 0.005)
 
     if references and "lookalikes" in references:
         # На похожую форму могут реагировать и признаки выпечки, и фотобанк.

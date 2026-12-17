@@ -1,0 +1,80 @@
+"""Measure actual decisions on frozen holdouts and independent outside images."""
+import hashlib
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.error import URLError
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from classifier import Classifier, CHECKPOINTS, ROOT, MODELS, MAX_BYTES, decode_image
+
+
+def apple(case):
+    path = ROOT / "dataset" / "apple_tests" / (case["id"] + ".jpg")
+    if path.exists():
+        return path.read_bytes()
+    url = case["image_url"]
+    if not url.startswith("https://upload.wikimedia.org/wikipedia/commons/"):
+        raise ValueError(url)
+    req = Request(url, headers={"User-Agent": "TerraIDeBakery/1.0 (https://github.com/Sorenly0/TerraIDe)"})
+    with urlopen(req, timeout=25) as response:
+        return response.read(MAX_BYTES + 1)
+
+
+def main():
+    rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
+    tests = [r for r in rows if r.get("image") and r["split"] in ("test", "new_test", "outside_test")]
+    apples = json.loads((ROOT / "dataset/apple_tests.json").read_text(encoding="utf-8"))["cases"]
+    model = Classifier()
+    report = {"weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
+              "results": [], "unavailable": []}
+    counts = {s: Counter(total=0, known_correct=0, rejected=0, wrong_known=0, uncertain=0)
+              for s in ("test", "new_test", "outside_test", "apple")}
+    failures = []
+    def check(row, data):
+        photo, _ = decode_image(data)
+        split = row["split"]
+        negative = row["category"] == "outside"
+        for mode in CHECKPOINTS if negative else ["trained"]:
+            result = model.predict(photo, mode)
+            status = result["status"]
+            best = result["ranking"][0]["id"] if result["ranking"] else None
+            if negative and (status != "outside" or best or result["label_text"] or result["review_pair"]):
+                failures.append((row["id"], mode, status, best))
+            report["results"].append({"id": row["id"], "split": split, "target": row["category"],
+                                      "mode": mode, "status": status, "first": best, "outside": result["outside"]})
+            if mode == "trained":
+                group = counts[split]
+                group["total"] += 1
+                group["known_correct"] += int(status == "known" and best == row["category"])
+                group["wrong_known"] += int(status == "known" and best != row["category"])
+                group["uncertain"] += int(status == "uncertain")
+                group["rejected"] += int(status == "outside")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        downloads = [(case, pool.submit(apple, case)) for case in apples]
+        for row in tests:
+            check(row, (ROOT / row["image"]).read_bytes())
+        for case, future in downloads:
+            try:
+                raw = future.result()
+                decode_image(raw)
+            except (URLError, OSError, ValueError) as exc:
+                report["unavailable"].append(case["id"])
+                print("Unavailable:", case["id"], str(exc))
+                continue
+            check(dict(case, split="apple", category="outside"), raw)
+    report["summary"] = counts
+    print(json.dumps(counts), "Failures:", failures, flush=True)
+    (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 30:
+        raise SystemExit("Outside rejection or coverage failed")
+    for split, minimum, limit in [("test", 20, 1), ("new_test", 35, 0)]:
+        if counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit:
+            raise SystemExit("Known-class regression: " + split)
+
+
+if __name__ == "__main__":
+    main()

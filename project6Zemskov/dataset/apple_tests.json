@@ -1,0 +1,66 @@
+{
+  "project": "project6Zemskov",
+  "split": "test_only",
+  "cases": [
+    {
+      "id": "outside-apple-01",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Redapple.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Redapple.jpg",
+      "author": "Roma05082010",
+      "license": "Public domain",
+      "expected": {
+        "accepted": false,
+        "class_id": null,
+        "visible_matches": []
+      }
+    },
+    {
+      "id": "outside-apple-02",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Apple_on_red_background.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_on_red_background.jpg",
+      "author": "FTKelle",
+      "license": "CC0-1.0",
+      "expected": {
+        "accepted": false,
+        "class_id": null,
+        "visible_matches": []
+      }
+    },
+    {
+      "id": "outside-apple-03",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Red_apple_fruits.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_apple_fruits.jpg",
+      "author": "Scott Bauer, U.S. Department of Agriculture",
+      "license": "Public domain",
+      "expected": {
+        "accepted": false,
+        "class_id": null,
+        "visible_matches": []
+      }
+    },
+    {
+      "id": "outside-apple-04",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Apples_fruit.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Apples_fruit.jpg",
+      "author": "safaritravelplus",
+      "license": "CC0-1.0",
+      "expected": {
+        "accepted": false,
+        "class_id": null,
+        "visible_matches": []
+      }
+    },
+    {
+      "id": "outside-apple-05",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/AppleGreen.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:AppleGreen.JPG",
+      "author": "Vicki Nunn",
+      "license": "Public domain",
+      "expected": {
+        "accepted": false,
+        "class_id": null,
+        "visible_matches": []
+      }
+    }
+  ]
+}

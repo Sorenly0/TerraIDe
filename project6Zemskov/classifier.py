@@ -186,6 +186,18 @@ def load_outside_references():
                 references.update({
                     key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")
                 })
+    # Use the prompt names stored with the original text vectors, independent
+    # of the ordering of prompts in a newly trained head.
+    prompts = json.loads((MODELS / "outside_prompts.json").read_text(encoding="utf-8"))
+    with np.load(MODELS / "text.npz", allow_pickle=False) as archive:
+        other = archive["other"]
+        if len(other) != len(prompts):
+            raise RuntimeError("Число описаний не соответствует текстовым векторам.")
+        references["non_bakery"] = other[[prompts.index(name) for name in (
+            "a fresh apple or an orange", "a cat", "a dog", "a wild animal",
+            "a car or a truck", "a computer keyboard", "a phone or electronic device",
+            "a bird with feathers", "a landscape with mountains", "a person or a portrait",
+        )]]
     references["lookalikes"] = np.load(MODELS / "outside_lookalikes.npy", allow_pickle=False)
     return references
 
@@ -251,6 +263,10 @@ class Classifier:
             raise ValueError("Неизвестный чекпоинт.")
         vector = self.encoder.encode(image)
         probabilities, outside = score(vector, checkpoint, self.bank, self.references, self.outside_references)
+        if outside >= OUTSIDE_THRESHOLD:
+            return {"checkpoint": checkpoint, "status": "outside", "label_text": None,
+                    "similar_pair": False, "review_pair": None,
+                    "outside": round(100 * outside, 2), "ranking": []}
         # Уверенность в конкретном изделии оценивается внутри каталога.
         # Проценты в ответе снова учитывают долю «Вне каталога».
         known_mass = 1 - outside
@@ -258,7 +274,7 @@ class Classifier:
         pair_uncertain = False
         shape_confirms = False
         label_text = None
-        if checkpoint == "trained" and outside < OUTSIDE_THRESHOLD:
+        if checkpoint == "trained":
             flags = refinement_flags(self.bank)
             if flags & 8:
                 probabilities, pair_uncertain = refine_pair(vector, probabilities, KEYS, self.pair_heads)
@@ -277,8 +293,7 @@ class Classifier:
         ring_disputed = ring_uncertain(probabilities, KEYS) and not label_confirms and not (shape_confirms and first_id == "kalach")
         visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain or ring_disputed
         status = (
-            "outside" if outside >= OUTSIDE_THRESHOLD
-            else "uncertain" if outside >= 0.35 or (visually_uncertain and not label_confirms)
+            "uncertain" if outside >= 0.35 or (visually_uncertain and not label_confirms)
             else "known"
         )
         review_pair = next(
