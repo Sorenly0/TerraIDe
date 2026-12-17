@@ -1,16 +1,9 @@
 name: Prepare licensed bakery photos for review
 on:
-  workflow_dispatch:
-    inputs:
-      page:
-        description: Openverse results page
-        type: number
-        required: true
-        default: 1
-      classes:
-        description: Space-separated class IDs or empty for all shortages
-        type: string
-        required: false
+  push:
+    branches: [bakery/catalog-checks]
+    paths:
+      - 'project6Zemskov/tools/find_missing_photos.py'
 permissions:
   contents: write
 jobs:
@@ -26,24 +19,11 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r project6Zemskov/requirements.txt
       - run: python project6Zemskov/tools/review_dataset.py --apply
-      - name: Fetch candidates without assigning them to the training set
-        env:
-          REQUESTED_CLASSES: ${{ inputs.classes }}
-          PAGE: ${{ inputs.page }}
-        run: |
-          args=(--page "$PAGE")
-          if [[ -n "$REQUESTED_CLASSES" ]]; then
-            [[ "$REQUESTED_CLASSES" =~ ^[a-z[:space:]]+$ ]] || exit 1
-            read -ra classes <<< "$REQUESTED_CLASSES"
-            args+=(--classes "${classes[@]}")
-          fi
-          python project6Zemskov/tools/find_missing_photos.py "${args[@]}"
+      - run: python project6Zemskov/tools/find_missing_photos.py
       - name: Save review materials on an isolated branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          test -f project6Zemskov/dataset/open_candidates/index.json || exit 0
           git add -f project6Zemskov/dataset/open_candidates
-          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Collect licensed candidates for manual inspection"
           git push origin HEAD:refs/heads/bakery/photo-review-${GITHUB_RUN_ID}
