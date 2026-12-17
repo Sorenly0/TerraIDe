@@ -20,6 +20,8 @@ from classifier import Encoder
 
 DATA = ROOT / "dataset"
 locks = defaultdict(Lock)
+page_locks=defaultdict(Lock)
+docs={}
 
 
 def public_url(url):
@@ -52,6 +54,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.plain, self.meta = [], [], []
+        self.gallery=[]
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         prop = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
@@ -60,6 +63,7 @@ class Page(HTMLParser):
         if tag=="img":
             src=a.get("data-src") or a.get("src") or ""
             alt=a.get("alt") or a.get("title") or ""
+            self.gallery.append((src,alt))
             if re.search("сайк|саечк|хл[еі]б|сушки|сушечки|калач|корова[йю]|каравай|лавaш|лаваш|lavash|pita bread|пита |батон",alt,re.I):
                 self.links.append(src)
             if re.search("product-image|recipe-image|recipe__photo|product__image|product.gallery|main.photo|mainimage|product.photo|recipe-photo",a.get("class") or "",re.I):
@@ -67,17 +71,26 @@ class Page(HTMLParser):
 
 
 def photos(item):
-    i,(key,page,title)=item
+    i,(key,page,title,*pos)=item
     try:
-        doc=fetch(page,4000000)
+        with page_locks[page]:
+            if page not in docs: docs[page]=fetch(page,4000000)
+            doc=docs[page]
         p=Page()
         p.feed(doc.decode("utf-8","replace"))
         candidates=p.meta[:2]+p.links[:1]+p.plain[:1]
         if "hlebopechka.ru/a/" in page and "topic=" in page:
             candidates.insert(0,"https://hlebopechka.ru/forum/result-photo/"+page.split("topic=")[1].split(".")[0]+".webp")
+        if pos:
+            pattern={"saika":"сайк[аиу]|саечки", "sushka":"сушки|сушек|сушечки", "borodinsky":"бородинск", "darnitsky":"дарницк", "karavay":"каравай|коровай", "kalach":"калач"}[key]
+            items=[(url,alt) for url,alt in p.gallery if re.search(pattern,alt,re.I) and not re.search("упаковк|батон|орнамент|закуск|рисунок|из сушек|из хлеба|начинк",alt,re.I)]
+            items=list(dict.fromkeys(items))
+            if len(items)<=pos[0]:return
+            candidates=[items[pos[0]][0]]
+            title=items[pos[0]][1]
         attempts=set()
         for src in candidates:
-            if not src or len(src)>1000 or re.search("logo|noimage|placeholder|avatar|favicon|banner|\.svg",src,re.I):
+            if not src or len(src)>1000 or re.search(r"logo|noimage|placeholder|avatar|favicon|banner|\.svg",src,re.I):
                 continue
             url=urljoin(page,src).split("#")[0].replace('http://','https://',1)
             if url in attempts: continue
@@ -87,7 +100,7 @@ def photos(item):
                 photo,_=decode_image(raw)
                 if min(photo.size)<160 or max(photo.size)/min(photo.size)>2.35: continue
                 photo.thumbnail((512,512))
-                return i,key,url,hashlib.sha256(raw).hexdigest(),photo
+                return i,key,url,hashlib.sha256(raw).hexdigest(),photo,title
             except Exception:
                 continue
     except Exception:
@@ -118,7 +131,7 @@ def main():
         for future in as_completed(futures):
             data=future.result()
             if not data:continue
-            i,key,url,digest,photo=data
+            i,key,url,digest,photo,title=data
             h=fingerprint(photo)
             if min((h^old).bit_count() for old in hashes)<5:continue
             hashes.add(h)
@@ -132,6 +145,7 @@ def main():
             top=np.argsort(-scores)[:3]
             info=[i,url,digest,format(h,"016x"),[KEYS[j] for j in top]]
             info+=[round(float(n),4) for n in (text.max()-(other@v).max(),sims[target],(packs@v).max(),scores.max()-scores[target])]
+            info.append(title[:60])
             print("CASE",json.dumps(info,ensure_ascii=True,separators=(",",":")))
             stats[key]+=1
     print("Summary",dict(stats))
