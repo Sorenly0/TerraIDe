@@ -29,11 +29,16 @@ class PhotoSupport:
         first, second = np.argsort(-probabilities)[:2]
         closest = int(pairs[:, 1].argmax())
         if not ambiguous:
-            # With less than half the total probability, require support from
-            # the closest photograph before committing to a single label.
-            dispute = closest != first and known_mass * probabilities[first] < 0.5
+            # A different-looking neighbor by itself is insufficient to veto
+            # the result. Require support for the runner-up or weak similarity
+            # to the whole catalog (the same 0.60 boundary as open_set).
+            conflict = closest == second or pairs[closest, 1] < 0.60
+            dispute = conflict and closest != first and known_mass * probabilities[first] < 0.5
             return probabilities, bool(dispute)
 
+        # Only resolve a narrow gap. Preserve the classifier's confidence floor.
+        if probabilities[first] < 0.35:
+            return probabilities, False
         support = pairs.mean(axis=1)
         winner, runner_up = np.argsort(-support)[:2]
         if (winner not in (first, second) or pairs[winner, 0] < 0.70

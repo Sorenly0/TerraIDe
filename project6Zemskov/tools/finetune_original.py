@@ -327,6 +327,21 @@ def main():
     def mistakes(metrics):
         return metrics["test"] - metrics["accepted_correct"] - metrics["uncertain"] - metrics["known_rejected"]
     safe = safe and all(mistakes(b) <= mistakes(a) for a, b in pairs)
+    # Aggregate accuracy can hide a new confident mistake on a different item.
+    def preserves_decisions(before, after):
+        current = {row["id"]: row for row in after["predictions"]}
+        for old in before["predictions"]:
+            new = current[old["id"]]
+            if old["status"] == "known" and old["first"] == old["target"]:
+                if new["status"] != "known" or new["first"] != old["target"]:
+                    return False
+            if old["status"] != "known" and new["status"] == "known" and new["first"] != old["target"]:
+                return False
+            if old["target"] != "outside" and old["status"] != "outside" and new["status"] == "outside":
+                return False
+        return True
+
+    safe = safe and all(preserves_decisions(a, b) for a, b in pairs)
     approved = bool(safe and class_safe and improved)
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum())-linked_count,"weak_training":int((~verified).sum()),

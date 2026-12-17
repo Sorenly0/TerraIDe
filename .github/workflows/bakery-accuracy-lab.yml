@@ -21,4 +21,19 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
+      - run: python tools/test_photo_support.py
       - run: python -u tools/accuracy_lab.py
+      - run: |
+          cp models/catalog_check.json /tmp/previous.json
+          python tools/check_catalog.py --compare /tmp/previous.json
+          python tools/check_application.py
+      - run: |
+          python - <<'PY'
+          import json
+          for name in ('catalog_check','application_check'):
+              data=json.load(open('models/'+name+'.json'))
+              for row in data.pop('results' if name=='catalog_check' else 'checks'):
+                  print('DETAIL',name,json.dumps(row))
+              print('METADATA',name,json.dumps(data))
+          PY
+        if: always()
