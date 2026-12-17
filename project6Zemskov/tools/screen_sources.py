@@ -42,7 +42,7 @@ class Redirects(HTTPRedirectHandler):
 def fetch(url, limit=9500000):
     req = Request(public_url(url), headers={"User-Agent":"Mozilla/5.0 (compatible; TerraIDeBakery/2.0; +https://github.com/Sorenly0/TerraIDe)"})
     with locks[urlsplit(url).hostname]:
-        with build_opener(Redirects).open(req, timeout=9) as f:
+        with build_opener(Redirects).open(req, timeout=6) as f:
             data = f.read(limit + 1)
         time.sleep(.17)
     if len(data) > limit:
@@ -73,6 +73,12 @@ class Page(HTMLParser):
 def photos(item):
     i,(key,page,title,*pos)=item
     try:
+        if pos and isinstance(pos[0],str):
+            raw=fetch(pos[0])
+            photo,_=decode_image(raw)
+            if min(photo.size)<160:return
+            photo.thumbnail((512,512))
+            return i,key,pos[0],hashlib.sha256(raw).hexdigest(),photo,title
         with page_locks[page]:
             if page not in docs: docs[page]=fetch(page,4000000)
             doc=docs[page]
@@ -126,8 +132,11 @@ def main():
     packs=np.array(packaging)
     stats=Counter()
     vectors=[]
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        futures=[pool.submit(photos,x) for x in enumerate(pages)]
+    with ThreadPoolExecutor(max_workers=14) as pool:
+        jobs=list(enumerate(pages))
+        import random
+        random.Random(64).shuffle(jobs)
+        futures=[pool.submit(photos,x) for x in jobs]
         for future in as_completed(futures):
             data=future.result()
             if not data:continue
