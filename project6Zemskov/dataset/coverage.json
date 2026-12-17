@@ -1,8 +1,8 @@
 {
   "target": 50,
-  "total": 992,
+  "total": 989,
   "complete": 10,
-  "missing": 218,
+  "missing": 221,
   "classes": {
     "baton": {
       "photos": 47,
@@ -37,16 +37,16 @@
       "missing": 16
     },
     "toast": {
-      "photos": 32,
-      "missing": 18
+      "photos": 31,
+      "missing": 19
     },
     "karavay": {
       "photos": 31,
       "missing": 19
     },
     "croissant": {
-      "photos": 47,
-      "missing": 3
+      "photos": 46,
+      "missing": 4
     },
     "plushka": {
       "photos": 48,
@@ -89,8 +89,8 @@
       "missing": 17
     },
     "pita": {
-      "photos": 28,
-      "missing": 22
+      "photos": 27,
+      "missing": 23
     },
     "focaccia": {
       "photos": 50,

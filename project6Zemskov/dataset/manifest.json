@@ -30295,10 +30295,10 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "image_source_url": "https://live.staticflickr.com/8120/8691108157_4a82120bae_b.jpg",
     "attribution": "\"Croissant\" by Cafeterías Nebraska is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
-    "split": "train_extra",
+    "split": "excluded_ambiguous",
     "image": "dataset/open_review/ov_20415f1c11759d788703.jpg",
     "modifications": "Resized and re-encoded as JPEG",
-    "visual_review": "manual_image_and_title",
+    "visual_review": "manual_ambiguous",
     "manual_review_batch": "review_open"
   },
   {
@@ -30535,10 +30535,10 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "image_source_url": "https://live.staticflickr.com/3217/2302512464_df01c7773f_b.jpg",
     "attribution": "\"あわたま無塩食パン\" by kawanet is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
-    "split": "train_extra",
+    "split": "excluded_packaging",
     "image": "dataset/open_review/ov_e4171aa1d875613e9b50.jpg",
     "modifications": "Resized and re-encoded as JPEG",
-    "visual_review": "manual_image_and_title",
+    "visual_review": "manual_packaging",
     "manual_review_batch": "review_open"
   },
   {
@@ -30839,10 +30839,10 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "image_source_url": "https://live.staticflickr.com/3539/3322046763_758efb740a.jpg",
     "attribution": "\"pita bread\" by jimmiehomeschoolmom is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
-    "split": "train_extra",
+    "split": "excluded_ambiguous",
     "image": "dataset/open_review/ov_329580b13573c6f55994.jpg",
     "modifications": "Resized and re-encoded as JPEG",
-    "visual_review": "manual_image_and_title",
+    "visual_review": "manual_ambiguous",
     "manual_review_batch": "review_open"
   }
 ]
