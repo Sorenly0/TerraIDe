@@ -1,16 +1,16 @@
 {
   "target": 50,
-  "total": 932,
-  "complete": 4,
-  "missing": 278,
+  "total": 992,
+  "complete": 10,
+  "missing": 218,
   "classes": {
     "baton": {
       "photos": 47,
       "missing": 3
     },
     "baguette": {
-      "photos": 46,
-      "missing": 4
+      "photos": 50,
+      "missing": 0
     },
     "ciabatta": {
       "photos": 51,
@@ -21,8 +21,8 @@
       "missing": 18
     },
     "brioche": {
-      "photos": 48,
-      "missing": 2
+      "photos": 50,
+      "missing": 0
     },
     "kalach": {
       "photos": 29,
@@ -37,16 +37,16 @@
       "missing": 16
     },
     "toast": {
-      "photos": 25,
-      "missing": 25
+      "photos": 32,
+      "missing": 18
     },
     "karavay": {
-      "photos": 30,
-      "missing": 20
+      "photos": 31,
+      "missing": 19
     },
     "croissant": {
-      "photos": 40,
-      "missing": 10
+      "photos": 47,
+      "missing": 3
     },
     "plushka": {
       "photos": 48,
@@ -57,44 +57,44 @@
       "missing": 0
     },
     "pirozhok": {
-      "photos": 45,
-      "missing": 5
+      "photos": 50,
+      "missing": 0
     },
     "poppy": {
-      "photos": 38,
-      "missing": 12
+      "photos": 42,
+      "missing": 8
     },
     "cinnamon": {
       "photos": 53,
       "missing": 0
     },
     "bublik": {
-      "photos": 30,
-      "missing": 20
+      "photos": 33,
+      "missing": 17
     },
     "sushka": {
       "photos": 23,
       "missing": 27
     },
     "pretzel": {
-      "photos": 46,
-      "missing": 4
+      "photos": 50,
+      "missing": 0
     },
     "donut": {
-      "photos": 44,
-      "missing": 6
+      "photos": 50,
+      "missing": 0
     },
     "lavash": {
-      "photos": 31,
-      "missing": 19
+      "photos": 33,
+      "missing": 17
     },
     "pita": {
-      "photos": 21,
-      "missing": 29
+      "photos": 28,
+      "missing": 22
     },
     "focaccia": {
-      "photos": 42,
-      "missing": 8
+      "photos": 50,
+      "missing": 0
     },
     "kulich": {
       "photos": 50,
