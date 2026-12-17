@@ -1,0 +1,27 @@
+name: Review original bakery photo sources
+on:
+  push:
+    branches: [bakery/real-photos-v18]
+    paths:
+      - 'project6Zemskov/dataset/shortlist.json'
+      - 'project6Zemskov/tools/screen_sources.py'
+      - '.github/workflows/bakery-source-review.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: project6Zemskov
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -q -r project6Zemskov/requirements.txt
+      - run: python -u project6Zemskov/tools/screen_sources.py
