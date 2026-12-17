@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 from PIL import Image
-from classifier import Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
+from classifier import CLASSES, Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
 BUILD_ID = "bakery-app-v16"
@@ -65,6 +65,7 @@ class Handler(BaseHTTPRequestHandler):
             latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.exists() else {}
             latest_test = latest.get("candidate", {}).get("fresh", {}).get("trained", {})
             return self.send_json(200, {
+                "class_names": {item["id"]: item["name"] for item in CLASSES},
                 "coverage": coverage, "catalog_summary": catalog.get("summary"),
                 "active_weights_sha": self.server.active_weights_sha,
                 "last_attempt": {"promoted": latest.get("promoted"), "training": latest.get("training_images"), "top1": latest_test.get("top1"), "test": latest_test.get("test")},
