@@ -1,8 +1,8 @@
 {
   "target": 50,
-  "total": 989,
-  "complete": 10,
-  "missing": 221,
+  "total": 1027,
+  "complete": 12,
+  "missing": 183,
   "classes": {
     "baton": {
       "photos": 47,
@@ -25,8 +25,8 @@
       "missing": 0
     },
     "kalach": {
-      "photos": 29,
-      "missing": 21
+      "photos": 30,
+      "missing": 20
     },
     "borodinsky": {
       "photos": 23,
@@ -37,20 +37,20 @@
       "missing": 16
     },
     "toast": {
-      "photos": 31,
-      "missing": 19
+      "photos": 39,
+      "missing": 11
     },
     "karavay": {
-      "photos": 31,
-      "missing": 19
+      "photos": 32,
+      "missing": 18
     },
     "croissant": {
-      "photos": 46,
-      "missing": 4
+      "photos": 49,
+      "missing": 1
     },
     "plushka": {
-      "photos": 48,
-      "missing": 2
+      "photos": 50,
+      "missing": 0
     },
     "vatrushka": {
       "photos": 56,
@@ -61,16 +61,16 @@
       "missing": 0
     },
     "poppy": {
-      "photos": 42,
-      "missing": 8
+      "photos": 50,
+      "missing": 0
     },
     "cinnamon": {
       "photos": 53,
       "missing": 0
     },
     "bublik": {
-      "photos": 33,
-      "missing": 17
+      "photos": 43,
+      "missing": 7
     },
     "sushka": {
       "photos": 23,
@@ -85,12 +85,12 @@
       "missing": 0
     },
     "lavash": {
-      "photos": 33,
-      "missing": 17
+      "photos": 34,
+      "missing": 16
     },
     "pita": {
-      "photos": 27,
-      "missing": 23
+      "photos": 31,
+      "missing": 19
     },
     "focaccia": {
       "photos": 50,
