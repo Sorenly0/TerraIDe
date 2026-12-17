@@ -97,9 +97,9 @@ def main():
         if index % 50 == 0 or index == len(rows):
             print(f"Признаки: {index}/{len(rows)}")
 
-    baseline_bank = load_bank(MODELS / "heads.npz")
+    baseline_bank = load_bank(MODELS / "03_trained/heads.npz")
     references = load_bread_references()
-    pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+    pair_heads = load_pair_heads(MODELS / "03_trained/bread_pairs.npz")
     outside_references = load_outside_references()
     baseline = evaluate_all(rows, vectors, baseline_bank, references, pair_heads, outside_references)
 
@@ -114,7 +114,7 @@ def main():
             raise ValueError(f"В train нет класса {key}")
         centers.append(normalized(np.mean(examples, axis=0)))
 
-    with np.load(MODELS / "text.npz", allow_pickle=False) as saved:
+    with np.load(MODELS / "shared/text.npz", allow_pickle=False) as saved:
         if list(saved["ids"]) != KEYS:
             raise ValueError("Классы текстового чекпоинта изменились.")
         bank = dict(labels=saved["labels"], centers=np.asarray(centers), other=saved["other"])
@@ -142,16 +142,19 @@ def main():
     }
 
     if args.candidate:
-        output_model = MODELS / "heads_candidate.npz"
-        output_report = MODELS / "evaluation_candidate.json"
+        output_model = MODELS / "03_trained/heads_candidate.npz"
+        output_report = MODELS / "reports/evaluation_candidate.json"
     else:
-        output_model = MODELS / "heads.npz"
-        output_report = MODELS / "evaluation.json"
+        output_model = MODELS / "03_trained/heads.npz"
+        output_report = MODELS / "reports/evaluation.json"
 
-    temp_model = MODELS / (output_model.stem + ".tmp.npz")
+    temp_model = output_model.parent / (output_model.stem + ".tmp.npz")
     np.savez_compressed(temp_model, ids=np.array(KEYS), **bank)
     temp_model.replace(output_model)
-    temp_report = MODELS / (output_report.stem + ".tmp.json")
+    if output_model.name == "heads.npz":
+        from sync_weights import sync_weights
+        sync_weights()
+    temp_report = output_report.parent / (output_report.stem + ".tmp.json")
     temp_report.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp_report.replace(output_report)
 

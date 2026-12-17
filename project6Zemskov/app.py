@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
             name, mime = routes[path]
             return self.send_data(200, (WEB / name).read_bytes(), mime)
         if path == "/api/model":
-            report = json.loads((ROOT / "models/evaluation.json").read_text(encoding="utf-8"))
+            report = json.loads((ROOT / "models/reports/evaluation.json").read_text(encoding="utf-8"))
             fit = report.get("fit", {})
             candidate = report.get("candidate", {})
             def metrics(group, key):
@@ -56,12 +56,12 @@ class Handler(BaseHTTPRequestHandler):
                               "fresh": metrics(candidate.get("fresh", {}), key)}
             coverage_path = ROOT / "dataset/coverage.json"
             coverage = json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.exists() else {}
-            catalog_path = ROOT / "models/catalog_check.json"
+            catalog_path = ROOT / "models/reports/catalog_check.json"
             catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
             if (catalog.get("weights") != self.server.active_weights_sha or catalog.get("app_version") != BUILD_ID
                     or catalog.get("references_sha256") != self.server.reference_sha):
                 catalog = {}
-            latest_path = ROOT / "models/finetune_evaluation.json"
+            latest_path = ROOT / "models/reports/finetune_evaluation.json"
             latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.exists() else {}
             latest_test = latest.get("candidate", {}).get("fresh", {}).get("trained", {})
             return self.send_json(200, {
@@ -126,8 +126,8 @@ def main():
     model = Classifier()
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         server.classifier = model
-        server.reference_sha = hashlib.sha256((ROOT / "models/outside_references.npz").read_bytes()).hexdigest()
-        server.active_weights_sha = hashlib.sha256((ROOT / "models/heads.npz").read_bytes()).hexdigest()
+        server.reference_sha = hashlib.sha256((ROOT / "models/shared/outside_references.npz").read_bytes()).hexdigest()
+        server.active_weights_sha = hashlib.sha256((ROOT / "models/03_trained/weights.npz").read_bytes()).hexdigest()
         print(f"Определитель выпечки [{BUILD_ID}] — http://{args.host}:{args.port}/", flush=True)
         try:
             server.serve_forever()

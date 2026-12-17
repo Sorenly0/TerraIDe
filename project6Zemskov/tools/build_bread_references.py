@@ -52,7 +52,7 @@ def main():
             else:
                 vectors.append(recipes[reference_id])
         features[category] = normalized(np.stack(vectors).astype(np.float32))
-    np.savez_compressed(MODELS / "bread_references.npz", **features)
+    np.savez_compressed(MODELS / "03_trained/bread_references.npz", **features)
 
 
 if __name__ == "__main__":

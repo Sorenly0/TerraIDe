@@ -15,9 +15,9 @@ on:
       - 'project6Zemskov/dataset/outside_holdout/**'
       - 'project6Zemskov/dataset/apple_tests*'
       - 'project6Zemskov/dataset/apple_tests/**'
-      - 'project6Zemskov/models/outside_references.npz'
+      - 'project6Zemskov/models/shared/outside_references.npz'
       - 'project6Zemskov/dataset/manifest.json'
-      - 'project6Zemskov/models/heads.npz'
+      - 'project6Zemskov/models/**'
 permissions:
   contents: read
 jobs:
@@ -46,5 +46,5 @@ jobs:
         with:
           name: bakery-checks
           path: |
-            project6Zemskov/models/catalog_check.json
-            project6Zemskov/models/application_check.json
+            project6Zemskov/models/reports/catalog_check.json
+            project6Zemskov/models/reports/application_check.json

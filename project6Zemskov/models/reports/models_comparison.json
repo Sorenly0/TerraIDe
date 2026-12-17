@@ -1,0 +1,29 @@
+{
+  "text": {
+    "total": 74,
+    "correct": 43,
+    "wrong": 8,
+    "uncertain": 22,
+    "rejected": 1,
+    "top1": 50,
+    "accuracy": 58.11
+  },
+  "adapted": {
+    "total": 74,
+    "correct": 50,
+    "wrong": 11,
+    "uncertain": 12,
+    "rejected": 1,
+    "top1": 58,
+    "accuracy": 67.57
+  },
+  "trained": {
+    "total": 74,
+    "correct": 61,
+    "wrong": 2,
+    "uncertain": 10,
+    "rejected": 1,
+    "top1": 66,
+    "accuracy": 82.43
+  }
+}

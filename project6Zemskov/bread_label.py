@@ -7,7 +7,7 @@ import unicodedata
 import numpy as np
 from PIL import Image
 
-OCR_MODELS = Path(__file__).resolve().parent / "models" / "ocr"
+OCR_MODELS = Path(__file__).resolve().parent / "models" / "shared" / "ocr"
 
 # Слова вроде «хлеб», «булочка» и «ржаной» характеризуют сразу несколько классов.
 LABEL_NAMES = {

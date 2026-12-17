@@ -83,6 +83,6 @@ def main():
         finally:
             server.terminate()
             server.wait(timeout=20)
-    (ROOT/"models/application_check.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (ROOT/"models/reports/application_check.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":
     main()

@@ -61,11 +61,11 @@ jobs:
       - name: Evaluate updated catalog references before publication
         working-directory: project6Zemskov
         run: |
-          cp models/catalog_check.json "$RUNNER_TEMP/previous.json"
+          cp models/reports/catalog_check.json "$RUNNER_TEMP/previous.json"
           python tools/build_outside_references.py --use-training-cache
           if ! python tools/check_catalog.py --compare "$RUNNER_TEMP/previous.json"; then
             echo "::warning::Retaining previous reference bank after regression"
-            git restore models/outside_references.npz
+            git restore models/shared/outside_references.npz
             python tools/check_catalog.py
           fi
       - name: Test application HTTP endpoints and image formats
@@ -73,13 +73,13 @@ jobs:
         run: python tools/check_application.py
       - name: Publish evaluated active head and report
         run: |
-          git diff --exit-code -- project6Zemskov/models/vision.onnx
+          git diff --exit-code -- project6Zemskov/models/shared/vision.onnx
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/linked_audit.json project6Zemskov/dataset/coverage.json project6Zemskov/models/catalog_check.json project6Zemskov/models/outside_references.npz
-          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/dataset/fresh_web_import.json project6Zemskov/dataset/photos project6Zemskov/models/application_check.json
-          if [ -f project6Zemskov/models/heads_before_finetune.npz ]; then git add project6Zemskov/models/heads_before_finetune.npz; fi
-          git add project6Zemskov/models/heads.npz project6Zemskov/models/evaluation.json project6Zemskov/models/finetune_evaluation.json
+          git add project6Zemskov/dataset/linked_audit.json project6Zemskov/dataset/coverage.json project6Zemskov/models/reports/catalog_check.json project6Zemskov/models/shared/outside_references.npz
+          git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/dataset/fresh_web_import.json project6Zemskov/dataset/photos project6Zemskov/models/reports/application_check.json
+          if [ -f project6Zemskov/models/backups/heads_before_finetune.npz ]; then git add project6Zemskov/models/backups/heads_before_finetune.npz; fi
+          git add project6Zemskov/models/03_trained/weights.npz project6Zemskov/models/03_trained/heads.npz project6Zemskov/models/reports/evaluation.json project6Zemskov/models/reports/finetune_evaluation.json
           if ! git diff --cached --quiet; then
             git commit -m "Evaluate fine-tuning of original MobileCLIP-S2 classification head"
             bash .github/scripts/publish-bakery.sh
@@ -90,8 +90,8 @@ jobs:
         with:
           name: bakery-finetune-evaluation
           path: |
-            project6Zemskov/models/*evaluation.json
+            project6Zemskov/models/reports/*evaluation.json
             project6Zemskov/dataset/full_photo_audit.json
-            project6Zemskov/models/application_check.json
-            project6Zemskov/models/catalog_check.json
+            project6Zemskov/models/reports/application_check.json
+            project6Zemskov/models/reports/catalog_check.json
           if-no-files-found: warn

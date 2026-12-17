@@ -149,12 +149,12 @@ def evaluate(model, rows, images, vectors, bank, mode, split):
 
 
 def main():
-    active = MODELS/"heads.npz"
-    encoder_file = MODELS/"vision.onnx"
+    active = MODELS/"03_trained/heads.npz"
+    encoder_file = MODELS/"shared/vision.onnx"
     original_sha = hashlib.sha256(active.read_bytes()).hexdigest()
     vision_sha = hashlib.sha256(encoder_file.read_bytes()).hexdigest()
     baseline = load_bank(active)
-    previous = json.loads((MODELS/"evaluation.json").read_text(encoding="utf-8"))
+    previous = json.loads((MODELS/"reports/evaluation.json").read_text(encoding="utf-8"))
     rows = json.loads((ROOT/"dataset/manifest.json").read_text(encoding="utf-8"))
     rows.extend(linked_rows(rows))
     rows = [r for r in rows if r.get("image") and r["split"] in TRAIN|TEST|{"weak_train"}]
@@ -184,7 +184,7 @@ def main():
     x,y = np.stack(x),np.asarray(y)
     if "--cache-references" in sys.argv:
         # Temporary file shared only within this training run.
-        np.savez(MODELS / "training_vectors.tmp.npz",
+        np.savez(MODELS / "shared/training_vectors.tmp.npz",
                  ids=np.asarray([r["id"] for r in train]), vectors=x)
     if not mask.any() or set(y[fit_mask]) != set(range(len(KEYS))):
         raise ValueError("Insufficient independent validation groups")
@@ -359,23 +359,25 @@ def main():
     assert hashlib.sha256(active.read_bytes()).hexdigest()==original_sha
     if approved:
         import shutil
-        backup=MODELS/"heads_before_finetune.npz"
+        backup=MODELS/"backups/heads_before_finetune.npz"
         if not backup.exists(): shutil.copy2(active,backup)
-        tmp=MODELS/"heads.tmp.npz"
+        tmp=MODELS/"03_trained/heads.tmp.npz"
         np.savez_compressed(tmp,ids=np.asarray(KEYS),**candidate)
         tmp.replace(active)
+        from sync_weights import sync_weights
+        sync_weights()
         previous.update(fit=fitinfo,training_rows=len(train),recipe_features=0,
                         method="Fine-tuned existing linear head, frozen MobileCLIP-S2",
                         baseline=old,candidate=new)
     else:
         previous["candidate"]=old
     previous["app_version"] = BUILD_ID
-    previous["references_sha256"] = hashlib.sha256((MODELS / "outside_references.npz").read_bytes()).hexdigest()
+    previous["references_sha256"] = hashlib.sha256((MODELS / "shared/outside_references.npz").read_bytes()).hexdigest()
     previous["evaluation_kind"]="Current active checkpoint evaluated with actual prediction pipeline"
-    previous["active_head_sha256"]=hashlib.sha256(active.read_bytes()).hexdigest()
+    previous["active_head_sha256"]=hashlib.sha256((MODELS / "03_trained/weights.npz").read_bytes()).hexdigest()
     report["active_head_sha256"]=previous["active_head_sha256"]
-    (MODELS/"evaluation.json").write_text(json.dumps(previous,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (MODELS/"finetune_evaluation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (MODELS/"reports/evaluation.json").write_text(json.dumps(previous,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (MODELS/"reports/finetune_evaluation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Promoted:",approved,"Training images:",len(train),flush=True)
 
 if __name__=="__main__":

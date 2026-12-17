@@ -5,13 +5,13 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
-REPORT = MODELS / "evaluation_augmented.json"
-ACTIVE_MODEL = MODELS / "heads.npz"
-CANDIDATE_MODEL = MODELS / "heads_augmented.npz"
-ACTIVE_EVALUATION = MODELS / "evaluation.json"
-BACKUP_MODEL = MODELS / "heads_before_image_only_update.npz"
-BACKUP_EVALUATION = MODELS / "evaluation_before_image_only_update.json"
-RESULT = MODELS / "promotion_augmented_result.json"
+REPORT = MODELS / "reports/evaluation_augmented.json"
+ACTIVE_MODEL = MODELS / "03_trained/heads.npz"
+CANDIDATE_MODEL = MODELS / "03_trained/heads_augmented.npz"
+ACTIVE_EVALUATION = MODELS / "reports/evaluation.json"
+BACKUP_MODEL = MODELS / "backups/heads_before_image_only_update.npz"
+BACKUP_EVALUATION = MODELS / "backups/evaluation_before_image_only_update.json"
+RESULT = MODELS / "reports/promotion_augmented_result.json"
 
 METRICS = (
     ("top1_correct", "top1_not_worse"),
@@ -104,6 +104,8 @@ def main():
         if ACTIVE_EVALUATION.exists() and not BACKUP_EVALUATION.exists():
             shutil.copy2(ACTIVE_EVALUATION, BACKUP_EVALUATION)
         shutil.copy2(CANDIDATE_MODEL, ACTIVE_MODEL)
+        from sync_weights import sync_weights
+        sync_weights()
 
     result = {
         "promoted": promoted,

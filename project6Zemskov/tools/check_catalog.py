@@ -59,8 +59,8 @@ def main():
     if held_out.intersection(map(tuple, model.photo_support.groups)):
         raise SystemExit("A test source is being used for photo voting")
     report = {"app_version": BUILD_ID,
-              "references_sha256": hashlib.sha256((MODELS / "outside_references.npz").read_bytes()).hexdigest(),
-              "weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
+              "references_sha256": hashlib.sha256((MODELS / "shared/outside_references.npz").read_bytes()).hexdigest(),
+              "weights": hashlib.sha256((MODELS / "03_trained/weights.npz").read_bytes()).hexdigest(),
               "results": [], "unavailable": []}
     counts = {s: Counter(total=0, known_correct=0, rejected=0, wrong_known=0, uncertain=0)
               for s in ("test", "new_test", "outside_test", "apple")}
@@ -99,7 +99,7 @@ def main():
             check(dict(case, split="apple", category="outside"), raw)
     report["summary"] = counts
     print(json.dumps(counts), "Failures:", failures, flush=True)
-    (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (MODELS / "reports/catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 40:
         raise SystemExit("Outside rejection or coverage failed")
     for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 41, 0, 2)]:

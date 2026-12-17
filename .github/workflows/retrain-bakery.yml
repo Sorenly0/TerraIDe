@@ -25,7 +25,7 @@ jobs:
         run: python -m pip install -r project6Zemskov/requirements.txt
       - name: Record active checkpoint
         run: |
-          echo "ACTIVE_HEAD=$(git hash-object project6Zemskov/models/heads.npz)" >> "$GITHUB_ENV"
+          echo "ACTIVE_HEAD=$(git hash-object project6Zemskov/models/03_trained/heads.npz)" >> "$GITHUB_ENV"
           python -m compileall -q project6Zemskov
       - name: Test targeted reference refinement
         working-directory: project6Zemskov
@@ -70,7 +70,7 @@ jobs:
         run: python tools/discover_recipe_photos.py
       - name: Save curated imports before mass discovery
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
+          test "$(git hash-object project6Zemskov/models/03_trained/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
@@ -91,7 +91,7 @@ jobs:
           python tools/dataset_report.py --output dataset/dataset_quality_report.json --min-train 10 --fail-on-missing
       - name: Publish new photos and dataset reports
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
+          test "$(git hash-object project6Zemskov/models/03_trained/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/photos project6Zemskov/dataset/*report.json project6Zemskov/dataset/private_classroom_sources.json project6Zemskov/dataset/targeted_source_discovery.json
@@ -118,12 +118,12 @@ jobs:
         run: python tools/build_targeted_bread.py
       - name: Publish only reference data and evaluation
         run: |
-          test "$(git hash-object project6Zemskov/models/heads.npz)" = "$ACTIVE_HEAD"
+          test "$(git hash-object project6Zemskov/models/03_trained/heads.npz)" = "$ACTIVE_HEAD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/models/targeted_bread_evaluation.json project6Zemskov/models/ring_geometry_evaluation.json
-          if [ -f project6Zemskov/models/targeted_bread.npz ]; then
-            git add project6Zemskov/models/targeted_bread.npz
+          git add project6Zemskov/models/reports/targeted_bread_evaluation.json project6Zemskov/models/reports/ring_geometry_evaluation.json
+          if [ -f project6Zemskov/models/03_trained/targeted_bread.npz ]; then
+            git add project6Zemskov/models/03_trained/targeted_bread.npz
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Evaluate reference refinement without changing original weights"

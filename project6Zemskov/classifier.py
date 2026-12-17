@@ -82,7 +82,7 @@ class Encoder:
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
         self.session = ort.InferenceSession(
-            str(MODELS / "vision.onnx"),
+            str(MODELS / "shared/vision.onnx"),
             options,
             providers=["CPUExecutionProvider"],
         )
@@ -163,15 +163,15 @@ def similar_classes(first, second):
 
 
 def load_bread_references():
-    with np.load(MODELS / "bread_references.npz", allow_pickle=False) as archive:
+    with np.load(MODELS / "03_trained/bread_references.npz", allow_pickle=False) as archive:
         references = {key: archive[key] for key in ("saika", "darnitsky", "borodinsky", "toast")}
-    with np.load(MODELS / "darnitsky_catalog.npz", allow_pickle=False) as archive:
+    with np.load(MODELS / "03_trained/darnitsky_catalog.npz", allow_pickle=False) as archive:
         references.update(darnitsky_catalog=archive["darnitsky"], wheat_catalog=archive["wheat"])
-    with np.load(MODELS / "bread_shape_text.npz", allow_pickle=False) as archive:
+    with np.load(MODELS / "03_trained/bread_shape_text.npz", allow_pickle=False) as archive:
         references["shape_text"] = dict(archive)
-    with np.load(MODELS / "round_saika_catalog.npz", allow_pickle=False) as archive:
+    with np.load(MODELS / "03_trained/round_saika_catalog.npz", allow_pickle=False) as archive:
         references["round_saika"] = archive["saika"]
-    targeted = MODELS / "targeted_bread.npz"
+    targeted = MODELS / "03_trained/targeted_bread.npz"
     if targeted.is_file():
         with np.load(targeted, allow_pickle=False) as archive:
             references["targeted"] = dict(archive)
@@ -180,7 +180,7 @@ def load_bread_references():
 
 def load_outside_references():
     references = {}
-    path = MODELS / "outside_references.npz"
+    path = MODELS / "shared/outside_references.npz"
     if path.is_file():
         with np.load(path, allow_pickle=False) as archive:
             if "known" in archive:
@@ -196,8 +196,8 @@ def load_outside_references():
                 references["guard_outside"] = normalized(archive["guard_outside"].astype(np.float32))
     # Use the prompt names stored with the original text vectors, independent
     # of the ordering of prompts in a newly trained head.
-    prompts = json.loads((MODELS / "outside_prompts.json").read_text(encoding="utf-8"))
-    with np.load(MODELS / "text.npz", allow_pickle=False) as archive:
+    prompts = json.loads((MODELS / "shared/outside_prompts.json").read_text(encoding="utf-8"))
+    with np.load(MODELS / "shared/text.npz", allow_pickle=False) as archive:
         other = archive["other"]
         if len(other) != len(prompts):
             raise RuntimeError("Число описаний не соответствует текстовым векторам.")
@@ -206,7 +206,7 @@ def load_outside_references():
             "a car or a truck", "a computer keyboard", "a phone or electronic device",
             "a bird with feathers", "a landscape with mountains", "a person or a portrait",
         )]]
-    references["lookalikes"] = np.load(MODELS / "outside_lookalikes.npy", allow_pickle=False)
+    references["lookalikes"] = np.load(MODELS / "shared/outside_lookalikes.npy", allow_pickle=False)
     return references
 
 
@@ -248,30 +248,42 @@ class Classifier:
 
     def __init__(self):
         self.encoder = Encoder()
-        with np.load(MODELS / "heads.npz", allow_pickle=False) as archive:
-            if list(archive["ids"]) != KEYS:
-                raise RuntimeError("Порядок классов не соответствует чекпоинту.")
-            self.bank = {
-                key: archive[key]
-                for key in (
-                    "labels", "centers", "other",
-                    "linear_w", "linear_b", "linear_centers",
-                )
-            }
-            if "refinement_flags" in archive:
-                self.bank["refinement_flags"] = archive["refinement_flags"]
+        self.banks = {}
+
+        for mode, folder in {
+            "text": "01_text",
+            "adapted": "02_adapted",
+            "trained": "03_trained"
+        }.items():
+            with np.load(
+                MODELS / folder / "weights.npz",
+                allow_pickle=False
+            ) as archive:
+                if list(archive["ids"]) != KEYS:
+                    raise RuntimeError("Invalid class order")
+
+                self.banks[mode] = {
+                    k: archive[k]
+                    for k in archive.files
+                    if k != "ids"
+                }
+
+        self.bank = {
+            **self.banks["adapted"],
+            **self.banks["trained"]
+        }
 
         self.references = load_bread_references()
         self.outside_references = load_outside_references()
         self.photo_support = self.outside_references.pop("photo_support", None)
-        self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+        self.pair_heads = load_pair_heads(MODELS / "03_trained/bread_pairs.npz")
         self.label_reader = BreadLabelReader()
 
     def predict(self, image, checkpoint="trained"):
         if checkpoint not in CHECKPOINTS:
             raise ValueError("Неизвестный чекпоинт.")
         vector = self.encoder.encode(image)
-        probabilities, outside = score(vector, checkpoint, self.bank, self.references, self.outside_references)
+        probabilities, outside = score(vector, checkpoint, self.bank if checkpoint == "trained" else self.banks[checkpoint], self.references, self.outside_references)
         if outside >= OUTSIDE_THRESHOLD:
             return {"checkpoint": checkpoint, "status": "outside", "label_text": None,
                     "similar_pair": False, "review_pair": None,

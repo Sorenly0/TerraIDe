@@ -29,13 +29,13 @@ def main():
         return normalized(session.run(["text_embeds"], {"input_ids": ids})[0])
 
     labels = [normalized(encode(["a photo of " + p for p in row["prompts"]]).mean(axis=0)) for row in CLASSES]
-    negatives = json.loads((MODELS / "outside_prompts.json").read_text(encoding="utf-8"))
+    negatives = json.loads((MODELS / "shared/outside_prompts.json").read_text(encoding="utf-8"))
     other = np.vstack([encode(["a photo of " + t for t in negatives[i:i+8]]) for i in range(0, len(negatives), 8)])
-    np.savez_compressed(MODELS / "text.npz", ids=np.array(KEYS), labels=labels, other=other)
-    lookalikes = json.loads((MODELS / "outside_lookalikes.json").read_text(encoding="utf-8"))
-    np.save(MODELS / "outside_lookalikes.npy", encode(lookalikes))
-    shapes = json.loads((MODELS / "bread_shape_prompts.json").read_text(encoding="utf-8"))
-    np.savez_compressed(MODELS / "bread_shape_text.npz", **{key: encode(texts) for key, texts in shapes.items()})
+    np.savez_compressed(MODELS / "shared/text.npz", ids=np.array(KEYS), labels=labels, other=other)
+    lookalikes = json.loads((MODELS / "shared/outside_lookalikes.json").read_text(encoding="utf-8"))
+    np.save(MODELS / "shared/outside_lookalikes.npy", encode(lookalikes))
+    shapes = json.loads((MODELS / "03_trained/bread_shape_prompts.json").read_text(encoding="utf-8"))
+    np.savez_compressed(MODELS / "03_trained/bread_shape_text.npz", **{key: encode(texts) for key, texts in shapes.items()})
 
 
 if __name__ == "__main__":

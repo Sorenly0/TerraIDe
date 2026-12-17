@@ -36,9 +36,9 @@ def main():
             image.save(jpeg, format="JPEG", quality=93)
             image, _ = decode_image(jpeg.getvalue())
         references[row["category"]].append(encoder.encode(image))
-    temporary = MODELS / f"{args.set}_catalog.tmp.npz"
+    temporary = MODELS / f"03_trained/{args.set}_catalog.tmp.npz"
     np.savez_compressed(temporary, **{key: np.stack(rows) for key, rows in references.items()})
-    temporary.replace(MODELS / f"{args.set}_catalog.npz")
+    temporary.replace(MODELS / f"03_trained/{args.set}_catalog.npz")
 
 
 if __name__ == "__main__":

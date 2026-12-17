@@ -5,10 +5,10 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
-REPORT = MODELS / "evaluation_candidate.json"
-ACTIVE_MODEL = MODELS / "heads.npz"
-CANDIDATE_MODEL = MODELS / "heads_candidate.npz"
-ACTIVE_REPORT = MODELS / "evaluation.json"
+REPORT = MODELS / "reports/evaluation_candidate.json"
+ACTIVE_MODEL = MODELS / "03_trained/heads.npz"
+CANDIDATE_MODEL = MODELS / "03_trained/heads_candidate.npz"
+ACTIVE_REPORT = MODELS / "reports/evaluation.json"
 
 
 def metric(result, split, metric_name):
@@ -92,11 +92,13 @@ def main():
             "Candidate was not promoted: an evaluated metric regressed or no measured metric improved."
         ),
     }
-    (MODELS / "promotion_result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (MODELS / "reports/promotion_result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if accepted:
-        shutil.copy2(ACTIVE_MODEL, MODELS / "heads_before_academic_update.npz")
-        shutil.copy2(ACTIVE_REPORT, MODELS / "evaluation_before_academic_update.json")
+        shutil.copy2(ACTIVE_MODEL, MODELS / "backups/heads_before_academic_update.npz")
+        shutil.copy2(ACTIVE_REPORT, MODELS / "backups/evaluation_before_academic_update.json")
         shutil.copy2(CANDIDATE_MODEL, ACTIVE_MODEL)
+        from sync_weights import sync_weights
+        sync_weights()
         shutil.copy2(REPORT, ACTIVE_REPORT)
     print(json.dumps({"promoted":accepted,"checks":checks,"improvements":improvements,"reason":result["reason"]},ensure_ascii=False))
 

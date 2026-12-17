@@ -244,7 +244,7 @@ def main():
     x_val = np.stack([vectors[row["id"]] for row in validation_rows]).astype(np.float32)
     y_val = np.asarray([KEYS.index(row["category"]) for row in validation_rows], dtype=np.int64)
 
-    with np.load(MODELS / "text.npz", allow_pickle=False) as saved:
+    with np.load(MODELS / "shared/text.npz", allow_pickle=False) as saved:
         if list(saved["ids"]) != KEYS:
             raise ValueError("Порядок классов в text.npz не совпадает с classes.json.")
         labels = saved["labels"]
@@ -285,9 +285,9 @@ def main():
         "linear_b": b,
         "linear_centers": centers,
     }
-    baseline_bank = load_bank(MODELS / "heads.npz")
+    baseline_bank = load_bank(MODELS / "03_trained/heads.npz")
     references = load_bread_references()
-    pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
+    pair_heads = load_pair_heads(MODELS / "03_trained/bread_pairs.npz")
     outside_references = load_outside_references()
 
     baseline_results = {
@@ -370,20 +370,20 @@ def main():
         ],
     }
 
-    temp_model = MODELS / "heads_augmented.tmp.npz"
+    temp_model = MODELS / "03_trained/heads_augmented.tmp.npz"
     np.savez_compressed(temp_model, ids=np.array(KEYS), **candidate_bank)
-    temp_model.replace(MODELS / "heads_augmented.npz")
+    temp_model.replace(MODELS / "03_trained/heads_augmented.npz")
 
-    temp_report = MODELS / "evaluation_augmented.tmp.json"
+    temp_report = MODELS / "reports/evaluation_augmented.tmp.json"
     temp_report.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    temp_report.replace(MODELS / "evaluation_augmented.json")
+    temp_report.replace(MODELS / "reports/evaluation_augmented.json")
 
     print("BASELINE:", json.dumps(report["baseline"]["trained"], ensure_ascii=False))
     print("CANDIDATE:", json.dumps(report["candidate"]["trained"], ensure_ascii=False))
-    print("CANDIDATE CHECKPOINT:", MODELS / "heads_augmented.npz")
+    print("CANDIDATE CHECKPOINT:", MODELS / "03_trained/heads_augmented.npz")
 
 
 if __name__ == "__main__":

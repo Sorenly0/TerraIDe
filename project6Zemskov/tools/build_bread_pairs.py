@@ -75,9 +75,9 @@ def main():
         output[key + "_weights"] = w.astype(np.float32)
         output[key + "_bias"] = np.float32(b)
         print(f"{key}: {correct}/{len(subset)} при проверке по группам ({len(groups)} групп)")
-    tmp = MODELS / "bread_pairs.tmp.npz"
+    tmp = MODELS / "03_trained/bread_pairs.tmp.npz"
     np.savez_compressed(tmp, **output)
-    tmp.replace(MODELS / "bread_pairs.npz")
+    tmp.replace(MODELS / "03_trained/bread_pairs.npz")
 
 
 if __name__ == "__main__":

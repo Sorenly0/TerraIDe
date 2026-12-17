@@ -23,7 +23,7 @@ def main():
     assert np.array_equal(refined[2:],scores[2:])
     draw.ellipse((42,42,59,59), fill=(190,190,190))
     assert not refine_ring_shape(image,scores,keys)[1]
-    active=MODELS/"heads.npz"
+    active=MODELS/"03_trained/heads.npz"
     digest=hashlib.sha256(active.read_bytes()).hexdigest()
     rows=json.loads((ROOT/"dataset/manifest.json").read_text(encoding="utf-8"))
     rows=[r for r in rows if r.get("image") and r["split"] in ("test","new_test","outside_test")]
@@ -31,7 +31,7 @@ def main():
     vectors={r["id"]:encoder.encode(decode_image((ROOT/r["image"]).read_bytes())[0]) for r in rows}
     bank=load_bank(active)
     references=load_bread_references()
-    pairs=load_pair_heads(MODELS/"bread_pairs.npz")
+    pairs=load_pair_heads(MODELS/"03_trained/bread_pairs.npz")
     outside=load_outside_references()
     report={}
     for split in ("test","new_test"):
@@ -41,7 +41,7 @@ def main():
         report[split]={"baseline":old,"geometry":new,"changed":changed}
     assert hashlib.sha256(active.read_bytes()).hexdigest()==digest
     report["weights_changed"]=False
-    (MODELS/"ring_geometry_evaluation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (MODELS/"reports/ring_geometry_evaluation.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 if __name__=="__main__":
     main()

@@ -15,7 +15,7 @@ def group_key(row):
     return str(row.get("group") or row.get("author") or row["id"]).strip().casefold()
 
 def main():
-    active = MODELS / "heads.npz"
+    active = MODELS / "03_trained/heads.npz"
     digest = hashlib.sha256(active.read_bytes()).hexdigest()
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
     rows = [r for r in rows if r.get("image") and r["split"] in ("train", "train_extra", "test", "new_test", "outside_test")
@@ -42,7 +42,7 @@ def main():
             candidate["visual_" + key] = np.asarray(values, dtype=np.float32)
     references = load_bread_references()
     baseline_bank = load_bank(active)
-    pairs = load_pair_heads(MODELS / "bread_pairs.npz")
+    pairs = load_pair_heads(MODELS / "03_trained/bread_pairs.npz")
     outside = load_outside_references()
     report, approved = {}, {}
     for target, rivals in FAMILIES:
@@ -69,12 +69,12 @@ def main():
             references["targeted"] = {**references.get("targeted", {}), **family}
         report[target] = {"accepted": accepted, "no_regression": bool(safe), "improved": bool(improved), "holdout_counts": dict(counts), "results": comparison}
     if approved:
-        np.savez_compressed(MODELS / "targeted_bread.npz", **references["targeted"])
+        np.savez_compressed(MODELS / "03_trained/targeted_bread.npz", **references["targeted"])
     assert hashlib.sha256(active.read_bytes()).hexdigest() == digest
     report["active_head_sha256"] = digest
     report["reference_groups"] = {k: len(v) for k,v in candidate.items()}
     report["weights_changed"] = False
-    (MODELS / "targeted_bread_evaluation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (MODELS / "reports/targeted_bread_evaluation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Approved reference families:", [k for k in ("vatrushka","kalach") if report[k]["accepted"]])
 
 if __name__ == "__main__":
