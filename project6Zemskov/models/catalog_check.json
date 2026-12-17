@@ -1,0 +1,1649 @@
+{
+  "app_version": "bakery-app-v16",
+  "references_sha256": "96263af08acb53188008356c0bc09a746b22fd27651f667908a1a611c12f0c72",
+  "weights": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
+  "results": [
+    {
+      "id": "10754956",
+      "split": "test",
+      "target": "baguette",
+      "mode": "trained",
+      "status": "known",
+      "first": "baguette",
+      "outside": 0.71
+    },
+    {
+      "id": "150590680",
+      "split": "test",
+      "target": "baguette",
+      "mode": "trained",
+      "status": "known",
+      "first": "baguette",
+      "outside": 7.39
+    },
+    {
+      "id": "117145020",
+      "split": "test",
+      "target": "ciabatta",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "toast",
+      "outside": 4.64
+    },
+    {
+      "id": "98056662",
+      "split": "test",
+      "target": "brioche",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "saika",
+      "outside": 15.69
+    },
+    {
+      "id": "161346763",
+      "split": "test",
+      "target": "karavay",
+      "mode": "trained",
+      "status": "known",
+      "first": "karavay",
+      "outside": 1.22
+    },
+    {
+      "id": "132394780",
+      "split": "test",
+      "target": "croissant",
+      "mode": "trained",
+      "status": "known",
+      "first": "croissant",
+      "outside": 19.42
+    },
+    {
+      "id": "136174858",
+      "split": "test",
+      "target": "croissant",
+      "mode": "trained",
+      "status": "known",
+      "first": "croissant",
+      "outside": 2.27
+    },
+    {
+      "id": "18494752",
+      "split": "test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "vatrushka",
+      "outside": 1.41
+    },
+    {
+      "id": "19556940",
+      "split": "test",
+      "target": "pirozhok",
+      "mode": "trained",
+      "status": "known",
+      "first": "pirozhok",
+      "outside": 15.47
+    },
+    {
+      "id": "10301429",
+      "split": "test",
+      "target": "cinnamon",
+      "mode": "trained",
+      "status": "known",
+      "first": "cinnamon",
+      "outside": 3.05
+    },
+    {
+      "id": "83514001",
+      "split": "test",
+      "target": "cinnamon",
+      "mode": "trained",
+      "status": "known",
+      "first": "cinnamon",
+      "outside": 3.23
+    },
+    {
+      "id": "103533989",
+      "split": "test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 1.53
+    },
+    {
+      "id": "24501386",
+      "split": "test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 1.94
+    },
+    {
+      "id": "39563079",
+      "split": "test",
+      "target": "donut",
+      "mode": "trained",
+      "status": "known",
+      "first": "donut",
+      "outside": 1.14
+    },
+    {
+      "id": "107910767",
+      "split": "test",
+      "target": "donut",
+      "mode": "trained",
+      "status": "known",
+      "first": "donut",
+      "outside": 3.77
+    },
+    {
+      "id": "77249626",
+      "split": "test",
+      "target": "donut",
+      "mode": "trained",
+      "status": "known",
+      "first": "donut",
+      "outside": 3.16
+    },
+    {
+      "id": "155916798",
+      "split": "test",
+      "target": "donut",
+      "mode": "trained",
+      "status": "known",
+      "first": "donut",
+      "outside": 20.13
+    },
+    {
+      "id": "72229629",
+      "split": "test",
+      "target": "lavash",
+      "mode": "trained",
+      "status": "known",
+      "first": "lavash",
+      "outside": 1.96
+    },
+    {
+      "id": "12062818",
+      "split": "test",
+      "target": "pita",
+      "mode": "trained",
+      "status": "known",
+      "first": "pita",
+      "outside": 8.88
+    },
+    {
+      "id": "152559917",
+      "split": "test",
+      "target": "pita",
+      "mode": "trained",
+      "status": "known",
+      "first": "pita",
+      "outside": 2.98
+    },
+    {
+      "id": "114927832",
+      "split": "test",
+      "target": "focaccia",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 97.99
+    },
+    {
+      "id": "31118236",
+      "split": "test",
+      "target": "focaccia",
+      "mode": "trained",
+      "status": "known",
+      "first": "focaccia",
+      "outside": 2.37
+    },
+    {
+      "id": "199670050",
+      "split": "test",
+      "target": "focaccia",
+      "mode": "trained",
+      "status": "known",
+      "first": "focaccia",
+      "outside": 8.46
+    },
+    {
+      "id": "off2000000133957",
+      "split": "test",
+      "target": "toast",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "toast",
+      "outside": 4.0
+    },
+    {
+      "id": "80791472",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 97.79
+    },
+    {
+      "id": "80791472",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 97.79
+    },
+    {
+      "id": "80791472",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 97.79
+    },
+    {
+      "id": "76252576",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 97.8
+    },
+    {
+      "id": "76252576",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 97.8
+    },
+    {
+      "id": "76252576",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 97.8
+    },
+    {
+      "id": "97169491",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.83
+    },
+    {
+      "id": "97169491",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.83
+    },
+    {
+      "id": "97169491",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.83
+    },
+    {
+      "id": "144635525",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 98.23
+    },
+    {
+      "id": "144635525",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 98.23
+    },
+    {
+      "id": "144635525",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 98.23
+    },
+    {
+      "id": "96409277",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.54
+    },
+    {
+      "id": "96409277",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.54
+    },
+    {
+      "id": "96409277",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.54
+    },
+    {
+      "id": "148157074",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 92.13
+    },
+    {
+      "id": "148157074",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 92.13
+    },
+    {
+      "id": "148157074",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 92.13
+    },
+    {
+      "id": "18365873",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.07
+    },
+    {
+      "id": "18365873",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.07
+    },
+    {
+      "id": "18365873",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.07
+    },
+    {
+      "id": "164959",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 95.31
+    },
+    {
+      "id": "164959",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 95.31
+    },
+    {
+      "id": "164959",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 95.31
+    },
+    {
+      "id": "98469414",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 97.76
+    },
+    {
+      "id": "98469414",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 97.76
+    },
+    {
+      "id": "98469414",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 97.76
+    },
+    {
+      "id": "83154603",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "83154603",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "83154603",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "10260993",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.02
+    },
+    {
+      "id": "10260993",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.02
+    },
+    {
+      "id": "10260993",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.02
+    },
+    {
+      "id": "68875096",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 86.71
+    },
+    {
+      "id": "68875096",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 86.71
+    },
+    {
+      "id": "68875096",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 86.71
+    },
+    {
+      "id": "163223138",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 74.55
+    },
+    {
+      "id": "163223138",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 74.55
+    },
+    {
+      "id": "163223138",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 74.55
+    },
+    {
+      "id": "33078923",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.34
+    },
+    {
+      "id": "33078923",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.34
+    },
+    {
+      "id": "33078923",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.34
+    },
+    {
+      "id": "84717270",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 75.5
+    },
+    {
+      "id": "84717270",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 75.5
+    },
+    {
+      "id": "84717270",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 75.5
+    },
+    {
+      "id": "189462449",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 73.86
+    },
+    {
+      "id": "189462449",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 73.86
+    },
+    {
+      "id": "189462449",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 73.86
+    },
+    {
+      "id": "95619801",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 86.61
+    },
+    {
+      "id": "95619801",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 86.61
+    },
+    {
+      "id": "95619801",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 86.61
+    },
+    {
+      "id": "95619732",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 84.4
+    },
+    {
+      "id": "95619732",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 84.4
+    },
+    {
+      "id": "95619732",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 84.4
+    },
+    {
+      "id": "100303227",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 98.76
+    },
+    {
+      "id": "100303227",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 98.76
+    },
+    {
+      "id": "100303227",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 98.76
+    },
+    {
+      "id": "105918958",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 97.59
+    },
+    {
+      "id": "105918958",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 97.59
+    },
+    {
+      "id": "105918958",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 97.59
+    },
+    {
+      "id": "17252637",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.88
+    },
+    {
+      "id": "17252637",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.88
+    },
+    {
+      "id": "17252637",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.88
+    },
+    {
+      "id": "137706460",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 56.79
+    },
+    {
+      "id": "137706460",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 56.79
+    },
+    {
+      "id": "137706460",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 56.79
+    },
+    {
+      "id": "commons_9952855a79a54c31",
+      "split": "new_test",
+      "target": "ciabatta",
+      "mode": "trained",
+      "status": "known",
+      "first": "ciabatta",
+      "outside": 5.45
+    },
+    {
+      "id": "commons_37ed2160d0f85187",
+      "split": "new_test",
+      "target": "karavay",
+      "mode": "trained",
+      "status": "known",
+      "first": "karavay",
+      "outside": 8.58
+    },
+    {
+      "id": "commons_def4ea1c222c7db5",
+      "split": "new_test",
+      "target": "cinnamon",
+      "mode": "trained",
+      "status": "known",
+      "first": "cinnamon",
+      "outside": 0.68
+    },
+    {
+      "id": "commons_fd27c189ffc1b554",
+      "split": "new_test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 31.88
+    },
+    {
+      "id": "commons_2f42a5dfaf307d01",
+      "split": "new_test",
+      "target": "toast",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "toast",
+      "outside": 6.53
+    },
+    {
+      "id": "commons_a1921a6356bfbbec",
+      "split": "new_test",
+      "target": "pirozhok",
+      "mode": "trained",
+      "status": "known",
+      "first": "pirozhok",
+      "outside": 20.19
+    },
+    {
+      "id": "commons_ba24bcebd6df7e12",
+      "split": "new_test",
+      "target": "baguette",
+      "mode": "trained",
+      "status": "known",
+      "first": "baguette",
+      "outside": 1.25
+    },
+    {
+      "id": "commons_56d1cb876f3f3656",
+      "split": "new_test",
+      "target": "brioche",
+      "mode": "trained",
+      "status": "known",
+      "first": "vatrushka",
+      "outside": 14.96
+    },
+    {
+      "id": "commons_86b66482867da628",
+      "split": "new_test",
+      "target": "croissant",
+      "mode": "trained",
+      "status": "known",
+      "first": "croissant",
+      "outside": 1.63
+    },
+    {
+      "id": "commons_ff61348de63115d4",
+      "split": "new_test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 0.72
+    },
+    {
+      "id": "commons_5a3b7b186a9f2db1",
+      "split": "new_test",
+      "target": "focaccia",
+      "mode": "trained",
+      "status": "known",
+      "first": "focaccia",
+      "outside": 20.29
+    },
+    {
+      "id": "commons_4207316ddd449a05",
+      "split": "new_test",
+      "target": "donut",
+      "mode": "trained",
+      "status": "known",
+      "first": "donut",
+      "outside": 13.76
+    },
+    {
+      "id": "commons_c9ebdcb60aa17c2c",
+      "split": "new_test",
+      "target": "baguette",
+      "mode": "trained",
+      "status": "known",
+      "first": "baguette",
+      "outside": 1.43
+    },
+    {
+      "id": "commons_d32c9d66ef8dd468",
+      "split": "new_test",
+      "target": "ciabatta",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "ciabatta",
+      "outside": 2.14
+    },
+    {
+      "id": "commons_1d0f8e2882bdab1b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 88.4
+    },
+    {
+      "id": "commons_1d0f8e2882bdab1b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 88.4
+    },
+    {
+      "id": "commons_1d0f8e2882bdab1b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 88.4
+    },
+    {
+      "id": "commons_3af12231ee371f95",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.98
+    },
+    {
+      "id": "commons_3af12231ee371f95",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.98
+    },
+    {
+      "id": "commons_3af12231ee371f95",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.98
+    },
+    {
+      "id": "commons_4c85f99b3736b29a",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.99
+    },
+    {
+      "id": "commons_4c85f99b3736b29a",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.99
+    },
+    {
+      "id": "commons_4c85f99b3736b29a",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.99
+    },
+    {
+      "id": "commons_f68d4835b688ac30",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 68.77
+    },
+    {
+      "id": "commons_f68d4835b688ac30",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 68.77
+    },
+    {
+      "id": "commons_f68d4835b688ac30",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 68.77
+    },
+    {
+      "id": "commons_eff9cb6e624eaf25",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 86.27
+    },
+    {
+      "id": "commons_eff9cb6e624eaf25",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 86.27
+    },
+    {
+      "id": "commons_eff9cb6e624eaf25",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 86.27
+    },
+    {
+      "id": "commons_bb1fbe0c137c6247",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.41
+    },
+    {
+      "id": "commons_bb1fbe0c137c6247",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.41
+    },
+    {
+      "id": "commons_bb1fbe0c137c6247",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.41
+    },
+    {
+      "id": "commons_6691b7e39af56a0b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.37
+    },
+    {
+      "id": "commons_6691b7e39af56a0b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.37
+    },
+    {
+      "id": "commons_6691b7e39af56a0b",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.37
+    },
+    {
+      "id": "commons_b36f2f0f7f8bbb9d",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.77
+    },
+    {
+      "id": "commons_b36f2f0f7f8bbb9d",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.77
+    },
+    {
+      "id": "commons_b36f2f0f7f8bbb9d",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.77
+    },
+    {
+      "id": "web_plushka_edimdoma_galina",
+      "split": "new_test",
+      "target": "plushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "plushka",
+      "outside": 1.92
+    },
+    {
+      "id": "web_darnitsky_borschandbeyond",
+      "split": "new_test",
+      "target": "darnitsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "darnitsky",
+      "outside": 5.16
+    },
+    {
+      "id": "web_borodinsky_gastronom",
+      "split": "new_test",
+      "target": "borodinsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "borodinsky",
+      "outside": 6.71
+    },
+    {
+      "id": "web_baton_delikateska",
+      "split": "new_test",
+      "target": "baton",
+      "mode": "trained",
+      "status": "known",
+      "first": "baton",
+      "outside": 2.94
+    },
+    {
+      "id": "web_toast_auntmillies",
+      "split": "new_test",
+      "target": "toast",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "baton",
+      "outside": 1.49
+    },
+    {
+      "id": "web_bublik_bonfit",
+      "split": "new_test",
+      "target": "bublik",
+      "mode": "trained",
+      "status": "known",
+      "first": "bublik",
+      "outside": 0.6
+    },
+    {
+      "id": "web_kulich_ch1ef",
+      "split": "new_test",
+      "target": "kulich",
+      "mode": "trained",
+      "status": "known",
+      "first": "kulich",
+      "outside": 5.89
+    },
+    {
+      "id": "web_vatrushka_djurenko_2011",
+      "split": "new_test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "vatrushka",
+      "outside": 4.59
+    },
+    {
+      "id": "web_pita_gastronom_48831",
+      "split": "new_test",
+      "target": "pita",
+      "mode": "trained",
+      "status": "known",
+      "first": "pita",
+      "outside": 1.7
+    },
+    {
+      "id": "web_lavash_edimdoma_15463",
+      "split": "new_test",
+      "target": "lavash",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "lavash",
+      "outside": 2.96
+    },
+    {
+      "id": "web_baton_edimdoma_14165",
+      "split": "new_test",
+      "target": "baton",
+      "mode": "trained",
+      "status": "known",
+      "first": "baton",
+      "outside": 6.63
+    },
+    {
+      "id": "web_ciabatta_kingarthur_5999",
+      "split": "new_test",
+      "target": "ciabatta",
+      "mode": "trained",
+      "status": "known",
+      "first": "ciabatta",
+      "outside": 7.23
+    },
+    {
+      "id": "web_brioche_artesane_1001",
+      "split": "new_test",
+      "target": "brioche",
+      "mode": "trained",
+      "status": "known",
+      "first": "saika",
+      "outside": 6.92
+    },
+    {
+      "id": "targeted_vatrushka_apple_gastronom",
+      "split": "new_test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "vatrushka",
+      "outside": 3.83
+    },
+    {
+      "id": "targeted_vatrushka_jam_lifehacker",
+      "split": "new_test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "vatrushka",
+      "outside": 2.43
+    },
+    {
+      "id": "targeted_kalach_christmas_russianfood",
+      "split": "new_test",
+      "target": "kalach",
+      "mode": "trained",
+      "status": "known",
+      "first": "poppy",
+      "outside": 6.65
+    },
+    {
+      "id": "targeted_pretzel_gastronom_19060",
+      "split": "new_test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 0.94
+    },
+    {
+      "id": "targeted_pirozhok_cherry_gastronom",
+      "split": "new_test",
+      "target": "pirozhok",
+      "mode": "trained",
+      "status": "known",
+      "first": "pirozhok",
+      "outside": 6.06
+    },
+    {
+      "id": "commons_5f8050b17c9ec96f",
+      "split": "new_test",
+      "target": "pretzel",
+      "mode": "trained",
+      "status": "known",
+      "first": "pretzel",
+      "outside": 1.92
+    },
+    {
+      "id": "targeted_vatrushka_jam_arecooking",
+      "split": "new_test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "vatrushka",
+      "outside": 6.61
+    },
+    {
+      "id": "targeted_plushka_saechka",
+      "split": "new_test",
+      "target": "plushka",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "cinnamon",
+      "outside": 2.56
+    },
+    {
+      "id": "targeted_poppy_iamcook5735",
+      "split": "new_test",
+      "target": "poppy",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "poppy",
+      "outside": 37.39
+    },
+    {
+      "id": "targeted_borodinsky_gotovim",
+      "split": "new_test",
+      "target": "borodinsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "borodinsky",
+      "outside": 1.2
+    },
+    {
+      "id": "targeted_darnitsky_finecooking",
+      "split": "new_test",
+      "target": "darnitsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "darnitsky",
+      "outside": 3.67
+    },
+    {
+      "id": "targeted_saika_edim137109",
+      "split": "new_test",
+      "target": "saika",
+      "mode": "trained",
+      "status": "known",
+      "first": "baton",
+      "outside": 10.58
+    },
+    {
+      "id": "catalog_baton_c2e1cf9cfa2dbc",
+      "split": "new_test",
+      "target": "baton",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "croissant",
+      "outside": 9.55
+    },
+    {
+      "id": "catalog_kalach_17d5bde8378037",
+      "split": "new_test",
+      "target": "kalach",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "kalach",
+      "outside": 8.64
+    },
+    {
+      "id": "catalog_borodinsky_8182675752621c",
+      "split": "new_test",
+      "target": "borodinsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "borodinsky",
+      "outside": 1.36
+    },
+    {
+      "id": "catalog_darnitsky_04a4eeb1b9d360",
+      "split": "new_test",
+      "target": "darnitsky",
+      "mode": "trained",
+      "status": "known",
+      "first": "darnitsky",
+      "outside": 2.23
+    },
+    {
+      "id": "catalog_plushka_018d12ae698405",
+      "split": "new_test",
+      "target": "plushka",
+      "mode": "trained",
+      "status": "known",
+      "first": "plushka",
+      "outside": 7.57
+    },
+    {
+      "id": "catalog_poppy_d573a8d8e9388b",
+      "split": "new_test",
+      "target": "poppy",
+      "mode": "trained",
+      "status": "known",
+      "first": "poppy",
+      "outside": 3.3
+    },
+    {
+      "id": "catalog_lavash_43d6b7eab78af9",
+      "split": "new_test",
+      "target": "lavash",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "lavash",
+      "outside": 3.75
+    },
+    {
+      "id": "catalog_pita_74d0995155d6a9",
+      "split": "new_test",
+      "target": "pita",
+      "mode": "trained",
+      "status": "known",
+      "first": "pita",
+      "outside": 5.12
+    },
+    {
+      "id": "catalog_focaccia_e69fe0829278dd",
+      "split": "new_test",
+      "target": "focaccia",
+      "mode": "trained",
+      "status": "known",
+      "first": "focaccia",
+      "outside": 28.43
+    },
+    {
+      "id": "catalog_kulich_b1e6de9c8552fa",
+      "split": "new_test",
+      "target": "kulich",
+      "mode": "trained",
+      "status": "known",
+      "first": "kulich",
+      "outside": 3.29
+    },
+    {
+      "id": "catalog_vatrushka_d7246697f299b5",
+      "split": "new_test",
+      "target": "vatrushka",
+      "mode": "trained",
+      "status": "uncertain",
+      "first": "vatrushka",
+      "outside": 7.1
+    },
+    {
+      "id": "outside-apple-01",
+      "split": "apple",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 94.69
+    },
+    {
+      "id": "outside-apple-01",
+      "split": "apple",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 94.69
+    },
+    {
+      "id": "outside-apple-01",
+      "split": "apple",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 94.69
+    },
+    {
+      "id": "outside-apple-02",
+      "split": "apple",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 93.03
+    },
+    {
+      "id": "outside-apple-02",
+      "split": "apple",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 93.03
+    },
+    {
+      "id": "outside-apple-02",
+      "split": "apple",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 93.03
+    },
+    {
+      "id": "outside-apple-03",
+      "split": "apple",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 94.58
+    },
+    {
+      "id": "outside-apple-03",
+      "split": "apple",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 94.58
+    },
+    {
+      "id": "outside-apple-03",
+      "split": "apple",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 94.58
+    },
+    {
+      "id": "outside-apple-04",
+      "split": "apple",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "outside-apple-04",
+      "split": "apple",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "outside-apple-04",
+      "split": "apple",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 96.25
+    },
+    {
+      "id": "outside-apple-05",
+      "split": "apple",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 90.34
+    },
+    {
+      "id": "outside-apple-05",
+      "split": "apple",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 90.34
+    },
+    {
+      "id": "outside-apple-05",
+      "split": "apple",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 90.34
+    }
+  ],
+  "unavailable": [],
+  "summary": {
+    "test": {
+      "total": 24,
+      "known_correct": 20,
+      "rejected": 1,
+      "wrong_known": 0,
+      "uncertain": 3
+    },
+    "new_test": {
+      "total": 50,
+      "known_correct": 35,
+      "rejected": 0,
+      "wrong_known": 4,
+      "uncertain": 11
+    },
+    "outside_test": {
+      "total": 30,
+      "known_correct": 0,
+      "rejected": 30,
+      "wrong_known": 0,
+      "uncertain": 0
+    },
+    "apple": {
+      "total": 5,
+      "known_correct": 0,
+      "rejected": 5,
+      "wrong_known": 0,
+      "uncertain": 0
+    }
+  }
+}

@@ -5512,8 +5512,8 @@
       "trained": {
         "test": 24,
         "outside_test": 30,
-        "top1": 22,
-        "top3": 22,
+        "top1": 21,
+        "top3": 21,
         "accepted_correct": 20,
         "known_rejected": 1,
         "outside_rejected": 30,
@@ -5569,7 +5569,7 @@
           },
           "focaccia": {
             "total": 3,
-            "correct": 3
+            "correct": 2
           },
           "toast": {
             "total": 1,
@@ -5659,7 +5659,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 2.27
           },
           {
             "id": "18494752",
@@ -5743,7 +5743,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 1.12
+            "outside": 1.14
           },
           {
             "id": "107910767",
@@ -5755,7 +5755,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 2.29
+            "outside": 3.77
           },
           {
             "id": "77249626",
@@ -5767,7 +5767,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 1.44
+            "outside": 3.16
           },
           {
             "id": "155916798",
@@ -5820,12 +5820,8 @@
           {
             "id": "114927832",
             "target": "focaccia",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "vatrushka",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.99
           },
@@ -5868,360 +5864,240 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "darnitsky",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "saika",
-            "top3": [
-              "saika",
-              "poppy",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "lavash",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "donut",
-            "top3": [
-              "donut",
-              "lavash",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "brioche",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "pirozhok",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "donut",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "pirozhok",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "sushka",
-              "focaccia"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "lavash",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "donut",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "sushka",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "ciabatta",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "pirozhok",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "donut",
-            "top3": [
-              "donut",
-              "lavash",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           }
@@ -6230,8 +6106,8 @@
       "adapted": {
         "test": 24,
         "outside_test": 30,
-        "top1": 21,
-        "top3": 22,
+        "top1": 20,
+        "top3": 21,
         "accepted_correct": 17,
         "known_rejected": 1,
         "outside_rejected": 30,
@@ -6287,7 +6163,7 @@
           },
           "focaccia": {
             "total": 3,
-            "correct": 2
+            "correct": 1
           },
           "toast": {
             "total": 1,
@@ -6377,7 +6253,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 2.27
           },
           {
             "id": "18494752",
@@ -6461,7 +6337,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 1.12
+            "outside": 1.14
           },
           {
             "id": "107910767",
@@ -6473,7 +6349,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 2.29
+            "outside": 3.77
           },
           {
             "id": "77249626",
@@ -6485,7 +6361,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 1.44
+            "outside": 3.16
           },
           {
             "id": "155916798",
@@ -6538,12 +6414,8 @@
           {
             "id": "114927832",
             "target": "focaccia",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.99
           },
@@ -6586,360 +6458,240 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "baguette",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "saika",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "donut",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "baguette",
-              "bublik"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "brioche",
-            "top3": [
-              "brioche",
-              "pirozhok",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "croissant",
-            "top3": [
-              "croissant",
-              "donut",
-              "bublik"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "croissant",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "croissant",
-              "borodinsky"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "cinnamon",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "lavash",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "focaccia",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "poppy",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "kulich",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "pita",
-              "karavay"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "cinnamon",
-            "top3": [
-              "cinnamon",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           }
@@ -6948,8 +6700,8 @@
       "text": {
         "test": 24,
         "outside_test": 30,
-        "top1": 18,
-        "top3": 21,
+        "top1": 17,
+        "top3": 20,
         "accepted_correct": 16,
         "known_rejected": 1,
         "outside_rejected": 30,
@@ -7005,7 +6757,7 @@
           },
           "focaccia": {
             "total": 3,
-            "correct": 1
+            "correct": 0
           },
           "toast": {
             "total": 1,
@@ -7095,7 +6847,7 @@
               "baguette"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 2.27
           },
           {
             "id": "18494752",
@@ -7179,7 +6931,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 1.12
+            "outside": 1.14
           },
           {
             "id": "107910767",
@@ -7191,7 +6943,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 2.29
+            "outside": 3.77
           },
           {
             "id": "77249626",
@@ -7203,7 +6955,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 1.44
+            "outside": 3.16
           },
           {
             "id": "155916798",
@@ -7256,12 +7008,8 @@
           {
             "id": "114927832",
             "target": "focaccia",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "bublik"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.99
           },
@@ -7304,360 +7052,240 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "baton",
-              "darnitsky"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "darnitsky",
-            "top3": [
-              "darnitsky",
-              "saika",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "kalach"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "bublik",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "croissant",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "croissant",
-            "top3": [
-              "croissant",
-              "bublik",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "croissant",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "saika",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "lavash",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "pirozhok",
-              "kalach"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "cinnamon",
-            "top3": [
-              "cinnamon",
-              "kulich",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "plushka",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "plushka",
-              "kulich"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "focaccia",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "pretzel",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baguette",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baton",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "sushka",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "pretzel",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baton",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           }
@@ -7772,264 +7400,176 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "darnitsky",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "saika",
-            "top3": [
-              "saika",
-              "poppy",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "lavash",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "donut",
-            "top3": [
-              "donut",
-              "lavash",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "brioche",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "pirozhok",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "donut",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "pirozhok",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "sushka",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "sushka",
-              "focaccia"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "lavash",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "donut",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
@@ -8079,7 +7619,7 @@
               "donut"
             ],
             "status": "known",
-            "outside": 8.95
+            "outside": 31.88
           },
           {
             "id": "commons_2f42a5dfaf307d01",
@@ -8127,7 +7667,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 5.0
+            "outside": 14.96
           },
           {
             "id": "commons_86b66482867da628",
@@ -8204,96 +7744,64 @@
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "sushka",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "ciabatta",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "pirozhok",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "donut",
-            "top3": [
-              "donut",
-              "lavash",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           },
@@ -8355,7 +7863,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 1.45
+            "outside": 1.49
           },
           {
             "id": "web_bublik_bonfit",
@@ -8367,7 +7875,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 0.42
+            "outside": 0.6
           },
           {
             "id": "web_kulich_ch1ef",
@@ -8838,264 +8346,176 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "baguette",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "saika",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "donut",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "baguette",
-              "bublik"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "brioche",
-            "top3": [
-              "brioche",
-              "pirozhok",
-              "croissant"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "croissant",
-            "top3": [
-              "croissant",
-              "donut",
-              "bublik"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "croissant",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "croissant",
-              "borodinsky"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "cinnamon",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "lavash",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "focaccia",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "cinnamon",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "poppy",
-              "cinnamon"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "kulich",
-              "donut"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
@@ -9145,7 +8565,7 @@
               "donut"
             ],
             "status": "known",
-            "outside": 8.95
+            "outside": 31.88
           },
           {
             "id": "commons_2f42a5dfaf307d01",
@@ -9193,7 +8613,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 5.0
+            "outside": 14.96
           },
           {
             "id": "commons_86b66482867da628",
@@ -9270,96 +8690,64 @@
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "pita",
-              "karavay"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "cinnamon",
-            "top3": [
-              "cinnamon",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           },
@@ -9421,7 +8809,7 @@
               "baguette"
             ],
             "status": "uncertain",
-            "outside": 1.45
+            "outside": 1.49
           },
           {
             "id": "web_bublik_bonfit",
@@ -9433,7 +8821,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 0.42
+            "outside": 0.6
           },
           {
             "id": "web_kulich_ch1ef",
@@ -9904,264 +9292,176 @@
           {
             "id": "80791472",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "baton",
-              "darnitsky"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.0
+            "outside": 97.79
           },
           {
             "id": "76252576",
             "target": "outside",
-            "first": "darnitsky",
-            "top3": [
-              "darnitsky",
-              "saika",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.34
+            "outside": 97.8
           },
           {
             "id": "97169491",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "kalach"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.89
+            "outside": 96.83
           },
           {
             "id": "144635525",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 95.0
+            "outside": 98.23
           },
           {
             "id": "96409277",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "donut",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.8
+            "outside": 99.54
           },
           {
             "id": "148157074",
             "target": "outside",
-            "first": "toast",
-            "top3": [
-              "toast",
-              "bublik",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 91.89
+            "outside": 92.13
           },
           {
             "id": "18365873",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "croissant",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 89.26
+            "outside": 96.07
           },
           {
             "id": "164959",
             "target": "outside",
-            "first": "pirozhok",
-            "top3": [
-              "pirozhok",
-              "baton",
-              "brioche"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 87.34
+            "outside": 95.31
           },
           {
             "id": "98469414",
             "target": "outside",
-            "first": "croissant",
-            "top3": [
-              "croissant",
-              "bublik",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 93.68
+            "outside": 97.76
           },
           {
             "id": "83154603",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "croissant",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.77
+            "outside": 96.25
           },
           {
             "id": "10260993",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "saika",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.22
+            "outside": 96.02
           },
           {
             "id": "68875096",
             "target": "outside",
-            "first": "sushka",
-            "top3": [
-              "sushka",
-              "lavash",
-              "saika"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.71
           },
           {
             "id": "163223138",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "sushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 74.55
           },
           {
             "id": "33078923",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "pirozhok",
-              "kalach"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 90.97
+            "outside": 96.34
           },
           {
             "id": "84717270",
             "target": "outside",
-            "first": "cinnamon",
-            "top3": [
-              "cinnamon",
-              "kulich",
-              "vatrushka"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 75.5
           },
           {
             "id": "189462449",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "borodinsky",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 73.86
           },
           {
             "id": "95619801",
             "target": "outside",
-            "first": "kulich",
-            "top3": [
-              "kulich",
-              "plushka",
-              "poppy"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 86.61
           },
           {
             "id": "95619732",
             "target": "outside",
-            "first": "poppy",
-            "top3": [
-              "poppy",
-              "plushka",
-              "kulich"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 84.4
           },
           {
             "id": "100303227",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 98.76
           },
           {
             "id": "105918958",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 97.59
           },
           {
             "id": "17252637",
             "target": "outside",
-            "first": "focaccia",
-            "top3": [
-              "focaccia",
-              "ciabatta",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.88
           },
           {
             "id": "137706460",
             "target": "outside",
-            "first": "ciabatta",
-            "top3": [
-              "ciabatta",
-              "focaccia",
-              "pita"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 56.79
           },
@@ -10211,7 +9511,7 @@
               "donut"
             ],
             "status": "known",
-            "outside": 8.95
+            "outside": 31.88
           },
           {
             "id": "commons_2f42a5dfaf307d01",
@@ -10259,7 +9559,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 5.0
+            "outside": 14.96
           },
           {
             "id": "commons_86b66482867da628",
@@ -10336,96 +9636,64 @@
           {
             "id": "commons_1d0f8e2882bdab1b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "pretzel",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 88.4
           },
           {
             "id": "commons_3af12231ee371f95",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baton"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.98
           },
           {
             "id": "commons_4c85f99b3736b29a",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baguette",
-              "ciabatta"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.99
           },
           {
             "id": "commons_f68d4835b688ac30",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baton",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 68.77
           },
           {
             "id": "commons_eff9cb6e624eaf25",
             "target": "outside",
-            "first": "baton",
-            "top3": [
-              "baton",
-              "sushka",
-              "toast"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 73.66
+            "outside": 86.27
           },
           {
             "id": "commons_bb1fbe0c137c6247",
             "target": "outside",
-            "first": "baguette",
-            "top3": [
-              "baguette",
-              "pretzel",
-              "lavash"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
-            "outside": 98.29
+            "outside": 99.41
           },
           {
             "id": "commons_6691b7e39af56a0b",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "baton",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.37
           },
           {
             "id": "commons_b36f2f0f7f8bbb9d",
             "target": "outside",
-            "first": "lavash",
-            "top3": [
-              "lavash",
-              "toast",
-              "baguette"
-            ],
+            "first": null,
+            "top3": [],
             "status": "outside",
             "outside": 99.77
           },
@@ -10487,7 +9755,7 @@
               "baguette"
             ],
             "status": "uncertain",
-            "outside": 1.45
+            "outside": 1.49
           },
           {
             "id": "web_bublik_bonfit",
@@ -10499,7 +9767,7 @@
               "pretzel"
             ],
             "status": "known",
-            "outside": 0.42
+            "outside": 0.6
           },
           {
             "id": "web_kulich_ch1ef",
@@ -15932,5 +15200,7 @@
     "group_weighting": "inverse square root of source group size"
   },
   "evaluation_kind": "Current active checkpoint evaluated with actual prediction pipeline",
-  "active_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68"
+  "active_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
+  "app_version": "bakery-app-v16",
+  "references_sha256": "96263af08acb53188008356c0bc09a746b22fd27651f667908a1a611c12f0c72"
 }
