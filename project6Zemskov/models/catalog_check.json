@@ -1,6 +1,6 @@
 {
-  "app_version": "bakery-app-v16",
-  "references_sha256": "96263af08acb53188008356c0bc09a746b22fd27651f667908a1a611c12f0c72",
+  "app_version": "bakery-app-v17",
+  "references_sha256": "e2783d3b8dde7a17b7cd5bb03e0a979ce551d43ab876acc0ac3fea8d01160e06",
   "weights": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
   "results": [
     {
@@ -10,7 +10,7 @@
       "mode": "trained",
       "status": "known",
       "first": "baguette",
-      "outside": 0.71
+      "outside": 0.46
     },
     {
       "id": "150590680",
@@ -28,7 +28,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "toast",
-      "outside": 4.64
+      "outside": 5.93
     },
     {
       "id": "98056662",
@@ -37,7 +37,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "saika",
-      "outside": 15.69
+      "outside": 12.59
     },
     {
       "id": "161346763",
@@ -46,7 +46,7 @@
       "mode": "trained",
       "status": "known",
       "first": "karavay",
-      "outside": 1.22
+      "outside": 1.17
     },
     {
       "id": "132394780",
@@ -55,7 +55,7 @@
       "mode": "trained",
       "status": "known",
       "first": "croissant",
-      "outside": 19.42
+      "outside": 16.39
     },
     {
       "id": "136174858",
@@ -73,7 +73,7 @@
       "mode": "trained",
       "status": "known",
       "first": "vatrushka",
-      "outside": 1.41
+      "outside": 1.27
     },
     {
       "id": "19556940",
@@ -82,7 +82,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pirozhok",
-      "outside": 15.47
+      "outside": 14.42
     },
     {
       "id": "10301429",
@@ -91,7 +91,7 @@
       "mode": "trained",
       "status": "known",
       "first": "cinnamon",
-      "outside": 3.05
+      "outside": 2.32
     },
     {
       "id": "83514001",
@@ -100,7 +100,7 @@
       "mode": "trained",
       "status": "known",
       "first": "cinnamon",
-      "outside": 3.23
+      "outside": 2.89
     },
     {
       "id": "103533989",
@@ -109,7 +109,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pretzel",
-      "outside": 1.53
+      "outside": 1.18
     },
     {
       "id": "24501386",
@@ -118,7 +118,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pretzel",
-      "outside": 1.94
+      "outside": 1.74
     },
     {
       "id": "39563079",
@@ -163,7 +163,7 @@
       "mode": "trained",
       "status": "known",
       "first": "lavash",
-      "outside": 1.96
+      "outside": 1.3
     },
     {
       "id": "12062818",
@@ -172,7 +172,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pita",
-      "outside": 8.88
+      "outside": 7.56
     },
     {
       "id": "152559917",
@@ -199,7 +199,7 @@
       "mode": "trained",
       "status": "known",
       "first": "focaccia",
-      "outside": 2.37
+      "outside": 2.03
     },
     {
       "id": "199670050",
@@ -208,7 +208,7 @@
       "mode": "trained",
       "status": "known",
       "first": "focaccia",
-      "outside": 8.46
+      "outside": 7.29
     },
     {
       "id": "off2000000133957",
@@ -217,7 +217,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "toast",
-      "outside": 4.0
+      "outside": 3.8
     },
     {
       "id": "80791472",
@@ -820,7 +820,7 @@
       "mode": "trained",
       "status": "known",
       "first": "ciabatta",
-      "outside": 5.45
+      "outside": 4.81
     },
     {
       "id": "commons_37ed2160d0f85187",
@@ -838,7 +838,7 @@
       "mode": "trained",
       "status": "known",
       "first": "cinnamon",
-      "outside": 0.68
+      "outside": 0.62
     },
     {
       "id": "commons_fd27c189ffc1b554",
@@ -856,7 +856,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "toast",
-      "outside": 6.53
+      "outside": 5.63
     },
     {
       "id": "commons_a1921a6356bfbbec",
@@ -865,7 +865,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pirozhok",
-      "outside": 20.19
+      "outside": 13.95
     },
     {
       "id": "commons_ba24bcebd6df7e12",
@@ -883,7 +883,7 @@
       "mode": "trained",
       "status": "known",
       "first": "vatrushka",
-      "outside": 14.96
+      "outside": 12.18
     },
     {
       "id": "commons_86b66482867da628",
@@ -892,7 +892,7 @@
       "mode": "trained",
       "status": "known",
       "first": "croissant",
-      "outside": 1.63
+      "outside": 1.48
     },
     {
       "id": "commons_ff61348de63115d4",
@@ -901,7 +901,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pretzel",
-      "outside": 0.72
+      "outside": 0.65
     },
     {
       "id": "commons_5a3b7b186a9f2db1",
@@ -910,7 +910,7 @@
       "mode": "trained",
       "status": "known",
       "first": "focaccia",
-      "outside": 20.29
+      "outside": 17.2
     },
     {
       "id": "commons_4207316ddd449a05",
@@ -919,7 +919,7 @@
       "mode": "trained",
       "status": "known",
       "first": "donut",
-      "outside": 13.76
+      "outside": 13.04
     },
     {
       "id": "commons_c9ebdcb60aa17c2c",
@@ -928,7 +928,7 @@
       "mode": "trained",
       "status": "known",
       "first": "baguette",
-      "outside": 1.43
+      "outside": 1.3
     },
     {
       "id": "commons_d32c9d66ef8dd468",
@@ -937,7 +937,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "ciabatta",
-      "outside": 2.14
+      "outside": 1.9
     },
     {
       "id": "commons_1d0f8e2882bdab1b",
@@ -1162,7 +1162,7 @@
       "mode": "trained",
       "status": "known",
       "first": "plushka",
-      "outside": 1.92
+      "outside": 1.74
     },
     {
       "id": "web_darnitsky_borschandbeyond",
@@ -1216,7 +1216,7 @@
       "mode": "trained",
       "status": "known",
       "first": "kulich",
-      "outside": 5.89
+      "outside": 3.55
     },
     {
       "id": "web_vatrushka_djurenko_2011",
@@ -1225,7 +1225,7 @@
       "mode": "trained",
       "status": "known",
       "first": "vatrushka",
-      "outside": 4.59
+      "outside": 3.34
     },
     {
       "id": "web_pita_gastronom_48831",
@@ -1234,7 +1234,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pita",
-      "outside": 1.7
+      "outside": 1.25
     },
     {
       "id": "web_lavash_edimdoma_15463",
@@ -1243,7 +1243,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "lavash",
-      "outside": 2.96
+      "outside": 2.52
     },
     {
       "id": "web_baton_edimdoma_14165",
@@ -1252,7 +1252,7 @@
       "mode": "trained",
       "status": "known",
       "first": "baton",
-      "outside": 6.63
+      "outside": 6.3
     },
     {
       "id": "web_ciabatta_kingarthur_5999",
@@ -1270,7 +1270,7 @@
       "mode": "trained",
       "status": "known",
       "first": "saika",
-      "outside": 6.92
+      "outside": 6.4
     },
     {
       "id": "targeted_vatrushka_apple_gastronom",
@@ -1279,7 +1279,7 @@
       "mode": "trained",
       "status": "known",
       "first": "vatrushka",
-      "outside": 3.83
+      "outside": 3.49
     },
     {
       "id": "targeted_vatrushka_jam_lifehacker",
@@ -1288,7 +1288,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "vatrushka",
-      "outside": 2.43
+      "outside": 3.75
     },
     {
       "id": "targeted_kalach_christmas_russianfood",
@@ -1297,7 +1297,7 @@
       "mode": "trained",
       "status": "known",
       "first": "poppy",
-      "outside": 6.65
+      "outside": 5.08
     },
     {
       "id": "targeted_pretzel_gastronom_19060",
@@ -1306,7 +1306,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pretzel",
-      "outside": 0.94
+      "outside": 0.88
     },
     {
       "id": "targeted_pirozhok_cherry_gastronom",
@@ -1315,7 +1315,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pirozhok",
-      "outside": 6.06
+      "outside": 13.13
     },
     {
       "id": "commons_5f8050b17c9ec96f",
@@ -1324,7 +1324,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pretzel",
-      "outside": 1.92
+      "outside": 1.73
     },
     {
       "id": "targeted_vatrushka_jam_arecooking",
@@ -1333,7 +1333,7 @@
       "mode": "trained",
       "status": "known",
       "first": "vatrushka",
-      "outside": 6.61
+      "outside": 4.03
     },
     {
       "id": "targeted_plushka_saechka",
@@ -1342,16 +1342,16 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "cinnamon",
-      "outside": 2.56
+      "outside": 1.61
     },
     {
       "id": "targeted_poppy_iamcook5735",
       "split": "new_test",
       "target": "poppy",
       "mode": "trained",
-      "status": "uncertain",
+      "status": "known",
       "first": "poppy",
-      "outside": 37.39
+      "outside": 21.63
     },
     {
       "id": "targeted_borodinsky_gotovim",
@@ -1360,7 +1360,7 @@
       "mode": "trained",
       "status": "known",
       "first": "borodinsky",
-      "outside": 1.2
+      "outside": 0.85
     },
     {
       "id": "targeted_darnitsky_finecooking",
@@ -1369,7 +1369,7 @@
       "mode": "trained",
       "status": "known",
       "first": "darnitsky",
-      "outside": 3.67
+      "outside": 3.44
     },
     {
       "id": "targeted_saika_edim137109",
@@ -1378,7 +1378,7 @@
       "mode": "trained",
       "status": "known",
       "first": "baton",
-      "outside": 10.58
+      "outside": 9.18
     },
     {
       "id": "catalog_baton_c2e1cf9cfa2dbc",
@@ -1387,7 +1387,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "croissant",
-      "outside": 9.55
+      "outside": 6.02
     },
     {
       "id": "catalog_kalach_17d5bde8378037",
@@ -1396,7 +1396,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "kalach",
-      "outside": 8.64
+      "outside": 8.02
     },
     {
       "id": "catalog_borodinsky_8182675752621c",
@@ -1405,7 +1405,7 @@
       "mode": "trained",
       "status": "known",
       "first": "borodinsky",
-      "outside": 1.36
+      "outside": 1.03
     },
     {
       "id": "catalog_darnitsky_04a4eeb1b9d360",
@@ -1414,7 +1414,7 @@
       "mode": "trained",
       "status": "known",
       "first": "darnitsky",
-      "outside": 2.23
+      "outside": 2.03
     },
     {
       "id": "catalog_plushka_018d12ae698405",
@@ -1423,7 +1423,7 @@
       "mode": "trained",
       "status": "known",
       "first": "plushka",
-      "outside": 7.57
+      "outside": 5.85
     },
     {
       "id": "catalog_poppy_d573a8d8e9388b",
@@ -1432,7 +1432,7 @@
       "mode": "trained",
       "status": "known",
       "first": "poppy",
-      "outside": 3.3
+      "outside": 1.96
     },
     {
       "id": "catalog_lavash_43d6b7eab78af9",
@@ -1441,7 +1441,7 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "lavash",
-      "outside": 3.75
+      "outside": 2.02
     },
     {
       "id": "catalog_pita_74d0995155d6a9",
@@ -1450,7 +1450,7 @@
       "mode": "trained",
       "status": "known",
       "first": "pita",
-      "outside": 5.12
+      "outside": 4.96
     },
     {
       "id": "catalog_focaccia_e69fe0829278dd",
@@ -1459,7 +1459,7 @@
       "mode": "trained",
       "status": "known",
       "first": "focaccia",
-      "outside": 28.43
+      "outside": 5.1
     },
     {
       "id": "catalog_kulich_b1e6de9c8552fa",
@@ -1468,7 +1468,7 @@
       "mode": "trained",
       "status": "known",
       "first": "kulich",
-      "outside": 3.29
+      "outside": 1.38
     },
     {
       "id": "catalog_vatrushka_d7246697f299b5",
@@ -1477,7 +1477,277 @@
       "mode": "trained",
       "status": "uncertain",
       "first": "vatrushka",
-      "outside": 7.1
+      "outside": 5.15
+    },
+    {
+      "id": "ov_1011d574e8de782eb976",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 99.53
+    },
+    {
+      "id": "ov_1011d574e8de782eb976",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 99.53
+    },
+    {
+      "id": "ov_1011d574e8de782eb976",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 99.53
+    },
+    {
+      "id": "ov_36525a8a40043ed9fe1c",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 94.13
+    },
+    {
+      "id": "ov_36525a8a40043ed9fe1c",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 94.13
+    },
+    {
+      "id": "ov_36525a8a40043ed9fe1c",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 94.13
+    },
+    {
+      "id": "ov_580f8ae708d47e9a20a6",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 83.72
+    },
+    {
+      "id": "ov_580f8ae708d47e9a20a6",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 83.72
+    },
+    {
+      "id": "ov_580f8ae708d47e9a20a6",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 83.72
+    },
+    {
+      "id": "ov_48b3e42b6d16f604deb3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 71.01
+    },
+    {
+      "id": "ov_48b3e42b6d16f604deb3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 71.01
+    },
+    {
+      "id": "ov_48b3e42b6d16f604deb3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 71.01
+    },
+    {
+      "id": "ov_9b7b323e6985025e423f",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 73.07
+    },
+    {
+      "id": "ov_9b7b323e6985025e423f",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 73.07
+    },
+    {
+      "id": "ov_9b7b323e6985025e423f",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 73.07
+    },
+    {
+      "id": "ov_43ee959c8ac99a9020e9",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 75.13
+    },
+    {
+      "id": "ov_43ee959c8ac99a9020e9",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 75.13
+    },
+    {
+      "id": "ov_43ee959c8ac99a9020e9",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 75.13
+    },
+    {
+      "id": "ov_cdb263c5274b1317d041",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 87.95
+    },
+    {
+      "id": "ov_cdb263c5274b1317d041",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 87.95
+    },
+    {
+      "id": "ov_cdb263c5274b1317d041",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 87.95
+    },
+    {
+      "id": "ov_387c91ece619be828b64",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 80.57
+    },
+    {
+      "id": "ov_387c91ece619be828b64",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 80.57
+    },
+    {
+      "id": "ov_387c91ece619be828b64",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 80.57
+    },
+    {
+      "id": "ov_abf9fe36a4c5e0f0be55",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 85.85
+    },
+    {
+      "id": "ov_abf9fe36a4c5e0f0be55",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 85.85
+    },
+    {
+      "id": "ov_abf9fe36a4c5e0f0be55",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 85.85
+    },
+    {
+      "id": "ov_a007d0b5f3be158ac0e3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "trained",
+      "status": "outside",
+      "first": null,
+      "outside": 92.74
+    },
+    {
+      "id": "ov_a007d0b5f3be158ac0e3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "adapted",
+      "status": "outside",
+      "first": null,
+      "outside": 92.74
+    },
+    {
+      "id": "ov_a007d0b5f3be158ac0e3",
+      "split": "outside_test",
+      "target": "outside",
+      "mode": "text",
+      "status": "outside",
+      "first": null,
+      "outside": 92.74
     },
     {
       "id": "outside-apple-01",
@@ -1626,15 +1896,15 @@
     },
     "new_test": {
       "total": 50,
-      "known_correct": 35,
+      "known_correct": 36,
       "rejected": 0,
       "wrong_known": 4,
-      "uncertain": 11
+      "uncertain": 10
     },
     "outside_test": {
-      "total": 30,
+      "total": 40,
       "known_correct": 0,
-      "rejected": 30,
+      "rejected": 40,
       "wrong_known": 0,
       "uncertain": 0
     },

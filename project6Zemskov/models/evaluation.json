@@ -15201,6 +15201,6 @@
   },
   "evaluation_kind": "Current active checkpoint evaluated with actual prediction pipeline",
   "active_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
-  "app_version": "bakery-app-v16",
+  "app_version": "bakery-app-v17",
   "references_sha256": "96263af08acb53188008356c0bc09a746b22fd27651f667908a1a611c12f0c72"
 }
