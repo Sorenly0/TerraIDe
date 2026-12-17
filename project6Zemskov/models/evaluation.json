@@ -5587,7 +5587,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 0.71
+            "outside": 0.46
           },
           {
             "id": "150590680",
@@ -5611,7 +5611,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 4.64
+            "outside": 5.93
           },
           {
             "id": "98056662",
@@ -5623,7 +5623,7 @@
               "poppy"
             ],
             "status": "uncertain",
-            "outside": 15.69
+            "outside": 12.59
           },
           {
             "id": "161346763",
@@ -5635,7 +5635,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.22
+            "outside": 1.17
           },
           {
             "id": "132394780",
@@ -5647,7 +5647,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 19.42
+            "outside": 16.39
           },
           {
             "id": "136174858",
@@ -5671,7 +5671,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 1.41
+            "outside": 1.27
           },
           {
             "id": "19556940",
@@ -5683,7 +5683,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 15.47
+            "outside": 14.42
           },
           {
             "id": "10301429",
@@ -5695,7 +5695,7 @@
               "poppy"
             ],
             "status": "known",
-            "outside": 3.05
+            "outside": 2.32
           },
           {
             "id": "83514001",
@@ -5707,7 +5707,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 3.23
+            "outside": 2.89
           },
           {
             "id": "103533989",
@@ -5719,7 +5719,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.53
+            "outside": 1.18
           },
           {
             "id": "24501386",
@@ -5731,7 +5731,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 1.94
+            "outside": 1.74
           },
           {
             "id": "39563079",
@@ -5791,7 +5791,7 @@
               "pita"
             ],
             "status": "known",
-            "outside": 1.96
+            "outside": 1.3
           },
           {
             "id": "12062818",
@@ -5803,7 +5803,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 8.88
+            "outside": 7.56
           },
           {
             "id": "152559917",
@@ -5835,7 +5835,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 2.37
+            "outside": 2.03
           },
           {
             "id": "199670050",
@@ -5847,7 +5847,7 @@
               "lavash"
             ],
             "status": "known",
-            "outside": 8.46
+            "outside": 7.29
           },
           {
             "id": "off2000000133957",
@@ -5859,7 +5859,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 4.0
+            "outside": 3.8
           },
           {
             "id": "80791472",
@@ -6181,7 +6181,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 0.71
+            "outside": 0.46
           },
           {
             "id": "150590680",
@@ -6205,7 +6205,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 4.64
+            "outside": 5.93
           },
           {
             "id": "98056662",
@@ -6217,7 +6217,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 15.69
+            "outside": 12.59
           },
           {
             "id": "161346763",
@@ -6229,7 +6229,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 1.22
+            "outside": 1.17
           },
           {
             "id": "132394780",
@@ -6241,7 +6241,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 19.42
+            "outside": 16.39
           },
           {
             "id": "136174858",
@@ -6265,7 +6265,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 1.41
+            "outside": 1.27
           },
           {
             "id": "19556940",
@@ -6277,7 +6277,7 @@
               "kalach"
             ],
             "status": "uncertain",
-            "outside": 15.47
+            "outside": 14.42
           },
           {
             "id": "10301429",
@@ -6289,7 +6289,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 3.05
+            "outside": 2.32
           },
           {
             "id": "83514001",
@@ -6301,7 +6301,7 @@
               "croissant"
             ],
             "status": "known",
-            "outside": 3.23
+            "outside": 2.89
           },
           {
             "id": "103533989",
@@ -6313,7 +6313,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.53
+            "outside": 1.18
           },
           {
             "id": "24501386",
@@ -6325,7 +6325,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.94
+            "outside": 1.74
           },
           {
             "id": "39563079",
@@ -6385,7 +6385,7 @@
               "focaccia"
             ],
             "status": "known",
-            "outside": 1.96
+            "outside": 1.3
           },
           {
             "id": "12062818",
@@ -6397,7 +6397,7 @@
               "lavash"
             ],
             "status": "uncertain",
-            "outside": 8.88
+            "outside": 7.56
           },
           {
             "id": "152559917",
@@ -6429,7 +6429,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 2.37
+            "outside": 2.03
           },
           {
             "id": "199670050",
@@ -6441,7 +6441,7 @@
               "baguette"
             ],
             "status": "known",
-            "outside": 8.46
+            "outside": 7.29
           },
           {
             "id": "off2000000133957",
@@ -6453,7 +6453,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 4.0
+            "outside": 3.8
           },
           {
             "id": "80791472",
@@ -6775,7 +6775,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 0.71
+            "outside": 0.46
           },
           {
             "id": "150590680",
@@ -6799,7 +6799,7 @@
               "darnitsky"
             ],
             "status": "known",
-            "outside": 4.64
+            "outside": 5.93
           },
           {
             "id": "98056662",
@@ -6811,7 +6811,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 15.69
+            "outside": 12.59
           },
           {
             "id": "161346763",
@@ -6823,7 +6823,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 1.22
+            "outside": 1.17
           },
           {
             "id": "132394780",
@@ -6835,7 +6835,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 19.42
+            "outside": 16.39
           },
           {
             "id": "136174858",
@@ -6859,7 +6859,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 1.41
+            "outside": 1.27
           },
           {
             "id": "19556940",
@@ -6871,7 +6871,7 @@
               "pretzel"
             ],
             "status": "uncertain",
-            "outside": 15.47
+            "outside": 14.42
           },
           {
             "id": "10301429",
@@ -6883,7 +6883,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 3.05
+            "outside": 2.32
           },
           {
             "id": "83514001",
@@ -6895,7 +6895,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 3.23
+            "outside": 2.89
           },
           {
             "id": "103533989",
@@ -6907,7 +6907,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 1.53
+            "outside": 1.18
           },
           {
             "id": "24501386",
@@ -6919,7 +6919,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.94
+            "outside": 1.74
           },
           {
             "id": "39563079",
@@ -6979,7 +6979,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 1.96
+            "outside": 1.3
           },
           {
             "id": "12062818",
@@ -6991,7 +6991,7 @@
               "kalach"
             ],
             "status": "uncertain",
-            "outside": 8.88
+            "outside": 7.56
           },
           {
             "id": "152559917",
@@ -7023,7 +7023,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 2.37
+            "outside": 2.03
           },
           {
             "id": "199670050",
@@ -7035,7 +7035,7 @@
               "lavash"
             ],
             "status": "uncertain",
-            "outside": 8.46
+            "outside": 7.29
           },
           {
             "id": "off2000000133957",
@@ -7047,7 +7047,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 4.0
+            "outside": 3.8
           },
           {
             "id": "80791472",
@@ -7298,10 +7298,10 @@
         "outside_test": 30,
         "top1": 43,
         "top3": 49,
-        "accepted_correct": 35,
+        "accepted_correct": 36,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 11,
+        "uncertain": 10,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -7583,7 +7583,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 5.45
+            "outside": 4.81
           },
           {
             "id": "commons_37ed2160d0f85187",
@@ -7607,7 +7607,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 0.68
+            "outside": 0.62
           },
           {
             "id": "commons_fd27c189ffc1b554",
@@ -7631,7 +7631,7 @@
               "borodinsky"
             ],
             "status": "uncertain",
-            "outside": 6.53
+            "outside": 5.63
           },
           {
             "id": "commons_a1921a6356bfbbec",
@@ -7643,7 +7643,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 20.19
+            "outside": 13.95
           },
           {
             "id": "commons_ba24bcebd6df7e12",
@@ -7667,7 +7667,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 14.96
+            "outside": 12.18
           },
           {
             "id": "commons_86b66482867da628",
@@ -7679,7 +7679,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 1.63
+            "outside": 1.48
           },
           {
             "id": "commons_ff61348de63115d4",
@@ -7691,7 +7691,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 0.72
+            "outside": 0.65
           },
           {
             "id": "commons_5a3b7b186a9f2db1",
@@ -7703,7 +7703,7 @@
               "lavash"
             ],
             "status": "known",
-            "outside": 20.29
+            "outside": 17.2
           },
           {
             "id": "commons_4207316ddd449a05",
@@ -7715,7 +7715,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 13.76
+            "outside": 13.04
           },
           {
             "id": "commons_c9ebdcb60aa17c2c",
@@ -7727,7 +7727,7 @@
               "focaccia"
             ],
             "status": "known",
-            "outside": 1.43
+            "outside": 1.3
           },
           {
             "id": "commons_d32c9d66ef8dd468",
@@ -7739,7 +7739,7 @@
               "darnitsky"
             ],
             "status": "uncertain",
-            "outside": 2.14
+            "outside": 1.9
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
@@ -7815,7 +7815,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.74
           },
           {
             "id": "web_darnitsky_borschandbeyond",
@@ -7887,7 +7887,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 5.89
+            "outside": 3.55
           },
           {
             "id": "web_vatrushka_djurenko_2011",
@@ -7899,7 +7899,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 4.59
+            "outside": 3.34
           },
           {
             "id": "web_pita_gastronom_48831",
@@ -7911,7 +7911,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 1.7
+            "outside": 1.25
           },
           {
             "id": "web_lavash_edimdoma_15463",
@@ -7923,7 +7923,7 @@
               "focaccia"
             ],
             "status": "uncertain",
-            "outside": 2.96
+            "outside": 2.52
           },
           {
             "id": "web_baton_edimdoma_14165",
@@ -7935,7 +7935,7 @@
               "saika"
             ],
             "status": "known",
-            "outside": 6.63
+            "outside": 6.3
           },
           {
             "id": "web_ciabatta_kingarthur_5999",
@@ -7959,7 +7959,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 6.92
+            "outside": 6.4
           },
           {
             "id": "targeted_vatrushka_apple_gastronom",
@@ -7971,7 +7971,7 @@
               "donut"
             ],
             "status": "known",
-            "outside": 3.83
+            "outside": 3.49
           },
           {
             "id": "targeted_vatrushka_jam_lifehacker",
@@ -7983,7 +7983,7 @@
               "poppy"
             ],
             "status": "uncertain",
-            "outside": 2.43
+            "outside": 3.75
           },
           {
             "id": "targeted_kalach_christmas_russianfood",
@@ -7995,7 +7995,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 6.65
+            "outside": 5.08
           },
           {
             "id": "targeted_pretzel_gastronom_19060",
@@ -8007,7 +8007,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 0.94
+            "outside": 0.88
           },
           {
             "id": "targeted_pirozhok_cherry_gastronom",
@@ -8019,7 +8019,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 6.06
+            "outside": 13.13
           },
           {
             "id": "commons_5f8050b17c9ec96f",
@@ -8031,7 +8031,7 @@
               "sushka"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.73
           },
           {
             "id": "targeted_vatrushka_jam_arecooking",
@@ -8043,7 +8043,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 6.61
+            "outside": 4.03
           },
           {
             "id": "targeted_plushka_saechka",
@@ -8055,7 +8055,7 @@
               "poppy"
             ],
             "status": "uncertain",
-            "outside": 2.56
+            "outside": 1.61
           },
           {
             "id": "targeted_poppy_iamcook5735",
@@ -8066,8 +8066,8 @@
               "vatrushka",
               "kulich"
             ],
-            "status": "uncertain",
-            "outside": 37.39
+            "status": "known",
+            "outside": 21.63
           },
           {
             "id": "targeted_borodinsky_gotovim",
@@ -8079,7 +8079,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 1.2
+            "outside": 0.85
           },
           {
             "id": "targeted_darnitsky_finecooking",
@@ -8091,7 +8091,7 @@
               "saika"
             ],
             "status": "known",
-            "outside": 3.67
+            "outside": 3.44
           },
           {
             "id": "targeted_saika_edim137109",
@@ -8103,7 +8103,7 @@
               "saika"
             ],
             "status": "known",
-            "outside": 10.58
+            "outside": 9.18
           },
           {
             "id": "catalog_baton_c2e1cf9cfa2dbc",
@@ -8115,7 +8115,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 9.55
+            "outside": 6.02
           },
           {
             "id": "catalog_kalach_17d5bde8378037",
@@ -8127,7 +8127,7 @@
               "poppy"
             ],
             "status": "uncertain",
-            "outside": 8.64
+            "outside": 8.02
           },
           {
             "id": "catalog_borodinsky_8182675752621c",
@@ -8139,7 +8139,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 1.36
+            "outside": 1.03
           },
           {
             "id": "catalog_darnitsky_04a4eeb1b9d360",
@@ -8151,7 +8151,7 @@
               "toast"
             ],
             "status": "known",
-            "outside": 2.23
+            "outside": 2.03
           },
           {
             "id": "catalog_plushka_018d12ae698405",
@@ -8163,7 +8163,7 @@
               "croissant"
             ],
             "status": "known",
-            "outside": 7.57
+            "outside": 5.85
           },
           {
             "id": "catalog_poppy_d573a8d8e9388b",
@@ -8175,7 +8175,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 3.3
+            "outside": 1.96
           },
           {
             "id": "catalog_lavash_43d6b7eab78af9",
@@ -8187,7 +8187,7 @@
               "focaccia"
             ],
             "status": "uncertain",
-            "outside": 3.75
+            "outside": 2.02
           },
           {
             "id": "catalog_pita_74d0995155d6a9",
@@ -8199,7 +8199,7 @@
               "lavash"
             ],
             "status": "known",
-            "outside": 5.12
+            "outside": 4.96
           },
           {
             "id": "catalog_focaccia_e69fe0829278dd",
@@ -8211,7 +8211,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 28.43
+            "outside": 5.1
           },
           {
             "id": "catalog_kulich_b1e6de9c8552fa",
@@ -8223,7 +8223,7 @@
               "karavay"
             ],
             "status": "known",
-            "outside": 3.29
+            "outside": 1.38
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -8235,7 +8235,7 @@
               "poppy"
             ],
             "status": "uncertain",
-            "outside": 7.1
+            "outside": 5.15
           }
         ]
       },
@@ -8244,10 +8244,10 @@
         "outside_test": 30,
         "top1": 38,
         "top3": 49,
-        "accepted_correct": 32,
+        "accepted_correct": 33,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 9,
+        "uncertain": 8,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -8529,7 +8529,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 5.45
+            "outside": 4.81
           },
           {
             "id": "commons_37ed2160d0f85187",
@@ -8553,7 +8553,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 0.68
+            "outside": 0.62
           },
           {
             "id": "commons_fd27c189ffc1b554",
@@ -8577,7 +8577,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 6.53
+            "outside": 5.63
           },
           {
             "id": "commons_a1921a6356bfbbec",
@@ -8589,7 +8589,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 20.19
+            "outside": 13.95
           },
           {
             "id": "commons_ba24bcebd6df7e12",
@@ -8613,7 +8613,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 14.96
+            "outside": 12.18
           },
           {
             "id": "commons_86b66482867da628",
@@ -8625,7 +8625,7 @@
               "cinnamon"
             ],
             "status": "known",
-            "outside": 1.63
+            "outside": 1.48
           },
           {
             "id": "commons_ff61348de63115d4",
@@ -8637,7 +8637,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 0.72
+            "outside": 0.65
           },
           {
             "id": "commons_5a3b7b186a9f2db1",
@@ -8649,7 +8649,7 @@
               "karavay"
             ],
             "status": "known",
-            "outside": 20.29
+            "outside": 17.2
           },
           {
             "id": "commons_4207316ddd449a05",
@@ -8661,7 +8661,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 13.76
+            "outside": 13.04
           },
           {
             "id": "commons_c9ebdcb60aa17c2c",
@@ -8673,7 +8673,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 1.43
+            "outside": 1.3
           },
           {
             "id": "commons_d32c9d66ef8dd468",
@@ -8685,7 +8685,7 @@
               "baguette"
             ],
             "status": "uncertain",
-            "outside": 2.14
+            "outside": 1.9
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
@@ -8761,7 +8761,7 @@
               "pretzel"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.74
           },
           {
             "id": "web_darnitsky_borschandbeyond",
@@ -8833,7 +8833,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 5.89
+            "outside": 3.55
           },
           {
             "id": "web_vatrushka_djurenko_2011",
@@ -8845,7 +8845,7 @@
               "plushka"
             ],
             "status": "known",
-            "outside": 4.59
+            "outside": 3.34
           },
           {
             "id": "web_pita_gastronom_48831",
@@ -8857,7 +8857,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 1.7
+            "outside": 1.25
           },
           {
             "id": "web_lavash_edimdoma_15463",
@@ -8869,7 +8869,7 @@
               "focaccia"
             ],
             "status": "uncertain",
-            "outside": 2.96
+            "outside": 2.52
           },
           {
             "id": "web_baton_edimdoma_14165",
@@ -8881,7 +8881,7 @@
               "baguette"
             ],
             "status": "known",
-            "outside": 6.63
+            "outside": 6.3
           },
           {
             "id": "web_ciabatta_kingarthur_5999",
@@ -8905,7 +8905,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 6.92
+            "outside": 6.4
           },
           {
             "id": "targeted_vatrushka_apple_gastronom",
@@ -8917,7 +8917,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 3.83
+            "outside": 3.49
           },
           {
             "id": "targeted_vatrushka_jam_lifehacker",
@@ -8929,7 +8929,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 2.43
+            "outside": 3.75
           },
           {
             "id": "targeted_kalach_christmas_russianfood",
@@ -8941,7 +8941,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 6.65
+            "outside": 5.08
           },
           {
             "id": "targeted_pretzel_gastronom_19060",
@@ -8953,7 +8953,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 0.94
+            "outside": 0.88
           },
           {
             "id": "targeted_pirozhok_cherry_gastronom",
@@ -8965,7 +8965,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 6.06
+            "outside": 13.13
           },
           {
             "id": "commons_5f8050b17c9ec96f",
@@ -8977,7 +8977,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.73
           },
           {
             "id": "targeted_vatrushka_jam_arecooking",
@@ -8989,7 +8989,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 6.61
+            "outside": 4.03
           },
           {
             "id": "targeted_plushka_saechka",
@@ -9001,7 +9001,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 2.56
+            "outside": 1.61
           },
           {
             "id": "targeted_poppy_iamcook5735",
@@ -9012,8 +9012,8 @@
               "pirozhok",
               "plushka"
             ],
-            "status": "uncertain",
-            "outside": 37.39
+            "status": "known",
+            "outside": 21.63
           },
           {
             "id": "targeted_borodinsky_gotovim",
@@ -9025,7 +9025,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 1.2
+            "outside": 0.85
           },
           {
             "id": "targeted_darnitsky_finecooking",
@@ -9037,7 +9037,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 3.67
+            "outside": 3.44
           },
           {
             "id": "targeted_saika_edim137109",
@@ -9049,7 +9049,7 @@
               "baguette"
             ],
             "status": "known",
-            "outside": 10.58
+            "outside": 9.18
           },
           {
             "id": "catalog_baton_c2e1cf9cfa2dbc",
@@ -9061,7 +9061,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 9.55
+            "outside": 6.02
           },
           {
             "id": "catalog_kalach_17d5bde8378037",
@@ -9073,7 +9073,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 8.64
+            "outside": 8.02
           },
           {
             "id": "catalog_borodinsky_8182675752621c",
@@ -9085,7 +9085,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 1.36
+            "outside": 1.03
           },
           {
             "id": "catalog_darnitsky_04a4eeb1b9d360",
@@ -9097,7 +9097,7 @@
               "borodinsky"
             ],
             "status": "known",
-            "outside": 2.23
+            "outside": 2.03
           },
           {
             "id": "catalog_plushka_018d12ae698405",
@@ -9109,7 +9109,7 @@
               "plushka"
             ],
             "status": "uncertain",
-            "outside": 7.57
+            "outside": 5.85
           },
           {
             "id": "catalog_poppy_d573a8d8e9388b",
@@ -9121,7 +9121,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 3.3
+            "outside": 1.96
           },
           {
             "id": "catalog_lavash_43d6b7eab78af9",
@@ -9133,7 +9133,7 @@
               "focaccia"
             ],
             "status": "known",
-            "outside": 3.75
+            "outside": 2.02
           },
           {
             "id": "catalog_pita_74d0995155d6a9",
@@ -9145,7 +9145,7 @@
               "lavash"
             ],
             "status": "known",
-            "outside": 5.12
+            "outside": 4.96
           },
           {
             "id": "catalog_focaccia_e69fe0829278dd",
@@ -9157,7 +9157,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 28.43
+            "outside": 5.1
           },
           {
             "id": "catalog_kulich_b1e6de9c8552fa",
@@ -9169,7 +9169,7 @@
               "karavay"
             ],
             "status": "known",
-            "outside": 3.29
+            "outside": 1.38
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -9181,7 +9181,7 @@
               "poppy"
             ],
             "status": "known",
-            "outside": 7.1
+            "outside": 5.15
           }
         ]
       },
@@ -9190,10 +9190,10 @@
         "outside_test": 30,
         "top1": 33,
         "top3": 47,
-        "accepted_correct": 26,
+        "accepted_correct": 27,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 18,
+        "uncertain": 17,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -9475,7 +9475,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 5.45
+            "outside": 4.81
           },
           {
             "id": "commons_37ed2160d0f85187",
@@ -9499,7 +9499,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 0.68
+            "outside": 0.62
           },
           {
             "id": "commons_fd27c189ffc1b554",
@@ -9523,7 +9523,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 6.53
+            "outside": 5.63
           },
           {
             "id": "commons_a1921a6356bfbbec",
@@ -9535,7 +9535,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 20.19
+            "outside": 13.95
           },
           {
             "id": "commons_ba24bcebd6df7e12",
@@ -9559,7 +9559,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 14.96
+            "outside": 12.18
           },
           {
             "id": "commons_86b66482867da628",
@@ -9571,7 +9571,7 @@
               "baguette"
             ],
             "status": "known",
-            "outside": 1.63
+            "outside": 1.48
           },
           {
             "id": "commons_ff61348de63115d4",
@@ -9583,7 +9583,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 0.72
+            "outside": 0.65
           },
           {
             "id": "commons_5a3b7b186a9f2db1",
@@ -9595,7 +9595,7 @@
               "karavay"
             ],
             "status": "known",
-            "outside": 20.29
+            "outside": 17.2
           },
           {
             "id": "commons_4207316ddd449a05",
@@ -9607,7 +9607,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 13.76
+            "outside": 13.04
           },
           {
             "id": "commons_c9ebdcb60aa17c2c",
@@ -9619,7 +9619,7 @@
               "baton"
             ],
             "status": "known",
-            "outside": 1.43
+            "outside": 1.3
           },
           {
             "id": "commons_d32c9d66ef8dd468",
@@ -9631,7 +9631,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 2.14
+            "outside": 1.9
           },
           {
             "id": "commons_1d0f8e2882bdab1b",
@@ -9707,7 +9707,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.74
           },
           {
             "id": "web_darnitsky_borschandbeyond",
@@ -9779,7 +9779,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 5.89
+            "outside": 3.55
           },
           {
             "id": "web_vatrushka_djurenko_2011",
@@ -9791,7 +9791,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 4.59
+            "outside": 3.34
           },
           {
             "id": "web_pita_gastronom_48831",
@@ -9803,7 +9803,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 1.7
+            "outside": 1.25
           },
           {
             "id": "web_lavash_edimdoma_15463",
@@ -9815,7 +9815,7 @@
               "ciabatta"
             ],
             "status": "uncertain",
-            "outside": 2.96
+            "outside": 2.52
           },
           {
             "id": "web_baton_edimdoma_14165",
@@ -9827,7 +9827,7 @@
               "baguette"
             ],
             "status": "uncertain",
-            "outside": 6.63
+            "outside": 6.3
           },
           {
             "id": "web_ciabatta_kingarthur_5999",
@@ -9851,7 +9851,7 @@
               "saika"
             ],
             "status": "known",
-            "outside": 6.92
+            "outside": 6.4
           },
           {
             "id": "targeted_vatrushka_apple_gastronom",
@@ -9863,7 +9863,7 @@
               "pirozhok"
             ],
             "status": "uncertain",
-            "outside": 3.83
+            "outside": 3.49
           },
           {
             "id": "targeted_vatrushka_jam_lifehacker",
@@ -9875,7 +9875,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 2.43
+            "outside": 3.75
           },
           {
             "id": "targeted_kalach_christmas_russianfood",
@@ -9887,7 +9887,7 @@
               "pirozhok"
             ],
             "status": "uncertain",
-            "outside": 6.65
+            "outside": 5.08
           },
           {
             "id": "targeted_pretzel_gastronom_19060",
@@ -9899,7 +9899,7 @@
               "bublik"
             ],
             "status": "known",
-            "outside": 0.94
+            "outside": 0.88
           },
           {
             "id": "targeted_pirozhok_cherry_gastronom",
@@ -9911,7 +9911,7 @@
               "ciabatta"
             ],
             "status": "known",
-            "outside": 6.06
+            "outside": 13.13
           },
           {
             "id": "commons_5f8050b17c9ec96f",
@@ -9923,7 +9923,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 1.92
+            "outside": 1.73
           },
           {
             "id": "targeted_vatrushka_jam_arecooking",
@@ -9935,7 +9935,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 6.61
+            "outside": 4.03
           },
           {
             "id": "targeted_plushka_saechka",
@@ -9947,7 +9947,7 @@
               "pirozhok"
             ],
             "status": "known",
-            "outside": 2.56
+            "outside": 1.61
           },
           {
             "id": "targeted_poppy_iamcook5735",
@@ -9958,8 +9958,8 @@
               "plushka",
               "pirozhok"
             ],
-            "status": "uncertain",
-            "outside": 37.39
+            "status": "known",
+            "outside": 21.63
           },
           {
             "id": "targeted_borodinsky_gotovim",
@@ -9971,7 +9971,7 @@
               "saika"
             ],
             "status": "known",
-            "outside": 1.2
+            "outside": 0.85
           },
           {
             "id": "targeted_darnitsky_finecooking",
@@ -9983,7 +9983,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 3.67
+            "outside": 3.44
           },
           {
             "id": "targeted_saika_edim137109",
@@ -9995,7 +9995,7 @@
               "saika"
             ],
             "status": "uncertain",
-            "outside": 10.58
+            "outside": 9.18
           },
           {
             "id": "catalog_baton_c2e1cf9cfa2dbc",
@@ -10007,7 +10007,7 @@
               "baton"
             ],
             "status": "uncertain",
-            "outside": 9.55
+            "outside": 6.02
           },
           {
             "id": "catalog_kalach_17d5bde8378037",
@@ -10019,7 +10019,7 @@
               "vatrushka"
             ],
             "status": "uncertain",
-            "outside": 8.64
+            "outside": 8.02
           },
           {
             "id": "catalog_borodinsky_8182675752621c",
@@ -10031,7 +10031,7 @@
               "poppy"
             ],
             "status": "known",
-            "outside": 1.36
+            "outside": 1.03
           },
           {
             "id": "catalog_darnitsky_04a4eeb1b9d360",
@@ -10043,7 +10043,7 @@
               "borodinsky"
             ],
             "status": "known",
-            "outside": 2.23
+            "outside": 2.03
           },
           {
             "id": "catalog_plushka_018d12ae698405",
@@ -10055,7 +10055,7 @@
               "brioche"
             ],
             "status": "uncertain",
-            "outside": 7.57
+            "outside": 5.85
           },
           {
             "id": "catalog_poppy_d573a8d8e9388b",
@@ -10067,7 +10067,7 @@
               "brioche"
             ],
             "status": "known",
-            "outside": 3.3
+            "outside": 1.96
           },
           {
             "id": "catalog_lavash_43d6b7eab78af9",
@@ -10079,7 +10079,7 @@
               "kalach"
             ],
             "status": "known",
-            "outside": 3.75
+            "outside": 2.02
           },
           {
             "id": "catalog_pita_74d0995155d6a9",
@@ -10091,7 +10091,7 @@
               "focaccia"
             ],
             "status": "known",
-            "outside": 5.12
+            "outside": 4.96
           },
           {
             "id": "catalog_focaccia_e69fe0829278dd",
@@ -10103,7 +10103,7 @@
               "lavash"
             ],
             "status": "known",
-            "outside": 28.43
+            "outside": 5.1
           },
           {
             "id": "catalog_kulich_b1e6de9c8552fa",
@@ -10115,7 +10115,7 @@
               "vatrushka"
             ],
             "status": "known",
-            "outside": 3.29
+            "outside": 1.38
           },
           {
             "id": "catalog_vatrushka_d7246697f299b5",
@@ -10127,7 +10127,7 @@
               "poppy"
             ],
             "status": "known",
-            "outside": 7.1
+            "outside": 5.15
           }
         ]
       }
@@ -15202,5 +15202,5 @@
   "evaluation_kind": "Current active checkpoint evaluated with actual prediction pipeline",
   "active_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
   "app_version": "bakery-app-v17",
-  "references_sha256": "96263af08acb53188008356c0bc09a746b22fd27651f667908a1a611c12f0c72"
+  "references_sha256": "e2783d3b8dde7a17b7cd5bb03e0a979ce551d43ab876acc0ac3fea8d01160e06"
 }
