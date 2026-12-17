@@ -327,6 +327,9 @@ def main():
             continue
         raw_seen[sha]=r["id"];seen.append((dh,r["id"]))
         if original not in {"pending_review","weak_train"}:continue
+        if r.get("manual_review_batch") in {"review_529","review_300","review_legacy","review_open"}:
+            report["items"].append({"id":r["id"],"result":"manual_hold"})
+            continue
         if r["id"] in REVIEW_BATCH_62["reject"]:
             r["split"]="excluded_visual_review"
             r["visual_review"]="manual_unsuitable"
