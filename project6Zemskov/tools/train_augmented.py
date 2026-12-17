@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from bread_pairs import load_pair_heads
+from photo_archive import check_archive
 from classifier import CHECKPOINTS, Encoder, KEYS, MODELS, decode_image, load_bread_references, load_outside_references, normalized
 from linear_head import softmax, validation_mask
 from train import evaluate
@@ -187,6 +188,9 @@ def summarize(result):
 def main():
     manifest_path = ROOT / "dataset/manifest.json"
     rows = json.loads(manifest_path.read_text(encoding="utf-8"))
+    check_archive(rows)
+    rows = [r for r in rows if r["split"] in {"train", "train_extra", "test", "new_test", "outside_test"}
+            and not r.get("audit_duplicate")]
     if len(KEYS) != 24:
         raise ValueError(f"Ожидалось 24 класса, найдено {len(KEYS)}.")
 

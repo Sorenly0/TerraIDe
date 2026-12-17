@@ -1,4 +1,6 @@
-"""Уточнение порядка и уверенности для двух близких пар хлеба."""
+"""Уточнение порядка и уверенности для близких пар хлеба."""
+from pathlib import Path
+
 import numpy as np
 
 PAIR_CONFIG = {
@@ -13,20 +15,31 @@ def load_pair_heads(path):
         for pair in PAIR_CONFIG:
             key = "_".join(pair)
             heads[pair] = archive[key + "_weights"], float(archive[key + "_bias"])
-        return heads
+    extra = Path(path).with_name("extra_pairs.npz")
+    if extra.is_file():
+        with np.load(extra, allow_pickle=False) as archive:
+            for name in archive.files:
+                if not name.endswith("_weights"):
+                    continue
+                key = name.removesuffix("_weights")
+                pair = tuple(key.split("_"))
+                if len(pair) != 2 or pair in heads or pair[::-1] in heads:
+                    raise ValueError(f"Invalid extra pair: {key}")
+                heads[pair] = archive[name], float(archive[key + "_bias"])
+    return heads
 
 
 def refine_pair(vector, probabilities, keys, heads):
     order = np.argsort(-probabilities)
     leaders = {keys[index] for index in order[:2]}
-    for pair, strength in PAIR_CONFIG.items():
+    for pair in heads:
         if leaders != set(pair):
             continue
         first, second = (keys.index(key) for key in pair)
         base = float(np.log(probabilities[first] / probabilities[second]))
         weights, bias = heads[pair]
         evidence = float(weights @ vector + bias)
-        difference = base + strength * evidence
+        difference = base + PAIR_CONFIG.get(pair, 0.75) * evidence
 
         # Оставляем массу двух вариантов внутри пары и сохраняем порядок
         # остальных классов. Оценка «Вне каталога» рассчитана отдельно.

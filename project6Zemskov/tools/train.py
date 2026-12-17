@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bread_pairs import load_pair_heads, refine_pair
 from ring_geometry import refine_ring_shape
 from linear_head import train_linear
+from photo_archive import check_archive
 from classifier import CHECKPOINTS, OUTSIDE_THRESHOLD, Encoder, KEYS, MODELS, ROOT, darnitsky_catalog_scores, decode_image, load_bread_references, load_outside_references, normalized, score
 
 
@@ -87,6 +88,9 @@ def main():
     args = parser.parse_args()
 
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
+    check_archive(rows)
+    rows = [r for r in rows if r["split"] in {"train", "train_extra", "test", "new_test", "outside_test"}
+            and not r.get("audit_duplicate")]
     encoder = Encoder()
     with np.load(ROOT / "dataset/recipe_features.npz", allow_pickle=False) as entries:
         vectors = dict(zip(entries["ids"], entries["vectors"]))

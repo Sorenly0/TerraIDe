@@ -20,8 +20,8 @@
   "trained": {
     "total": 74,
     "correct": 61,
-    "wrong": 2,
-    "uncertain": 10,
+    "wrong": 1,
+    "uncertain": 11,
     "rejected": 1,
     "top1": 66,
     "accuracy": 82.43

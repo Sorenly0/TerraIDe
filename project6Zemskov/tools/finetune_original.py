@@ -8,6 +8,7 @@ from PIL import ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import BUILD_ID
+from photo_archive import check_archive
 from classifier import Classifier, KEYS, MODELS, ROOT, CHECKPOINTS, decode_image, normalized
 from linear_head import softmax
 from train import load_bank
@@ -156,6 +157,7 @@ def main():
     baseline = load_bank(active)
     previous = json.loads((MODELS/"reports/evaluation.json").read_text(encoding="utf-8"))
     rows = json.loads((ROOT/"dataset/manifest.json").read_text(encoding="utf-8"))
+    check_archive(rows)
     rows.extend(linked_rows(rows))
     rows = [r for r in rows if r.get("image") and r["split"] in TRAIN|TEST|{"weak_train"}]
     train = [r for r in rows if r["split"] in TRAIN|{"weak_train"} and r["category"] in KEYS and not r.get("audit_duplicate")]
@@ -271,7 +273,7 @@ def main():
         xf,yf,wf = training_views(fit_mask,h["weak_weight"],h["augment"],h["fresh_weight"])
         wv,bv,_ = fit(xf,yf,w0,b0,h["epoch"],weights=wf,learning_rate=h["learning_rate"],
                       preserve=h["preserve"],margin_weight=h["margin_weight"])
-        for blend in (.35,.65,1.0):
+        for blend in (.15,.35,.5,.65,.8,1.0):
             bank = dict(baseline,linear_w=(w0+blend*(wv-w0)).astype(np.float32),
                         linear_b=(b0+blend*(bv-b0)).astype(np.float32))
             v = pipeline_validation(bank)
@@ -292,7 +294,10 @@ def main():
     model.label_reader.read=cached_read
     ablations=[]
     for use_trained,bank in ((False,baseline),(True,validation_bank)):
-        for flags in sorted({base_flags,0,base_flags & ~1,base_flags & ~2,base_flags & ~4,base_flags & ~8,base_flags & ~16}):
+        flags_to_try = {base_flags}
+        if "--ablate-refinements" in sys.argv:
+            flags_to_try.update([0] + [base_flags & ~bit for bit in (1, 2, 4, 8, 16)])
+        for flags in sorted(flags_to_try):
             v=pipeline_validation(dict(bank,refinement_flags=np.asarray(flags,dtype=np.int32)))
             lost=sum(max(0,n-v["per_class"].get(k,0)) for k,n in old_validation["per_class"].items())
             ablations.append(dict(selected,blend=blend if use_trained else 0.0,refinement_flags=flags,pipeline=v,validation_regressions=lost))

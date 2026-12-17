@@ -1,0 +1,197 @@
+{
+  "training_images": 1040,
+  "linked_photos": 0,
+  "original_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
+  "promoted": false,
+  "no_regression": false,
+  "per_class_no_regression": false,
+  "improved": false,
+  "selection": {
+    "epoch": 20,
+    "fresh_loss": 0.6891627709767016,
+    "loss": 0.6891627709767016,
+    "correct": 166,
+    "macro_accuracy": 0.7762070105820106,
+    "learning_rate": 0.012,
+    "weak_weight": 0.0,
+    "augment": true,
+    "fresh_weight": 1.0,
+    "preserve": 0.8,
+    "margin_weight": 0.15,
+    "blend": 1.0,
+    "pipeline": {
+      "macro": 0.7650583213083214,
+      "fresh_macro": 0.7650583213083214,
+      "correct": 163,
+      "accepted": 146,
+      "rejected": 1,
+      "per_class": {
+        "kalach": 0,
+        "plushka": 9,
+        "baguette": 8,
+        "pretzel": 10,
+        "brioche": 7,
+        "croissant": 9,
+        "cinnamon": 11,
+        "donut": 9,
+        "pita": 5,
+        "focaccia": 10,
+        "sushka": 4,
+        "bublik": 9,
+        "ciabatta": 8,
+        "borodinsky": 4,
+        "darnitsky": 6,
+        "karavay": 4,
+        "vatrushka": 8,
+        "pirozhok": 6,
+        "poppy": 9,
+        "kulich": 9,
+        "saika": 5,
+        "toast": 2,
+        "baton": 5,
+        "lavash": 6
+      }
+    },
+    "validation_regressions": 0,
+    "refinement_flags": 31
+  },
+  "baseline_validation": {
+    "macro": 0.7293921356421357,
+    "fresh_macro": 0.7293921356421357,
+    "correct": 156,
+    "accepted": 144,
+    "rejected": 1,
+    "per_class": {
+      "kalach": 0,
+      "plushka": 9,
+      "baguette": 8,
+      "pretzel": 10,
+      "brioche": 6,
+      "croissant": 9,
+      "cinnamon": 11,
+      "donut": 9,
+      "pita": 5,
+      "focaccia": 10,
+      "sushka": 4,
+      "bublik": 9,
+      "ciabatta": 8,
+      "borodinsky": 3,
+      "darnitsky": 6,
+      "karavay": 4,
+      "vatrushka": 7,
+      "pirozhok": 5,
+      "poppy": 9,
+      "kulich": 9,
+      "saika": 5,
+      "toast": 2,
+      "baton": 3,
+      "lavash": 5
+    }
+  },
+  "baseline": {
+    "checkpoints": {
+      "test": 24,
+      "outside_test": 30,
+      "top1": 21,
+      "top3": 21,
+      "accepted_correct": 20,
+      "known_rejected": 1,
+      "outside_rejected": 30,
+      "uncertain": 3
+    },
+    "fresh": {
+      "test": 50,
+      "outside_test": 30,
+      "top1": 45,
+      "top3": 49,
+      "accepted_correct": 41,
+      "known_rejected": 0,
+      "outside_rejected": 30,
+      "uncertain": 7
+    }
+  },
+  "candidate": {
+    "checkpoints": {
+      "test": 24,
+      "outside_test": 30,
+      "top1": 21,
+      "top3": 21,
+      "accepted_correct": 20,
+      "known_rejected": 1,
+      "outside_rejected": 30,
+      "uncertain": 3
+    },
+    "fresh": {
+      "test": 50,
+      "outside_test": 30,
+      "top1": 44,
+      "top3": 50,
+      "accepted_correct": 42,
+      "known_rejected": 0,
+      "outside_rejected": 30,
+      "uncertain": 5
+    }
+  },
+  "final_configuration": "Original main head with 2 existing and 7 new pair heads",
+  "final_catalog": {
+    "test": {
+      "total": 24,
+      "known_correct": 20,
+      "rejected": 1,
+      "wrong_known": 0,
+      "uncertain": 3
+    },
+    "new_test": {
+      "total": 50,
+      "known_correct": 41,
+      "rejected": 0,
+      "wrong_known": 1,
+      "uncertain": 8
+    },
+    "outside_test": {
+      "total": 40,
+      "known_correct": 0,
+      "rejected": 40,
+      "wrong_known": 0,
+      "uncertain": 0
+    },
+    "apple": {
+      "total": 5,
+      "known_correct": 0,
+      "rejected": 5,
+      "wrong_known": 0,
+      "uncertain": 0
+    }
+  },
+  "candidate_with_extra_pairs": {
+    "test": {
+      "total": 24,
+      "known_correct": 20,
+      "rejected": 1,
+      "wrong_known": 0,
+      "uncertain": 3
+    },
+    "new_test": {
+      "total": 50,
+      "known_correct": 42,
+      "rejected": 0,
+      "wrong_known": 2,
+      "uncertain": 6
+    },
+    "outside_test": {
+      "total": 40,
+      "known_correct": 0,
+      "rejected": 40,
+      "wrong_known": 0,
+      "uncertain": 0
+    },
+    "apple": {
+      "total": 5,
+      "known_correct": 0,
+      "rejected": 5,
+      "wrong_known": 0,
+      "uncertain": 0
+    }
+  },
+  "candidate_rejection": "One less top-1 match. With extra pairs, one previous abstention became a confident error."
+}

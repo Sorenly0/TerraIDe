@@ -9,7 +9,7 @@ import onnxruntime as ort
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from bread_label import BreadLabelReader, refine_with_label
-from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
+from bread_pairs import load_pair_heads, refine_pair
 from bread_shape import refine_loaf_shape, refine_with_shape
 from targeted_bread import refine_targeted, ring_uncertain
 from ring_geometry import refine_ring_shape
@@ -330,7 +330,7 @@ class Classifier:
             else "known"
         )
         review_pair = next(
-            (pair for pair in PAIR_CONFIG if set(pair) == {first_id, second_id}), None
+            (pair for pair in self.pair_heads if set(pair) == {first_id, second_id}), None
         ) if status == "uncertain" else None
         if status == "uncertain" and {first_id, second_id} == {"kalach", "pretzel"}:
             review_pair = ("kalach", "pretzel")

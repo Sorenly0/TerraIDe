@@ -1268,7 +1268,7 @@
       "split": "new_test",
       "target": "brioche",
       "mode": "trained",
-      "status": "known",
+      "status": "uncertain",
       "first": "saika",
       "outside": 6.4
     },
@@ -1898,8 +1898,8 @@
       "total": 50,
       "known_correct": 41,
       "rejected": 0,
-      "wrong_known": 2,
-      "uncertain": 7
+      "wrong_known": 1,
+      "uncertain": 8
     },
     "outside_test": {
       "total": 40,

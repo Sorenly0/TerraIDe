@@ -4,6 +4,7 @@ import json
 import sys
 from collections import Counter
 
+from photo_archive import check_archive
 from audit_all_photos import MANIFEST, ROOT, TRAIN, TEST, KEYS, group, fingerprint, decode_image
 
 from linked_photos import linked_rows
@@ -76,6 +77,7 @@ def apply(rows, held, controls):
 
 def main():
     rows = read("manifest")
+    check_archive(rows)
     controls = [r for r in rows if r.get("image") and r["split"] in TEST | {"independent_review"}]
     controls.extend(read("outside_holdout"))
     for apple in read("apple_tests")["cases"]:
