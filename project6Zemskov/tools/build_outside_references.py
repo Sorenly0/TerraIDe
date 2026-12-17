@@ -45,10 +45,18 @@ def main():
         # Серия снимков одной буханки или предмета даёт один голос.
         return normalized(np.stack([np.mean(values, axis=0) for values in bank.values()]))
 
+    active = MODELS / "outside_references.npz"
+    guard = {}
+    if active.is_file():
+        with np.load(active, allow_pickle=False) as previous:
+            # Keep one fixed baseline across rebuilds, never a chain of banks.
+            for key in ("known", "outside"):
+                name = "guard_" + key
+                guard[name] = previous[name] if name in previous else previous[key]
     temporary = MODELS / "outside_references.tmp.npz"
     np.savez_compressed(
         temporary, known=centers(known), outside=centers(outside),
-        known_groups=np.asarray(list(known)), outside_groups=np.asarray(list(outside)),
+        known_groups=np.asarray(list(known)), outside_groups=np.asarray(list(outside)), **guard,
     )
     temporary.replace(MODELS / "outside_references.npz")
     print(f"Группы источников: выпечка — {len(known)}, посторонние объекты — {len(outside)}.")

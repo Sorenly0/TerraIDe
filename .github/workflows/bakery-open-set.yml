@@ -10,6 +10,8 @@ on:
       - 'project6Zemskov/tools/check_catalog.py'
       - 'project6Zemskov/tools/check_application.py'
       - 'project6Zemskov/tools/review_dataset.py'
+      - 'project6Zemskov/dataset/outside_holdout*'
+      - 'project6Zemskov/dataset/outside_holdout/**'
       - 'project6Zemskov/dataset/apple_tests*'
       - 'project6Zemskov/dataset/apple_tests/**'
       - 'project6Zemskov/models/outside_references.npz'

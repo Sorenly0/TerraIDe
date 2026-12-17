@@ -4,34 +4,28 @@ import json
 import re
 import time
 from urllib.parse import urlsplit
-from pathlib import Path
+from PIL import Image
 
 from search_openverse_candidates import fetch
 from download_commons_dataset import ROOT, prepare_image, average_hash, existing_hashes, request_bytes
 
 QUERIES = {
-    "focaccia": ["focaccia rosemary", "homemade focaccia", "focaccia genovese"],
-    "pretzel": ["laugenbrezel", "soft pretzels", "brezeln"],
-    "donut": ["glazed donuts", "glazed doughnut", "donuts"],
-    "baguette": ["baguettes", "baguette de pain"],
-    "brioche": ["brioche parisienne", "brioche tressée", "brioche"],
-    "croissant": ["croissants", "croissant au beurre", "croissant"],
-    "pirozhok": ["piroshki", "пирожки", "pirozhki"],
-    "plushka": ["плюшка московская", "plushka buns"],
-    "baton": ["батон нарезной", "батон хлеба", "батон хлеб"],
-    "saika": ["сайки булочки", "сайка хлеб", "saika bread"],
-    "borodinsky": ["borodino bread", "бородинский", "borodinsky"],
-    "darnitsky": ["darnitskiy", "дарницкий", "darnitsky"],
-    "karavay": ["korowaj", "каравай хлеб", "весільний коровай", "karavai bread"],
-    "sushka": ["сушки чай", "сушки баранки", "sushki bread"],
-    "toast": ["pain de mie", "食パン", "white bread loaf", "sliced bread"],
-    "kalach": ["калачи хлеб", "kalach russian", "калач муромский"],
-    "bublik": ["бублик", "bublik", "plain bagels"],
-    "poppy": ["poppy seed bun", "mohnbrötchen", "poppy seed rolls"],
-    "pita": ["pita loaves", "homemade pita", "pita breads", "khubz"],
-    "lavash": ["lavash", "լավաշ", "lavaş ekmeği"],
+    "croissant": ["butter croissant", "croissants au beurre", "croissant pur beurre", "fresh croissants", "croissants maison"],
+    "plushka": ["плюшки", "плюшка", "plushki", "plushka", "heart shaped buns", "sugar heart buns"],
+    "baton": ["нарезной", "батоны", "батон белый", "батон", "baton bread", "батон нарізний"],
+    "saika": ["сайки", "сайка булка", "сайка московская", "saiki buns", "булка сайка"],
+    "borodinsky": ["бородинский хлеб", "бородинський хліб", "borodinsky bread", "borodinski bread", "borodinskij", "borodinsky rye", "borodinskiy bread"],
+    "darnitsky": ["дарницкий хлеб", "дарницький хліб", "darnitsky bread", "darnitskiy bread", "darnitski bread", "дарницкого хлеба"],
+    "kalach": ["калачи", "калач хлеб", "коломенский калач", "калачі", "moscow kalach", "kalach bread", "калач"],
+    "sushka": ["сушки", "сухарики сушки", "сушка хлеб", "сушки мак", "баранки", "sushki", "sushky", "baranki"],
+    "karavay": ["коровай", "каравай", "korovai", "korovay", "karavai", "karavay", "wedding bread"],
+    "poppy": ["маковые булочки", "булочка с маком", "poppy seed roll", "poppyseed rolls", "mohnschnecke", "makowiec", "mohnstrudel"],
+    "bublik": ["бублики", "бублики хлеб", "bublyky", "bagels sesame", "homemade bagels", "fresh bagels", "bagel baking", "bagels"],
+    "toast": ["shokupan", "milk bread loaf", "sandwich loaf", "sliced white bread", "toastbrot", "sliced loaf", "white sandwich bread"],
+    "pita": ["pitta bread", "pita pocket", "arabic bread", "خبز عربي", "pitas", "pita brot", "פיתות", "pita bread oven", "pita"],
+    "lavash": ["лаваш", "армянский лаваш", "lavash bread", "armenian lavash", "lavash armenia", "lavaş", "լավաշի", "لواش", "yufka ekmek"],
 }
-BAD = re.compile("sandwich with|burger|stuffed|chicken|kebab|fish|рыба|building|sculpture|statue|monument|portrait|preparation|unbaked|raw dough", re.I)
+BAD = re.compile("bridge|мост|монастыр|музей|собор|памятник|футбол|фестиваль спорта|battle|palace|church|tower|город|река |river|улица|landscape|sandwich with|burger|stuffed|chicken|kebab|fish|рыба|building|sculpture|statue|monument|portrait|preparation|unbaked|raw dough", re.I)
 
 
 def main():
@@ -40,20 +34,23 @@ def main():
     coverage = json.loads((dataset / "coverage.json").read_text(encoding="utf-8"))
     counts = {k: v["photos"] for k, v in coverage["classes"].items()}
     hashes = existing_hashes()
+    for path in (dataset / "open_review").glob("*.jpg"):
+        with Image.open(path) as photo:
+            hashes.append(average_hash(photo))
     seen = {r.get("source") for r in rows}
     seen.update(r.get("title","").casefold() for r in rows)
     out = dataset / "open_candidates"
     out.mkdir(exist_ok=True)
     records = []
     for key, queries in QUERIES.items():
-        limit = min(26, 4 * max(0, 50 - counts[key]))
+        limit = min(48, 6 * max(0, 50 - counts[key]))
         if not limit:
             continue
         creators = set()
         for query in queries:
             if len(creators) >= limit:
                 break
-            time.sleep(1.3)
+            time.sleep(1.6)
             try:
                 results = fetch(query).get("results", [])
             except Exception as error:

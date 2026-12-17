@@ -41,6 +41,15 @@ def apple(case):
 def main():
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
     tests = [r for r in rows if r.get("image") and r["split"] in ("test", "new_test", "outside_test")]
+    extra = json.loads((ROOT / "dataset/outside_holdout.json").read_text(encoding="utf-8"))
+    used = {r["id"] for r in rows}
+    for r in extra:
+        digest = hashlib.sha256((ROOT / r["image"]).read_bytes()).hexdigest()
+        if (r["id"] in used or r["id"] != "ov_" + digest[:20] or
+                r["category"] != "outside" or r["split"] != "outside_test"):
+            raise ValueError("Invalid outside holdout " + r["id"])
+        used.add(r["id"])
+        tests.append(r)
     apples = json.loads((ROOT / "dataset/apple_tests.json").read_text(encoding="utf-8"))["cases"]
     model = Classifier()
     report = {"app_version": BUILD_ID,
@@ -85,7 +94,7 @@ def main():
     report["summary"] = counts
     print(json.dumps(counts), "Failures:", failures, flush=True)
     (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 30:
+    if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 40:
         raise SystemExit("Outside rejection or coverage failed")
     for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 35, 0, 4)]:
         if (counts[split]["total"] != size or counts[split]["wrong_known"] > errors
@@ -96,6 +105,11 @@ def main():
         prior = json.loads(Path(sys.argv[sys.argv.index("--compare") + 1]).read_text(encoding="utf-8"))
         def decisions(data):
             return {r["id"]: r for r in data["results"] if r["mode"] == "trained"}
+        def performance(summary):
+            return (sum(summary[k]["known_correct"] for k in ("test", "new_test")),
+                    -sum(summary[k]["wrong_known"] for k in ("test", "new_test")))
+        if performance(counts) <= performance(prior["summary"]):
+            raise SystemExit("No improvement in confirmed decisions")
         current = decisions(report)
         for key, old in decisions(prior).items():
             new = current[key]

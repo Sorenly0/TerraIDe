@@ -22,7 +22,7 @@ def source(r):
     return r["category"], group(r)
 
 
-def apply(rows, held):
+def apply(rows, held, controls):
     by_id = {r["id"]: r for r in rows}
     for batch in ("review_529", "review_300", "review_legacy"):
         for reason, ids in read(batch).items():
@@ -44,9 +44,9 @@ def apply(rows, held):
                     "packaging": "excluded_packaging", "duplicate": "excluded_duplicate",
                     "subject": "excluded_wrong_subject",
                 }[result]
-    hashes = []
+    hashes = [fingerprint(decode_image((ROOT / r["image"]).read_bytes())[0]) for r in controls]
     for r in rows:
-        if r.get("image") and r["split"] in TRAIN | TEST | {"independent_review"}:
+        if r.get("image") and r["split"] in TRAIN:
             hashes.append(fingerprint(decode_image((ROOT / r["image"]).read_bytes())[0]))
     for r in read("review_open"):
         if r["id"] in by_id:
@@ -63,14 +63,25 @@ def apply(rows, held):
             r.update(split="train_extra", visual_review="manual_image_and_title")
         r["manual_review_batch"] = "review_open"
         rows.append(r)
+    exclusions = read("review_exclusions")
+    for r in rows:
+        if r.get("manual_review_batch") == "review_open" and r["id"] in exclusions:
+            reason = exclusions[r["id"]]
+            if reason not in ("packaging", "wrong_subject", "ambiguous"):
+                raise ValueError(reason)
+            r.update(split="excluded_" + reason, visual_review="manual_" + reason)
 
 
 def main():
     rows = read("manifest")
     controls = [r for r in rows if r.get("image") and r["split"] in TEST | {"independent_review"}]
+    controls.extend(read("outside_holdout"))
+    for apple in read("apple_tests")["cases"]:
+        controls.append({"category": "outside", "id": apple["id"],
+                         "image": "dataset/apple_tests/" + apple["id"] + ".jpg"})
     held = set(map(source, controls))
     if "--apply" in sys.argv:
-        apply(rows, held)
+        apply(rows, held, controls)
     seen = {hashlib.sha256((ROOT / r["image"]).read_bytes()).digest() for r in controls}
     counts = Counter()
     for r in rows:

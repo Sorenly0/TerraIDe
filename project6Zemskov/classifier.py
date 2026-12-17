@@ -186,6 +186,9 @@ def load_outside_references():
                 references.update({
                     key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")
                 })
+            if "guard_known" in archive:
+                references["guard_known"] = normalized(archive["guard_known"].astype(np.float32))
+                references["guard_outside"] = normalized(archive["guard_outside"].astype(np.float32))
     # Use the prompt names stored with the original text vectors, independent
     # of the ordering of prompts in a newly trained head.
     prompts = json.loads((MODELS / "outside_prompts.json").read_text(encoding="utf-8"))

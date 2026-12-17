@@ -143,7 +143,17 @@ function renderModelInfo() {
       ["Тест кандидата (не обязательно активного)", a.top1 + "/" + a.test + " · " + pct(100*a.top1/a.test)],
       ["Записей при последней попытке", a.training]);
   }
-  $("model-info").innerHTML = "<dl>" + lines.map(([k,v]) => "<dt>"+esc(k)+"</dt><dd>"+esc(v ?? "—")+"</dd>").join("") + "</dl>";
+  const list = rows => "<dl>" + rows.map(([k,v]) =>
+    "<dt>" + esc(k) + "</dt><dd>" + esc(v ?? "—") + "</dd>").join("") + "</dl>";
+  let breakdown = "";
+  if (m.coverage?.classes) {
+    const rows = Object.entries(m.coverage.classes)
+      .sort((a,b) => b[1].missing - a[1].missing)
+      .map(([id,c]) => [m.class_names?.[id] ?? id,
+        c.photos + " из " + m.coverage.target + (c.missing ? " · не хватает " + c.missing : " · собрано")]);
+    breakdown = "<details><summary>Фотографии по классам</summary>" + list(rows) + "</details>";
+  }
+  $("model-info").innerHTML = list(lines) + breakdown;
 }
 async function loadModelInfo() {
   try {
