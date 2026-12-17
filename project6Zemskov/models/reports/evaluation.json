@@ -15200,7 +15200,7 @@
     "group_weighting": "inverse square root of source group size"
   },
   "evaluation_kind": "Current active checkpoint evaluated with actual prediction pipeline",
-  "active_head_sha256": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
+  "active_head_sha256": "836333bafd801a81b78bae1dec5c99b4fb8fc1a600a88b9eb3a599b90f603bbf",
   "app_version": "bakery-app-v19",
   "references_sha256": "e2783d3b8dde7a17b7cd5bb03e0a979ce551d43ab876acc0ac3fea8d01160e06"
 }
