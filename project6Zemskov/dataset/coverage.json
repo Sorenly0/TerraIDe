@@ -1,15 +1,15 @@
 {
   "target": 50,
-  "bundled": 1040,
-  "linked": 170,
-  "total": 1210,
-  "complete": 24,
-  "missing": 0,
+  "bundled": 1061,
+  "linked": 50,
+  "total": 1111,
+  "complete": 17,
+  "missing": 113,
   "classes": {
     "baton": {
       "photos": 50,
-      "bundled": 47,
-      "linked": 3,
+      "bundled": 48,
+      "linked": 2,
       "missing": 0
     },
     "baguette": {
@@ -19,52 +19,52 @@
       "missing": 0
     },
     "ciabatta": {
-      "photos": 51,
-      "bundled": 51,
+      "photos": 52,
+      "bundled": 52,
       "linked": 0,
       "missing": 0
     },
     "saika": {
-      "photos": 50,
+      "photos": 44,
       "bundled": 32,
-      "linked": 18,
-      "missing": 0
+      "linked": 12,
+      "missing": 6
     },
     "brioche": {
-      "photos": 50,
-      "bundled": 50,
+      "photos": 60,
+      "bundled": 60,
       "linked": 0,
       "missing": 0
     },
     "kalach": {
-      "photos": 50,
-      "bundled": 30,
-      "linked": 20,
-      "missing": 0
+      "photos": 47,
+      "bundled": 31,
+      "linked": 16,
+      "missing": 3
     },
     "borodinsky": {
-      "photos": 50,
+      "photos": 23,
       "bundled": 23,
-      "linked": 27,
-      "missing": 0
+      "linked": 0,
+      "missing": 27
     },
     "darnitsky": {
-      "photos": 50,
+      "photos": 34,
       "bundled": 34,
-      "linked": 16,
-      "missing": 0
+      "linked": 0,
+      "missing": 16
     },
     "toast": {
       "photos": 50,
-      "bundled": 40,
-      "linked": 10,
+      "bundled": 44,
+      "linked": 6,
       "missing": 0
     },
     "karavay": {
-      "photos": 50,
+      "photos": 32,
       "bundled": 32,
-      "linked": 18,
-      "missing": 0
+      "linked": 0,
+      "missing": 18
     },
     "croissant": {
       "photos": 50,
@@ -109,10 +109,10 @@
       "missing": 0
     },
     "sushka": {
-      "photos": 50,
+      "photos": 23,
       "bundled": 23,
-      "linked": 27,
-      "missing": 0
+      "linked": 0,
+      "missing": 27
     },
     "pretzel": {
       "photos": 50,
@@ -128,19 +128,19 @@
     },
     "lavash": {
       "photos": 50,
-      "bundled": 35,
-      "linked": 15,
+      "bundled": 36,
+      "linked": 14,
       "missing": 0
     },
     "pita": {
-      "photos": 50,
+      "photos": 34,
       "bundled": 34,
-      "linked": 16,
-      "missing": 0
+      "linked": 0,
+      "missing": 16
     },
     "focaccia": {
-      "photos": 50,
-      "bundled": 50,
+      "photos": 53,
+      "bundled": 53,
       "linked": 0,
       "missing": 0
     },

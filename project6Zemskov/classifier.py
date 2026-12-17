@@ -78,6 +78,7 @@ def normalized(values):
 
 class Encoder:
     def __init__(self):
+        ort.disable_telemetry_events()
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1

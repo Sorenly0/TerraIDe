@@ -84,7 +84,7 @@ def main():
     np.savez_compressed(tmp, **out)
     tmp.replace(dst)
     (MODELS / "reports/extra_pairs.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8", encoding="utf-8"
+        json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
 
 
