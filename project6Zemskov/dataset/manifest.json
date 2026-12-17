@@ -31468,5 +31468,21 @@
     "modifications": "Resized and re-encoded as JPEG",
     "visual_review": "manual_image_and_title",
     "manual_review_batch": "review_open"
+  },
+  {
+    "id": "ov_e5dfde26c5afdb4f265b",
+    "title": "•Maté Laté with Espresso shot, Chocolate Mint tea & butter croissant•",
+    "category": "croissant",
+    "source": "https://www.flickr.com/photos/32031278@N03/20398735605",
+    "author": "debbietingzon",
+    "license": "by",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "image_source_url": "https://live.staticflickr.com/433/20398735605_f7f6b7c69e_b.jpg",
+    "attribution": "\"•Maté Laté with Espresso shot, Chocolate Mint tea & butter croissant•\" by debbietingzon is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/.",
+    "split": "train_extra",
+    "image": "dataset/open_review/ov_e5dfde26c5afdb4f265b.jpg",
+    "modifications": "Resized and re-encoded as JPEG",
+    "visual_review": "manual_image_and_title",
+    "manual_review_batch": "review_open"
   }
 ]

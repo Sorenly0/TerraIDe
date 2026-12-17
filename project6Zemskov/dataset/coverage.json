@@ -1,8 +1,8 @@
 {
   "target": 50,
-  "total": 1027,
-  "complete": 12,
-  "missing": 183,
+  "total": 1028,
+  "complete": 13,
+  "missing": 182,
   "classes": {
     "baton": {
       "photos": 47,
@@ -45,8 +45,8 @@
       "missing": 18
     },
     "croissant": {
-      "photos": 49,
-      "missing": 1
+      "photos": 50,
+      "missing": 0
     },
     "plushka": {
       "photos": 50,
