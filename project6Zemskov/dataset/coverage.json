@@ -1,103 +1,153 @@
 {
   "target": 50,
-  "total": 1040,
-  "complete": 14,
-  "missing": 170,
+  "bundled": 1040,
+  "linked": 170,
+  "total": 1210,
+  "complete": 24,
+  "missing": 0,
   "classes": {
     "baton": {
-      "photos": 47,
-      "missing": 3
+      "photos": 50,
+      "bundled": 47,
+      "linked": 3,
+      "missing": 0
     },
     "baguette": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "ciabatta": {
       "photos": 51,
+      "bundled": 51,
+      "linked": 0,
       "missing": 0
     },
     "saika": {
-      "photos": 32,
-      "missing": 18
+      "photos": 50,
+      "bundled": 32,
+      "linked": 18,
+      "missing": 0
     },
     "brioche": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "kalach": {
-      "photos": 30,
-      "missing": 20
+      "photos": 50,
+      "bundled": 30,
+      "linked": 20,
+      "missing": 0
     },
     "borodinsky": {
-      "photos": 23,
-      "missing": 27
+      "photos": 50,
+      "bundled": 23,
+      "linked": 27,
+      "missing": 0
     },
     "darnitsky": {
-      "photos": 34,
-      "missing": 16
+      "photos": 50,
+      "bundled": 34,
+      "linked": 16,
+      "missing": 0
     },
     "toast": {
-      "photos": 40,
-      "missing": 10
+      "photos": 50,
+      "bundled": 40,
+      "linked": 10,
+      "missing": 0
     },
     "karavay": {
-      "photos": 32,
-      "missing": 18
+      "photos": 50,
+      "bundled": 32,
+      "linked": 18,
+      "missing": 0
     },
     "croissant": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "plushka": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "vatrushka": {
       "photos": 56,
+      "bundled": 56,
+      "linked": 0,
       "missing": 0
     },
     "pirozhok": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "poppy": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "cinnamon": {
       "photos": 53,
+      "bundled": 53,
+      "linked": 0,
       "missing": 0
     },
     "bublik": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "sushka": {
-      "photos": 23,
-      "missing": 27
+      "photos": 50,
+      "bundled": 23,
+      "linked": 27,
+      "missing": 0
     },
     "pretzel": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "donut": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "lavash": {
-      "photos": 35,
-      "missing": 15
+      "photos": 50,
+      "bundled": 35,
+      "linked": 15,
+      "missing": 0
     },
     "pita": {
-      "photos": 34,
-      "missing": 16
+      "photos": 50,
+      "bundled": 34,
+      "linked": 16,
+      "missing": 0
     },
     "focaccia": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     },
     "kulich": {
       "photos": 50,
+      "bundled": 50,
+      "linked": 0,
       "missing": 0
     }
   }

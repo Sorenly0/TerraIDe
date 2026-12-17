@@ -47,76 +47,271 @@
     },
     {
       "image": "outside-apple-01.jpg",
+      "format": "JPEG",
       "mode": "trained",
       "status": "outside"
     },
     {
       "image": "outside-apple-01.jpg",
+      "format": "JPEG",
       "mode": "adapted",
       "status": "outside"
     },
     {
       "image": "outside-apple-01.jpg",
+      "format": "JPEG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "PNG",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "PNG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-01.jpg",
+      "format": "WEBP",
       "mode": "text",
       "status": "outside"
     },
     {
       "image": "outside-apple-02.jpg",
+      "format": "JPEG",
       "mode": "trained",
       "status": "outside"
     },
     {
       "image": "outside-apple-02.jpg",
+      "format": "JPEG",
       "mode": "adapted",
       "status": "outside"
     },
     {
       "image": "outside-apple-02.jpg",
+      "format": "JPEG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "PNG",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "PNG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-02.jpg",
+      "format": "WEBP",
       "mode": "text",
       "status": "outside"
     },
     {
       "image": "outside-apple-03.jpg",
+      "format": "JPEG",
       "mode": "trained",
       "status": "outside"
     },
     {
       "image": "outside-apple-03.jpg",
+      "format": "JPEG",
       "mode": "adapted",
       "status": "outside"
     },
     {
       "image": "outside-apple-03.jpg",
+      "format": "JPEG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "PNG",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "PNG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-03.jpg",
+      "format": "WEBP",
       "mode": "text",
       "status": "outside"
     },
     {
       "image": "outside-apple-04.jpg",
+      "format": "JPEG",
       "mode": "trained",
       "status": "outside"
     },
     {
       "image": "outside-apple-04.jpg",
+      "format": "JPEG",
       "mode": "adapted",
       "status": "outside"
     },
     {
       "image": "outside-apple-04.jpg",
+      "format": "JPEG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "PNG",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "PNG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-04.jpg",
+      "format": "WEBP",
       "mode": "text",
       "status": "outside"
     },
     {
       "image": "outside-apple-05.jpg",
+      "format": "JPEG",
       "mode": "trained",
       "status": "outside"
     },
     {
       "image": "outside-apple-05.jpg",
+      "format": "JPEG",
       "mode": "adapted",
       "status": "outside"
     },
     {
       "image": "outside-apple-05.jpg",
+      "format": "JPEG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "PNG",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "PNG",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "PNG",
+      "mode": "text",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "WEBP",
+      "mode": "trained",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "WEBP",
+      "mode": "adapted",
+      "status": "outside"
+    },
+    {
+      "image": "outside-apple-05.jpg",
+      "format": "WEBP",
       "mode": "text",
       "status": "outside"
     }
