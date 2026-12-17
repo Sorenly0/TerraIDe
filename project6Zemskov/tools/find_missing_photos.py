@@ -1,4 +1,5 @@
 """Find new licensed review candidates, without assigning training labels."""
+import argparse
 import hashlib
 import json
 import re
@@ -20,17 +21,24 @@ QUERIES = {
     "sushka": ["сушки", "сухарики сушки", "сушка хлеб", "сушки мак", "баранки", "sushki", "sushky", "baranki"],
     "karavay": ["коровай", "каравай", "korovai", "korovay", "karavai", "karavay", "wedding bread"],
     "poppy": ["маковые булочки", "булочка с маком", "poppy seed roll", "poppyseed rolls", "mohnschnecke", "makowiec", "mohnstrudel"],
-    "bublik": ["бублики", "бублики хлеб", "bublyky", "bagels sesame", "homemade bagels", "fresh bagels", "bagel baking", "bagels"],
-    "toast": ["shokupan", "milk bread loaf", "sandwich loaf", "sliced white bread", "toastbrot", "sliced loaf", "white sandwich bread"],
-    "pita": ["pitta bread", "pita pocket", "arabic bread", "خبز عربي", "pitas", "pita brot", "פיתות", "pita bread oven", "pita"],
-    "lavash": ["лаваш", "армянский лаваш", "lavash bread", "armenian lavash", "lavash armenia", "lavaş", "լավաշի", "لواش", "yufka ekmek"],
+    "bublik": ["бублики", "бублики хлеб", "bublyky", "sesame bagel", "bagels sesame", "homemade bagels", "fresh bagels", "bagel baking", "bagels"],
+    "toast": ["sandwich bread", "white bread", "sliced bread", "pain de mie", "shokupan", "milk bread loaf", "sandwich loaf", "sliced white bread", "toastbrot", "sliced loaf", "white sandwich bread"],
+    "pita": ["pita bread", "homemade pita", "pitta bread", "pita pocket", "arabic bread", "خبز عربي", "pitas", "pita brot", "פיתות", "pita bread oven", "pita"],
+    "lavash": ["lavash", "лаваш", "армянский лаваш", "lavash bread", "armenian lavash", "lavash armenia", "lavaş", "լավաշի", "لواش", "yufka ekmek"],
 }
-BAD = re.compile("bridge|мост|монастыр|музей|собор|памятник|футбол|фестиваль спорта|battle|palace|church|tower|город|река |river|улица|landscape|sandwich with|burger|stuffed|chicken|kebab|fish|рыба|building|sculpture|statue|monument|portrait|preparation|unbaked|raw dough", re.I)
+BAD = re.compile("salmon|lox|sandwich with|bagel shop|bagel store|cheesecake|cream cheese|garlic bread|pizza|soup|salad|peanut butter|salami|creamcheese|breakfast|bridge|мост|монастыр|музей|собор|памятник|футбол|фестиваль спорта|battle|palace|church|tower|город|река |river|улица|landscape|burger|stuffed|chicken|kebab|fish|рыба|building|sculpture|statue|monument|portrait|preparation|unbaked|raw dough", re.I)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--classes", nargs="+", choices=list(QUERIES))
+    parser.add_argument("--page", type=int, default=1)
+    args = parser.parse_args()
+    if args.page < 1:
+        parser.error("--page must be positive")
     dataset = ROOT / "dataset"
     rows = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
+    rows += json.loads((dataset / "outside_holdout.json").read_text(encoding="utf-8"))
     coverage = json.loads((dataset / "coverage.json").read_text(encoding="utf-8"))
     counts = {k: v["photos"] for k, v in coverage["classes"].items()}
     hashes = existing_hashes()
@@ -43,6 +51,8 @@ def main():
     out.mkdir(exist_ok=True)
     records = []
     for key, queries in QUERIES.items():
+        if args.classes and key not in args.classes:
+            continue
         limit = min(48, 6 * max(0, 50 - counts[key]))
         if not limit:
             continue
@@ -52,7 +62,7 @@ def main():
                 break
             time.sleep(1.6)
             try:
-                results = fetch(query).get("results", [])
+                results = fetch(query, page=args.page).get("results", [])
             except Exception as error:
                 print(query, str(error), flush=True)
                 continue

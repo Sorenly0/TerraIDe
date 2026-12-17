@@ -43,12 +43,12 @@ def clean(value):
     return re.sub(r"\\s+", " ", str(value or "")).strip().casefold()
 
 
-def fetch(query):
+def fetch(query, page=1):
     params = urlencode({
         "q": query,
         "license": "cc0,by,by-sa,pdm",
         "license_type": "commercial",
-        "page": "1",
+        "page": str(page),
         "page_size": "20",
         "filter_dead": "true",
         "mature": "false",
