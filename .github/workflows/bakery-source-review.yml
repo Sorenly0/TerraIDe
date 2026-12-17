@@ -1,20 +1,23 @@
-name: Review original bakery photo sources
+name: Verify full bakery photo set
 on:
   push:
     branches: [bakery/real-photos-v18]
     paths:
-      - 'project6Zemskov/dataset/shortlist.json'
-      - 'project6Zemskov/tools/screen_sources.py'
+      - 'project6Zemskov/dataset/linked_photos.json'
+      - 'project6Zemskov/tools/linked_photos.py'
       - '.github/workflows/bakery-source-review.yml'
 permissions:
   contents: read
 jobs:
-  screen:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 18
     env:
       OMP_NUM_THREADS: 1
       OPENBLAS_NUM_THREADS: 1
+    defaults:
+      run:
+        working-directory: project6Zemskov
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,9 +26,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -q -r project6Zemskov/requirements.txt
-      - run: python -u project6Zemskov/tools/screen_sources.py
-  verify:
+      - run: python -m pip install -q -r requirements.txt
+      - run: |
+          python -m compileall -q .
+          node --check web/app.js
+          python tools/linked_photos.py
+          python tools/review_dataset.py --require-target
+          cat dataset/linked_audit.json
+          python tools/check_catalog.py
+          python tools/check_application.py
+
+  crosscheck:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

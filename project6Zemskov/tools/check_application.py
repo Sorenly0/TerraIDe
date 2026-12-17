@@ -36,6 +36,8 @@ def main():
             details = coverage["classes"]
             assert set(details) == set(model["class_names"]) and len(details) == 24
             assert coverage["target"] == 50
+            assert coverage["linked"] + coverage["bundled"] == coverage["total"]
+            assert all(c["photos"] == c["linked"] + c["bundled"] for c in details.values())
             assert coverage["total"] == sum(c["photos"] for c in details.values())
             assert coverage["missing"] == sum(max(0, 50 - c["photos"]) for c in details.values())
             assert coverage["complete"] == sum(c["photos"] >= 50 for c in details.values())

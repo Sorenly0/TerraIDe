@@ -14,6 +14,8 @@ on:
       - 'project6Zemskov/tools/audit_all_photos.py'
       - 'project6Zemskov/tools/check_application.py'
       - 'project6Zemskov/dataset/manifest.json'
+      - 'project6Zemskov/dataset/linked_photos.json'
+      - 'project6Zemskov/tools/linked_photos.py'
       - '.github/workflows/finetune-original-bakery.yml'
 permissions:
   contents: write
@@ -52,7 +54,8 @@ jobs:
         working-directory: project6Zemskov
         run: |
           python -m compileall -q .
-          python tools/review_dataset.py
+          python tools/linked_photos.py
+          python tools/review_dataset.py --require-target
           python tools/finetune_original.py --cache-references
           python tools/check_catalog.py
       - name: Evaluate updated catalog references before publication
@@ -73,7 +76,7 @@ jobs:
           git diff --exit-code -- project6Zemskov/models/vision.onnx
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add project6Zemskov/dataset/coverage.json project6Zemskov/models/catalog_check.json project6Zemskov/models/outside_references.npz
+          git add project6Zemskov/dataset/linked_audit.json project6Zemskov/dataset/coverage.json project6Zemskov/models/catalog_check.json project6Zemskov/models/outside_references.npz
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/dataset/fresh_web_import.json project6Zemskov/dataset/photos project6Zemskov/models/application_check.json
           if [ -f project6Zemskov/models/heads_before_finetune.npz ]; then git add project6Zemskov/models/heads_before_finetune.npz; fi
           git add project6Zemskov/models/heads.npz project6Zemskov/models/evaluation.json project6Zemskov/models/finetune_evaluation.json

@@ -96,7 +96,7 @@ def main():
     (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 40:
         raise SystemExit("Outside rejection or coverage failed")
-    for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 35, 0, 4)]:
+    for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 36, 0, 4)]:
         if (counts[split]["total"] != size or counts[split]["wrong_known"] > errors
                 or counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit):
             raise SystemExit("Known-class regression: " + split)

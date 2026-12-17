@@ -11,6 +11,7 @@ from app import BUILD_ID
 from classifier import Classifier, KEYS, MODELS, ROOT, CHECKPOINTS, decode_image, normalized
 from linear_head import softmax
 from train import load_bank
+from linked_photos import linked_rows
 from audit_all_photos import group as audit_group
 
 TRAIN = {"train", "train_extra"}
@@ -25,7 +26,7 @@ def group(row):
 def grouped_validation(rows):
     by_class = defaultdict(lambda: defaultdict(list))
     for i, row in enumerate(rows):
-        if row["split"] in TRAIN:
+        if row["split"] in TRAIN and not row["id"].startswith("linked_"):
             by_class[row["category"]][group(row)].append(i)
     mask = np.zeros(len(rows), dtype=bool)
     for category, groups in by_class.items():
@@ -52,7 +53,7 @@ def grouped_validation(rows):
 def group_weights(rows, weak_weight, fresh_weight=1.0):
     counts = Counter((r["category"], group(r)) for r in rows)
     return np.array([
-        (fresh_weight if r.get("manual_review_batch") in RECENT else 1.0 if r["split"] in TRAIN else weak_weight) /
+        (.6 if r["id"].startswith("linked_") else fresh_weight if r.get("manual_review_batch") in RECENT else 1.0 if r["split"] in TRAIN else weak_weight) /
         np.sqrt(counts[(r["category"], group(r))])
         for r in rows
     ], dtype=np.float64)
@@ -155,6 +156,7 @@ def main():
     baseline = load_bank(active)
     previous = json.loads((MODELS/"evaluation.json").read_text(encoding="utf-8"))
     rows = json.loads((ROOT/"dataset/manifest.json").read_text(encoding="utf-8"))
+    rows.extend(linked_rows(rows))
     rows = [r for r in rows if r.get("image") and r["split"] in TRAIN|TEST|{"weak_train"}]
     train = [r for r in rows if r["split"] in TRAIN|{"weak_train"} and r["category"] in KEYS and not r.get("audit_duplicate")]
     test = [r for r in rows if r["split"] in TEST]
@@ -166,6 +168,7 @@ def main():
     encoder = model.encoder.encode
     x, y = [], []
     validation_photos = {}
+    linked_count = sum(r["id"].startswith("linked_") for r in train)
     verified = np.array([r["split"] in TRAIN for r in train])
     mask = grouped_validation(train)
     validation_groups = {(r["category"],group(r)) for r,v in zip(train,mask) if v}
@@ -321,15 +324,16 @@ def main():
     safe = safe and all(mistakes(b) <= mistakes(a) for a, b in pairs)
     approved = bool(safe and class_safe and improved)
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
-               "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
+               "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum())-linked_count,"weak_training":int((~verified).sum()),
                "validation_choice":selected,"validation_history":hist,
                "selection_metric":"actual application prediction on group-disjoint validation; fresh and overall macro accuracy with regression penalty",
                "baseline_pipeline_validation":old_validation,"pipeline_trials":pipeline_trials,"refinement_ablation":ablations,
                "fresh_validation":int(fresh_val.sum()),
                "training_views":len(xa),"group_weighting":"inverse square root of source group size"}
-    report = {"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
+    fitinfo["linked_photos"] = linked_count
+    report = {"linked_photos":linked_count,"promoted":approved,"no_regression":bool(safe and class_safe),"per_class_no_regression":bool(class_safe),"improved":bool(improved),
               "original_head_sha256":original_sha,"encoder_sha256":vision_sha,
-              "training_by_class":dict(counts),"training_images":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),"test_class_coverage":len(coverage),"per_class":per_class,"fit":fitinfo,
+              "training_by_class":dict(counts),"training_images":len(train),"verified_training":int(verified.sum())-linked_count,"weak_training":int((~verified).sum()),"test_class_coverage":len(coverage),"per_class":per_class,"fit":fitinfo,
               "baseline":old,"candidate":new}
     assert hashlib.sha256(encoder_file.read_bytes()).hexdigest()==vision_sha
     assert hashlib.sha256(active.read_bytes()).hexdigest()==original_sha

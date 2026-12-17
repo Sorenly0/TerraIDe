@@ -1,11 +1,12 @@
 """Fetch real classroom photos locally. Do not commit the originals."""
+import argparse
 import hashlib
 import ipaddress
 import json
 import re
 import socket
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 from urllib.parse import urlsplit, quote
@@ -103,19 +104,44 @@ def linked_rows(rows):
     for path in paths:
         photo, _ = decode_image(path.read_bytes())
         hashes.add(fingerprint(photo))
+    counts = Counter(r["category"] for r in rows if r.get("image")
+                     and r["split"] in ("train", "train_extra") and not r.get("audit_duplicate"))
     extra = []
     for r in present:
-        value = check((ROOT / r["image"]).read_bytes(), r)
+        if counts[r["category"]] >= 50:
+            continue
+        try:
+            value = check((ROOT / r["image"]).read_bytes(), r)
+        except (OSError, ValueError):
+            print("Excluded changed file", r["id"])
+            continue
         if any((value ^ old).bit_count() < 5 for old in hashes):
-            raise ValueError("Duplicate or near-duplicate photo " + r["id"])
+            print("Excluded duplicate", r["id"])
+            continue
         hashes.add(value)
+        counts[r["category"]] += 1
         extra.append(r)
     return extra
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all", action="store_true", help="Also check reserve sources")
+    args = parser.parse_args()
     CACHE.mkdir(exist_ok=True)
     sources = list(records())
+    primary = [r for r in sources if not r.get("reserve")]
+    rows = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
     with ThreadPoolExecutor(max_workers=8) as pool:
-        downloaded = sum(pool.map(download, sources))
-    print("Verified downloads", downloaded, "/", len(sources))
+        results = list(pool.map(download, sources if args.all else primary))
+        if not args.all:
+            accepted = linked_rows(rows)
+            count = Counter(r["category"] for r in accepted)
+            needed = Counter(r["category"] for r in primary) - count
+            reserves = [r for r in sources if r.get("reserve") and r["category"] in needed]
+            results.extend(pool.map(download, reserves))
+    print("Verified downloads", sum(results), "/", len(results), flush=True)
+
+
+if __name__ == "__main__":
+    main()

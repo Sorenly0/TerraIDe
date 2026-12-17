@@ -8,11 +8,13 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from audit_all_photos import group as source_group
+from linked_photos import linked_rows
 from classifier import Encoder, KEYS, MODELS, ROOT, decode_image, normalized
 
 
 def main():
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
+    rows.extend(linked_rows(rows))
     known, outside = defaultdict(list), defaultdict(list)
     encoder = Encoder()
     cached = {}
