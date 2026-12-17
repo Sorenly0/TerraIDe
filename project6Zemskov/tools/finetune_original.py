@@ -7,12 +7,14 @@ import numpy as np
 from PIL import ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app import BUILD_ID
 from classifier import Classifier, KEYS, MODELS, ROOT, CHECKPOINTS, decode_image, normalized
 from linear_head import softmax
 from train import load_bank
 from audit_all_photos import group as audit_group
 
 TRAIN = {"train", "train_extra"}
+RECENT = {"visual_62_v2", "review_529", "review_300", "review_open"}
 TEST = {"test", "new_test", "outside_test"}
 
 
@@ -31,7 +33,7 @@ def grouped_validation(rows):
             continue
         target = max(1, round(.20 * sum(map(len, groups.values()))))
         order = sorted(groups, key=lambda g: (
-            not all(rows[i].get("manual_review_batch") == "visual_62_v2" for i in groups[g]),
+            not all(rows[i].get("manual_review_batch") in RECENT for i in groups[g]),
             hashlib.sha256((category + ":" + g + ":group-val-v3").encode()).digest()
         ))
         chosen = []
@@ -50,7 +52,7 @@ def grouped_validation(rows):
 def group_weights(rows, weak_weight, fresh_weight=1.0):
     counts = Counter((r["category"], group(r)) for r in rows)
     return np.array([
-        (fresh_weight if r.get("manual_review_batch") == "visual_62_v2" else 1.0 if r["split"] in TRAIN else weak_weight) /
+        (fresh_weight if r.get("manual_review_batch") in RECENT else 1.0 if r["split"] in TRAIN else weak_weight) /
         np.sqrt(counts[(r["category"], group(r))])
         for r in rows
     ], dtype=np.float64)
@@ -177,9 +179,13 @@ def main():
             mirrored[i] = encoder(ImageOps.mirror(photo))
         if i%50==0: print("Encoded",i,"/",len(train),flush=True)
     x,y = np.stack(x),np.asarray(y)
+    if "--cache-references" in sys.argv:
+        # Temporary file shared only within this training run.
+        np.savez(MODELS / "training_vectors.tmp.npz",
+                 ids=np.asarray([r["id"] for r in train]), vectors=x)
     if not mask.any() or set(y[fit_mask]) != set(range(len(KEYS))):
         raise ValueError("Insufficient independent validation groups")
-    fresh_val = np.array([r.get("manual_review_batch") == "visual_62_v2" for r in train])[mask]
+    fresh_val = np.array([r.get("manual_review_batch") in RECENT for r in train])[mask]
     w0,b0 = baseline["linear_w"],baseline["linear_b"]
     def training_views(selection, weak_weight, augment, fresh_weight=1.0):
         indices = np.flatnonzero(selection)
@@ -196,7 +202,7 @@ def main():
         return np.stack(features), np.asarray(labels), np.asarray(values)
 
     hist = []
-    for weak_weight in (.15, .35, .55):
+    for weak_weight in ((.15, .35, .55) if not verified.all() else (0.,)):
         for augment in (False, True):
             for fresh_weight in (1.0, 1.8):
                 xf,yf,wf = training_views(fit_mask, weak_weight, augment, fresh_weight)
@@ -225,7 +231,7 @@ def main():
             if added == 2: break
 
     val_indices = np.flatnonzero(mask)
-    fresh_indices = {i for i in val_indices if train[i].get("manual_review_batch") == "visual_62_v2"}
+    fresh_indices = {i for i in val_indices if train[i].get("manual_review_batch") in RECENT}
     reader = model.label_reader.read
     ocr_cache = {}
     def cached_read(photo):
@@ -310,6 +316,9 @@ def main():
     coverage = set().union(*(set(a["by_class"]) for a,b in pairs))
     per_class = {k: {"before":sum(a["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "after":sum(b["by_class"].get(k,{}).get("correct",0) for a,b in pairs), "total":sum(a["by_class"].get(k,{}).get("total",0) for a,b in pairs)} for k in KEYS}
     class_safe = all(b["by_class"][k]["correct"] >= v["correct"] for a,b in pairs for k,v in a["by_class"].items())
+    def mistakes(metrics):
+        return metrics["test"] - metrics["accepted_correct"] - metrics["uncertain"] - metrics["known_rejected"]
+    safe = safe and all(mistakes(b) <= mistakes(a) for a, b in pairs)
     approved = bool(safe and class_safe and improved)
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum()),"weak_training":int((~verified).sum()),
@@ -336,6 +345,8 @@ def main():
                         baseline=old,candidate=new)
     else:
         previous["candidate"]=old
+    previous["app_version"] = BUILD_ID
+    previous["references_sha256"] = hashlib.sha256((MODELS / "outside_references.npz").read_bytes()).hexdigest()
     previous["evaluation_kind"]="Current active checkpoint evaluated with actual prediction pipeline"
     previous["active_head_sha256"]=hashlib.sha256(active.read_bytes()).hexdigest()
     report["active_head_sha256"]=previous["active_head_sha256"]

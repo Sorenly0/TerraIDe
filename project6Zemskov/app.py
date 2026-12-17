@@ -58,7 +58,8 @@ class Handler(BaseHTTPRequestHandler):
             coverage = json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.exists() else {}
             catalog_path = ROOT / "models/catalog_check.json"
             catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
-            if catalog.get("weights") != self.server.active_weights_sha or catalog.get("app_version") != BUILD_ID:
+            if (catalog.get("weights") != self.server.active_weights_sha or catalog.get("app_version") != BUILD_ID
+                    or catalog.get("references_sha256") != self.server.reference_sha):
                 catalog = {}
             latest_path = ROOT / "models/finetune_evaluation.json"
             latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.exists() else {}
@@ -74,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
                 "fit": {k: fit.get(k) for k in ("epochs", "optimization", "loss", "validation", "validation_fit", "training", "validation_choice", "verified_training", "weak_training")},
                 "recipe_features": report.get("recipe_features"),
                 "training_rows": report.get("training_rows"),
-                "evaluation_kind": report.get("evaluation_kind", "") if report.get("app_version") == BUILD_ID and report.get("active_head_sha256") == self.server.active_weights_sha else ""
+                "evaluation_kind": report.get("evaluation_kind", "") if report.get("app_version") == BUILD_ID and report.get("references_sha256") == self.server.reference_sha and report.get("active_head_sha256") == self.server.active_weights_sha else ""
             })
         if path == "/api/version":
             return self.send_json(200, {"version": BUILD_ID})
@@ -124,6 +125,7 @@ def main():
     model = Classifier()
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         server.classifier = model
+        server.reference_sha = hashlib.sha256((ROOT / "models/outside_references.npz").read_bytes()).hexdigest()
         server.active_weights_sha = hashlib.sha256((ROOT / "models/heads.npz").read_bytes()).hexdigest()
         print(f"Определитель выпечки [{BUILD_ID}] — http://{args.host}:{args.port}/", flush=True)
         try:

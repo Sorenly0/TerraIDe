@@ -1,6 +1,11 @@
 name: Fine-tune original bakery classification head
 on:
   workflow_dispatch:
+    inputs:
+      import_photos:
+        description: Import and screen additional photo sources before training
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -19,6 +24,9 @@ jobs:
   tune:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,20 +36,35 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r project6Zemskov/requirements.txt
       - name: Install independent dataset reviewer (not used by application)
+        if: inputs.import_photos
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'transformers==4.49.0' 'huggingface_hub<1'
       - name: Import fresh source photos for screening
+        if: inputs.import_photos
         working-directory: project6Zemskov
         run: python tools/import_fresh_sources.py
       - name: Audit every downloaded candidate and separate weak labels
+        if: inputs.import_photos
         working-directory: project6Zemskov
         run: python tools/audit_all_photos.py
       - name: Train existing head and compare on identical holdouts
         working-directory: project6Zemskov
         run: |
           python -m compileall -q .
-          python tools/finetune_original.py
+          python tools/review_dataset.py
+          python tools/finetune_original.py --cache-references
+          python tools/check_catalog.py
+      - name: Evaluate updated catalog references before publication
+        working-directory: project6Zemskov
+        run: |
+          cp models/catalog_check.json "$RUNNER_TEMP/previous.json"
+          python tools/build_outside_references.py --use-training-cache
+          if ! python tools/check_catalog.py --compare "$RUNNER_TEMP/previous.json"; then
+            echo "::warning::Retaining previous reference bank after regression"
+            git restore models/outside_references.npz
+            python tools/check_catalog.py
+          fi
       - name: Test application HTTP endpoints and image formats
         working-directory: project6Zemskov
         run: python tools/check_application.py
@@ -50,6 +73,7 @@ jobs:
           git diff --exit-code -- project6Zemskov/models/vision.onnx
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project6Zemskov/dataset/coverage.json project6Zemskov/models/catalog_check.json project6Zemskov/models/outside_references.npz
           git add project6Zemskov/dataset/manifest.json project6Zemskov/dataset/full_photo_audit.json project6Zemskov/dataset/fresh_web_import.json project6Zemskov/dataset/photos project6Zemskov/models/application_check.json
           if [ -f project6Zemskov/models/heads_before_finetune.npz ]; then git add project6Zemskov/models/heads_before_finetune.npz; fi
           git add project6Zemskov/models/heads.npz project6Zemskov/models/evaluation.json project6Zemskov/models/finetune_evaluation.json
@@ -66,4 +90,5 @@ jobs:
             project6Zemskov/models/*evaluation.json
             project6Zemskov/dataset/full_photo_audit.json
             project6Zemskov/models/application_check.json
+            project6Zemskov/models/catalog_check.json
           if-no-files-found: warn

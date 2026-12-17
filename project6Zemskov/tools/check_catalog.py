@@ -43,7 +43,9 @@ def main():
     tests = [r for r in rows if r.get("image") and r["split"] in ("test", "new_test", "outside_test")]
     apples = json.loads((ROOT / "dataset/apple_tests.json").read_text(encoding="utf-8"))["cases"]
     model = Classifier()
-    report = {"app_version": BUILD_ID, "weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
+    report = {"app_version": BUILD_ID,
+              "references_sha256": hashlib.sha256((MODELS / "outside_references.npz").read_bytes()).hexdigest(),
+              "weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
               "results": [], "unavailable": []}
     counts = {s: Counter(total=0, known_correct=0, rejected=0, wrong_known=0, uncertain=0)
               for s in ("test", "new_test", "outside_test", "apple")}
@@ -89,6 +91,19 @@ def main():
         if (counts[split]["total"] != size or counts[split]["wrong_known"] > errors
                 or counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit):
             raise SystemExit("Known-class regression: " + split)
+
+    if "--compare" in sys.argv:
+        prior = json.loads(Path(sys.argv[sys.argv.index("--compare") + 1]).read_text(encoding="utf-8"))
+        def decisions(data):
+            return {r["id"]: r for r in data["results"] if r["mode"] == "trained"}
+        current = decisions(report)
+        for key, old in decisions(prior).items():
+            new = current[key]
+            if ((old["status"] == "known" and old["first"] == old["target"] and
+                 (new["status"] != "known" or new["first"] != new["target"])) or
+                (old["status"] != "known" and new["status"] == "known" and new["first"] != new["target"]) or
+                (old["status"] != "outside" and new["status"] == "outside")):
+                raise SystemExit("Catalog regression: " + key)
 
 
 if __name__ == "__main__":

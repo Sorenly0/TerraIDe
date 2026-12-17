@@ -7,6 +7,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit_all_photos import group as source_group
 from classifier import Encoder, KEYS, MODELS, ROOT, decode_image, normalized
 
 
@@ -14,8 +15,14 @@ def main():
     rows = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
     known, outside = defaultdict(list), defaultdict(list)
     encoder = Encoder()
+    cached = {}
+    if "--use-training-cache" in sys.argv:
+        temporary = MODELS / "training_vectors.tmp.npz"
+        with np.load(temporary, allow_pickle=False) as data:
+            cached = dict(zip(data["ids"], data["vectors"]))
+        temporary.unlink()
     for row in rows:
-        if not row.get("image"):
+        if not row.get("image") or row.get("audit_duplicate"):
             continue
         if row["split"] in ("train", "train_extra") and row["category"] in KEYS:
             bank = known
@@ -23,10 +30,13 @@ def main():
             bank = outside
         else:
             continue
-        source = row.get("group") or row.get("author") or row["source"]
+        source = source_group(row)
         group = row["category"], source.strip().casefold()
-        image, _ = decode_image((ROOT / row["image"]).read_bytes())
-        bank[group].append(encoder.encode(image))
+        vector = cached.get(row["id"])
+        if vector is None:
+            image, _ = decode_image((ROOT / row["image"]).read_bytes())
+            vector = encoder.encode(image)
+        bank[group].append(vector)
 
     if len(outside) < 2 or {category for category, _ in known} != set(KEYS):
         raise ValueError("Нужны образцы всех классов и хотя бы два источника вне каталога.")
