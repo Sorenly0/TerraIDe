@@ -41,7 +41,7 @@ for r,valid in zip(rows,ok):
         status=result['status']
         outcome=('correct' if first==r['category'] else 'mistake') if status=='known' else status
         stats[i][outcome]+=1
-        decisions.append([outcome,first,[t["percent"] for t in result["ranking"][:2]])
+        decisions.append([outcome,first,[t["percent"] for t in result["ranking"][:2]]])
     if decisions[0][0]!="correct" or decisions[0]!=decisions[1]:
         sims=support.vectors@vector
         print("EVIDENCE",r["review_id"],result["outside"], [t["id"]+"="+str(t["percent"]) for t in result["ranking"][:3]], [(str(support.groups[i][0]),round(float(sims[i]),4)) for i in sims.argsort()[::-1][:6]])
