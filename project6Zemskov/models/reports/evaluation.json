@@ -7301,7 +7301,7 @@
         "accepted_correct": 41,
         "known_rejected": 0,
         "outside_rejected": 30,
-        "uncertain": 7,
+        "uncertain": 8,
         "by_class": {
           "ciabatta": {
             "total": 3,
@@ -7931,8 +7931,8 @@
             "first": "baton",
             "top3": [
               "baton",
-              "brioche",
-              "saika"
+              "saika",
+              "brioche"
             ],
             "status": "known",
             "outside": 6.3
@@ -7958,7 +7958,7 @@
               "brioche",
               "baton"
             ],
-            "status": "known",
+            "status": "uncertain",
             "outside": 6.4
           },
           {
@@ -8147,8 +8147,8 @@
             "first": "darnitsky",
             "top3": [
               "darnitsky",
-              "toast",
-              "borodinsky"
+              "borodinsky",
+              "toast"
             ],
             "status": "known",
             "outside": 2.03
@@ -8207,8 +8207,8 @@
             "first": "focaccia",
             "top3": [
               "focaccia",
-              "ciabatta",
-              "vatrushka"
+              "vatrushka",
+              "ciabatta"
             ],
             "status": "known",
             "outside": 5.1

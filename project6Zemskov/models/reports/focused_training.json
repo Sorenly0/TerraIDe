@@ -1,0 +1,58 @@
+{
+  "new_open_photos": {
+    "brioche": 10,
+    "ciabatta": 1,
+    "toast": 4,
+    "kalach": 1,
+    "baton": 1,
+    "focaccia": 3,
+    "lavash": 1
+  },
+  "local_photos": 1061,
+  "verified_linked_for_this_fit": 50,
+  "training_images": 1111,
+  "validation_images": 213,
+  "validation_top1_before": 158,
+  "validation_top1_candidate": 163,
+  "main_head_replaced": false,
+  "candidate_top1": 65,
+  "baseline_top1": 66,
+  "candidate_confirmed_correct": 62,
+  "baseline_confirmed_correct": 61,
+  "heldout_known_images": 74,
+  "pair_heads_updated": 7,
+  "pair_training": "Reviewed local photos only. Source groups kept together. No classroom cache in the published pair heads.",
+  "pair_holdout_result": "All individual decisions unchanged compared with 36f6237.",
+  "additional_checks": "Rejected agreement-only confirmation due to two validation errors. The candidate still made one of those errors after horizontal mirroring. Rebuilding the reference bank introduced a new confident mistake on a saika.",
+  "final_catalog": {
+    "test": {
+      "total": 24,
+      "known_correct": 20,
+      "rejected": 1,
+      "wrong_known": 0,
+      "uncertain": 3
+    },
+    "new_test": {
+      "total": 50,
+      "known_correct": 41,
+      "rejected": 0,
+      "wrong_known": 1,
+      "uncertain": 8
+    },
+    "outside_test": {
+      "total": 40,
+      "known_correct": 0,
+      "rejected": 40,
+      "wrong_known": 0,
+      "uncertain": 0
+    },
+    "apple": {
+      "total": 5,
+      "known_correct": 0,
+      "rejected": 5,
+      "wrong_known": 0,
+      "uncertain": 0
+    }
+  },
+  "limitations": "The same small test set has been inspected repeatedly. Additional independent photos are needed to measure generalization."
+}
