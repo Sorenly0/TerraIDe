@@ -27,7 +27,7 @@ SEARCHES = {
 }
 BREAD_MARKERS = (
     "bread", "bakery", "baked", "loaf", "bun", "roll", "bread roll",
-    "хлеб", "бул", "выпеч", "калач", "kalach", "saika", "сайк",
+    "хлеб", "булоч", "булка", "булки", "выпеч", "пекар", "wheat dough", "boulangerie",
 )
 FISH_MARKERS = (
     "fish", "cod", "arctic", "seafood", "рыба", "треска",
@@ -40,7 +40,7 @@ NON_FOOD_KALACH_MARKERS = (
 
 
 def clean(value):
-    return re.sub(r"\\s+", " ", str(value or "")).strip().casefold()
+    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
 
 
 def fetch(query, page=1):
@@ -63,8 +63,7 @@ def inspect_candidate(class_id, item):
     tags = [clean(tag.get("name")) for tag in item.get("tags", [])]
     searchable = " ".join([title, *tags])
     if class_id == "saika":
-        exact = any(term in title for term in ("сайка", "saika", "sajka"))
-        exact = exact or any(term in tag for tag in tags for term in ("сайка", "saika", "sajka"))
+        exact = re.search(r"\b(?:сайк[аиу]|saikas?|sajkas?)\b", searchable)
         if not exact:
             return False, "no exact saika name in title or tags"
         if any(term in searchable for term in FISH_MARKERS):
@@ -72,8 +71,7 @@ def inspect_candidate(class_id, item):
         if not any(term in searchable for term in BREAD_MARKERS):
             return False, "no bread evidence in title or tags"
         return True, "exact saika name plus bread evidence"
-    exact = "калач" in title or "kalach" in title
-    exact = exact or any("калач" in tag or "kalach" in tag for tag in tags)
+    exact = re.search(r"\b(?:калач(?:и|а|ей)?|kalach(?:es)?)\b", searchable)
     if not exact:
         return False, "no exact kalach name in title or tags"
     if any(term in searchable for term in NON_FOOD_KALACH_MARKERS):
@@ -136,7 +134,7 @@ def main():
         report["candidates"][class_id].sort(
             key=lambda item: (item.get("source") or "", item.get("title") or "")
         )
-    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "queries": report["queries"],
         "candidate_counts": {key: len(value) for key, value in report["candidates"].items()},
