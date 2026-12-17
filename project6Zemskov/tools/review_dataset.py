@@ -6,6 +6,8 @@ from collections import Counter
 
 from audit_all_photos import MANIFEST, ROOT, TRAIN, TEST, KEYS, group, fingerprint, decode_image
 
+from linked_photos import linked_rows
+
 DATA = ROOT / "dataset"
 TARGET = 50
 
@@ -83,8 +85,10 @@ def main():
     if "--apply" in sys.argv:
         apply(rows, held, controls)
     seen = {hashlib.sha256((ROOT / r["image"]).read_bytes()).digest() for r in controls}
+    extra = linked_rows(rows)
+    linked = Counter(r["category"] for r in extra)
     counts = Counter()
-    for r in rows:
+    for r in rows + extra:
         if not r.get("image") or r["split"] not in TRAIN or r.get("audit_duplicate"):
             continue
         digest = hashlib.sha256((ROOT / r["image"]).read_bytes()).digest()
@@ -92,14 +96,17 @@ def main():
             raise ValueError("Invalid training example: " + r["id"])
         seen.add(digest)
         counts[r["category"]] += 1
-    classes = {k: {"photos": counts[k], "missing": max(0, TARGET-counts[k])} for k in KEYS}
-    summary = {"target": TARGET, "total": sum(counts.values()),
+    classes = {k: {"photos": counts[k], "bundled": counts[k] - linked[k], "linked": linked[k], "missing": max(0, TARGET-counts[k])} for k in KEYS}
+    summary = {"target": TARGET, "bundled": sum(counts.values()) - len(extra), "linked": len(extra), "total": sum(counts.values()),
                "complete": sum(counts[k] >= TARGET for k in KEYS),
                "missing": sum(v["missing"] for v in classes.values()), "classes": classes}
     print(json.dumps(summary), flush=True)
+    audit = {"selected": [r["sha256"] for r in extra],
+             "index_sha256": hashlib.sha256((DATA / "linked_photos.json").read_bytes()).hexdigest()}
     if "--apply" in sys.argv:
         write(MANIFEST, rows)
     write(DATA / "coverage.json", summary)
+    write(DATA / "linked_audit.json", audit)
     if "--require-target" in sys.argv and summary["missing"]:
         raise SystemExit("Training set incomplete")
 

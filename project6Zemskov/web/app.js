@@ -114,7 +114,9 @@ function renderModelInfo() {
   ];
   if (m.coverage?.classes) {
     const c = m.coverage;
-    lines.push(["Проверенные фото в наборе", c.total],
+    lines.push(["Фото при последней проверке набора", c.total],
+      ["Фотографии в репозитории", c.bundled ?? c.total],
+      ["Проверены по внешним ссылкам", c.linked ?? 0],
       ["Классы с " + c.target + " фото и более", c.complete + "/" + m.classes],
       ["Не хватает по всем классам", c.missing]);
   }
@@ -131,6 +133,7 @@ function renderModelInfo() {
       ["Оптимизатор", fit.optimization], ["Функция потерь", fit.loss],
       ["Обучающие записи (активный чекпоинт)", fit.training],
       ["Проверенные фото при обучении", fit.verified_training ?? "—"],
+      ["Фото по ссылкам при обучении", fit.linked_photos ?? 0],
       ["Автоматически отобранные фото при обучении", fit.weak_training ?? "—"],
       ["Валидация", fit.validation],
       ["Потери на выбранной эпохе", fit.validation_choice?.loss]);
@@ -153,7 +156,7 @@ function renderModelInfo() {
     const rows = Object.entries(m.coverage.classes)
       .sort((a,b) => b[1].missing - a[1].missing)
       .map(([id,c]) => [m.class_names?.[id] ?? id,
-        c.photos + " из " + m.coverage.target + (c.missing ? " · не хватает " + c.missing : " · собрано")]);
+        c.photos + " из " + m.coverage.target + (c.linked ? " · по ссылкам " + c.linked : "") + (c.missing ? " · не хватает " + c.missing : " · собрано")]);
     breakdown = "<details><summary>Фотографии по классам</summary>" + list(rows) + "</details>";
   }
   $("model-info").innerHTML = list(lines) + breakdown;

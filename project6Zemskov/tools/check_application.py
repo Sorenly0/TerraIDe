@@ -36,6 +36,8 @@ def main():
             details = coverage["classes"]
             assert set(details) == set(model["class_names"]) and len(details) == 24
             assert coverage["target"] == 50
+            assert coverage["linked"] + coverage["bundled"] == coverage["total"]
+            assert all(c["photos"] == c["linked"] + c["bundled"] for c in details.values())
             assert coverage["total"] == sum(c["photos"] for c in details.values())
             assert coverage["missing"] == sum(max(0, 50 - c["photos"]) for c in details.values())
             assert coverage["complete"] == sum(c["photos"] >= 50 for c in details.values())
@@ -60,13 +62,20 @@ def main():
             controls = sorted((ROOT / "dataset/apple_tests").glob("*.jpg"))
             assert len(controls) >= 5
             for apple in controls:
-                for mode in ("trained", "adapted", "text"):
-                    code, data = get("/api/predict?checkpoint=" + mode, apple.read_bytes())
-                    assert code == 200
-                    result = json.loads(data)
-                    assert result["status"] == "outside" and result["ranking"] == [], (apple, mode, result)
-                    assert result["review_pair"] is None and result["label_text"] is None
-                    checks.append({"image":apple.name,"mode":mode,"status":result["status"]})
+                variants = {"JPEG": apple.read_bytes()}
+                with Image.open(apple) as original:
+                    for fmt in ("PNG", "WEBP"):
+                        encoded = BytesIO()
+                        original.convert("RGB").save(encoded, fmt)
+                        variants[fmt] = encoded.getvalue()
+                for fmt, payload in variants.items():
+                    for mode in ("trained", "adapted", "text"):
+                        code, data = get("/api/predict?checkpoint=" + mode, payload)
+                        assert code == 200
+                        result = json.loads(data)
+                        assert result["status"] == "outside" and result["ranking"] == [], (apple, mode, fmt)
+                        assert result["review_pair"] is None and result["label_text"] is None
+                        checks.append({"image":apple.name,"format":fmt,"mode":mode,"status":result["status"]})
             assert get("/api/predict?checkpoint=invalid",buf.getvalue())[0]==400
             assert get("/api/predict",b"not an image")[0]==400
             assert get("/api/predict",b"")[0]==413
