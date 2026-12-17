@@ -51,7 +51,7 @@ def decode_image(data):
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(BytesIO(data)) as original:
                 fmt = original.format
-                if fmt not in {"JPEG", "PNG", "WEBP", "BMP", "GIF", "TIFF", "AVIF", "ICO"}:
+                if fmt not in {"JPEG", "MPO", "PNG", "WEBP", "BMP", "GIF", "TIFF", "AVIF", "ICO"}:
                     raise ValueError("Формат файла не поддерживается.")
                 if original.width * original.height > MAX_PIXELS:
                     raise ValueError("Слишком большое разрешение. Допустимо до 32 мегапикселей.")

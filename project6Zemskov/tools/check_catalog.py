@@ -19,9 +19,22 @@ def apple(case):
     url = case["image_url"]
     if not url.startswith("https://upload.wikimedia.org/wikipedia/commons/"):
         raise ValueError(url)
-    req = Request(url, headers={"User-Agent": "TerraIDeBakery/1.0 (https://github.com/Sorenly0/TerraIDe)"})
-    with urlopen(req, timeout=25) as response:
-        return response.read(MAX_BYTES + 1)
+    thumb = url.replace("/commons/", "/commons/thumb/") + "/960px-" + url.rsplit("/", 1)[-1]
+    for source in (url, thumb):
+        try:
+            req = Request(source, headers={"User-Agent": "TerraIDeBakery/1.0 (https://github.com/Sorenly0/TerraIDe)"})
+            with urlopen(req, timeout=25) as response:
+                raw = response.read(MAX_BYTES + 1)
+            photo, _ = decode_image(raw)
+            if "--cache-apples" in sys.argv:
+                path.parent.mkdir(exist_ok=True)
+                photo.thumbnail((800, 800))
+                photo.save(path, quality=94)
+                return path.read_bytes()
+            return raw
+        except (URLError, OSError, ValueError):
+            if source == thumb:
+                raise
 
 
 def main():
