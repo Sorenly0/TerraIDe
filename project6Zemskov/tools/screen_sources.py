@@ -141,6 +141,7 @@ def main():
             data=future.result()
             if not data:continue
             i,key,url,digest,photo,title=data
+            if key not in KEYS:continue
             h=fingerprint(photo)
             if min((h^old).bit_count() for old in hashes)<5:continue
             hashes.add(h)
