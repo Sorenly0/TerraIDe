@@ -105,6 +105,11 @@ def main():
         prior = json.loads(Path(sys.argv[sys.argv.index("--compare") + 1]).read_text(encoding="utf-8"))
         def decisions(data):
             return {r["id"]: r for r in data["results"] if r["mode"] == "trained"}
+        def performance(summary):
+            return (sum(summary[k]["known_correct"] for k in ("test", "new_test")),
+                    -sum(summary[k]["wrong_known"] for k in ("test", "new_test")))
+        if performance(counts) <= performance(prior["summary"]):
+            raise SystemExit("No improvement in confirmed decisions")
         current = decisions(report)
         for key, old in decisions(prior).items():
             new = current[key]

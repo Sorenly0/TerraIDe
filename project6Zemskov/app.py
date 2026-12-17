@@ -12,7 +12,7 @@ from PIL import Image
 from classifier import CLASSES, Classifier, MAX_BYTES, ROOT, decode_image, CHECKPOINTS
 
 WEB = ROOT / "web"
-BUILD_ID = "bakery-app-v16"
+BUILD_ID = "bakery-app-v17"
 
 
 class Handler(BaseHTTPRequestHandler):

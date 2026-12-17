@@ -10,6 +10,15 @@ def image_support(vector, references):
 
 
 def outside_score(vector, known_text, other_text, references):
+    # Расширение каталога может дать ложное сходство с новой фотографией.
+    # Сохраняем отказ исходного проверенного банка при обновлении образцов.
+    if references and "guard_known" in references:
+        previous = dict(references)
+        previous["known"] = previous.pop("guard_known")
+        previous["outside"] = previous.pop("guard_outside")
+        score = outside_score(vector, known_text, other_text, previous)
+        if score >= OUTSIDE_THRESHOLD:
+            return score
     # Сравниваем фото с фото, а тексты с текстами. Сильное совпадение
     # с несколькими фото выпечки ослабляет отрицательную текстовую оценку.
     semantic_margin = known_text - other_text
