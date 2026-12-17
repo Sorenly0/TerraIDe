@@ -35,7 +35,7 @@ function showResult(result) {
       ? "Совпадение не подтверждено. Попробуйте снять изделие целиком при хорошем освещении."
       : "Наиболее вероятный класс изделия.";
 
-  const ranking = result.status === "known" ? result.ranking.slice(0, 3) : [];
+  const ranking = result.status === "known" ? result.ranking.slice(0, 5) : [];
   $("result").innerHTML = `
     <p class="eyebrow">Результат распознавания</p>
     <h2>${esc(title)}</h2>
