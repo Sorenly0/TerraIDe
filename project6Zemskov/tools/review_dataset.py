@@ -74,7 +74,7 @@ def main():
     seen = {hashlib.sha256((ROOT / r["image"]).read_bytes()).digest() for r in controls}
     counts = Counter()
     for r in rows:
-        if r["split"] not in TRAIN or r.get("audit_duplicate"):
+        if not r.get("image") or r["split"] not in TRAIN or r.get("audit_duplicate"):
             continue
         digest = hashlib.sha256((ROOT / r["image"]).read_bytes()).digest()
         if digest in seen or source(r) in held or r["category"] not in KEYS:

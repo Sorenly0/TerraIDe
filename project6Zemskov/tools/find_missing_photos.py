@@ -3,7 +3,6 @@ import hashlib
 import json
 import re
 import time
-from collections import Counter
 from urllib.parse import urlsplit
 from pathlib import Path
 
@@ -11,21 +10,26 @@ from search_openverse_candidates import fetch
 from download_commons_dataset import ROOT, prepare_image, average_hash, existing_hashes, request_bytes
 
 QUERIES = {
-    "saika": ["сайки хлеб", "сайка булочка"],
-    "borodinsky": ["borodinsky bread", "бородинский хлеб"],
-    "darnitsky": ["darnitsky bread", "дарницкий хлеб"],
-    "karavay": ["korovai", "коровай", "каравай"],
-    "sushka": ["сушки хлеб", "sushki"],
-    "toast": ["shokupan", "pullman loaf", "sandwich bread"],
-    "kalach": ["kalach bread", "калач хлеб"],
-    "bublik": ["бублики", "bubliki"],
-    "poppy": ["poppy seed buns", "mohnschnecke"],
-    "plushka": ["плюшки", "plyushka"],
-    "pita": ["pita bread", "pitta bread"],
-    "lavash": ["lavash bread", "лаваш"],
-    "brioche": ["brioche loaf", "brioche buns"],
-    "croissant": ["butter croissants"],
-    "baguette": ["french baguettes"],
+    "focaccia": ["focaccia rosemary", "homemade focaccia", "focaccia genovese"],
+    "pretzel": ["laugenbrezel", "soft pretzels", "brezeln"],
+    "donut": ["glazed donuts", "glazed doughnut", "donuts"],
+    "baguette": ["baguettes", "baguette de pain"],
+    "brioche": ["brioche parisienne", "brioche tressée", "brioche"],
+    "croissant": ["croissants", "croissant au beurre", "croissant"],
+    "pirozhok": ["piroshki", "пирожки", "pirozhki"],
+    "plushka": ["плюшка московская", "plushka buns"],
+    "baton": ["батон нарезной", "батон хлеба", "батон хлеб"],
+    "saika": ["сайки булочки", "сайка хлеб", "saika bread"],
+    "borodinsky": ["borodino bread", "бородинский", "borodinsky"],
+    "darnitsky": ["darnitskiy", "дарницкий", "darnitsky"],
+    "karavay": ["korowaj", "каравай хлеб", "весільний коровай", "karavai bread"],
+    "sushka": ["сушки чай", "сушки баранки", "sushki bread"],
+    "toast": ["pain de mie", "食パン", "white bread loaf", "sliced bread"],
+    "kalach": ["калачи хлеб", "kalach russian", "калач муромский"],
+    "bublik": ["бублик", "bublik", "plain bagels"],
+    "poppy": ["poppy seed bun", "mohnbrötchen", "poppy seed rolls"],
+    "pita": ["pita loaves", "homemade pita", "pita breads", "khubz"],
+    "lavash": ["lavash", "լավաշ", "lavaş ekmeği"],
 }
 BAD = re.compile("sandwich with|burger|stuffed|chicken|kebab|fish|рыба|building|sculpture|statue|monument|portrait|preparation|unbaked|raw dough", re.I)
 
@@ -33,18 +37,16 @@ BAD = re.compile("sandwich with|burger|stuffed|chicken|kebab|fish|рыба|build
 def main():
     dataset = ROOT / "dataset"
     rows = json.loads((dataset / "manifest.json").read_text(encoding="utf-8"))
-    counts = Counter(r["category"] for r in rows if r.get("image") and r["split"] in ("train", "train_extra", "weak_train") and not r.get("audit_duplicate"))
-    for r in rows:
-        if r["id"] in accepted and r["split"] == "pending_review":
-            counts[r["category"]] += 1
+    coverage = json.loads((dataset / "coverage.json").read_text(encoding="utf-8"))
+    counts = {k: v["photos"] for k, v in coverage["classes"].items()}
     hashes = existing_hashes()
-    seen = {r["source"] for r in rows}
-    seen.update(r["title"].casefold() for r in rows)
-    out = dataset / "open_review"
+    seen = {r.get("source") for r in rows}
+    seen.update(r.get("title","").casefold() for r in rows)
+    out = dataset / "open_candidates"
     out.mkdir(exist_ok=True)
     records = []
     for key, queries in QUERIES.items():
-        limit = min(30, 2 * max(0, 50 - counts[key]))
+        limit = min(26, 4 * max(0, 50 - counts[key]))
         if not limit:
             continue
         creators = set()
@@ -84,7 +86,7 @@ def main():
                 records.append(dict(id=identifier, title=title, category=key, source=page, author=author,
                                     license=item["license"], license_url=item["license_url"], image_source_url=url,
                                     attribution=item.get("attribution"), split="pending_review",
-                                    image="dataset/open_review/" + identifier + ".jpg"))
+                                    image="dataset/open_candidates/" + identifier + ".jpg"))
                 if len(creators) >= limit:
                     break
         print(key, len(creators), flush=True)
@@ -92,5 +94,4 @@ def main():
 
 
 if __name__ == "__main__":
-    accepted = set(json.loads((ROOT / "dataset/review_529.json").read_text(encoding="utf-8"))["accept"])
     main()
