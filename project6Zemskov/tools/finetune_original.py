@@ -261,6 +261,10 @@ def main():
         return {"macro":macro,"fresh_macro":fresh_macro,"correct":sum(sum(v) for v in by_class.values()),
                 "accepted":accepted,"rejected":rejected,"per_class":{k:sum(v) for k,v in by_class.items()}}
 
+    # Keep every validation source out of the labeled nearest-neighbor vote.
+    full_support = model.photo_support
+    if full_support is not None:
+        model.photo_support = full_support.excluding({group(train[i]) for i in val_indices})
     old_validation = pipeline_validation(baseline)
     pipeline_trials = []
     for h in shortlist:
@@ -293,6 +297,7 @@ def main():
             lost=sum(max(0,n-v["per_class"].get(k,0)) for k,n in old_validation["per_class"].items())
             ablations.append(dict(selected,blend=blend if use_trained else 0.0,refinement_flags=flags,pipeline=v,validation_regressions=lost))
     selected=max(ablations,key=pipeline_rank)
+    model.photo_support = full_support
     model.label_reader.read=reader
     model.encoder.encode=encoder
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])

@@ -1,40 +1,46 @@
-import json,sys
+import json
+import sys
 from pathlib import Path
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import classifier as c
-from PIL import ImageOps
-import numpy as np
-from audit_all_photos import group
-m=c.Classifier()
-enc=m.encoder.encode
-print('KEYS',json.dumps(c.KEYS))
-rows=[r for r in json.load(open('dataset/manifest.json')) if r.get('image') and r['split'] in ('test','new_test')]
-with np.load(c.MODELS/'outside_references.npz',allow_pickle=False) as f:
-    print('BANK',f.files)
-    if 'known_groups' in f:
-        groups=f['known_groups']
-        print('GROUPS',groups.shape, len(set(map(tuple,groups)) & {(r['category'],group(r).strip().casefold()) for r in rows}))
-        y=np.array([c.KEYS.index(k) for k in groups[:,0]])
-    else: y=None
-x=m.outside_references['known']
-def nearest(s):
-    return np.array([np.sort(s[y==i])[::-1][:8] for i in range(len(c.KEYS))])
-if y is not None:
-    sim=x@x.T
-    sim[groups[:,1,None]==groups[None,:,1]]=-1
-    knn=np.stack([nearest(s) for s in sim])
-    for k in (1,2,3,5,8):
-        v=knn[:,:,:k].mean(axis=-1)
-        good=v.argmax(axis=1)==y
-        print('KNNCV',k,len(v),good.mean(),np.array([good[y==i].mean() for i in range(len(c.KEYS))]).mean())
-for r in rows:
-    photo,_=c.decode_image(Path(r['image']).read_bytes())
-    w,h=photo.size
-    vs=[enc(p) for p in (photo,ImageOps.mirror(photo),photo.crop((w*.1,h*.1,w*.9,h*.9)))]
-    out=[]
-    for v in vs+[c.normalized(np.mean(vs,axis=0))]:
-        m.encoder.encode=lambda p:v
-        a=m.predict(photo)
-        out.append([a['status'],a['outside'],bool(a['label_text']),[round(next((t['percent'] for t in a['ranking'] if t['id']==l),0)/max(100-a['outside'],0.01),4) for l in c.KEYS]])
-    near=nearest(x@vs[0]) if y is not None else np.zeros((24,8))
-    print("ROW",json.dumps([r['split'],r['id'],r['category'],out,(near*10000).round().astype(int).tolist()],separators=(',',':')))
+from linked_photos import records, CACHE, download, check
+from audit_all_photos import fingerprint, group
+
+CACHE.mkdir(exist_ok=True)
+model=c.Classifier()
+support=model.photo_support
+used=set(json.load(open('dataset/linked_audit.json'))['selected'])
+rows=[r for r in records() if r['sha256'] not in used]
+with ThreadPoolExecutor(max_workers=8) as pool:
+    ok=list(pool.map(download,rows))
+print('Checked reserve downloads',sum(ok),len(rows))
+hashes=set()
+for r in json.load(open('dataset/manifest.json')):
+    if r.get('image'):
+        hashes.add(fingerprint(c.decode_image(Path(r['image']).read_bytes())[0]))
+encode=model.encoder.encode
+stats=[Counter(),Counter()]
+seen=set(support.groups[:,1])
+for r,valid in zip(rows,ok):
+    if not valid or group(r) in seen:continue
+    data=Path(r['image']).read_bytes()
+    h=check(data,r)
+    if any((v^h).bit_count()<5 for v in hashes):continue
+    hashes.add(h)
+    photo,_=c.decode_image(data)
+    vector=encode(photo)
+    model.encoder.encode=lambda p:vector
+    decisions=[]
+    for i,bank in enumerate([None,support]):
+        model.photo_support=bank
+        result=model.predict(photo)
+        first=result['ranking'][0]['id'] if result['ranking'] else None
+        status=result['status']
+        outcome=('correct' if first==r['category'] else 'mistake') if status=='known' else status
+        stats[i][outcome]+=1
+        decisions.append([outcome,first])
+    print("RESERVE",r['category'],r['review_id'],decisions)
+print('Independent check',stats)
