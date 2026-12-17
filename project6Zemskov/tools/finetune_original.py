@@ -261,6 +261,10 @@ def main():
         return {"macro":macro,"fresh_macro":fresh_macro,"correct":sum(sum(v) for v in by_class.values()),
                 "accepted":accepted,"rejected":rejected,"per_class":{k:sum(v) for k,v in by_class.items()}}
 
+    # Keep every validation source out of the labeled nearest-neighbor vote.
+    full_support = model.photo_support
+    if full_support is not None:
+        model.photo_support = full_support.excluding({group(train[i]) for i in val_indices})
     old_validation = pipeline_validation(baseline)
     pipeline_trials = []
     for h in shortlist:
@@ -293,6 +297,7 @@ def main():
             lost=sum(max(0,n-v["per_class"].get(k,0)) for k,n in old_validation["per_class"].items())
             ablations.append(dict(selected,blend=blend if use_trained else 0.0,refinement_flags=flags,pipeline=v,validation_regressions=lost))
     selected=max(ablations,key=pipeline_rank)
+    model.photo_support = full_support
     model.label_reader.read=reader
     model.encoder.encode=encoder
     xa,ya,wa = training_views(np.ones(len(train),dtype=bool),selected["weak_weight"],selected["augment"],selected["fresh_weight"])
@@ -322,6 +327,21 @@ def main():
     def mistakes(metrics):
         return metrics["test"] - metrics["accepted_correct"] - metrics["uncertain"] - metrics["known_rejected"]
     safe = safe and all(mistakes(b) <= mistakes(a) for a, b in pairs)
+    # Aggregate accuracy can hide a new confident mistake on a different item.
+    def preserves_decisions(before, after):
+        current = {row["id"]: row for row in after["predictions"]}
+        for old in before["predictions"]:
+            new = current[old["id"]]
+            if old["status"] == "known" and old["first"] == old["target"]:
+                if new["status"] != "known" or new["first"] != old["target"]:
+                    return False
+            if old["status"] != "known" and new["status"] == "known" and new["first"] != old["target"]:
+                return False
+            if old["target"] != "outside" and old["status"] != "outside" and new["status"] == "outside":
+                return False
+        return True
+
+    safe = safe and all(preserves_decisions(a, b) for a, b in pairs)
     approved = bool(safe and class_safe and improved)
     fitinfo = {"epochs":selected["epoch"],"optimization":"Adam","loss":"balanced cross-entropy + teacher preservation + family margin + L2 to original weights",
                "validation":int(mask.sum()),"validation_fit":int(fit_mask.sum()),"training":len(train),"verified_training":int(verified.sum())-linked_count,"weak_training":int((~verified).sum()),

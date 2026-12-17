@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import BUILD_ID
+from audit_all_photos import group as source_group
 from classifier import Classifier, CHECKPOINTS, ROOT, MODELS, MAX_BYTES, decode_image
 
 
@@ -52,6 +53,11 @@ def main():
         tests.append(r)
     apples = json.loads((ROOT / "dataset/apple_tests.json").read_text(encoding="utf-8"))["cases"]
     model = Classifier()
+    if model.photo_support is None:
+        raise SystemExit("Missing source groups in reference bank")
+    held_out = {(row["category"], source_group(row)) for row in tests}
+    if held_out.intersection(map(tuple, model.photo_support.groups)):
+        raise SystemExit("A test source is being used for photo voting")
     report = {"app_version": BUILD_ID,
               "references_sha256": hashlib.sha256((MODELS / "outside_references.npz").read_bytes()).hexdigest(),
               "weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
@@ -96,7 +102,7 @@ def main():
     (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 40:
         raise SystemExit("Outside rejection or coverage failed")
-    for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 36, 0, 4)]:
+    for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 41, 0, 2)]:
         if (counts[split]["total"] != size or counts[split]["wrong_known"] > errors
                 or counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit):
             raise SystemExit("Known-class regression: " + split)

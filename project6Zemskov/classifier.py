@@ -13,6 +13,7 @@ from bread_pairs import PAIR_CONFIG, load_pair_heads, refine_pair
 from bread_shape import refine_loaf_shape, refine_with_shape
 from targeted_bread import refine_targeted, ring_uncertain
 from ring_geometry import refine_ring_shape
+from photo_support import PhotoSupport
 from open_set import OUTSIDE_THRESHOLD, outside_score
 
 ROOT = Path(__file__).resolve().parent
@@ -186,6 +187,10 @@ def load_outside_references():
                 references.update({
                     key: normalized(archive[key].astype(np.float32)) for key in ("known", "outside")
                 })
+                if "known_groups" in archive:
+                    references["photo_support"] = PhotoSupport(
+                        references["known"], archive["known_groups"], KEYS,
+                    )
             if "guard_known" in archive:
                 references["guard_known"] = normalized(archive["guard_known"].astype(np.float32))
                 references["guard_outside"] = normalized(archive["guard_outside"].astype(np.float32))
@@ -258,6 +263,7 @@ class Classifier:
 
         self.references = load_bread_references()
         self.outside_references = load_outside_references()
+        self.photo_support = self.outside_references.pop("photo_support", None)
         self.pair_heads = load_pair_heads(MODELS / "bread_pairs.npz")
         self.label_reader = BreadLabelReader()
 
@@ -286,15 +292,27 @@ class Classifier:
             probabilities, label_text = refine_with_label(
                 image, probabilities, KEYS, self.label_reader, pair_uncertain=pair_uncertain,
             )
-        order = np.argsort(-probabilities)
-        best, second = probabilities[order[:2]]
+        def assess(values):
+            order = np.argsort(-values)
+            best, second = values[order[:2]]
+            first_id, second_id = (KEYS[index] for index in order[:2])
+            same_rye_family = {first_id, second_id} <= {"darnitsky", "borodinsky", "toast"}
+            minimum_gap = 0.20 if same_rye_family else 0.16
+            close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
+            label_confirms = label_text is not None and best >= 0.32 and best - second >= 0.06
+            ring_disputed = (ring_uncertain(values, KEYS) and not label_confirms
+                             and not (shape_confirms and first_id == "kalach"))
+            ambiguous = best < 0.35 or best - second < 0.08 or close_pair
+            return order, ambiguous, close_pair, label_confirms, ring_disputed
+
+        order, ambiguous, close_pair, label_confirms, ring_disputed = assess(probabilities)
+        disputed = False
+        if (checkpoint == "trained" and self.photo_support is not None and outside < 0.35
+                and label_text is None and not (shape_confirms or pair_uncertain or ring_disputed)):
+            probabilities, disputed = self.photo_support.refine(vector, probabilities, known_mass, ambiguous)
+            order, ambiguous, close_pair, label_confirms, ring_disputed = assess(probabilities)
         first_id, second_id = (KEYS[index] for index in order[:2])
-        same_rye_family = {first_id, second_id} <= {"darnitsky", "borodinsky", "toast"}
-        minimum_gap = 0.20 if same_rye_family else 0.16
-        close_pair = similar_classes(first_id, second_id) and best - second < minimum_gap
-        label_confirms = label_text is not None and best >= 0.32 and best - second >= 0.06
-        ring_disputed = ring_uncertain(probabilities, KEYS) and not label_confirms and not (shape_confirms and first_id == "kalach")
-        visually_uncertain = best < 0.35 or best - second < 0.08 or close_pair or pair_uncertain or ring_disputed
+        visually_uncertain = ambiguous or pair_uncertain or ring_disputed or disputed
         status = (
             "uncertain" if outside >= 0.35 or (visually_uncertain and not label_confirms)
             else "known"

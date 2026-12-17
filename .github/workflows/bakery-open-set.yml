@@ -8,6 +8,7 @@ on:
       - 'project6Zemskov/*.py'
       - 'project6Zemskov/web/**'
       - 'project6Zemskov/tools/check_catalog.py'
+      - 'project6Zemskov/tools/test_photo_support.py'
       - 'project6Zemskov/tools/check_application.py'
       - 'project6Zemskov/tools/review_dataset.py'
       - 'project6Zemskov/dataset/outside_holdout*'
@@ -36,6 +37,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
       - run: node --check web/app.js
+      - run: python tools/test_photo_support.py
       - run: python tools/review_dataset.py
       - run: python tools/check_catalog.py
       - run: python tools/check_application.py

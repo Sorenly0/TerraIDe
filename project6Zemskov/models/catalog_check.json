@@ -1,5 +1,5 @@
 {
-  "app_version": "bakery-app-v18",
+  "app_version": "bakery-app-v19",
   "references_sha256": "e2783d3b8dde7a17b7cd5bb03e0a979ce551d43ab876acc0ac3fea8d01160e06",
   "weights": "19316fc72c46c3f34e2696c77b7b06dd9dea7f10f9b7f3782d19e9c6df2b8f68",
   "results": [
@@ -881,7 +881,7 @@
       "split": "new_test",
       "target": "brioche",
       "mode": "trained",
-      "status": "known",
+      "status": "uncertain",
       "first": "vatrushka",
       "outside": 12.18
     },
@@ -1196,8 +1196,8 @@
       "split": "new_test",
       "target": "toast",
       "mode": "trained",
-      "status": "uncertain",
-      "first": "baton",
+      "status": "known",
+      "first": "toast",
       "outside": 1.49
     },
     {
@@ -1241,7 +1241,7 @@
       "split": "new_test",
       "target": "lavash",
       "mode": "trained",
-      "status": "uncertain",
+      "status": "known",
       "first": "lavash",
       "outside": 2.52
     },
@@ -1286,7 +1286,7 @@
       "split": "new_test",
       "target": "vatrushka",
       "mode": "trained",
-      "status": "uncertain",
+      "status": "known",
       "first": "vatrushka",
       "outside": 3.75
     },
@@ -1340,8 +1340,8 @@
       "split": "new_test",
       "target": "plushka",
       "mode": "trained",
-      "status": "uncertain",
-      "first": "cinnamon",
+      "status": "known",
+      "first": "plushka",
       "outside": 1.61
     },
     {
@@ -1376,7 +1376,7 @@
       "split": "new_test",
       "target": "saika",
       "mode": "trained",
-      "status": "known",
+      "status": "uncertain",
       "first": "baton",
       "outside": 9.18
     },
@@ -1475,7 +1475,7 @@
       "split": "new_test",
       "target": "vatrushka",
       "mode": "trained",
-      "status": "uncertain",
+      "status": "known",
       "first": "vatrushka",
       "outside": 5.15
     },
@@ -1896,10 +1896,10 @@
     },
     "new_test": {
       "total": 50,
-      "known_correct": 36,
+      "known_correct": 41,
       "rejected": 0,
-      "wrong_known": 4,
-      "uncertain": 10
+      "wrong_known": 2,
+      "uncertain": 7
     },
     "outside_test": {
       "total": 40,
