@@ -31,8 +31,8 @@ BAD = re.compile("salmon|lox|sandwich with|bagel shop|bagel store|cheesecake|cre
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--classes", nargs="+", choices=list(QUERIES), default=["bublik", "toast", "pita", "lavash"])
-    parser.add_argument("--page", type=int, default=2)
+    parser.add_argument("--classes", nargs="+", choices=list(QUERIES))
+    parser.add_argument("--page", type=int, default=1)
     args = parser.parse_args()
     if args.page < 1:
         parser.error("--page must be positive")

@@ -121,6 +121,9 @@ function renderModelInfo() {
   if (mode === "trained" && m.catalog_summary) {
     const s = m.catalog_summary;
     lines.push(["Верно распознано с подтверждением", (s.test.known_correct + s.new_test.known_correct) + "/" + (s.test.total + s.new_test.total)],
+      ["Ошибочно подтверждено на фото выпечки", s.test.wrong_known + s.new_test.wrong_known],
+      ["Не удалось уточнить вид", s.test.uncertain + s.new_test.uncertain],
+      ["Выпечка отклонена как посторонний объект", s.test.rejected + s.new_test.rejected],
       ["Ошибочных совпадений среди посторонних фото", (s.apple.total + s.outside_test.total - s.apple.rejected - s.outside_test.rejected) + "/" + (s.apple.total + s.outside_test.total)]);
   }
   if (mode === "trained") {
@@ -134,7 +137,7 @@ function renderModelInfo() {
   } else {
     lines.push(["Обучение линейной головы", "В этом режиме не используется"]);
   }
-  for (const [label, metrics] of [["Основной тест", data.test], ["Дополнительный тест", data.fresh]]) {
+  for (const [label, metrics] of [["Первый вариант до проверки уверенности, основной тест", data.test], ["Первый вариант до проверки уверенности, дополнительный тест", data.fresh]]) {
     if (metrics?.test) lines.push([label + (m.evaluation_kind ? " (актуальная проверка)" : " (архивный отчёт)"), metrics.top1 + "/" + metrics.test + " · " + pct(100 * metrics.top1 / metrics.test)]);
   }
   if (mode === "trained" && m.last_attempt?.test) {

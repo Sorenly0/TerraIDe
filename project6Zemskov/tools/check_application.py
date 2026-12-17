@@ -31,6 +31,14 @@ def main():
             else:raise RuntimeError("Server did not start")
             model=json.loads(data)
             assert len(model["modes"])==3 and model["classes"]==24
+            assert json.loads(get("/api/version")[1])["version"] == model["version"]
+            coverage = model["coverage"]
+            details = coverage["classes"]
+            assert set(details) == set(model["class_names"]) and len(details) == 24
+            assert coverage["target"] == 50
+            assert coverage["total"] == sum(c["photos"] for c in details.values())
+            assert coverage["missing"] == sum(max(0, 50 - c["photos"]) for c in details.values())
+            assert coverage["complete"] == sum(c["photos"] >= 50 for c in details.values())
             assert get("/")[0]==200 and get("/app.js")[0]==200 and get("/style.css")[0]==200
             rows=json.loads((ROOT/"dataset/manifest.json").read_text(encoding="utf-8"))
             row=next(r for r in rows if r["split"]=="new_test" and r.get("image"))
