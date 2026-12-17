@@ -49,6 +49,16 @@ def main():
                     else:
                         assert result["ranking"]==[] and result["label_text"] is None
                     checks.append({"format":fmt,"mode":mode,"status":result["status"]})
+            controls = sorted((ROOT / "dataset/apple_tests").glob("*.jpg"))
+            assert len(controls) >= 5
+            for apple in controls:
+                for mode in ("trained", "adapted", "text"):
+                    code, data = get("/api/predict?checkpoint=" + mode, apple.read_bytes())
+                    assert code == 200
+                    result = json.loads(data)
+                    assert result["status"] == "outside" and result["ranking"] == [], (apple, mode, result)
+                    assert result["review_pair"] is None and result["label_text"] is None
+                    checks.append({"image":apple.name,"mode":mode,"status":result["status"]})
             assert get("/api/predict?checkpoint=invalid",buf.getvalue())[0]==400
             assert get("/api/predict",b"not an image")[0]==400
             assert get("/api/predict",b"")[0]==413

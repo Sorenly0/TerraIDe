@@ -54,10 +54,17 @@ class Handler(BaseHTTPRequestHandler):
                 modes[key] = {"name": name,
                               "test": metrics(candidate.get("checkpoints", {}), key),
                               "fresh": metrics(candidate.get("fresh", {}), key)}
+            coverage_path = ROOT / "dataset/coverage.json"
+            coverage = json.loads(coverage_path.read_text(encoding="utf-8")) if coverage_path.exists() else {}
+            catalog_path = ROOT / "models/catalog_check.json"
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else {}
+            if catalog.get("weights") != self.server.active_weights_sha or catalog.get("app_version") != BUILD_ID:
+                catalog = {}
             latest_path = ROOT / "models/finetune_evaluation.json"
             latest = json.loads(latest_path.read_text(encoding="utf-8")) if latest_path.exists() else {}
             latest_test = latest.get("candidate", {}).get("fresh", {}).get("trained", {})
             return self.send_json(200, {
+                "coverage": coverage, "catalog_summary": catalog.get("summary"),
                 "active_weights_sha": self.server.active_weights_sha,
                 "last_attempt": {"promoted": latest.get("promoted"), "training": latest.get("training_images"), "top1": latest_test.get("top1"), "test": latest_test.get("test")},
                 "encoder": report.get("encoder", "MobileCLIP-S2"),

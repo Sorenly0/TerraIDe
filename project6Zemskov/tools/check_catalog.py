@@ -9,6 +9,7 @@ from urllib.error import URLError
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app import BUILD_ID
 from classifier import Classifier, CHECKPOINTS, ROOT, MODELS, MAX_BYTES, decode_image
 
 
@@ -42,7 +43,7 @@ def main():
     tests = [r for r in rows if r.get("image") and r["split"] in ("test", "new_test", "outside_test")]
     apples = json.loads((ROOT / "dataset/apple_tests.json").read_text(encoding="utf-8"))["cases"]
     model = Classifier()
-    report = {"weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
+    report = {"app_version": BUILD_ID, "weights": hashlib.sha256((MODELS / "heads.npz").read_bytes()).hexdigest(),
               "results": [], "unavailable": []}
     counts = {s: Counter(total=0, known_correct=0, rejected=0, wrong_known=0, uncertain=0)
               for s in ("test", "new_test", "outside_test", "apple")}
@@ -84,8 +85,9 @@ def main():
     (MODELS / "catalog_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if failures or report["unavailable"] or counts["apple"]["total"] < 5 or counts["outside_test"]["total"] < 30:
         raise SystemExit("Outside rejection or coverage failed")
-    for split, minimum, limit in [("test", 20, 1), ("new_test", 35, 0)]:
-        if counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit:
+    for split, size, minimum, limit, errors in [("test", 24, 20, 1, 0), ("new_test", 50, 35, 0, 4)]:
+        if (counts[split]["total"] != size or counts[split]["wrong_known"] > errors
+                or counts[split]["known_correct"] < minimum or counts[split]["rejected"] > limit):
             raise SystemExit("Known-class regression: " + split)
 
 

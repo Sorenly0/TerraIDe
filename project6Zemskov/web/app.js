@@ -112,6 +112,17 @@ function renderModelInfo() {
     ["Версия приложения", m.version],
     ["Активные веса (SHA-256)", m.active_weights_sha?.slice(0,16)]
   ];
+  if (m.coverage?.classes) {
+    const c = m.coverage;
+    lines.push(["Проверенные фото в наборе", c.total],
+      ["Классы с " + c.target + " фото и более", c.complete + "/" + m.classes],
+      ["Не хватает по всем классам", c.missing]);
+  }
+  if (mode === "trained" && m.catalog_summary) {
+    const s = m.catalog_summary;
+    lines.push(["Верно распознано с подтверждением", (s.test.known_correct + s.new_test.known_correct) + "/" + (s.test.total + s.new_test.total)],
+      ["Ошибочных совпадений среди посторонних фото", (s.apple.total + s.outside_test.total - s.apple.rejected - s.outside_test.rejected) + "/" + (s.apple.total + s.outside_test.total)]);
+  }
   if (mode === "trained") {
     lines.push(["Эпохи обучения головы", fit.epochs],
       ["Оптимизатор", fit.optimization], ["Функция потерь", fit.loss],
