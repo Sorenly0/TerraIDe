@@ -1,10 +1,10 @@
 {
   "target": 50,
   "bundled": 1061,
-  "linked": 50,
-  "total": 1111,
-  "complete": 17,
-  "missing": 113,
+  "linked": 163,
+  "total": 1224,
+  "complete": 24,
+  "missing": 0,
   "classes": {
     "baton": {
       "photos": 50,
@@ -25,10 +25,10 @@
       "missing": 0
     },
     "saika": {
-      "photos": 44,
+      "photos": 50,
       "bundled": 32,
-      "linked": 12,
-      "missing": 6
+      "linked": 18,
+      "missing": 0
     },
     "brioche": {
       "photos": 60,
@@ -37,22 +37,22 @@
       "missing": 0
     },
     "kalach": {
-      "photos": 47,
+      "photos": 50,
       "bundled": 31,
-      "linked": 16,
-      "missing": 3
+      "linked": 19,
+      "missing": 0
     },
     "borodinsky": {
-      "photos": 23,
+      "photos": 50,
       "bundled": 23,
-      "linked": 0,
-      "missing": 27
+      "linked": 27,
+      "missing": 0
     },
     "darnitsky": {
-      "photos": 34,
+      "photos": 50,
       "bundled": 34,
-      "linked": 0,
-      "missing": 16
+      "linked": 16,
+      "missing": 0
     },
     "toast": {
       "photos": 50,
@@ -61,10 +61,10 @@
       "missing": 0
     },
     "karavay": {
-      "photos": 32,
+      "photos": 50,
       "bundled": 32,
-      "linked": 0,
-      "missing": 18
+      "linked": 18,
+      "missing": 0
     },
     "croissant": {
       "photos": 50,
@@ -109,10 +109,10 @@
       "missing": 0
     },
     "sushka": {
-      "photos": 23,
+      "photos": 50,
       "bundled": 23,
-      "linked": 0,
-      "missing": 27
+      "linked": 27,
+      "missing": 0
     },
     "pretzel": {
       "photos": 50,
@@ -133,10 +133,10 @@
       "missing": 0
     },
     "pita": {
-      "photos": 34,
+      "photos": 50,
       "bundled": 34,
-      "linked": 0,
-      "missing": 16
+      "linked": 16,
+      "missing": 0
     },
     "focaccia": {
       "photos": 53,
