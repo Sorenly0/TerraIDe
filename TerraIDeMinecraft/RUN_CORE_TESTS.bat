@@ -177,7 +177,7 @@ javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\PaintStro
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" PaintStrokeProfileDirectTest
 if errorlevel 1 exit /b 1
-javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\TonalNeighborhood.java" "%SRC%\core\LocalSmoothingPalette.java" "tests\TonalNeighborhoodOptimizationTest.java" "tests\LocalSmoothingWorkspaceTest.java"
+javac -encoding UTF-8 -cp ".build-tests" -d ".build-tests" "%SRC%\core\RgbLabMemo.java" "%SRC%\core\TonalNeighborhood.java" "%SRC%\core\LocalSmoothingPalette.java" "tests\TonalNeighborhoodOptimizationTest.java" "tests\LocalSmoothingWorkspaceTest.java"
 if errorlevel 1 exit /b 1
 java -ea -cp ".build-tests" TonalNeighborhoodOptimizationTest
 if errorlevel 1 exit /b 1

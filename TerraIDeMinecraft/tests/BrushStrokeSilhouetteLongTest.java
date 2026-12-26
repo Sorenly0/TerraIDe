@@ -37,12 +37,14 @@ public final class BrushStrokeSilhouetteLongTest {
                 for(int step=0;step<25;step++) {
                     int x=random.nextInt(21)-10;
                     int z=random.nextInt(21)-10;
-                    int n=70+random.nextInt(5);
+                    int n=trial%3==0?70:70+random.nextInt(5);
                     actual.append(x,n,z,1,1,step==0,shape,r,h);
                     int rv=BrushFootprint.halfV(shape,r,h);
                     for(int u=-r;u<=r;u++)for(int v=-rv;v<=rv;v++)
                         if(BrushFootprint.contains(shape,u,v,r,h))
                             reference.put(new Cell(x+u,z+v),n);
+                    if(actual.tileCount()!=reference.size())throw new AssertionError("union size changed");
+                    if(step%5==0)actual.outline();
                 }
                 Set<Edge> expected=new HashSet<>();
                 for(Map.Entry<Cell,Integer> entry:reference.entrySet()) {

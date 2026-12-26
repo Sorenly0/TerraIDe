@@ -24,7 +24,29 @@ public final class ColorTransferLutTest {
                 || Double.doubleToRawLongBits(a.b())!=Double.doubleToRawLongBits(b.b()))
             throw new AssertionError("Lab bits changed: "+a+" vs "+b);
     }
+    private static int encode(double value) {
+        double x=Math.clamp(value,0.0,1.0);
+        return (int)Math.round(255*(x<=0.0031308 ? 12.92*x : 1.055*Math.pow(x,1.0/2.4)-0.055));
+    }
+    private static void checkInverse(ColorScience.Lab lab) {
+        double l=Math.pow(lab.l()+0.3963377774*lab.a()+0.2158037573*lab.b(),3);
+        double m=Math.pow(lab.l()-0.1055613458*lab.a()-0.0638541728*lab.b(),3);
+        double s=Math.pow(lab.l()-0.0894841775*lab.a()-1.2914855480*lab.b(),3);
+        int reference=(encode(4.0767416621*l-3.3077115913*m+0.2309699292*s)<<16)
+                | (encode(-1.2684380046*l+2.6097574011*m-0.3413193965*s)<<8)
+                | encode(-0.0041960863*l-0.7034186147*m+1.7076147010*s);
+        if(reference!=ColorScience.fromLab(lab))throw new AssertionError("inverse transfer "+lab);
+    }
     public static void main(String[] args) {
+        for(int i=0;i<255;i++){
+            double x=(i+0.5)/255.0;
+            double l=Math.cbrt(x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4));
+            for(double value:new double[]{Math.nextDown(l),l,Math.nextUp(l)})
+                checkInverse(new ColorScience.Lab(value,0,0));
+        }
+        Random inverse=new Random(80);
+        for(int i=0;i<400000;i++)
+            checkInverse(new ColorScience.Lab(inverse.nextDouble(),inverse.nextDouble()-.5,inverse.nextDouble()-.5));
         Random random=new Random(70560);
         for(int i=0;i<400000;i++) {
             int color=i<256 ? (i<<16)|(i<<8)|i : random.nextInt(1<<24);
@@ -37,6 +59,6 @@ public final class ColorTransferLutTest {
                     throw new AssertionError("Color distance changed");
             }
         }
-        System.out.println("ColorTransferLutTest OK (400000 exact RGB/Lab checks)");
+        System.out.println("ColorTransferLutTest OK (400000 forward and 400765 inverse checks)");
     }
 }

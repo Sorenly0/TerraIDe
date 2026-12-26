@@ -47,6 +47,10 @@ public final class RgbFilter {
         if (kernelRadius < 1 || kernelRadius > 3) throw new IllegalArgumentException("Kernel must be 1..3");
         if (strength < 0 || strength > 100 || maxSlope < 0 || maxSlope > 8) throw new IllegalArgumentException("Bad settings");
         int[][] input = grid.rgb();
+        if (strength == 0) return copy(input);
+        if (op == Operation.MEAN && kernelRadius >= 2 && grid.width() <= MAX_SIDE && grid.height() <= MAX_SIDE
+                && withinSlope(grid,maxSlope))
+            return meanLayer(input,kernelRadius,square,strength);
         int[][] computed = switch (op) {
             case ERODE, DILATE -> morphology(grid, input, kernelRadius, maxSlope, op == Operation.DILATE, square,parallel);
             case OPEN -> morphology(grid, morphology(grid, input, kernelRadius, maxSlope, false, square,parallel), kernelRadius, maxSlope, true, square,parallel);
@@ -54,13 +58,77 @@ public final class RgbFilter {
             case MEDIAN, MEAN, GAUSSIAN -> neighborhood(grid, input, op, kernelRadius, maxSlope, square,parallel);
             case BRIGHTEN, DARKEN, CONTRAST, SATURATE, DESATURATE -> pointFilter(input, op);
         };
-        int[][] result = copy(input);
+        // All operations above own their result. Blend into that same matrix
+        // after both morphology passes and all worker stripes have finished.
+        if (strength == 100) return computed;
+        double alpha = strength / 100.0;
         for (int y = 0; y < grid.height(); y++) {
             for (int x = 0; x < grid.width(); x++) {
-                if (input[y][x] >= 0) result[y][x] = blend(input[y][x], computed[y][x], strength / 100.0);
+                if (input[y][x] >= 0) computed[y][x] = blend(input[y][x], computed[y][x], alpha);
             }
         }
-        return result;
+        return computed;
+    }
+
+    // Volume slices have constant depth. A height map with a larger
+    // range needs the original per-neighbor slope check.
+    private static boolean withinSlope(Grid grid,int slope) {
+        int low=grid.heights()[0][0],high=low;
+        for(int[] row:grid.heights())for(int height:row) {
+            low=Math.min(low,height);
+            high=Math.max(high,height);
+            if((long)high-low>slope)return false;
+        }
+        return true;
+    }
+
+    // One row of prefix sums for each active kernel row. A lane contains
+    // at most 49*255 in a window or 33*255 in a row, safely below 65536.
+    // Keep only numeric scratch, never an input matrix or world reference.
+    private static final int MAX_SIDE=33, STRIDE=MAX_SIDE+1, WINDOW_ROWS=7;
+    private static final ThreadLocal<long[]> MEAN_ROWS=ThreadLocal.withInitial(()->new long[WINDOW_ROWS*STRIDE]);
+
+    private static int[][] meanLayer(int[][] input,int radius,boolean square,int strength) {
+        int height=input.length,width=input[0].length;
+        int[][] output=new int[height][width];
+        long[] rows=MEAN_ROWS.get();
+        double alpha=strength/100.0;
+        for(int y=-radius;y<height;y++) {
+            int next=y+radius;
+            if(next<height) {
+                int start=(next%WINDOW_ROWS)*STRIDE;
+                long sum=0;
+                for(int x=0;x<width;x++) {
+                    int c=input[next][x];
+                    if(c>=0)sum+= (1L<<48) | ((long)(c & 0xff0000)<<16)
+                            | ((long)(c & 0xff00)<<8) | (c & 255);
+                    rows[start+x+1]=sum;
+                }
+            }
+            if(y<0)continue;
+            int top=Math.max(0,y-radius),bottom=Math.min(height-1,y+radius);
+            for(int x=0;x<width;x++) {
+                int base=input[y][x];
+                if(base<0) {output[y][x]=base;continue;}
+                long sum=0;
+                for(int py=top;py<=bottom;py++) {
+                    int half=square?radius:halfWidth(radius,Math.abs(py-y));
+                    int start=(py%WINDOW_ROWS)*STRIDE;
+                    sum+=rows[start+Math.min(width,x+half+1)]-rows[start+Math.max(0,x-half)];
+                }
+                int n=(int)(sum>>>48); // The valid center is always included.
+                int rgb=pack(((int)(sum>>>32 & 65535)+n/2)/n,
+                        ((int)(sum>>>16 & 65535)+n/2)/n,((int)(sum & 65535)+n/2)/n);
+                output[y][x]=strength==100?rgb:blend(base,rgb,alpha);
+            }
+        }
+        return output;
+    }
+
+    // For integer circles of radius 1..3 all interior off-center
+    // rows have half-width radius-1. The two poles are singletons.
+    private static int halfWidth(int radius,int dy) {
+        return dy==0?radius:dy==radius?0:radius-1;
     }
 
     
@@ -105,7 +173,7 @@ public final class RgbFilter {
         }
 
         private void prepare(int height, int width) {
-            if (first == null || first.length != height || first[0].length != width) {
+            if (first == null || first.length < height || first[0].length < width) {
                 first = new int[height][width];
                 visited = new int[height][width];
                 stamp = 0;
@@ -188,7 +256,7 @@ public final class RgbFilter {
                 int offset=offsets==null?index:offsets[index];
                 int y=offset/width,x=offset%width;
                 if(y<0||y>=grid.height()||(offsets==null&&!targets[y][x])||input[y][x]<0)continue;
-                result[y][x]=blend(input[y][x],neighborhoodPixel(grid,input,x,y,maxSlope,op,kernel,r,g,b),alpha);
+                result[y][x]=blend(input[y][x],neighborhoodPixel(grid,x,y,maxSlope,op,kernel,r,g,b),alpha);
             }
         }))return;
         for (int index = 0; index < limit; index++) {
@@ -217,7 +285,7 @@ public final class RgbFilter {
                     }
                     output = morphologyPixel(grid, first, x, y, radius, maxSlope, !firstMax, square);
                 }
-                case MEDIAN, MEAN, GAUSSIAN -> output = neighborhoodPixel(grid, input, x, y,
+                case MEDIAN, MEAN, GAUSSIAN -> output = neighborhoodPixel(grid, x, y,
                         maxSlope, op, kernel, red, green, blue);
                 default -> output = pointPixel(input[y][x], op);
             }
@@ -229,14 +297,21 @@ public final class RgbFilter {
                                        int radius, int slope, boolean max, boolean square) {
         int winner = values[y][x];
         double luminosity = luma(winner);
-        for (int dy = -radius; dy <= radius; dy++) for (int dx = -radius; dx <= radius; dx++) {
-            if (!square && dx * dx + dy * dy > radius * radius) continue;
-            int px = x + dx, py = y + dy;
-            if (!neighborAllowed(grid, x, y, px, py, slope)) continue;
-            double candidate = luma(values[py][px]);
-            if (max ? candidate > luminosity : candidate < luminosity) {
-                luminosity = candidate;
-                winner = values[py][px];
+        int baseHeight=grid.heights()[y][x];
+        int bottom=Math.min(grid.height()-1,y+radius);
+        for(int py=Math.max(0,y-radius);py<=bottom;py++) {
+            int half=square?radius:halfWidth(radius,Math.abs(py-y));
+            int right=Math.min(grid.width()-1,x+half);
+            int[] colors=grid.rgb()[py],heights=grid.heights()[py],row=values[py];
+            for(int px=Math.max(0,x-half);px<=right;px++) {
+                if(colors[px]<0 || Math.abs(heights[px]-baseHeight)>slope)continue;
+                int color=row[px];
+                if(color==winner)continue;
+                double candidate=luma(color);
+                if(max ? candidate>luminosity : candidate<luminosity) {
+                    luminosity=candidate;
+                    winner=color;
+                }
             }
         }
         return winner;
@@ -276,7 +351,7 @@ public final class RgbFilter {
         return channel[lo];
     }
 
-    private static int neighborhoodPixel(Grid grid, int[][] values, int x, int y, int slope,
+    private static int neighborhoodPixel(Grid grid, int x, int y, int slope,
                                          Operation op, RgbNeighborhoodKernel kernel,
                                          int[] red, int[] green, int[] blue) {
         int[][] sourceColors = grid.rgb(), heights = grid.heights();
@@ -284,28 +359,34 @@ public final class RgbFilter {
         int firstRgb = -1;
         boolean uniform = true;
         double r = 0, g = 0, b = 0, sum = 0;
-        for (int i = 0; i < kernel.size(); i++) {
-            int py = y + kernel.y(i), px = x + kernel.x(i);
-            if (py < 0 || px < 0 || py >= grid.height() || px >= grid.width()
-                    || sourceColors[py][px] < 0 || Math.abs(heights[py][px] - baseHeight) > slope)
-                continue;
-            int value = values[py][px];
-            if (op == Operation.MEDIAN) {
-                if (count == 0) firstRgb = value;
-                else if (firstRgb != value) uniform = false;
-                red[count] = (value >> 16) & 255;
-                green[count] = (value >> 8) & 255;
-                blue[count] = value & 255;
-            } else {
-                double weight = kernel.weight(i);
-                r += ((value >> 16) & 255) * weight;
-                g += ((value >> 8) & 255) * weight;
-                b += (value & 255) * weight;
-                sum += weight;
+        // Clip each row once. The offset into weights still includes skipped
+        // samples and clipped columns, preserving Gaussian accumulation order.
+        int radius=kernel.radius(),bottom=Math.min(grid.height()-1,y+radius);
+        for(int py=Math.max(0,y-radius);py<=bottom;py++) {
+            int row=py-y+radius,half=kernel.halfWidth(row);
+            int right=Math.min(grid.width()-1,x+half);
+            int center=kernel.center(row)-x;
+            int[] colors=sourceColors[py],levels=heights[py];
+            for(int px=Math.max(0,x-half);px<=right;px++) {
+                int value=colors[px];
+                if(value<0 || Math.abs(levels[px]-baseHeight)>slope)continue;
+                if(op==Operation.MEDIAN) {
+                    if(count==0)firstRgb=value;
+                    else if(firstRgb!=value)uniform=false;
+                    red[count]=(value>>16)&255;
+                    green[count]=(value>>8)&255;
+                    blue[count]=value&255;
+                } else {
+                    double weight=kernel.weight(center+px);
+                    r+=((value>>16)&255)*weight;
+                    g+=((value>>8)&255)*weight;
+                    b+=(value&255)*weight;
+                    sum+=weight;
+                }
+                count++;
             }
-            count++;
         }
-        if (count == 0) return values[y][x];
+        if (count == 0) return sourceColors[y][x];
         if (op == Operation.MEDIAN) {
             if (uniform) return firstRgb;
             return pack(medianChannel(red,count), medianChannel(green,count),
@@ -345,7 +426,7 @@ public final class RgbFilter {
             int[] green=op==Operation.MEDIAN?new int[kernel.size()]:null;
             int[] blue=op==Operation.MEDIAN?new int[kernel.size()]:null;
             for(int y=from;y<to;y++)for(int x=0;x<grid.width();x++)
-                if(grid.rgb()[y][x]>=0)result[y][x]=neighborhoodPixel(grid,src,x,y,slope,op,kernel,red,green,blue);
+                if(grid.rgb()[y][x]>=0)result[y][x]=neighborhoodPixel(grid,x,y,slope,op,kernel,red,green,blue);
         });
         return result;
     }

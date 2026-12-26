@@ -33,12 +33,69 @@ public final class BrushStrokeSilhouette {
 
     private static final class Run {
         final int axis, sign;
-        final Map<Integer, NavigableMap<Integer, Span>> rows = new HashMap<>();
+        final Map<Integer, Row> rows = new HashMap<>();
         int lastU, lastV, lastN;
         boolean hasSample;
         boolean dirty = true;
         List<Segment> cachedEdges = List.of();
         Run(int axis, int sign) {this.axis=axis;this.sign=sign;}
+
+        // Rows never disappear within a run. Link adjacent rows once so
+        // both sampling and outline rebuilds can walk them without boxing.
+        Row row(int v) {
+            Row row=rows.get(v);
+            if(row!=null)return row;
+            row=new Row(v);
+            row.below=rows.get(v-1);
+            row.above=rows.get(v+1);
+            if(row.below!=null)row.below.above=row;
+            if(row.above!=null)row.above.below=row;
+            rows.put(v,row);
+            return row;
+        }
+    }
+
+    // A continuous sweep across a flat surface needs just two endpoints.
+    // Promote a row to the general interval map only for gaps or depth changes.
+    private static final class Row {
+        final int v;
+        Row below,above;
+        int from, to, normal;
+        NavigableMap<Integer,Span> split;
+
+        Row(int v) {this.v=v;}
+
+        long paint(int first,int last,int depth) {
+            if(split==null) {
+                if(from==to || first<=from && last>=to) {
+                    if(first==from && last==to && depth==normal)return -1;
+                    long fresh=(long)last-first-(to-from);
+                    from=first; to=last; normal=depth;
+                    return fresh;
+                }
+                if(depth==normal && first<=to && last>=from) {
+                    if(first>=from && last<=to)return -1;
+                    int oldLength=to-from;
+                    from=Math.min(first,from);
+                    to=Math.max(last,to);
+                    return (long)to-from-oldLength;
+                }
+                split=new TreeMap<>();
+                split.put(from,new Span(from,to,normal));
+            }
+            long fresh=overlay(split,first,last,depth);
+            if(split.size()==1) {
+                Span span=split.firstEntry().getValue();
+                from=span.from(); to=span.to(); normal=span.normal();
+                split=null;
+            }
+            return fresh;
+        }
+
+        boolean matches(Row other) {
+            return other!=null && other.split==null && from==other.from
+                    && to==other.to && normal==other.normal;
+        }
     }
 
     public void clear() {
@@ -83,11 +140,14 @@ public final class BrushStrokeSilhouette {
         if(run.hasSample && u==run.lastU && v==run.lastV && normal==run.lastN)return true;
         run.lastU=u;run.lastV=v;run.lastN=normal;run.hasSample=true;
         boolean edited=false;
+        Row target=null;
         for(RowSpan row:footprint) {
             int first=u+row.from();
             int last=u+row.to();
-            long fresh=overlay(run.rows.computeIfAbsent(v+row.v(),key->new TreeMap<>()),
-                    first,last,normal);
+            int rowV=v+row.v();
+            target=target!=null && target.above!=null && target.above.v==rowV
+                    ? target.above : run.row(rowV);
+            long fresh=target.paint(first,last,normal);
             if(fresh<0)continue;
             tileCount+=fresh;
             edited=true;
@@ -185,13 +245,28 @@ public final class BrushStrokeSilhouette {
 
     private static void appendRunEdges(Run run,List<Segment> result) {
         Map<LineKey,List<Range>> lines=new HashMap<>();
-        for(Map.Entry<Integer,NavigableMap<Integer,Span>> rowEntry:run.rows.entrySet()) {
-            int v=rowEntry.getKey();
-            NavigableMap<Integer,Span> row=rowEntry.getValue();
-            NavigableMap<Integer,Span> below=run.rows.get(v-1);
-            NavigableMap<Integer,Span> above=run.rows.get(v+1);
+        for(Row row:run.rows.values()) {
+            int v=row.v;
+            Row below=row.below;
+            if(row.split==null) {
+                // Emit a rectangle once for a band of identical rows. Map
+                // iteration order is irrelevant: only its lowest row emits.
+                if(row.matches(below))continue;
+                int end=v+1;
+                Row above=row.above;
+                while(row.matches(above)) {
+                    end++;
+                    above=above.above;
+                }
+                add(lines,new LineKey(false,row.normal,row.from),v,end);
+                add(lines,new LineKey(false,row.normal,row.to),v,end);
+                appendUncovered(lines,new LineKey(true,row.normal,v),row.from,row.to,below);
+                appendUncovered(lines,new LineKey(true,row.normal,end),row.from,row.to,above);
+                continue;
+            }
+            Row above=row.above;
             Span previous=null;
-            for(Span span:row.values()) {
+            for(Span span:row.split.values()) {
                 // Vertical borders only at an actual gap. A change in surface
                 // height is not a gap and must not draw an interior seam.
                 if(previous==null || previous.to()<span.from())
@@ -223,8 +298,14 @@ public final class BrushStrokeSilhouette {
 
     /** Draw horizontal edges only where the adjacent row has no coverage. */
     private static void appendUncovered(Map<LineKey,List<Range>> lines,LineKey line,
-                                        int first,int last,NavigableMap<Integer,Span> neighbor) {
-        if(neighbor==null || neighbor.isEmpty()) {add(lines,line,first,last);return;}
+                                        int first,int last,Row adjacent) {
+        if(adjacent==null) {add(lines,line,first,last);return;}
+        if(adjacent.split==null) {
+            add(lines,line,first,Math.min(last,adjacent.from));
+            add(lines,line,Math.max(first,adjacent.to),last);
+            return;
+        }
+        NavigableMap<Integer,Span> neighbor=adjacent.split;
         int cursor=first;
         Map.Entry<Integer,Span> entry=neighbor.floorEntry(first);
         if(entry==null || entry.getValue().to()<=first)entry=neighbor.ceilingEntry(first);

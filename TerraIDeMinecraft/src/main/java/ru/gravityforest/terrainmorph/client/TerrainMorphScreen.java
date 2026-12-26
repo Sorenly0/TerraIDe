@@ -221,7 +221,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.79")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.80")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
         return SETTINGS.tool;

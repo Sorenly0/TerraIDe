@@ -7,6 +7,10 @@ import java.util.Arrays;
 public final class TonalNeighborhood {
     private TonalNeighborhood() { }
 
+    // Each worker owns a bounded color-only memo. No grids, family names
+    // or world references survive a dense pass.
+    private static final ThreadLocal<RgbLabMemo> DENSE_COLORS=ThreadLocal.withInitial(RgbLabMemo::new);
+
     public enum Mode { MEDIAN, GAUSSIAN, ERODE, DILATE, OPEN, CLOSE }
 
     /** Immutable, shared offsets and Gaussian weights in the original scan order. */
@@ -70,35 +74,38 @@ public final class TonalNeighborhood {
         ColorScience.Lab[][] labs = new ColorScience.Lab[grid.height()][grid.width()];
         double[][] lightness = new double[grid.height()][grid.width()];
         FilterComputePool.rows(grid.height(),(long)grid.width()*48,parallel,(from,to)->{
+        RgbLabMemo colors=DENSE_COLORS.get();
         for (int y = from; y < to; y++) for (int x = 0; x < grid.width(); x++) {
             if (grid.rgb()[y][x] < 0) {
                 lightness[y][x] = Double.NaN;
             } else {
-                ColorScience.Lab lab = ColorScience.toLab(grid.rgb()[y][x]);
+                ColorScience.Lab lab = colors.get(grid.rgb()[y][x]);
                 labs[y][x] = lab;
                 lightness[y][x] = lab.l();
             }
         }
         });
         Kernel offsets = kernel(radius, square);
-        double[][] filtered = switch (mode) {
-            case OPEN -> operation(grid, families,
-                    operation(grid, families, lightness, Mode.ERODE, slope, offsets,parallel),
-                    Mode.DILATE, slope, offsets,parallel);
-            case CLOSE -> operation(grid, families,
-                    operation(grid, families, lightness, Mode.DILATE, slope, offsets,parallel),
-                    Mode.ERODE, slope, offsets,parallel);
-            default -> operation(grid, families, lightness, mode, slope, offsets,parallel);
+        // The last stage is consumed only once. Convert each result directly
+        // to RGB instead of allocating and rereading a full lightness matrix.
+        double[][] source = switch (mode) {
+            case OPEN -> operation(grid,families,lightness,Mode.ERODE,slope,offsets,parallel);
+            case CLOSE -> operation(grid,families,lightness,Mode.DILATE,slope,offsets,parallel);
+            default -> lightness;
         };
+        Mode last=mode==Mode.OPEN?Mode.DILATE:mode==Mode.CLOSE?Mode.ERODE:mode;
         int[][] output = new int[grid.height()][grid.width()];
         double alpha = Math.max(0, Math.min(100, strength)) / 100.0;
-        FilterComputePool.rows(grid.height(),(long)grid.width()*48,parallel,(from,to)->{
-        for (int y = from; y < to; y++) for (int x = 0; x < grid.width(); x++) {
-            ColorScience.Lab color = labs[y][x];
-            if (color == null) { output[y][x] = -1; continue; }
-            double value = color.l() + (filtered[y][x] - color.l()) * alpha;
-            output[y][x] = ColorScience.fromLab(new ColorScience.Lab(value, color.a(), color.b()));
-        }
+        int work=48+(offsets==null?0:offsets.dx.length*(last==Mode.MEDIAN?2:1));
+        FilterComputePool.rows(grid.height(),(long)grid.width()*work,parallel,(from,to)->{
+            double[] samples=last==Mode.MEDIAN && offsets!=null?new double[offsets.dx.length]:null;
+            for(int y=from;y<to;y++)for(int x=0;x<grid.width();x++){
+                ColorScience.Lab color=labs[y][x];
+                if(color==null){output[y][x]=-1;continue;}
+                double filtered=operationPixel(grid,families,source,x,y,last,slope,offsets,samples);
+                double value=color.l()+(filtered-color.l())*alpha;
+                output[y][x]=ColorScience.fromLab(new ColorScience.Lab(value,color.a(),color.b()));
+            }
         });
         return output;
     }
@@ -119,38 +126,28 @@ public final class TonalNeighborhood {
         // block colors. Converting RGB -> Lab requires pow/cbrt and objects;
         // a bounded, stroke-local direct mapped cache avoids that work on
         // repeated colors without retaining any world/block references.
-        private static final int LAB_CACHE_SIZE = 2048;
-        private final int[] labKeys = new int[LAB_CACHE_SIZE];
-        private final ColorScience.Lab[] labValues = new ColorScience.Lab[LAB_CACHE_SIZE];
-
-        private ColorScience.Lab lab(int rgb) {
-            int mixed = rgb ^ (rgb >>> 11);
-            mixed *= 0x9e3779b9;
-            int slot = (mixed >>> 21) & (LAB_CACHE_SIZE - 1);
-            ColorScience.Lab previous = labValues[slot];
-            if (previous != null && labKeys[slot] == rgb) return previous;
-            ColorScience.Lab computed = ColorScience.toLab(rgb);
-            labKeys[slot] = rgb;
-            labValues[slot] = computed;
-            return computed;
-        }
+        private final RgbLabMemo colors = new RgbLabMemo();
 
         private void prepare(int h, int w, boolean twoStage, int sampleCount) {
             if (lightness == null || h != height || w != width) {
                 height = h;
                 width = w;
-                lightness = new double[h][w];
-                labs = new ColorScience.Lab[h][w];
-                first = null;
-                visited = null;
-                generation = 0;
+                // A round brush repeatedly alternates small and large
+                // slices. Keep capacity, but invalidate old linear offsets.
+                if (lightness == null || lightness.length < h || lightness[0].length < w) {
+                    lightness = new double[h][w];
+                    labs = new ColorScience.Lab[h][w];
+                    first = null;
+                    visited = null;
+                    generation = 0;
+                }
                 previousSampleCount = 0;
                 sparseSamplesReady = false;
             }
             if (twoStage) {
                 if (first == null) {
-                    first = new double[h][w];
-                    visited = new int[h][w];
+                    first = new double[lightness.length][lightness[0].length];
+                    visited = new int[lightness.length][lightness[0].length];
                 }
                 if (++generation == 0) {
                     for (int[] row : visited) Arrays.fill(row, 0);
@@ -164,8 +161,10 @@ public final class TonalNeighborhood {
          * The borrowed source offsets must be copied before its scanner reuses them. */
         private void beginSparseSamples(int[] current, int count) {
             if (!sparseSamplesReady || previousSampleCount * 2 >= height * width) {
-                for (double[] row : lightness) Arrays.fill(row, Double.NaN);
-                for (ColorScience.Lab[] row : labs) Arrays.fill(row, null);
+                for(int y=0;y<height;y++) {
+                    Arrays.fill(lightness[y],0,width,Double.NaN);
+                    Arrays.fill(labs[y],0,width,null);
+                }
             } else {
                 for (int i = 0; i < previousSampleCount; i++) {
                     int offset = previousSamples[i];
@@ -276,7 +275,7 @@ public final class TonalNeighborhood {
                 selectedLabs[y][x] = null;
             } else {
                 ColorScience.Lab lab = workspace == null
-                        ? ColorScience.toLab(rgb) : workspace.lab(rgb);
+                        ? ColorScience.toLab(rgb) : workspace.colors.get(rgb);
                 lightness[y][x] = lab.l();
                 selectedLabs[y][x] = selected == null || selected[y][x] ? lab : null;
             }

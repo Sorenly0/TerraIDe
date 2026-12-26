@@ -57,6 +57,32 @@ public final class RgbFilterOptimizationTest {
 
     public static void main(String[] args) {
         Random random = new Random(7725);
+        // Alternate maximum-sized layers, thin slices and the general
+        // slope-sensitive route. Include holes, ties and saturated channels.
+        for(int t=0;t<480;t++) {
+            int h=t%4==0?33:1+random.nextInt(35);
+            int w=t%4==0?33:1+random.nextInt(35);
+            int[][] colors=new int[h][w],heights=new int[h][w];
+            for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+                colors[y][x]=switch(random.nextInt(7)){
+                    case 0 -> -1;
+                    case 1 -> 0xffffff;
+                    case 2 -> 0;
+                    default -> random.nextInt(1<<24);
+                };
+                heights[y][x]=t%3==0?0:random.nextInt(3)-1;
+            }
+            int radius=2+(t%2),strength=t%5==0?100:random.nextInt(101);
+            int slope=t%5==1?1:2;
+            boolean square=(t&2)!=0;
+            var grid=new RgbFilter.Grid(colors,heights);
+            int[][] before=RgbFilter.copy(colors);
+            int[][] expected=oldNeighborhood(grid,RgbFilter.Operation.MEAN,radius,strength,slope,square);
+            int[][] actual=RgbFilter.apply(grid,RgbFilter.Operation.MEAN,radius,strength,slope,square);
+            if(!Arrays.deepEquals(expected,actual))throw new AssertionError("mean row sums "+t);
+            actual[0][0]=42;
+            if(!Arrays.deepEquals(before,colors))throw new AssertionError("aliased input");
+        }
         for (int t = 0; t < 260; t++) {
             int height = 1 + random.nextInt(19), width = 1 + random.nextInt(19);
             int[][] colors = new int[height][width], elevations = new int[height][width];

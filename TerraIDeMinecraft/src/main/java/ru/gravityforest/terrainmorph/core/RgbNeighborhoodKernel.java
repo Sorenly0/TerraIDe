@@ -18,11 +18,21 @@ public final class RgbNeighborhoodKernel {
     private final int[] dx;
     private final int[] dy;
     private final double[] weights;
+    private final int radius;
+    private final int[] halfWidths, centers;
 
     private RgbNeighborhoodKernel(int[] dx, int[] dy, double[] weights) {
         this.dx = dx;
         this.dy = dy;
         this.weights = weights;
+        radius=dy[dy.length-1];
+        halfWidths=new int[2*radius+1];
+        centers=new int[2*radius+1];
+        for(int i=0;i<dx.length;i++) {
+            int row=dy[i]+radius;
+            if(dx[i]==0)centers[row]=i;
+            halfWidths[row]=dx[i];
+        }
     }
 
     public static RgbNeighborhoodKernel of(int radius, boolean square, boolean gaussian) {
@@ -51,6 +61,9 @@ public final class RgbNeighborhoodKernel {
     }
 
     public int size() { return dx.length; }
+    int radius() { return radius; }
+    int halfWidth(int row) { return halfWidths[row]; }
+    int center(int row) { return centers[row]; }
     public int x(int index) { return dx[index]; }
     public int y(int index) { return dy[index]; }
     public double weight(int index) { return weights[index]; }

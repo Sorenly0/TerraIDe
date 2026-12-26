@@ -107,7 +107,7 @@ final class EditorScreenRenderer {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",host.listX()+3,14,Math.max(8,host.listW()-10));
         context.fill(host.listX()+3,30,host.listX()+host.listW()-8,31,TerrainMorphScreen.BOOK_GOLD);
         host.drawReadableText(context,host.font(),
-                host.font().trimToWidth("TerraIDE 0.7.79",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
+                host.font().trimToWidth("TerraIDE 0.7.80",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
         int titleWidth=Math.max(28,host.toolW()-12);
         host.drawFittedReadableText(context,TerrainMorphScreen.toolName(),host.toolX()+4,26,titleWidth,TerrainMorphScreen.ACCENT,1.0f);
         host.drawScaledReadableText(context,"ОБЩИЕ",host.toolX()+4,host.parameterTop()-16,TerrainMorphScreen.MUTED,0.82f);

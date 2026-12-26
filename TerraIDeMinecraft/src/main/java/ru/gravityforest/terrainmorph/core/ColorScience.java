@@ -24,8 +24,24 @@ public final class ColorScience {
         }
     }
     private static double linear(int channel) { return LINEAR_SRGB[channel]; }
+    // A channel is constant between consecutive rounding boundaries.
+    // Use a bin only if both endpoints agree; retain the exact transfer
+    // formula for every bin containing a boundary, without interpolation.
+    private static final int BINS=8192;
+    private static final byte[] SRGB=new byte[BINS+1];
+    static {
+        for(int i=0;i<=BINS;i++)SRGB[i]=(byte)encodeChannel(i/(double)BINS);
+    }
+
     private static int srgb(double linear) {
-        double x = Math.max(0, Math.min(1, linear));
+        if(!(linear>0))return 0;
+        if(linear>=1)return 255;
+        int index=(int)(linear*BINS);
+        byte channel=SRGB[index];
+        return channel==SRGB[index+1] ? channel & 255 : encodeChannel(linear);
+    }
+
+    private static int encodeChannel(double x) {
         x = x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1.0 / 2.4) - 0.055;
         return (int) Math.round(x * 255);
     }
