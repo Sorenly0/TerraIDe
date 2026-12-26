@@ -105,6 +105,24 @@ public final class LayerCaptureMockTest {
   check(sampleIndex==snap.sampledCount(),"sample offsets mismatch");
  }
  public static void main(String[] args){
+  var pool=new SurfaceSampler.LayerWorkspace();
+  for(int side=1;side<=33;side+=2){
+   var a=pool.prepare(side,true);
+   a.touch(0,side-1);
+   a.paintTarget(0,side-1);
+   a.positions[0][side-1]=new BlockPos(4,5,6);
+   a.states[0][side-1]=BlockState.STONE;
+   a.matrices.rgb()[0][side-1]=123;
+   a.matrices.samples()[0][side-1]=456;
+   a.matrices.heights()[0][side-1]=67;
+   pool.prepare(side==1?3:1,false);
+   var b=pool.prepare(side,true);
+   check(a==b,"lost buffers on width change");
+   check(b.positions[0][side-1]==null && b.states[0][side-1]==null,"stale world data");
+   check(b.matrices.rgb()[0][side-1]==-1 && b.matrices.samples()[0][side-1]==-1
+         && b.matrices.heights()[0][side-1]==0,"stale matrix data");
+  }
+  check(pool.prepare(35,false)!=pool.prepare(35,false),"oversized buffer retained");
   Random random=new Random(202611105402L);ServerWorld world=new ServerWorld();
   ArrayList<WorldChunk> tiles=new ArrayList<>();
   for(int cx=-2;cx<=2;cx++)for(int cz=-2;cz<=2;cz++){
@@ -139,6 +157,7 @@ public final class LayerCaptureMockTest {
     if(random.nextInt(100)<(trial%5==0?100:trial%3==0?25:90))
      previouslyPainted.add(BlockPos.asLong(x,y,z));
    }
+   original=new SurfaceSampler.LayerWorkspace(); // Independent reference with fresh storage.
    original.alreadyPainted=optimized.alreadyPainted=previouslyPainted::contains;
    original.optimizeOverlapSamples=false;optimized.optimizeOverlapSamples=true;
    TerrainSnapshot a=SurfaceSampler.captureVolumeLayer(catalog,world,center,face,normal,layer,s,null,original);

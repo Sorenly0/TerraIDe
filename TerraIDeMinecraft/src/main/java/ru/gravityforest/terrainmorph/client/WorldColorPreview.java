@@ -19,6 +19,7 @@ import ru.gravityforest.terrainmorph.core.NatureBrush;
 import ru.gravityforest.terrainmorph.core.NatureEnvironment;
 import ru.gravityforest.terrainmorph.core.GeologyProfile;
 import ru.gravityforest.terrainmorph.core.PalettePatchPreview;
+import ru.gravityforest.terrainmorph.core.RadialWaterSearch;
 import ru.gravityforest.terrainmorph.core.WorldPreviewPlan;
 import ru.gravityforest.terrainmorph.core.WorldPreviewHeightCache;
 
@@ -42,16 +43,19 @@ public final class WorldColorPreview {
         int brushHeight=TerrainMorphScreen.brushHeight();
         String shape=TerrainMorphScreen.brushShape();
         int outerRadius=Math.max(radius,brushHeight);
-        int budget = tool.equals("nature_shore") ? 64 : WorldPreviewPlan.MAX_VISIBLE_CELLS;
+        boolean shore = tool.equals("nature_shore");
+        int budget = shore ? 64 : WorldPreviewPlan.MAX_VISIBLE_CELLS;
         int stride = WorldPreviewPlan.stride(outerRadius, budget);
         int search = Math.min(MAX_HEIGHT_SEARCH, TerrainMorphScreen.previewRelief());
-        NatureBrush.Options options = TerrainMorphScreen.previewNatureOptions();
-        List<String> palette = TerrainMorphScreen.previewGradientStops();
-        List<Integer> weights = GradientWeights.normalize(palette, TerrainMorphScreen.previewGradientWeights());
-        PalettePatchPreview.Prepared groundDistribution = PalettePatchPreview.prepare(
-                weights, TerrainMorphScreen.previewPatch(), TerrainMorphScreen.previewSeed(), "ground");
-        PalettePatchPreview.Prepared cliffDistribution = PalettePatchPreview.prepare(
-                weights, TerrainMorphScreen.previewPatch(), TerrainMorphScreen.previewSeed(), "cliff");
+        NatureBrush.Options options = nature ? TerrainMorphScreen.previewNatureOptions() : null;
+        List<String> palette = nature ? List.of() : TerrainMorphScreen.previewGradientStops();
+        PalettePatchPreview.Prepared distribution = null;
+        if (!nature) {
+            if (palette.isEmpty()) return List.of();
+            List<Integer> weights = GradientWeights.normalize(palette, TerrainMorphScreen.previewGradientWeights());
+            distribution = PalettePatchPreview.prepare(weights, TerrainMorphScreen.previewPatch(),
+                    TerrainMorphScreen.previewSeed(), face.getAxis()==Direction.Axis.Y ? "ground" : "cliff");
+        }
         ArrayList<Cell> result = new ArrayList<>(Math.min(budget, WorldPreviewPlan.MAX_VISIBLE_CELLS));
         int first = WorldPreviewPlan.firstSampleCoordinate(outerRadius, stride);
         Direction.Axis axis = face.getAxis();
@@ -61,6 +65,7 @@ public final class WorldColorPreview {
         // Height samples are read only during this preview pass; their world
         // state cannot be held beyond it, when chunks could change.
         HeightSampler heights = nature && axis == Direction.Axis.Y ? new HeightSampler(world) : null;
+        RadialWaterSearch.Preview waterSearch = shore ? waterSearch(world) : null;
         // The same replacement ID occurs repeatedly within one palette.
         java.util.HashMap<String,Block> replacementBlocks = new java.util.HashMap<>();
         // Iterate only the old sampling lattice: at large brush radii this
@@ -73,14 +78,13 @@ public final class WorldColorPreview {
                 case Y -> {bx+=u;bz+=v;}
                 case Z -> {bx+=u;by+=v;}
             }
-            if(!findExposed(world,bx,by,bz,face,search,sampled,inFront)
-                    || !TerrainMorphScreen.previewHeightAllowed(sampled.getY()))continue;
+            BlockState state=findExposed(world,bx,by,bz,face,search,sampled,inFront);
+            if(state==null || !TerrainMorphScreen.previewHeightAllowed(sampled.getY()))continue;
             BlockPos point = sampled;
             int normal=(point.getX()-anchor.getX())*face.getOffsetX()
                     +(point.getY()-anchor.getY())*face.getOffsetY()
                     +(point.getZ()-anchor.getZ())*face.getOffsetZ();
             if(!BrushVolume.contains(shape,u,v,normal,radius,brushHeight))continue;
-            BlockState state=world.getBlockState(point);
             String oldId=Registries.BLOCK.getId(state.getBlock()).toString();
             if(!TerrainMorphScreen.previewSourceAllowed(oldId))continue;
             if(nature && (!ColorCatalog.isNatural(state.getBlock()) || !NatureBrush.allowsHeight(point.getY(),options)))continue;
@@ -98,7 +102,7 @@ public final class WorldColorPreview {
                     concavity=Math.clamp(((east+west+south+north)/4.0-py)/4.0,-1.0,1.0);
                 }
                 
-                double water=tool.equals("nature_shore")?waterDistance(world,point):0.0;
+                double water=shore ? waterSearch.nearest(point.getX(),point.getY(),point.getZ()) : 0.0;
                 NatureBrush.Surface surface=new NatureBrush.Surface(slope,concavity,water,
                         point.getX(),point.getY(),point.getZ());
                 String worldBiome=world.getBiome(point).getKey()
@@ -114,9 +118,8 @@ public final class WorldColorPreview {
                     String id=choices.get((choice.paletteIndex()+step)%choices.size());
                     if(TerrainMorphScreen.previewTargetAllowed(oldId,id)) {chosen=id;break;}
                 }
-            } else if(!palette.isEmpty()) {
-                int index=(face.getAxis()==Direction.Axis.Y?groundDistribution:cliffDistribution)
-                        .pick(point.getX(),point.getZ());
+            } else {
+                int index=distribution.pick(point.getX(),point.getZ());
                 if(index>=0 && index<palette.size() && TerrainMorphScreen.previewTargetAllowed(oldId,palette.get(index)))
                     chosen=palette.get(index);
             }
@@ -134,7 +137,7 @@ public final class WorldColorPreview {
         return List.copyOf(result);
     }
 
-    private static boolean findExposed(ClientWorld world,int bx,int by,int bz,
+    private static BlockState findExposed(ClientWorld world,int bx,int by,int bz,
             Direction face,int search,BlockPos.Mutable pos,BlockPos.Mutable ahead) {
         int dx=face.getOffsetX(),dy=face.getOffsetY(),dz=face.getOffsetZ();
         int minY=world.getBottomY(),maxY=world.getTopYInclusive();
@@ -147,14 +150,13 @@ public final class WorldColorPreview {
                         || ahead.getY()<minY || ahead.getY()>maxY
                         || !world.isChunkLoaded(pos) || !world.isChunkLoaded(ahead))continue;
                 BlockState current=world.getBlockState(pos);
-                BlockState front=world.getBlockState(ahead);
                 if(current.isAir() || !current.getFluidState().isEmpty()
-                        || !current.isFullCube(world,pos) || front.isFullCube(world,ahead)
-                        || !front.getFluidState().isEmpty()) continue;
-                return true;
+                        || !current.isFullCube(world,pos)) continue;
+                BlockState front=world.getBlockState(ahead);
+                if(!front.isFullCube(world,ahead) && front.getFluidState().isEmpty()) return current;
             }
         }
-        return false;
+        return null;
     }
 
     /** Reusable cursors plus a short-lived 3D height memo avoid revisiting the
@@ -183,25 +185,19 @@ public final class WorldColorPreview {
         }
     }
 
-    private static double waterDistance(ClientWorld world,BlockPos p) {
-        double proximity=0;
+    private static RadialWaterSearch.Preview waterSearch(ClientWorld world) {
         BlockPos.Mutable near=new BlockPos.Mutable();
-        int px=p.getX(),py=p.getY(),pz=p.getZ();
         int minY=world.getBottomY(),maxY=world.getTopYInclusive();
-        for(int dx=-4;dx<=4;dx++)for(int dz=-4;dz<=4;dz++) {
-            int dist2=dx*dx+dz*dz;
-            if(dist2>16)continue;
-            for(int dy=-2;dy<=1;dy++) {
-                int y=py+dy;
-                if(y<minY || y>maxY)continue;
-                near.set(px+dx,y,pz+dz);
-                if(!world.isChunkLoaded(near))continue;
-                if(world.getFluidState(near).isIn(FluidTags.WATER)) {
-                    proximity=Math.max(proximity,1.0-Math.sqrt(dist2)/5.0);break;
-                }
+        return new RadialWaterSearch.Preview((x,surfaceY,z)->{
+            int bottom=Math.max(minY,surfaceY-2), top=Math.min(maxY,surfaceY+1);
+            near.set(x,bottom,z);
+            if(!world.isChunkLoaded(near)) return false;
+            for(int y=bottom;y<=top;y++) {
+                near.set(x,y,z);
+                if(world.getFluidState(near).isIn(FluidTags.WATER)) return true;
             }
-        }
-        return proximity;
+            return false;
+        });
     }
 
     private static int colorOf(ClientWorld world,BlockPos pos,String id,Block block) {

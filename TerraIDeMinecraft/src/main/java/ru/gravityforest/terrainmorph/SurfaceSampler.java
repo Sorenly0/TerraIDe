@@ -139,7 +139,6 @@ final class SurfaceSampler {
      * the next capture; no layer outlives its mutable backing arrays.
      */
     static final class LayerWorkspace {
-        final LayerMatrixCache matrices = new LayerMatrixCache();
         final LoadedWorldChunkCache worldChunks = new LoadedWorldChunkCache();
         final LayerNeighborVisibilityCache layerNeighbors = new LayerNeighborVisibilityCache();
         // Enabled only for PaintJob, whose server-thread scheduler clears it
@@ -160,15 +159,45 @@ final class SurfaceSampler {
         final SourceEligibilityMemo eligibility = new SourceEligibilityMemo();
         final BlockPos.Mutable cursor = new BlockPos.Mutable();
         final BlockPos.Mutable neighborCursor = new BlockPos.Mutable();
-        BlockPos[][] positions;
-        BlockState[][] states;
-        int side;
-        private int[] touched = new int[0];
+        // Keep only the odd widths of a normal brush (radius 0..16). A
+        // one-off oversized command must not grow the per-stroke cache.
+        private final LayerBuffers[] byRadius = new LayerBuffers[17];
+
+        LayerBuffers prepare(int side, boolean separateSamples) {
+            int radius = side / 2;
+            LayerBuffers buffers;
+            if (radius >= byRadius.length || (side & 1) == 0) {
+                buffers = new LayerBuffers(side);
+            } else {
+                buffers = byRadius[radius];
+                if (buffers == null) byRadius[radius] = buffers = new LayerBuffers(side);
+            }
+            buffers.prepare(separateSamples);
+            return buffers;
+        }
+    }
+
+    // Each width owns its previous touched list. Never clear a matrix with
+    // offsets from a differently sized intermediate slice.
+    static final class LayerBuffers {
+        final LayerMatrixCache matrices = new LayerMatrixCache();
+        final BlockPos[][] positions;
+        final BlockState[][] states;
+        private final int side;
+        private final int[] touched;
         private int touchedCount;
         // Only true destinations, in the same row-major order that the old
         // dense applySnapshot traversal used. Filter samples stay in matrices.
-        private int[] paintOffsets = new int[0];
+        private final int[] paintOffsets;
         private int paintCount;
+
+        LayerBuffers(int side) {
+            this.side = side;
+            positions = new BlockPos[side][side];
+            states = new BlockState[side][side];
+            touched = new int[side * side];
+            paintOffsets = new int[side * side];
+        }
 
         void paintTarget(int row, int col) {
             paintOffsets[paintCount++] = row * side + col;
@@ -179,20 +208,12 @@ final class SurfaceSampler {
             touched[touchedCount++] = row * side + col;
         }
 
-        void prepare(int wantedSide, boolean separateSamples) {
-            matrices.prepareTouched(wantedSide, separateSamples, touched, touchedCount);
-            if (side != wantedSide) {
-                positions = new BlockPos[wantedSide][wantedSide];
-                states = new BlockState[wantedSide][wantedSide];
-                touched = new int[wantedSide * wantedSide];
-                paintOffsets = new int[wantedSide * wantedSide];
-                side = wantedSide;
-            } else {
-                for (int i = 0; i < touchedCount; i++) {
-                    int offset = touched[i];
-                    positions[offset / side][offset % side] = null;
-                    states[offset / side][offset % side] = null;
-                }
+        void prepare(boolean separateSamples) {
+            matrices.prepareTouched(side, separateSamples, touched, touchedCount);
+            for (int i = 0; i < touchedCount; i++) {
+                int offset = touched[i];
+                positions[offset / side][offset % side] = null;
+                states[offset / side][offset % side] = null;
             }
             touchedCount = 0;
             paintCount = 0;
@@ -298,11 +319,10 @@ final class SurfaceSampler {
             }
         }
         int side=2*halo+1;
-        workspace.prepare(side, settings.internalBlocksInfluence);
-        int[][] rgb=workspace.matrices.rgb();
-        int[][] sampleRgb=workspace.matrices.samples();
-        BlockPos[][] positions=workspace.positions;
-        BlockState[][] states=workspace.states;
+        // Air and buried slices with no usable samples need no matrices.
+        LayerBuffers buffers=null;
+        boolean checkBeforeRead = planning == LayerCapturePlan.DENSE
+                && influence == 0 && workspace.optimizeOverlapSamples;
         Direction.Axis axis=face.getAxis();
         int faceStep=face.getOffsetX()+face.getOffsetY()+face.getOffsetZ();
         int ax=anchor.getX(),ay=anchor.getY(),az=anchor.getZ();
@@ -324,16 +344,12 @@ final class SurfaceSampler {
                 case Y -> {x+=u;y+=normal*faceStep;z+=v;}
                 case Z -> {x+=u;y+=v;z+=normal*faceStep;}
             }
-            if(y<minY || y>maxY)continue;
-            if (settings.heightMaskEnabled && (y < settings.natureMinY || y > settings.natureMaxY))
-                continue;
+            if(y<eligibleMinY || y>eligibleMaxY)continue;
             // Neighborhood filters only need a halo around new destinations.
             // Pointwise tools need no old samples at all, except a possible
             // central harmony/tone anchor. The world itself is never cached.
-            if (planning == LayerCapturePlan.DENSE && influence == 0
-                    && workspace.optimizeOverlapSamples
-                    && (!retainCenter || u != 0 || v != 0)
-                    && workspace.alreadyPainted.test(BlockPos.asLong(x,y,z))) continue;
+            boolean painted = checkBeforeRead && workspace.alreadyPainted.test(BlockPos.asLong(x,y,z));
+            if (painted && (!retainCenter || u != 0 || v != 0)) continue;
             cursor.set(x,y,z);
             BlockState state=workspace.layerNeighbors.readCenter(world,cursor,workspace.worldChunks);
             if(state==null)continue;
@@ -348,19 +364,23 @@ final class SurfaceSampler {
                     workspace.worldChunks,workspace.layerNeighbors);
             if (!SurfaceSamplePolicy.includeSample(exposed,settings.internalBlocksInfluence))continue;
             if(!editable(world,cursor,state,settings,workspace.eligibility))continue;
-            if (SurfaceSamplePolicy.canPaint(exposed)
-                    && (workspace.alreadyPainted == null
-                        || (planning == LayerCapturePlan.SPARSE
-                            ? workspace.capturePlan.isFresh(u,v,halo)
-                            : !workspace.alreadyPainted.test(BlockPos.asLong(x,y,z))))) {
-                positions[row][col]=new BlockPos(x,y,z);
-                workspace.paintTarget(row,col);
-                hasPaintTarget=true;
+            if(buffers==null) buffers=workspace.prepare(side,settings.internalBlocksInfluence);
+            if (SurfaceSamplePolicy.canPaint(exposed)) {
+                if (!checkBeforeRead && workspace.alreadyPainted != null) {
+                    painted = planning == LayerCapturePlan.SPARSE
+                            ? !workspace.capturePlan.isFresh(u,v,halo)
+                            : workspace.alreadyPainted.test(BlockPos.asLong(x,y,z));
+                }
+                if (!painted) {
+                    buffers.positions[row][col]=new BlockPos(x,y,z);
+                    buffers.paintTarget(row,col);
+                    hasPaintTarget=true;
+                }
             }
-            workspace.touch(row,col);
-            states[row][col]=state;
+            buffers.touch(row,col);
+            buffers.states[row][col]=state;
             int surfaceColor=catalog.color(state.getBlock(),face);
-            rgb[row][col]=surfaceColor;
+            buffers.matrices.rgb()[row][col]=surfaceColor;
             int samplingColor=surfaceColor;
             if(exposed && settings.internalBlocksInfluence) {
                 // The block directly behind the painted surface contributes to
@@ -375,10 +395,10 @@ final class SurfaceSampler {
                                 catalog.color(under.getBlock(),face));
                 }
             }
-            sampleRgb[row][col]=samplingColor;
+            if(settings.internalBlocksInfluence) buffers.matrices.samples()[row][col]=samplingColor;
         }
         // Do not run a potentially expensive neighborhood filter for an empty layer.
-        return hasPaintTarget ? workspace.snapshot(halo,face,settings.internalBlocksInfluence) : null;
+        return hasPaintTarget ? buffers.snapshot(halo,face,settings.internalBlocksInfluence) : null;
         } finally {
             if (!workspace.retainChunksForPass) workspace.worldChunks.clear();
         }
@@ -394,9 +414,7 @@ final class SurfaceSampler {
         int halo=layer.halo();
         if(halo<0)return null;
         int side=2*halo+1;
-        int[][] rgb=null;
-        BlockPos[][] positions=null;
-        BlockState[][] states=null;
+        LayerBuffers buffers=null;
         int ax=anchor.getX(),ay=anchor.getY(),az=anchor.getZ();
         int minY=world.getBottomY(),maxY=world.getTopYInclusive();
         Direction.Axis axis=face.getAxis();
@@ -407,7 +425,6 @@ final class SurfaceSampler {
         int verticalSpan = axis == Direction.Axis.Y ? 0 : halo;
         if (centerY + verticalSpan < eligibleMinY || centerY - verticalSpan > eligibleMaxY)
             return null;
-        int painted=0;
         BlockPos.Mutable cursor=workspace.cursor;
         BlockPos.Mutable neighborCursor=workspace.neighborCursor;
         int faceAxis = axis == Direction.Axis.X ? 0 : axis == Direction.Axis.Y ? 1 : 2;
@@ -426,9 +443,7 @@ final class SurfaceSampler {
                 case Y -> {x+=u;y+=normal*faceStep;z+=v;}
                 case Z -> {x+=u;y+=v;z+=normal*faceStep;}
             }
-            if(y<minY || y>maxY)continue;
-            if (settings.heightMaskEnabled && (y < settings.natureMinY || y > settings.natureMaxY))
-                continue;
+            if(y<eligibleMinY || y>eligibleMaxY)continue;
             // Overlapping stamps frequently revisit the same voxel: skip before
             // reading chunk state. A position is marked only after chunk checks.
             if(!sparse && visited.contains(x,y,z))continue;
@@ -440,21 +455,14 @@ final class SurfaceSampler {
             boolean exposed=SurfaceExposure.isExposed(world,x,y,z,minY,maxY,neighborCursor,face,
                     workspace.worldChunks,workspace.layerNeighbors);
             if(!exposed || !editable(world,cursor,state,settings,workspace.eligibility))continue;
-            if(rgb==null) {
-                workspace.prepare(side,false);
-                rgb=workspace.matrices.rgb();
-                positions=workspace.positions;
-                states=workspace.states;
-            }
-            workspace.touch(row,col);
-            positions[row][col]=new BlockPos(x,y,z);
-            workspace.paintTarget(row,col);
-            states[row][col]=state;
-            rgb[row][col]=catalog.color(state.getBlock(),face);
-            painted++;
+            if(buffers==null) buffers=workspace.prepare(side,false);
+            buffers.touch(row,col);
+            buffers.positions[row][col]=new BlockPos(x,y,z);
+            buffers.paintTarget(row,col);
+            buffers.states[row][col]=state;
+            buffers.matrices.rgb()[row][col]=catalog.color(state.getBlock(),face);
         }
-        if(painted==0)return null;
-        return workspace.snapshot(halo,face,false);
+        return buffers==null ? null : buffers.snapshot(halo,face,false);
     }
 
     private static final ThreadLocal<MaterialVoteHistogram<Block>> MEDIAN_FREQUENCIES =

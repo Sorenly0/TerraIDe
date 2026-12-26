@@ -73,18 +73,15 @@ public final class LayerCapturePlan {
             return LayerPaintCoverage.fullyCovered(uv,ax,ay,az,normal,axis,sign,
                     minY,maxY,painted) ? SKIP : DENSE;
 
-        int requestedSide = 2 * halo + 1;
-        if (side != requestedSide) {
-            side = requestedSide;
+        // A sphere changes width at almost every slice. Epochs identify the
+        // current slice even when its stride changes, so only grow storage.
+        side = 2 * halo + 1;
+        if (freshEpoch == null || freshEpoch.length < side * side) {
             freshEpoch = new int[side * side];
             haloEpoch = new int[side * side];
-            difference = null; // Only needed for many fresh cells.
-            compact = new int[uv.length];
-            freshUv = new int[uv.length];
-            freshRows = side <= 63 ? new long[side] : null;
-            coveredRows = side <= 63 ? new long[side] : null;
             generation = 0;
-        } else if (compact.length < uv.length) {
+        }
+        if (compact == null || compact.length < uv.length) {
             compact = new int[uv.length];
             freshUv = new int[uv.length];
         }
@@ -121,8 +118,13 @@ public final class LayerCapturePlan {
         // The caller's immutable stencil also permits emitting compact UV
         // directly in row-major order without scanning every old voxel.
         if (stencilRows != null && side <= 63) {
-            Arrays.fill(freshRows, 0L);
-            Arrays.fill(coveredRows, 0L);
+            if (freshRows == null || freshRows.length < side) {
+                freshRows = new long[side];
+                coveredRows = new long[side];
+            } else {
+                Arrays.fill(freshRows, 0, side, 0L);
+                Arrays.fill(coveredRows, 0, side, 0L);
+            }
             for (int i = 0; i < newCount; i++) {
                 int packed = freshUv[i];
                 freshRows[(short) packed + halo] |= 1L << ((packed >> 16) + halo);
@@ -190,8 +192,8 @@ public final class LayerCapturePlan {
             if (preserveCenter) haloEpoch[halo * side + halo] = generation;
         } else {
             int length = (side + 1) * (side + 1);
-            if (difference == null || difference.length != length) difference = new int[length];
-            else Arrays.fill(difference, 0);
+            if (difference == null || difference.length < length) difference = new int[length];
+            else Arrays.fill(difference, 0, length, 0);
             for (int i=0;i<newCount;i++) {
                 int packed=freshUv[i];
                 int u = (packed >> 16) + halo, v = (short) packed + halo;

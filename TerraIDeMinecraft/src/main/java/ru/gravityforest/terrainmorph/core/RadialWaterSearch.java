@@ -22,4 +22,34 @@ public final class RadialWaterSearch {
         for(Offset o:OFFSETS)if(column.hasWater(o.x(),o.z()))return o.proximity();
         return 0.0;
     }
+
+    @FunctionalInterface public interface Probe {
+        boolean hasWater(int x, int surfaceY, int z);
+    }
+
+    /** One synchronous preview only. Adjacent footprints share most of their
+     * 9x9 search area. Check all coordinates because the vertical window
+     * moves with the surface and a slot can wrap on either horizontal axis. */
+    public static final class Preview {
+        private final Probe probe;
+        private final int[] xs = new int[256], ys = new int[256], zs = new int[256];
+        private final byte[] results = new byte[256];
+
+        public Preview(Probe probe) { this.probe = probe; }
+
+        public double nearest(int x, int y, int z) {
+            for (Offset offset : OFFSETS) {
+                int px = x + offset.x(), pz = z + offset.z();
+                int slot = (px & 15) | ((pz & 15) << 4);
+                if (results[slot] == 0 || xs[slot] != px || ys[slot] != y || zs[slot] != pz) {
+                    results[slot] = (byte)(probe.hasWater(px,y,pz) ? 1 : -1);
+                    xs[slot] = px;
+                    ys[slot] = y;
+                    zs[slot] = pz;
+                }
+                if (results[slot] > 0) return offset.proximity();
+            }
+            return 0.0;
+        }
+    }
 }

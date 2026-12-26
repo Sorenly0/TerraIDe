@@ -32,6 +32,18 @@ public final class BrushStrokeSilhouetteRunCacheTest {
         silhouette.clear();
         if(silhouette.runRebuilds()!=0 || silhouette.active() || !silhouette.outline().isEmpty())
             throw new AssertionError("Cache survives clear");
+        for(int x=0;x<=100;x++) silhouette.append(x,65,0,1,1,false,"square",8,8);
+        var straight=silhouette.outline();
+        long tiles=silhouette.tileCount();
+        for(int x=99;x>=0;x--) {
+            silhouette.append(x,65,0,1,1,false,"square",8,8);
+            if(silhouette.outline()!=straight || silhouette.runRebuilds()!=1)
+                throw new AssertionError("Retracing unchanged rows rebuilt geometry");
+        }
+        silhouette.append(0,66,0,1,1,false,"square",8,8);
+        if(straight.equals(silhouette.outline()) || silhouette.runRebuilds()!=2
+                || silhouette.tileCount()!=tiles)
+            throw new AssertionError("A depth-only edit must update the outline");
         System.out.println("PASS: disconnected ghost runs reuse old outlines");
     }
 }

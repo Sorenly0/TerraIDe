@@ -82,12 +82,17 @@ public final class BrushStrokeSilhouette {
         // block must still extend the visible outline by that same block.
         if(run.hasSample && u==run.lastU && v==run.lastV && normal==run.lastN)return true;
         run.lastU=u;run.lastV=v;run.lastN=normal;run.hasSample=true;
+        boolean edited=false;
         for(RowSpan row:footprint) {
             int first=u+row.from();
             int last=u+row.to();
-            tileCount+=overlay(run.rows.computeIfAbsent(v+row.v(),key->new TreeMap<>()),
+            long fresh=overlay(run.rows.computeIfAbsent(v+row.v(),key->new TreeMap<>()),
                     first,last,normal);
+            if(fresh<0)continue;
+            tileCount+=fresh;
+            edited=true;
         }
+        if(!edited)return true;
         run.dirty=true;
         changed=true;
         return true;
@@ -112,13 +117,13 @@ public final class BrushStrokeSilhouette {
 
     /**
      * Overwrite a horizontal interval (last sample wins for the face depth).
-     * Return the number of newly covered cells, not the number repainted.
+     * Return -1 for no change. Zero new cells may still mean a depth change.
      */
     private static long overlay(NavigableMap<Integer,Span> row,int first,int last,int normal) {
         Map.Entry<Integer,Span> before=row.floorEntry(first);
         if(before!=null && before.getValue().from()<=first
                 && before.getValue().to()>=last && before.getValue().normal()==normal)
-            return 0;
+            return -1;
         long fresh=last-first;
         Map.Entry<Integer,Span> entry=before!=null && before.getValue().to()>first
                 ? before : row.ceilingEntry(first);
@@ -153,7 +158,7 @@ public final class BrushStrokeSilhouette {
         // breaks). Only the last run is normally edited while drawing. Reuse
         // the complete, immutable geometry of unchanged runs instead of
         // rebuilding and resorting every historical row on each preview tick.
-        ArrayList<Segment> result=new ArrayList<>(cached.size());
+        int size=0;
         for(Run run:runs) {
             if(run.dirty) {
                 ArrayList<Segment> edges=new ArrayList<>();
@@ -162,9 +167,15 @@ public final class BrushStrokeSilhouette {
                 run.dirty=false;
                 runRebuilds++;
             }
-            result.addAll(run.cachedEdges);
+            size+=run.cachedEdges.size();
         }
-        cached=List.copyOf(result);
+        if(runs.size()==1) {
+            cached=runs.getFirst().cachedEdges;
+        } else {
+            ArrayList<Segment> result=new ArrayList<>(size);
+            for(Run run:runs) result.addAll(run.cachedEdges);
+            cached=List.copyOf(result);
+        }
         changed=false;
         return cached;
     }

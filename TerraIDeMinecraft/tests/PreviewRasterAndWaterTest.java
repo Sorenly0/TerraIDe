@@ -48,6 +48,20 @@ public final class PreviewRasterAndWaterTest {
             checked+=reads[0];
         }
         int[] reads={0};check(RadialWaterSearch.nearest((x,z)->{reads[0]++;return x==0&&z==0;})==1&&reads[0]==1,"center water");
+        int[] probes={0};
+        var dry=new RadialWaterSearch.Preview((x,y,z)->{probes[0]++;return false;});
+        for(int z=-3;z<=3;z++)for(int x=-3;x<=3;x++)
+            check(dry.nearest(x,64,z)==0,"dry preview");
+        check(probes[0]<=15*15,"overlapping columns were reread");
+        System.out.println("Dry 7x7 preview: "+probes[0]+" column probes instead of "+49*49);
+        RadialWaterSearch.Probe water=(x,y,z)->Math.floorMod(x*101+y*11+z*79,37)==0;
+        var preview=new RadialWaterSearch.Preview(water);
+        for(int i=0;i<10000;i++){
+            int x=random.nextInt(7)-3+(i%3)*16, z=random.nextInt(7)-3-(i%2)*16;
+            int y=random.nextInt(5)-2;
+            double expected=RadialWaterSearch.nearest((dx,dz)->water.hasWater(x+dx,y,z+dz));
+            check(expected==preview.nearest(x,y,z),"column collision or stale height");
+        }
         System.out.println("PreviewRasterAndWaterTest OK: "+cells+" cells -> "+runs+" runs; water columns "+checked+" / 490000");
     }
 }

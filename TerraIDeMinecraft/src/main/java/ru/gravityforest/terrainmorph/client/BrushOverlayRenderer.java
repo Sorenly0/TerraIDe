@@ -16,6 +16,7 @@ import ru.gravityforest.terrainmorph.core.BrushFootprint;
 import ru.gravityforest.terrainmorph.core.BrushWireframe;
 import ru.gravityforest.terrainmorph.core.BrushFaceGrid;
 import ru.gravityforest.terrainmorph.core.BrushStrokeSilhouette;
+import ru.gravityforest.terrainmorph.core.NatureBrush;
 
 public final class BrushOverlayRenderer {
     private BrushOverlayRenderer() { }
@@ -36,6 +37,7 @@ public final class BrushOverlayRenderer {
     public static void clearHover() {
         preview=null;
         colorCells=List.of();
+        lastSampledPos=null;
     }
 
     public static void clear() {
@@ -48,9 +50,12 @@ public final class BrushOverlayRenderer {
         if(client.world==null || !(client.currentScreen instanceof TerrainMorphScreen)) {
             clear();return;
         }
+        if(preview==null || preview.world()!=client.world) lastSampledPos=null;
         preview=new Preview(client.world,hit.getBlockPos().toImmutable(),hit.getSide(),TerrainMorphScreen.radius(),
                 TerrainMorphScreen.brushShape(),TerrainMorphScreen.brushHeight(),hit.getPos());
-        if(TerrainMorphScreen.biomeMode() || !TerrainMorphScreen.previewEnabled()) {
+        String tool=TerrainMorphScreen.previewTool();
+        if(TerrainMorphScreen.biomeMode() || !TerrainMorphScreen.previewEnabled()
+                || (!"gradient_brush".equals(tool) && !NatureBrush.isNatureTool(tool))) {
             colorCells=List.of();lastSampledPos=null;return;
         }
         String key=TerrainMorphScreen.previewKey();

@@ -7,12 +7,12 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src/main/java/ru/gravityforest/terrainmorph'
-server = (SRC / 'TerrainMorphMod.java').read_text(encoding='utf-8')
+server = (SRC / 'PaintScheduler.java').read_text(encoding='utf-8')
 client = (SRC / 'client/TerrainMorphClient.java').read_text(encoding='utf-8')
 
 # Extract the actual methods, not a separately reimplemented copy of the protocol.
-intake = server[server.index('    private static void receivePaintChunk('):server.index('    /** Available shared tick budget')]
-scheduler = server[server.index('    private static int paintStarvedTicks;'):server.index('    private static void processPaintJobs(MinecraftServer server,long deadline)')]
+intake = server[server.index('    void receivePaintChunk('):server.index('    /** Available shared tick budget')]
+scheduler = server[server.index('    private int paintStarvedTicks;'):server.index('    private void processPaintJobs(MinecraftServer server,long deadline)')]
 upload = client[client.index('    private void streamCompletedChunks()'):client.index('    static void send(MinecraftClient client, String command)')]
 
 harness = r'''
@@ -21,7 +21,8 @@ import ru.gravityforest.terrainmorph.core.*;
 public final class LongStrokeUploadMockTest {
     static void check(boolean ok,String reason){if(!ok)throw new AssertionError(reason);}
     static final int MAX_REACH=768;
-    static final Object CATALOG=new Object();
+    static final LongStrokeUploadMockTest TEST=new LongStrokeUploadMockTest();
+    final Object catalog=new Object();
     static final Map<UUID,PendingPaintStroke<PaintStrokePayload.Stamp,String>> INCOMING_STROKES=new HashMap<>();
     static final Map<UUID,PaintJob> ACTIVE_PAINT_JOBS=new HashMap<>();
     static long paintTickStartedNs;
@@ -49,10 +50,11 @@ public final class LongStrokeUploadMockTest {
     static class MaterialCandidate {}
     static class TerrainEditingSessions {static void clearGradient(UUID id){}}
     static class PaintJob {
-        final List<PaintStrokePayload.Stamp> stamps;final Object sampledSinglePositions=new Object();
+        final List<PaintStrokePayload.Stamp> stamps;final Object singleBrush=new Object();
         PaintJob(ServerPlayerEntity p,List<PaintStrokePayload.Stamp> stamps,TerrainBrushSettings s,List<MaterialCandidate> m,long ns){this.stamps=List.copyOf(stamps);}
     }
     static boolean editorBusy(UUID id){return PLAYER.busy || ACTIVE_PAINT_JOBS.containsKey(id);}
+    static boolean historyPending(UUID id){return false;}
     static TerrainBrushSettings settings(ServerCommandSource s){return new TerrainBrushSettings();}
     static boolean ensureCatalog(ServerCommandSource s){return true;}
     static List<MaterialCandidate> candidates(Object c,World w,TerrainBrushSettings s,int face){return List.of(new MaterialCandidate());}
@@ -71,7 +73,7 @@ public final class LongStrokeUploadMockTest {
         static int finals,packets;
         static void send(PaintStrokePayload payload){
             packets++;if(payload.finalChunk())finals++;
-            receivePaintChunk(SERVER,PLAYER,payload);
+            TEST.receivePaintChunk(SERVER,PLAYER,payload);
         }
     }
     static class ClientHarness {
@@ -85,7 +87,8 @@ public final class LongStrokeUploadMockTest {
 '''+upload+r'''
     }
 '''+intake+scheduler+r'''
-    public static void main(String[] args){
+    public static void main(String[] args){TEST.run();}
+    void run(){
         ClientHarness client=new ClientHarness();
         for(int tick=0;tick<200;tick++){
             PLAYER.eye.x=tick*20+20.5;
@@ -100,10 +103,13 @@ public final class LongStrokeUploadMockTest {
         check(ClientPlayNetworking.packets==201 && ClientPlayNetworking.finals==1,"exact final packet");
         for(int i=0;i<4000;i++)check(job.stamps.get(i).pos().x()==i,"order changed");
         check(INCOMING_STROKES.isEmpty(),"upload not released");
-        // A fully overloaded tick still gives one rescue slice after eight ticks.
-        paintStarvedTicks=0;rescueSlices=0;
+        // Default reserve gives a normal slice every tick. With the reserve
+        // disabled, a fully overloaded server needs one rescue every eight.
+        paintStarvedTicks=0;rescueSlices=0;normalSlices=0;
         for(int i=0;i<8;i++) {paintTickStartedNs=System.nanoTime()-100_000_000L;tickPaintJobs(SERVER);}
-        check(rescueSlices==1,"starvation rescue not called");
+        if(PaintTickBudget.RESERVED_PAINT_MS==0)
+            check(rescueSlices==1 && normalSlices==0,"starvation rescue not called");
+        else check(rescueSlices==0 && normalSlices==8,"reserved budget unused");
         ACTIVE_PAINT_JOBS.clear();
         // Valid points remain even when an out-of-range point is present.
         PLAYER.eye.x=.5;
@@ -137,3 +143,4 @@ with tempfile.TemporaryDirectory() as directory:
     sources=[str(SRC/'core'/n) for n in ('PendingPaintStroke.java','PaintStrokeTransfer.java','StrokeUploadPlan.java','PaintTickBudget.java')]
     subprocess.run(['javac','-encoding','UTF-8','-d',str(d),*sources,str(f)],check=True)
     subprocess.run(['java','-ea','-cp',str(d),'LongStrokeUploadMockTest'],check=True)
+    subprocess.run(['java','-ea','-Dterraide.paint.reserveMs=0','-cp',str(d),'LongStrokeUploadMockTest'],check=True)
