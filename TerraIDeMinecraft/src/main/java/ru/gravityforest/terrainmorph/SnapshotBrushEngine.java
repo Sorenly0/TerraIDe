@@ -105,6 +105,7 @@ final class SnapshotBrushEngine {
             terrainObservations = probe.observationGrid(snap.grid().height(),snap.grid().width(),
                     snap.paintOffsets(),snap.paintCount());
             int natureWidth = snap.grid().width();
+            boolean shore = s.studioTool.equals("nature_shore");
             int[] natureOffsets = snap.paintOffsets();
             int natureEnd = natureOffsets == null ? snap.grid().height() * natureWidth : snap.paintCount();
             for(int i=0;i<natureEnd;i++) {
@@ -115,7 +116,7 @@ final class SnapshotBrushEngine {
                 BlockPos pos=snap.positions()[row][col];
                 if(pos==null || !ColorCatalog.isNatural(snap.states()[row][col].getBlock())
                         || (!preview && stroke!=null && stroke.changes.containsKey(pos))) continue;
-                terrainObservations[row][col]=probe.observe(pos,snap.face());
+                terrainObservations[row][col]=probe.observe(pos,snap.face(),shore);
             }
         }
         int count = 0;

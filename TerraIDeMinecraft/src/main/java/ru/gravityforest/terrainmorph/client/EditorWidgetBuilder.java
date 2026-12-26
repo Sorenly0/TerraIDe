@@ -576,7 +576,7 @@ final class EditorWidgetBuilder {
                 "Выбери грань блока в мире. Если это полноценный блок, он станет первой рекомендацией; ещё семь будут подобраны по цвету и фактуре. Повторное нажатие или Esc отменяет выбор.",
                 x+6,103,w-12,19,()->{
                     host.hsvEyedropperActive=!host.hsvEyedropperActive;
-                    TerrainMorphClient.stopPaint();host.refresh();
+                    TerrainMorphClient.cancelPaint();host.refresh();
                 });
         int swatchX=HsvPanelLayout.paletteX(host.hsvX(),host.hsvSize());
         int swatchW=HsvPanelLayout.paletteWidth(host.pw(),host.hsvSize());

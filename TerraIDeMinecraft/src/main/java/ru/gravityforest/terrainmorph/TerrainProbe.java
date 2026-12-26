@@ -8,6 +8,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.Heightmap;
 import ru.gravityforest.terrainmorph.core.NatureBrush;
+import ru.gravityforest.terrainmorph.core.RadialWaterSearch;
 import ru.gravityforest.terrainmorph.core.NatureEnvironment;
 import ru.gravityforest.terrainmorph.core.MaterialFamily;
 import ru.gravityforest.terrainmorph.core.GeologyProfile;
@@ -54,6 +55,9 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
         // Between layers the previous one may have changed the terrain.
         // Never carry a cached state into a second capture.
         observationReads.reset();
+        waterScanChunks.reset();
+        waterSearch.reset();
+        waterTiles.clear();
         observationPhase = true;
         if(reusableObservations==null || reusableObservations.length!=rows
                 || reusableObservations[0].length!=columns) {
@@ -93,6 +97,7 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
     private final ru.gravityforest.terrainmorph.core.ChunkReadCache waterScanChunks =
             new ru.gravityforest.terrainmorph.core.ChunkReadCache();
     private final ru.gravityforest.terrainmorph.core.ChunkReadCache.Probe waterChunkLoader;
+    private final RadialWaterSearch.Preview waterSearch = new RadialWaterSearch.Preview(this::hasWater);
     TerrainProbe(ServerWorld world) { this(world,null); }
     TerrainProbe(ServerWorld world, LoadedWorldChunkCache chunks) {
         this.world=world;
@@ -153,19 +158,21 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
         return result==null?fallback:result;
     }
 
-    private double water(BlockPos pos) {
-        
-        int tx=pos.getX() & ~3, ty=pos.getY() & ~3, tz=pos.getZ() & ~3;
-        long key=BlockPos.asLong(tx,ty,tz);
+    private double water(BlockPos pos, boolean shore) {
+        int y=pos.getY();
+        // The shoreline uses the same block-centered search as its preview.
+        if(shore)return waterSearch.nearest(pos.getX(),y,pos.getZ());
+        // Other brushes use broad moisture tiles. Never round Y: a different
+        // surface height changes which four fluid levels are in range.
+        int tx=pos.getX() & ~3, tz=pos.getZ() & ~3;
+        long key=BlockPos.asLong(tx,y,tz);
         if(waterTiles.containsKey(key))return waterTiles.get(key);
-        scanCursor.set(tx+2,pos.getY(),tz+2);
-        double result=waterProximity(world,scanCursor,true,
-                waterScanChunks,waterChunkLoader,chunks,waterCursor);
+        double result=waterSearch.nearest(tx+2,y,tz+2);
         waterTiles.put(key,result);
         return result;
     }
 
-    Observation observe(BlockPos pos,Direction face) {
+    Observation observe(BlockPos pos,Direction face,boolean shore) {
         boolean vertical=face.getAxis()!=Direction.Axis.Y;
         Column center=column(pos.getX(),pos.getZ());
         int y=pos.getY();
@@ -244,7 +251,7 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
         double openness=world.isSkyVisible(outsideCursor) ? 1.0 : (vertical ? 0.32 : 0.18);
         NatureBrush.Context context=new NatureBrush.Context(openness,canopy/total,stone/total,
                 soil/total,grass/total,terrain);
-        NatureBrush.Surface surface=new NatureBrush.Surface(slope,concavity,water(pos),
+        NatureBrush.Surface surface=new NatureBrush.Surface(slope,concavity,water(pos,shore),
                 pos.getX(),pos.getY(),pos.getZ());
         return new Observation(surface,context,parentRock);
     }
@@ -296,36 +303,15 @@ final class TerrainProbe implements ru.gravityforest.terrainmorph.core.NatureWal
         Column col=column(x,z);
         return col==null ? fallback : col.height;
     }
-    private static double waterProximity(ServerWorld world, BlockPos surface, boolean fullScan,
-            ru.gravityforest.terrainmorph.core.ChunkReadCache chunkChecks,
-            ru.gravityforest.terrainmorph.core.ChunkReadCache.Probe chunkLoader,
-            LoadedWorldChunkCache directChunks, BlockPos.Mutable fluidCursor) {
-        if (!fullScan) return 0.0;
-        // A water tile samples up to 49 columns, normally in 1–4 chunks.
-        // Reset between tile scans to avoid using stale loaded status.
-        chunkChecks.reset();
-        int minY = world.getBottomY(), maxY = world.getTopYInclusive();
-        return ru.gravityforest.terrainmorph.core.RadialWaterSearch.nearest((dx,dz)->{
-            int x=surface.getX()+dx,z=surface.getZ()+dz;
-            if(!chunkChecks.isLoaded(x,z,chunkLoader))return false;
-            for (int dy = -2; dy <= 1; dy++) {
-                int y=surface.getY()+dy;
-                if (y < minY || y > maxY) continue;
-                fluidCursor.set(x,y,z);
-                // Server-side nature jobs already have a loaded-chunk cache.
-                // A block's fluid state is its BlockState#getFluidState; this
-                // avoids a second World.getChunk lookup for every water probe.
-                // One-off/preview probes retain the vanilla API fallback.
-                boolean water;
-                if (directChunks == null) {
-                    water = world.getFluidState(fluidCursor).isIn(FluidTags.WATER);
-                } else {
-                    BlockState state = directChunks.read(world,fluidCursor);
-                    water = state != null && state.getFluidState().isIn(FluidTags.WATER);
-                }
-                if(water)return true;
-            }
-            return false;
-        });
+    private boolean hasWater(int x,int surfaceY,int z) {
+        if(!waterScanChunks.isLoaded(x,z,waterChunkLoader))return false;
+        int bottom=Math.max(world.getBottomY(),surfaceY-2);
+        int top=Math.min(world.getTopYInclusive(),surfaceY+1);
+        for(int y=bottom;y<=top;y++) {
+            waterCursor.set(x,y,z);
+            BlockState state=read(waterCursor);
+            if(state!=null && state.getFluidState().isIn(FluidTags.WATER))return true;
+        }
+        return false;
     }
 }

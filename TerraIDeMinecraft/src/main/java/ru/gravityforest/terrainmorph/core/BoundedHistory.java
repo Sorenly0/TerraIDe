@@ -15,6 +15,7 @@ public final class BoundedHistory<T> {
     private final int maxActions;
     private final int maxWeight;
     private int currentWeight;
+    private int replayLimit;
 
     public BoundedHistory(int maxActions, int maxWeight) {
         if (maxActions < 1 || maxWeight < 1) throw new IllegalArgumentException("positive limits required");
@@ -25,6 +26,7 @@ public final class BoundedHistory<T> {
     
     public void add(T value, int weight) {
         clearRedo();
+        replayLimit = 0;
         put(undo, value, weight);
     }
 
@@ -48,11 +50,11 @@ public final class BoundedHistory<T> {
 
     private void trim() {
         while (undo.size() + redo.size() > maxActions
-                || (undo.size() + redo.size() > 1 && currentWeight > maxWeight)) {
-            
-            
-            if (!undo.isEmpty()) currentWeight -= undo.removeFirst().cost();
-            else currentWeight -= redo.removeLast().cost();
+                || (undo.size() + redo.size() > 1 && currentWeight > Math.max(maxWeight,replayLimit))) {
+            // Both stacks replay from the tail. On a split at the action
+            // limit, evict the farthest entry, never the next replay step.
+            if (undo.size() >= redo.size()) currentWeight -= undo.removeFirst().cost();
+            else currentWeight -= redo.removeFirst().cost();
         }
     }
 
@@ -62,7 +64,7 @@ public final class BoundedHistory<T> {
 
     public void invalidateRedo() { clearRedo(); }
     
-    public void clear() { undo.clear(); redo.clear(); currentWeight = 0; }
+    public void clear() { undo.clear(); redo.clear(); currentWeight = replayLimit = 0; }
 
     public T peek() { return undo.isEmpty() ? null : undo.getLast().value(); }
     public T peekRedo() { return redo.isEmpty() ? null : redo.getLast().value(); }
@@ -71,6 +73,9 @@ public final class BoundedHistory<T> {
 
     private T take(Deque<Entry<T>> target) {
         if (target.isEmpty()) return null;
+        // A single oversized stroke is allowed. During replay it may split
+        // between undo and redo, but must never exceed its pre-replay cost.
+        replayLimit = currentWeight;
         Entry<T> last = target.removeLast();
         currentWeight -= last.cost();
         return last.value();

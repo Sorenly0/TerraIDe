@@ -17,6 +17,8 @@ import ru.gravityforest.terrainmorph.core.BrushVolume;
 import ru.gravityforest.terrainmorph.core.GradientWeights;
 import ru.gravityforest.terrainmorph.core.NatureBrush;
 import ru.gravityforest.terrainmorph.core.NatureEnvironment;
+import ru.gravityforest.terrainmorph.core.NaturePaletteMemo;
+import ru.gravityforest.terrainmorph.core.TerrainTransitionPolicy;
 import ru.gravityforest.terrainmorph.core.GeologyProfile;
 import ru.gravityforest.terrainmorph.core.PalettePatchPreview;
 import ru.gravityforest.terrainmorph.core.RadialWaterSearch;
@@ -66,6 +68,7 @@ public final class WorldColorPreview {
         // state cannot be held beyond it, when chunks could change.
         HeightSampler heights = nature && axis == Direction.Axis.Y ? new HeightSampler(world) : null;
         RadialWaterSearch.Preview waterSearch = shore ? waterSearch(world) : null;
+        NaturePaletteMemo palettes = nature ? new NaturePaletteMemo() : null;
         // The same replacement ID occurs repeatedly within one palette.
         java.util.HashMap<String,Block> replacementBlocks = new java.util.HashMap<>();
         // Iterate only the old sampling lattice: at large brush radii this
@@ -109,13 +112,15 @@ public final class WorldColorPreview {
                         .map(key -> key.getValue().toString()).orElse("minecraft:plains");
                 String environment=NatureEnvironment.resolve(TerrainMorphScreen.previewEnvironment(),worldBiome);
                 NatureBrush.Choice choice=NatureBrush.choose(tool,surface,NatureBrush.Context.neutral(),
-                        options,environment,oldId,oldId,TerrainMorphScreen.previewGeology());
+                        options,environment,oldId,oldId,TerrainMorphScreen.previewGeology(),palettes);
                 if(!choice.active())continue;
                 
                 
-                List<String> choices=GeologyProfile.compatible(choice.role(),environment,oldId,oldId,TerrainMorphScreen.previewGeology());
+                List<String> choices=palettes.compatible(choice.role(),environment,oldId,oldId,TerrainMorphScreen.previewGeology());
                 for(int step=0;step<choices.size();step++) {
                     String id=choices.get((choice.paletteIndex()+step)%choices.size());
+                    if(!GeologyProfile.allowedNatureCandidate(id,oldId,environment,TerrainMorphScreen.previewGeology()))continue;
+                    if(shore && !TerrainTransitionPolicy.allowsNatureClay(oldId,id,water,slope))continue;
                     if(TerrainMorphScreen.previewTargetAllowed(oldId,id)) {chosen=id;break;}
                 }
             } else {

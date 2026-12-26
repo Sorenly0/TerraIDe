@@ -9,6 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'src/main/java/ru/gravityforest/terrainmorph'
 server = (SRC / 'PaintScheduler.java').read_text(encoding='utf-8')
 client = (SRC / 'client/TerrainMorphClient.java').read_text(encoding='utf-8')
+screen = (SRC / 'client/TerrainMorphScreen.java').read_text(encoding='utf-8')
+import re
+on_close = re.search(r'TerrainMorphClient\.(\w+)\(\);',screen.split('void removed()')[1]).group(1)
+controls = client[client.index('    public static void startPaint('):client.index('    public static void finishBeforeHistory()')]
 
 # Extract the actual methods, not a separately reimplemented copy of the protocol.
 intake = server[server.index('    void receivePaintChunk('):server.index('    /** Available shared tick budget')]
@@ -40,6 +44,7 @@ public final class LongStrokeUploadMockTest {
     static class ServerPlayerEntity {
         final UUID id=UUID.randomUUID();final World world=new World();final Eye eye=new Eye();
         final ServerCommandSource source=new ServerCommandSource();final List<String> messages=new ArrayList<>();
+        final Object networkHandler=new Object();
         boolean busy;int progress;
         UUID getUuid(){return id;}World getEntityWorld(){return world;}Eye getEyePos(){return eye;}
         ServerCommandSource getCommandSource(){return source;}
@@ -63,7 +68,12 @@ public final class LongStrokeUploadMockTest {
     static void processPaintJobs(MinecraftServer server,long deadline,boolean rescue){if(rescue)rescueSlices++;else normalSlices++;}
     static final ServerPlayerEntity PLAYER=new ServerPlayerEntity();
     static final MinecraftClient CLIENT=new MinecraftClient();
-    static class MinecraftClient {}
+    static class MinecraftClient {
+        static MinecraftClient getInstance(){return CLIENT;}
+        final ServerPlayerEntity player=PLAYER;
+        final World world=PLAYER.world;
+    }
+    static class TerrainMorphScreen {static boolean biomeMode(){return false;}}
     static class EditorFreeCamera {
         static void syncForStrokeUpload(){}
         static void syncBeforeBrush(){}
@@ -77,6 +87,22 @@ public final class LongStrokeUploadMockTest {
         }
     }
     static class ClientHarness {
+        static ClientHarness activeClient;
+        static boolean painting,pendingClick;
+        static String paintNotice;
+        static long paintNoticeUntil;
+        static double cursorX,cursorY;
+        double sampledScreenX,sampledScreenY;
+        final World lastWorld=CLIENT.world;
+        static boolean paintBusy(){return activeClient.applyingPaint;}
+        void sampleBrushAt(MinecraftClient client,double x,double y,boolean forced){
+            if(!forced || !painting)return; // A drag event inside the 12 ms throttle.
+            if(!drawing){drawing=true;queuedStamps.clear();}
+            sampledScreenX=x;sampledScreenY=y;pendingClick=false;
+            queuedStamps.add(new QueuedStamp(new BlockPos((int)x,64,0),1));
+        }
+        void closeEditor(){'''+on_close+r'''();}
+'''+controls+r'''
         record QueuedStamp(BlockPos pos,int face){}
         boolean drawing=true,biomeStroke,applyingPaint,queuedLimitReached;
         int applyingPercent,applyingBlocks,streamedStampIndex,outgoingStampIndex;
@@ -130,6 +156,35 @@ public final class LongStrokeUploadMockTest {
         receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a),false));
         receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(),false));
         check(INCOMING_STROKES.isEmpty(),"explicit cancel did not clear");
+        ClientHarness.activeClient=client;
+        client.applyingPaint=false;
+        client.startPaint(1,1);
+        client.streamCompletedChunks();
+        client.closeEditor();
+        boolean cancelled=ACTIVE_PAINT_JOBS.isEmpty() && INCOMING_STROKES.isEmpty();
+        ACTIVE_PAINT_JOBS.clear();
+        client.applyingPaint=false;
+        client.startPaint(2,1);
+        client.movePaintCursor(3,1);
+        client.stopPaint();
+        var release=ACTIVE_PAINT_JOBS.get(PLAYER.id).stamps;
+        boolean lastPoint=release.getLast().pos().x()==3;
+        check(cancelled && lastPoint,"closed without commit="+cancelled+", last drag point="+lastPoint);
+        ACTIVE_PAINT_JOBS.clear();
+        client.applyingPaint=false;
+        client.startPaint(4,1);
+        client.stopPaint(7,1);
+        check(ACTIVE_PAINT_JOBS.get(PLAYER.id).stamps.getLast().pos().x()==7,"release position ignored");
+        ACTIVE_PAINT_JOBS.clear();
+        client.applyingPaint=false;
+        client.startPaint(4,1);
+        for(int i=1;i<20000;i++)client.queuedStamps.add(new ClientHarness.QueuedStamp(new BlockPos(i%200,64,0),1));
+        client.stopPaint();
+        check(client.outgoingStampIndex>0 && ACTIVE_PAINT_JOBS.isEmpty(),"expected a pending suffix");
+        client.closeEditor();
+        client.flushOutgoingPaint();
+        check(ACTIVE_PAINT_JOBS.get(PLAYER.id).stamps.size()==20000,"closed editor lost released stroke");
+        ACTIVE_PAINT_JOBS.clear();
         PLAYER.source.permitted=false;
         receivePaintChunk(SERVER,PLAYER,new PaintStrokePayload(List.of(a),true));
         check(ACTIVE_PAINT_JOBS.isEmpty(),"permission bypass");

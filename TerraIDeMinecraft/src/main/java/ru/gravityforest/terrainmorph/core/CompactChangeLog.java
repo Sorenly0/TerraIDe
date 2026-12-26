@@ -16,12 +16,23 @@ public final class CompactChangeLog<S> {
     private final Object[] before;
     private final Object[] after;
     private final int size;
+    private final boolean reversed;
 
     private CompactChangeLog(long[] coordinates, Object[] before, Object[] after, int size) {
+        this(coordinates,before,after,size,false);
+    }
+
+    private CompactChangeLog(long[] coordinates, Object[] before, Object[] after, int size, boolean reversed) {
         this.coordinates = coordinates;
         this.before = before;
         this.after = after;
         this.size = size;
+        this.reversed = reversed;
+    }
+
+    // Both views are immutable. Repeated undo/redo never chains wrappers.
+    CompactChangeLog<S> reversed() {
+        return new CompactChangeLog<>(coordinates,before,after,size,!reversed);
     }
 
     /** Internal ownership transfer from a sealed, never-again-mutated journal.
@@ -37,27 +48,28 @@ public final class CompactChangeLog<S> {
     public boolean isEmpty() { return size == 0; }
     // Owned backing arrays can have spare capacity. Never expose that unused
     // tail to history cursors: their valid range is the logical size only.
-    public long coordinateAt(int index) {
+    private int physicalIndex(int index) {
         if (index < 0 || index >= size) throw new IndexOutOfBoundsException(index);
-        return coordinates[index];
+        return reversed ? size-1-index : index;
     }
+    public long coordinateAt(int index) { return coordinates[physicalIndex(index)]; }
     @SuppressWarnings("unchecked")
     public S beforeAt(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException(index);
-        return (S) before[index];
+        return (S) before[physicalIndex(index)];
     }
     @SuppressWarnings("unchecked")
     public S afterAt(int index) {
-        if (index < 0 || index >= size) throw new IndexOutOfBoundsException(index);
-        return (S) after[index];
+        return (S) after[physicalIndex(index)];
     }
 
     /** The untouched beginning of a partially executed reverse-ordered undo. */
     public CompactChangeLog<S> prefix(int length) {
         if (length < 0 || length > size()) throw new IndexOutOfBoundsException(length);
         if (length == size()) return this;
-        return new CompactChangeLog<>(Arrays.copyOf(coordinates, length),
-                Arrays.copyOf(before, length), Arrays.copyOf(after, length), length);
+        int start = reversed ? size-length : 0;
+        return new CompactChangeLog<>(Arrays.copyOfRange(coordinates,start,start+length),
+                Arrays.copyOfRange(before,start,start+length),Arrays.copyOfRange(after,start,start+length),
+                length,reversed);
     }
 
     public static final class Builder<S> {

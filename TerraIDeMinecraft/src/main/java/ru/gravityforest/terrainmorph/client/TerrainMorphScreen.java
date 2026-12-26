@@ -221,7 +221,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.78")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.79")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
         return SETTINGS.tool;
@@ -1061,7 +1061,9 @@ public final class TerrainMorphScreen extends Screen {
                 || GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS)) {
             cameraController.release(client);
         }
-        if (GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS)
+        if (GLFW.glfwGetWindowAttrib(handle, GLFW.GLFW_FOCUSED) != GLFW.GLFW_TRUE)
+            TerrainMorphClient.cancelPaint();
+        else if (GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_RIGHT) != GLFW.GLFW_PRESS)
             TerrainMorphClient.stopPaint();
         if (client.player == null) return;
         releaseMovement();
@@ -1073,7 +1075,13 @@ public final class TerrainMorphScreen extends Screen {
         client.options.jumpKey.setPressed(false);client.options.sneakKey.setPressed(false);
     }
     @Override public boolean shouldPause() { return false; }
-    @Override public void removed() { gradientCandidateCache.clear(); picker.catalog.clear(); gradientRaster.clear(); itemIconCache.clear(); EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); cameraController.release(client); releaseMovement(); EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client); TerrainMorphClient.stopPaint(); savePreferences(); super.removed(); }
+    @Override public void removed() {
+        TerrainMorphClient.cancelPaint();
+        gradientCandidateCache.clear(); picker.catalog.clear(); gradientRaster.clear(); itemIconCache.clear();
+        EditorRenderMetrics.disable(); EditorGpuBlitTimer.close(); cameraController.release(client); releaseMovement();
+        EditorWorldViewportTarget.release(client); EditorFreeCamera.deactivate(client);
+        savePreferences(); super.removed();
+    }
     boolean altDown() {
         if(client==null)return false;
         long handle=client.getWindow().getHandle();

@@ -422,7 +422,12 @@ final class EditorInputController {
             if(host.sliderDrag>=0) {host.sendSlider(host.sliderDrag);TerrainMorphScreen.savePreferences();}
             host.sliderDrag=-1;host.cameraController.release(host.mc());
         }
-        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) TerrainMorphClient.stopPaint();
+        if(click.button()==GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            long window=host.mc().getWindow().getHandle();
+            if(GLFW.glfwGetWindowAttrib(window,GLFW.GLFW_FOCUSED)!=GLFW.GLFW_TRUE)
+                TerrainMorphClient.cancelPaint();
+            else TerrainMorphClient.stopPaint(click.x(),click.y());
+        }
         if (host.anyModalOpen()) return true;
         return host.baseMouseReleased(click);
     }

@@ -70,7 +70,7 @@ final class EditorPickerController {
     private final TerrainMorphScreen host;
     EditorPickerController(TerrainMorphScreen host){this.host=host;}
     void openMaskDialog(String chosenMode) {
-        TerrainMorphClient.stopPaint();host.cameraController.release(host.mc());
+        TerrainMorphClient.cancelPaint();host.cameraController.release(host.mc());
         host.picker.open(chosenMode);
         host.hsvEyedropperActive=false;
         host.picker.catalog.clear();

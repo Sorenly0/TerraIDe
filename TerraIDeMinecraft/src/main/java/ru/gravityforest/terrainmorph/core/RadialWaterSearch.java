@@ -27,7 +27,7 @@ public final class RadialWaterSearch {
         boolean hasWater(int x, int surfaceY, int z);
     }
 
-    /** One synchronous preview only. Adjacent footprints share most of their
+    /** One synchronous preview or server layer. Adjacent footprints share most of their
      * 9x9 search area. Check all coordinates because the vertical window
      * moves with the surface and a slot can wrap on either horizontal axis. */
     public static final class Preview {
@@ -36,6 +36,9 @@ public final class RadialWaterSearch {
         private final byte[] results = new byte[256];
 
         public Preview(Probe probe) { this.probe = probe; }
+
+        /** Terrain and chunk availability can change between captures. */
+        public void reset() { java.util.Arrays.fill(results, (byte)0); }
 
         public double nearest(int x, int y, int z) {
             for (Offset offset : OFFSETS) {

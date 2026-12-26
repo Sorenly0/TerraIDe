@@ -54,6 +54,15 @@ public final class PreviewRasterAndWaterTest {
             check(dry.nearest(x,64,z)==0,"dry preview");
         check(probes[0]<=15*15,"overlapping columns were reread");
         System.out.println("Dry 7x7 preview: "+probes[0]+" column probes instead of "+49*49);
+        int[] level={63};
+        var shoreline=new RadialWaterSearch.Preview((x,y,z)->x==2 && z==2
+                && y-2<=level[0] && level[0]<=y+1);
+        check(shoreline.nearest(2,64,2)==1 && shoreline.nearest(2,67,2)==0,"height alias");
+        shoreline.reset();
+        check(shoreline.nearest(2,67,2)==0 && shoreline.nearest(2,64,2)==1,"reverse order");
+        level[0]=67;
+        shoreline.reset();
+        check(shoreline.nearest(2,64,2)==0 && shoreline.nearest(2,67,2)==1,"stale layer");
         RadialWaterSearch.Probe water=(x,y,z)->Math.floorMod(x*101+y*11+z*79,37)==0;
         var preview=new RadialWaterSearch.Preview(water);
         for(int i=0;i<10000;i++){

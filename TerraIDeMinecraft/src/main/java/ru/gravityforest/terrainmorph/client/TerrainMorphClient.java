@@ -33,7 +33,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
     private boolean synced, drawing, biomeStroke;
     private BlockPos previous;
     private Direction previousFace;
-    private int ticks, previewTick;
+    private int ticks;
     private static boolean painting, pendingClick;
     private static double cursorX, cursorY;
     private final List<QueuedStamp> queuedStamps = new ArrayList<>();
@@ -94,19 +94,51 @@ public final class TerrainMorphClient implements ClientModInitializer {
             activeClient.sampleBrushAt(MinecraftClient.getInstance(), x, y, false);
     }
     public static void stopPaint() {
-        painting=false;
-        // Finalize immediately on mouse release; a second click cannot merge
-        // with the previous stroke before the next 20 Hz client tick.
-        if(activeClient!=null && activeClient.drawing && !activeClient.biomeStroke)
-            activeClient.finish(MinecraftClient.getInstance());
+        stopPaint(cursorX,cursorY);
     }
 
+    public static void stopPaint(double x,double y) {
+        if(!painting)return;
+        MinecraftClient client=MinecraftClient.getInstance();
+        if(activeClient==null || client.world==null || client.world!=activeClient.lastWorld
+                || client.player==null || client.player.networkHandler==null) {
+            cancelPaint();
+            return;
+        }
+        // The last drag callback may have been throttled. Sample the release
+        // position before clearing painting, without raycasting a stationary click twice.
+        if(!TerrainMorphScreen.biomeMode() && !activeClient.biomeStroke
+                && (x!=activeClient.sampledScreenX || y!=activeClient.sampledScreenY))
+            activeClient.sampleBrushAt(client,x,y,true);
+        painting=false;
+        if(!TerrainMorphScreen.biomeMode()) pendingClick=false;
+        if(activeClient.drawing) activeClient.finish(client);
+        else activeClient.resetSampling();
+    }
+
+    // Discard only an unreleased stroke. A released transfer may still be
+    // draining outgoingStamps after the screen closes.
+    static void cancelPaint() {
+        painting=false;
+        pendingClick=false;
+        if(activeClient==null)return;
+        MinecraftClient client=MinecraftClient.getInstance();
+        if(activeClient.streamedStampIndex>0 && client.player!=null && client.player.networkHandler!=null)
+            ClientPlayNetworking.send(new PaintStrokePayload(List.of(),false));
+        activeClient.streamedStampIndex=0;
+        activeClient.drawing=false;
+        activeClient.biomeStroke=false;
+        activeClient.previous=null;
+        activeClient.previousFace=null;
+        activeClient.queuedStamps.clear();
+        activeClient.queuedLimitReached=false;
+        activeClient.resetSampling();
+        StrokeGhostPreview.clear();
+    }
     
     public static void finishBeforeHistory() {
-        painting = false;
+        stopPaint();
         pendingClick = false;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if(activeClient!=null && activeClient.drawing) activeClient.finish(client);
         StrokeGhostPreview.clear();
     }
 
@@ -140,19 +172,17 @@ public final class TerrainMorphClient implements ClientModInitializer {
     }
     private void tick(MinecraftClient client) {
         if (client.world != lastWorld) {
-            if(streamedStampIndex>0 && client.player!=null && client.player.networkHandler!=null)
+            // A released multi-tick upload may have already sent a prefix.
+            if(outgoingStampIndex>0 && client.player!=null && client.player.networkHandler!=null)
                 ClientPlayNetworking.send(new PaintStrokePayload(List.of(),false));
+            cancelPaint();
             EditorWorldViewportTarget.release(client);
             EditorFreeCamera.deactivate(client);
             if(client.world==null)TerrainMorphScreen.resetSessionHistory();
             lastWorld = client.world; synced = false;
             applyingPaint=false;applyingPercent=0;applyingBlocks=0;HISTORY.reset();
             paintNotice=null;paintNoticeUntil=0L;
-            drawing = false; previous=null;painting=false;pendingClick=false;
-            queuedStamps.clear();queuedLimitReached=false;
-            outgoingStamps=List.of();outgoingStampIndex=0;streamedStampIndex=0;
-            resetSampling();
-            StrokeGhostPreview.clear();
+            outgoingStamps=List.of();outgoingStampIndex=0;
             BrushOverlayRenderer.clear();
         }
         if (client.player == null || client.world == null) return;
@@ -166,50 +196,25 @@ public final class TerrainMorphClient implements ClientModInitializer {
         while (MENU.wasPressed() && client.currentScreen == null) client.setScreen(new TerrainMorphScreen());
         
         if (!(client.currentScreen instanceof TerrainMorphScreen)) {
-            if(drawing && streamedStampIndex>0 && client.player.networkHandler!=null)
-                ClientPlayNetworking.send(new PaintStrokePayload(List.of(),false));
-            streamedStampIndex=0;
-            painting=false;pendingClick=false;
+            if(painting || drawing || pendingClick || streamedStampIndex>0)cancelPaint();
             BrushOverlayRenderer.clear();
-            // Closing the editor must not commit a stroke whose mouse button
-            // was never released.
-            drawing=false;biomeStroke=false;previous=null;previousFace=null;
-            queuedStamps.clear();queuedLimitReached=false;
-            resetSampling();
-            StrokeGhostPreview.clear();
             return;
         }
         
         double scale=client.getWindow().getScaleFactor();
         double x=client.mouse.getX()/scale;
         double y=client.mouse.getY()/scale;
-        if(++previewTick>0) {
-            TerrainMorphScreen screen=(TerrainMorphScreen)client.currentScreen;
-            if(EditorLayout.overWorld(x,y,screen.width,screen.height)) {
-                BlockHitResult preview=pickAtCursor(client,x,y,TerrainMorphScreen.reach());
-                if(preview!=null) BrushOverlayRenderer.sample(client,preview,painting);
-                else BrushOverlayRenderer.clearHover();
-            } else BrushOverlayRenderer.clearHover();
-        }
+        BlockHitResult preview=pickAtCursor(client,x,y,TerrainMorphScreen.reach());
+        if(preview!=null) BrushOverlayRenderer.sample(client,preview,painting);
+        else BrushOverlayRenderer.clearHover();
         if(!painting) {
             if(drawing)finish(client);
             resetSampling();
-            if(pendingClick && !applyingPaint) {
-                
-                
+            if(pendingClick) {
                 pendingClick=false;
-                BlockHitResult hit=pickAtCursor(client,cursorX,cursorY,TerrainMorphScreen.reach());
-                if(hit!=null) {
-                    BlockPos pos=hit.getBlockPos();
-                    if(TerrainMorphScreen.biomeMode()) {
-                        sendBiomeStamp(client,hit);
-                    } else {
-                        EditorFreeCamera.syncBeforeBrush();
-                        applyingPaint=true;applyingPercent=0;applyingBlocks=0;
-                        
-                        ClientPlayNetworking.send(new PaintStrokePayload(
-                                List.of(new PaintStrokePayload.Stamp(pos,hit.getSide())),true));
-                    }
+                if(!paintBusy() && TerrainMorphScreen.biomeMode()) {
+                    BlockHitResult hit=pickAtCursor(client,cursorX,cursorY,TerrainMorphScreen.reach());
+                    if(hit!=null)sendBiomeStamp(client,hit);
                 }
             }
             return;
@@ -223,7 +228,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
             }
             ticks++;
             if(previous!=null && ticks%5!=0)return;
-            BlockHitResult hit=pickAtCursor(client,x,y,TerrainMorphScreen.reach());
+            BlockHitResult hit=preview;
             if(hit!=null) {
                 BlockPos pos=hit.getBlockPos();
                 int threshold=Math.max(4,TerrainMorphScreen.radius()/2);
@@ -238,7 +243,11 @@ public final class TerrainMorphClient implements ClientModInitializer {
         }
         // Mouse drag callbacks sample much faster than the 20 Hz client tick.
         // This tick also catches free-camera movement while the cursor stands still.
-        sampleBrushAt(client, cursorX, cursorY, true);
+        // The hover ray already includes camera motion for a stationary cursor.
+        if(cursorX==x && cursorY==y && sampledScreenX==x && sampledScreenY==y) {
+            if(preview==null)separatePath();
+            else captureStamp(client,preview);
+        } else sampleBrushAt(client, cursorX, cursorY, true);
         streamCompletedChunks();
     }
 
