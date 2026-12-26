@@ -121,6 +121,7 @@ final class PaintJob implements AutoCloseable {
     final long queuedAtNanos;
     long workingNanos;
     long captureNanos, applyNanos, directNanos;
+    long peakPassNanos, peakLayerNanos;
     int processingPasses;
     final int totalLayers;
     int index, normal, completedLayers, displayedPercent = -1;
@@ -177,6 +178,8 @@ final class PaintJob implements AutoCloseable {
     void discardFilter() { if(pendingFilter!=null) { pendingFilter.cancel(); pendingFilter=null; } }
     void advanceAnchor() {
         discardFilter();
+        if(layerWorkspace!=null)layerWorkspace.layerNeighbors.reset();
+        if(singleBrush!=null)singleBrush.clearVisibility();
         normal=-settings.radius;
         index++;
         if((index & 15)==0)probe=null;
@@ -192,8 +195,11 @@ final class PaintJob implements AutoCloseable {
         if(++normal>settings.radius)advanceAnchor();
     }
     void clearPassCaches() {
-        if(layerWorkspace!=null)layerWorkspace.worldChunks.clear();
-        if(singleBrush!=null)singleBrush.chunks.clear();
+        if(layerWorkspace!=null)layerWorkspace.clearPass();
+        if(singleBrush!=null) {
+            singleBrush.clearVisibility();
+            singleBrush.chunks.clear();
+        }
         stroke.otherToolChunks.clear();
     }
     @Override public void close() { discardFilter(); chunkWindow.close(); clearPassCaches(); }

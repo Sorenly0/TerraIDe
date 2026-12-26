@@ -9,6 +9,10 @@ public final class BrushWireframeTest {
                 List<BrushWireframe.Segment> lines=BrushWireframe.build(shape,radius,7);
                 if(lines.isEmpty() || lines.size()>6000) throw new AssertionError(shape+" line count "+lines.size());
                 for(BrushWireframe.Segment line : lines) {
+                    var a=line.a(); var b=line.b();
+                    if(a.u()>b.u() || a.v()>b.v() || a.n()>b.n()
+                            || (a.u()!=b.u()?1:0)+(a.v()!=b.v()?1:0)+(a.n()!=b.n()?1:0)!=1)
+                        throw new AssertionError("renderer expects increasing axis-aligned edges");
                     if(line.a().equals(line.b())) throw new AssertionError("zero-length line");
                     if(!Double.isFinite(line.a().u()) || !Double.isFinite(line.b().v()))
                         throw new AssertionError("invalid coordinates");

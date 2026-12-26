@@ -41,6 +41,8 @@ final class SurfaceExposure {
     static boolean isExposed(ServerWorld world, int x, int y, int z, int minY, int maxY,
                              BlockPos.Mutable adjacentPosition, Direction preferred,
                              LoadedWorldChunkCache worldChunks, LayerNeighborVisibilityCache layerNeighbors) {
+        if (layerNeighbors != null && layerNeighbors.volume() && preferred != null && worldChunks != null)
+            return layerNeighbors.exposed(world,x,y,z,minY,maxY,adjacentPosition,preferred,worldChunks);
         return isExposed(world,x,y,z,minY,maxY,adjacentPosition,preferred,null,null,worldChunks,layerNeighbors);
     }
 
@@ -74,9 +76,7 @@ final class SurfaceExposure {
             if (!loaded) return false;
         }
         adjacentPosition.set(nx, ny, nz);
-        // Perpendicular neighbors lie in this same slice and are reused by
-        // nearby centers. Normal-axis neighbors usually aren't, so leave the
-        // one-read exposed-face fast path entirely untouched.
+        // Isolated scans only reuse lateral neighbors.
         if (layerNeighbors != null && worldChunks != null && preferredAxis != null
                 && direction.getAxis() != preferredAxis)
             return layerNeighbors.open(world, adjacentPosition, worldChunks);

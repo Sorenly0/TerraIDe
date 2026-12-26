@@ -20,6 +20,7 @@ final class SingleBrushWorkspace {
     private final SourceEligibilityMemo eligibility=new SourceEligibilityMemo();
     private final IdentityDecisionMemo<Block> targetMemo=new IdentityDecisionMemo<>();
     final LoadedWorldChunkCache chunks=new LoadedWorldChunkCache();
+    void clearVisibility() { visibility.reset(); }
     void apply(ServerWorld world,BlockPos anchor,Direction face,int normal,BrushLayerStencil.Layer layer,
                TerrainBrushSettings settings,Stroke stroke){
         SingleBrushEngine.applySingleBrushLayerFast(world,anchor,face,normal,layer,settings,stroke,

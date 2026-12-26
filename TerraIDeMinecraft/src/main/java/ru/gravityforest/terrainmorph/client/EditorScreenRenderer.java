@@ -107,7 +107,7 @@ final class EditorScreenRenderer {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",host.listX()+3,14,Math.max(8,host.listW()-10));
         context.fill(host.listX()+3,30,host.listX()+host.listW()-8,31,TerrainMorphScreen.BOOK_GOLD);
         host.drawReadableText(context,host.font(),
-                host.font().trimToWidth("TerraIDE 0.7.80",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
+                host.font().trimToWidth("TerraIDE 0.7.81",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
         int titleWidth=Math.max(28,host.toolW()-12);
         host.drawFittedReadableText(context,TerrainMorphScreen.toolName(),host.toolX()+4,26,titleWidth,TerrainMorphScreen.ACCENT,1.0f);
         host.drawScaledReadableText(context,"ОБЩИЕ",host.toolX()+4,host.parameterTop()-16,TerrainMorphScreen.MUTED,0.82f);
@@ -470,6 +470,11 @@ final class EditorScreenRenderer {
             if (host.font().getWidth(info) > available) info = host.font().trimToWidth(info, available);
             context.fill(x - 4, y - 3, x + Math.min(available,host.font().getWidth(info) + 10), y + 13, 0xB7000000);
             host.drawReadableText(context, host.font(), info, x, y, EditorPalette.ACCENT);
+            String brush=host.font().trimToWidth(EditorRenderMetrics.brushDisplay(),available);
+            if(!brush.isEmpty()) {
+                context.fill(x-4,y-19,x+host.font().getWidth(brush)+6,y-3,0xB7000000);
+                host.drawReadableText(context,host.font(),brush,x,y-16,EditorPalette.MUTED);
+            }
         }
         EditorRenderMetrics.endGui();
     }
@@ -523,7 +528,8 @@ final class EditorScreenRenderer {
         if(host.height>485) {
             host.drawReadableText(context,host.font(),"3D: "+(TerrainMorphScreen.SETTINGS.worldPreviewMode.equals("off")?"выкл":
                     TerrainMorphScreen.SETTINGS.compareBefore?"оригинал":TerrainMorphScreen.SETTINGS.worldPreviewMode.equals("coverage")?"маска":"цвет")
-                    +" • "+BrushOverlayRenderer.predictedSurfaceCount()+" граней",x,y+326,TerrainMorphScreen.ACCENT);
+                    +(StrokeGhostPreview.active()?" • контур мазка":" • "+BrushOverlayRenderer.predictedSurfaceCount()+" граней"),
+                    x,y+326,TerrainMorphScreen.ACCENT);
             host.drawReadableText(context,host.font(),"Оценка • Природа / градиент",x,y+340,TerrainMorphScreen.MUTED);
             if(!host.paletteNotice.isBlank()) {
                 String notice=host.paletteNotice;

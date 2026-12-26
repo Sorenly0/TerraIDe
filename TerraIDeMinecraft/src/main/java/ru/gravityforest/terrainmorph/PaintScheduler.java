@@ -288,7 +288,9 @@ final class PaintScheduler implements AutoCloseable {
             int iterations=0;
             job.chunkWindow.beginPass();
             try {
+                long layerStart;
                 do {
+                    layerStart=System.nanoTime();
                     if(job.index>=job.stamps.size() || job.stroke.capped) break;
                     if(job.pendingFilter!=null && !job.pendingFilter.ready()) { job.asyncWaitPasses++; break; }
                     PaintStrokePayload.Stamp stamp=job.stamps.get(job.index);
@@ -391,14 +393,16 @@ final class PaintScheduler implements AutoCloseable {
                     }
                     job.advanceLayer();
                     iterations++;
-                } while(iterations<layerLimit && System.nanoTime()<jobDeadline);
+                } while(fitsNextLayer(job,layerStart,jobDeadline) && iterations<layerLimit);
             } catch (Exception exception) {
                 player.sendMessage(Text.literal("§cTerraIDE: ошибка применения мазка: "+exception.getMessage()),false);
                 finishPaintJob(player,job);
                 jobs.remove();
                 continue;
             } finally {
-                job.workingNanos+=Math.max(0,System.nanoTime()-workStarted);
+                long passNanos=Math.max(0,System.nanoTime()-workStarted);
+                job.workingNanos+=passNanos;
+                job.peakPassNanos=Math.max(job.peakPassNanos,passNanos);
                 // Also executes on exceptions/early continue, so WorldChunk
                 // references cannot survive into a subsequent server tick.
                 job.clearPassCaches();
@@ -448,8 +452,16 @@ final class PaintScheduler implements AutoCloseable {
                         + job.stroke.otherToolChunks.estimatedNotifyNanos(),
                 job.stroke.vanillaWrites.samples(),
                 job.stroke.vanillaWrites.estimatedNanos(),
-                job.skippedCoveredLayers(),job.asyncSubmitted,job.asyncApplied,job.asyncStale,job.asyncWaitPasses));
+                job.skippedCoveredLayers(),job.asyncSubmitted,job.asyncApplied,job.asyncStale,job.asyncWaitPasses,
+                job.peakPassNanos,job.peakLayerNanos));
         sendPaintProgress(player,100,false,job.stroke.changes.size());
+    }
+
+    private static boolean fitsNextLayer(PaintJob job,long started,long deadline) {
+        long now=System.nanoTime();
+        long layer=Math.max(0L,now-started);
+        job.peakLayerNanos=Math.max(job.peakLayerNanos,layer);
+        return ru.gravityforest.terrainmorph.core.PaintTickBudget.fitsNextLayer(deadline,now,layer);
     }
 
 

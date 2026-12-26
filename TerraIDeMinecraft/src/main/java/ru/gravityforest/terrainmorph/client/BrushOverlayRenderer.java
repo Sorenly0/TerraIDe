@@ -54,7 +54,9 @@ public final class BrushOverlayRenderer {
         preview=new Preview(client.world,hit.getBlockPos().toImmutable(),hit.getSide(),TerrainMorphScreen.radius(),
                 TerrainMorphScreen.brushShape(),TerrainMorphScreen.brushHeight(),hit.getPos());
         String tool=TerrainMorphScreen.previewTool();
-        if(TerrainMorphScreen.biomeMode() || !TerrainMorphScreen.previewEnabled()
+        // While dragging, render() shows only the outline. Invalidate the
+        // sample so the first hover after release always sees the live world.
+        if(StrokeGhostPreview.active() || TerrainMorphScreen.biomeMode() || !TerrainMorphScreen.previewEnabled()
                 || (!"gradient_brush".equals(tool) && !NatureBrush.isNatureTool(tool))) {
             colorCells=List.of();lastSampledPos=null;return;
         }
@@ -64,7 +66,9 @@ public final class BrushOverlayRenderer {
                 || !key.equals(lastSampledKey) || now-lastSampledTime>=300_000_000L) {
             lastSampledPos=hit.getBlockPos().toImmutable();lastSampledFace=hit.getSide();
             lastSampledKey=key;lastSampledTime=now;
+            long start=EditorRenderMetrics.isEnabled()?System.nanoTime():0L;
             colorCells=WorldColorPreview.collect(client.world,hit);
+            if(start!=0L)EditorRenderMetrics.recordSample(System.nanoTime()-start);
         }
     }
 
@@ -78,6 +82,12 @@ public final class BrushOverlayRenderer {
         boolean ghostActive=StrokeGhostPreview.active();
         if(target==null && !ghostActive)return;
         if(target!=null && client.world!=target.world())return;
+        long start=EditorRenderMetrics.isEnabled()?System.nanoTime():0L;
+        draw(context,client,target,ghostActive);
+        if(start!=0L)EditorRenderMetrics.recordBrush(System.nanoTime()-start);
+    }
+
+    private static void draw(WorldRenderContext context,MinecraftClient client,Preview target,boolean ghostActive) {
         if(target!=null && !sameFootprint(target,lastFootprint)) {
             cachedWireframe=BrushWireframe.build(target.shape(),target.radius(),target.secondRadius());
             cachedFaceGrids=BrushFaceGrid.buildFaces(target.shape(),target.radius(),target.secondRadius());
@@ -107,10 +117,8 @@ public final class BrushOverlayRenderer {
             VertexConsumer guide=context.consumers().getBuffer(RenderLayer.getLines());
             for (BrushStrokeSilhouette.Segment edge : StrokeGhostPreview.outline()) {
                 BrushStrokeSilhouette.Point a=edge.a(), b=edge.b();
-                float dx=(float)(b.x()-a.x()),dy=(float)(b.y()-a.y()),dz=(float)(b.z()-a.z());
-                float len=(float)Math.sqrt(dx*dx+dy*dy+dz*dz);
-                if(len<0.00001f)continue;
-                dx/=len;dy/=len;dz/=len;
+                // Every segment is axis-aligned and ordered by increasing coordinate.
+                float dx=b.x()>a.x()?1:0,dy=b.y()>a.y()?1:0,dz=b.z()>a.z()?1:0;
                 // Keep ghost lines allocation-free during rendering.
                 guide.vertex(transform,(float)(a.x()-camera.x),(float)(a.y()-camera.y),
                         (float)(a.z()-camera.z)).color(97,255,194,185).normal(dx,dy,dz);
@@ -122,12 +130,12 @@ public final class BrushOverlayRenderer {
         }
         if(target==null)return;
         VertexConsumer lines=context.consumers().getBuffer(RenderLayer.getLines());
-        Vec3d origin=Vec3d.ofCenter(target.anchor());
+        Vec3d origin=Vec3d.ofCenter(target.anchor()).subtract(camera);
         for (BrushWireframe.Segment edge:cachedWireframe)
-            renderSegment(lines,transform,camera,origin,target.face(),edge,97,255,194,220);
+            renderSegment(lines,transform,origin,target.face(),edge,97,255,194,220);
         // Only the three faces pointing towards the camera receive a fine
         // 1x1 block grid. Back-face grids would clutter the translucent brush.
-        Vec3d relative=camera.subtract(origin);
+        Vec3d relative=origin.negate();
         for (BrushFaceGrid.Face grid:cachedFaceGrids) {
             double direction=grid.axis()==0 ? (target.face().getAxis()==Direction.Axis.X?relative.z:relative.x)
                     : grid.axis()==1 ? (target.face().getAxis()==Direction.Axis.Y?relative.z:relative.y)
@@ -135,11 +143,11 @@ public final class BrushOverlayRenderer {
                        :target.face().getAxis()==Direction.Axis.Y?relative.y:relative.z);
             if(direction * grid.sign() <= 0.0)continue;
             for (BrushWireframe.Segment edge:grid.lines())
-                renderSegment(lines,transform,camera,origin,target.face(),edge,113,240,202,125);
+                renderSegment(lines,transform,origin,target.face(),edge,113,240,202,125);
         }
     }
 
-    private static void renderSegment(VertexConsumer lines,Matrix4f transform,Vec3d camera,
+    private static void renderSegment(VertexConsumer lines,Matrix4f transform,
                                       Vec3d origin,Direction face,BrushWireframe.Segment edge,
                                       int red,int green,int blue,int alpha) {
         BrushWireframe.Point a=edge.a(),b=edge.b();
@@ -155,12 +163,10 @@ public final class BrushOverlayRenderer {
                        bx=origin.x+b.n();by=origin.y+b.v();bz=origin.z+b.u();}
             default -> {return;}
         }
-        float dx=(float)(bx-ax),dy=(float)(by-ay),dz=(float)(bz-az);
-        float length=(float)Math.sqrt(dx*dx+dy*dy+dz*dz);
-        if(length<=0.00001f)return;
-        dx/=length;dy/=length;dz/=length;
-        linePoint(lines,transform,camera,ax,ay,az,dx,dy,dz,red,green,blue,alpha);
-        linePoint(lines,transform,camera,bx,by,bz,dx,dy,dz,red,green,blue,alpha);
+        // Both the face grid and the outline use increasing axis-aligned edges.
+        float dx=bx>ax?1:0,dy=by>ay?1:0,dz=bz>az?1:0;
+        lines.vertex(transform,(float)ax,(float)ay,(float)az).color(red,green,blue,alpha).normal(dx,dy,dz);
+        lines.vertex(transform,(float)bx,(float)by,(float)bz).color(red,green,blue,alpha).normal(dx,dy,dz);
     }
 
     private static boolean sameFootprint(Preview current, Preview previous) {
@@ -169,13 +175,6 @@ public final class BrushOverlayRenderer {
         return previous!=null && current.radius()==previous.radius()
                 && current.secondRadius()==previous.secondRadius()
                 && current.shape().equals(previous.shape());
-    }
-
-    private static void linePoint(VertexConsumer consumer, Matrix4f matrix, Vec3d camera,
-                                  double x,double y,double z,float nx,float ny,float nz,
-                                  int red,int green,int blue,int alpha) {
-        consumer.vertex(matrix,(float)(x-camera.x),(float)(y-camera.y),
-                (float)(z-camera.z)).color(red,green,blue,alpha).normal(nx,ny,nz);
     }
 
     private static void quad(VertexConsumer consumer,Matrix4f matrix,Vec3d camera,BlockPos block,

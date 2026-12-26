@@ -129,8 +129,8 @@ public final class LongStrokeUploadMockTest {
         check(ClientPlayNetworking.packets==201 && ClientPlayNetworking.finals==1,"exact final packet");
         for(int i=0;i<4000;i++)check(job.stamps.get(i).pos().x()==i,"order changed");
         check(INCOMING_STROKES.isEmpty(),"upload not released");
-        // Default reserve gives a normal slice every tick. With the reserve
-        // disabled, a fully overloaded server needs one rescue every eight.
+        // An opt-in reserve gives a normal slice every tick. Without it
+        // a fully overloaded server needs one rescue every eight.
         paintStarvedTicks=0;rescueSlices=0;normalSlices=0;
         for(int i=0;i<8;i++) {paintTickStartedNs=System.nanoTime()-100_000_000L;tickPaintJobs(SERVER);}
         if(PaintTickBudget.RESERVED_PAINT_MS==0)
@@ -198,4 +198,4 @@ with tempfile.TemporaryDirectory() as directory:
     sources=[str(SRC/'core'/n) for n in ('PendingPaintStroke.java','PaintStrokeTransfer.java','StrokeUploadPlan.java','PaintTickBudget.java')]
     subprocess.run(['javac','-encoding','UTF-8','-d',str(d),*sources,str(f)],check=True)
     subprocess.run(['java','-ea','-cp',str(d),'LongStrokeUploadMockTest'],check=True)
-    subprocess.run(['java','-ea','-Dterraide.paint.reserveMs=0','-cp',str(d),'LongStrokeUploadMockTest'],check=True)
+    subprocess.run(['java','-ea','-Dterraide.paint.reserveMs=4','-cp',str(d),'LongStrokeUploadMockTest'],check=True)

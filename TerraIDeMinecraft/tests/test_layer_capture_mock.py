@@ -41,7 +41,9 @@ import net.minecraft.block.BlockState;import net.minecraft.util.math.BlockPos;im
 public class WorldChunk extends Chunk{
  private final Map<Long,BlockState> cells=new HashMap<>();public long reads;
  public void markNeedsSaving(){}public void put(int x,int y,int z,BlockState s){cells.put(BlockPos.asLong(x,y,z),s);}
- public BlockState getBlockState(BlockPos p){reads++;return cells.getOrDefault(p.asLong(),BlockState.STONE);}
+ public boolean flat;
+ public BlockState getBlockState(BlockPos p){reads++;if(flat)return p.getY()>64?BlockState.AIR:BlockState.STONE;
+  return cells.getOrDefault(p.asLong(),BlockState.STONE);}
 }''',
 'net/minecraft/server/world/ServerWorld.java': '''package net.minecraft.server.world;
 import java.util.*;import net.minecraft.util.math.BlockPos;import net.minecraft.block.BlockState;import net.minecraft.world.Heightmap;import net.minecraft.world.chunk.*;
@@ -104,7 +106,58 @@ public final class LayerCaptureMockTest {
   }
   check(sampleIndex==snap.sampledCount(),"sample offsets mismatch");
  }
+ static void largeBrush(String shape){
+  ServerWorld world=new ServerWorld();
+  WorldChunk flat=new WorldChunk();flat.flat=true;
+  for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)world.load(x,z,flat);
+  TerrainBrushSettings s=new TerrainBrushSettings();
+  s.radius=s.brushHeight=16;s.brushShape=shape;
+  var stencil=BrushLayerStencil.cached(shape,16,16);
+  var catalog=new ColorCatalog();
+  var center=new BlockPos(0,64,0);
+  var workspace=new SurfaceSampler.LayerWorkspace();
+  workspace.retainChunksForPass=true;
+  long[] times=new long[11];
+  for(int pass=-10;pass<times.length;pass++){
+   flat.reads=0;
+   long start=System.nanoTime();
+   for(int n=-16;n<=16;n++){
+    var snap=SurfaceSampler.captureVolumeLayer(catalog,world,center,Direction.UP,n,stencil.layer(n),s,null,workspace);
+    check(n==0?snap!=null && snap.paintCount()==stencil.layer(0).size():snap==null,"flat surface");
+   }
+   if(pass>=0)times[pass]=System.nanoTime()-start;
+   workspace.clearPass();
+  }
+  Arrays.sort(times);
+  check(flat.reads < (shape.equals("square")?45000:21500),"excessive normal-axis reads");
+  check(world.forced==0,"generated a chunk");
+  System.out.println(shape+" r16 flat capture: "+flat.reads+" reads, "+times[5]/1000+" us");
+ }
+ static void testInvalidation(){
+  ServerWorld world=new ServerWorld();
+  WorldChunk tile=new WorldChunk();world.load(0,0,tile);
+  var ws=new SurfaceSampler.LayerWorkspace();ws.retainChunksForPass=true;
+  var catalog=new ColorCatalog();
+  var s=new TerrainBrushSettings();s.brushShape="square";s.radius=s.brushHeight=6;
+  var stencil=BrushLayerStencil.cached("square",6,6);
+  var center=new BlockPos(7,64,7);
+  for(Direction f:Direction.values()){
+   int x=7+f.getOffsetX(),y=64+f.getOffsetY(),z=7+f.getOffsetZ();
+   var layer=stencil.layer(0);
+   check(SurfaceSampler.captureVolumeLayer(catalog,world,center,f,0,layer,s,null,ws)==null,"buried layer");
+   // A change during the tick boundary must be visible on the next pass.
+   ws.clearPass();tile.put(x,y,z,BlockState.AIR);
+   var snap=SurfaceSampler.captureVolumeLayer(catalog,world,center,f,0,layer,s,null,ws);
+   check(snap!=null && snap.paintCount()==1,"stale at pass boundary "+f);
+   // A live snapshot can lead to immediate edits in the very same pass.
+   tile.put(x,y,z,BlockState.STONE);
+   check(SurfaceSampler.captureVolumeLayer(catalog,world,center,f,0,layer,s,null,ws)==null,"stale after write "+f);
+   ws.clearPass();
+  }
+ }
  public static void main(String[] args){
+  testInvalidation();
+  largeBrush("square");largeBrush("circle");
   var pool=new SurfaceSampler.LayerWorkspace();
   for(int side=1;side<=33;side+=2){
    var a=pool.prepare(side,true);

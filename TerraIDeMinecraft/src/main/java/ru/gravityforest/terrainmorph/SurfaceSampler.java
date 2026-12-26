@@ -145,6 +145,10 @@ final class SurfaceSampler {
         // at the end of each processing pass. Legacy one-off snapshots still
         // release chunks at the end of each capture.
         boolean retainChunksForPass;
+        void clearPass() {
+            layerNeighbors.reset();
+            worldChunks.clear();
+        }
         long skippedCoveredLayers;
         // Sparse spatial sampling is useful after overlapping cursor stamps.
         // The first stamp is usually fresh, so avoid the planning overhead.
@@ -260,10 +264,22 @@ final class SurfaceSampler {
                                               BrushLayerStencil.Layer layer, TerrainBrushSettings settings,
                                               SectionVoxelVisitSet natureVisited, LayerWorkspace workspace) {
         if(layer.halo()<0 || layer.packedUv().length==0)return null;
-        // Every preceding layer may have written to these coordinates. Never
-        // retain a voxel observation beyond this one synchronous capture.
-        workspace.layerNeighbors.reset();
+        // Only a scheduler-owned, uninterrupted sequence of empty captures
+        // is read-only. A returned snapshot can immediately cause writes.
+        int axisIndex = face.getAxis() == Direction.Axis.X ? 0 : face.getAxis() == Direction.Axis.Y ? 1 : 2;
+        workspace.layerNeighbors.beginLayer(axisIndex, workspace.retainChunksForPass && settings.radius >= 6);
         try {
+            TerrainSnapshot result = captureReadOnly(catalog,world,anchor,face,normal,layer,settings,natureVisited,workspace);
+            if (result != null) workspace.layerNeighbors.reset();
+            return result;
+        } finally {
+            if (!workspace.retainChunksForPass) workspace.clearPass();
+        }
+    }
+
+    private static TerrainSnapshot captureReadOnly(ColorCatalog catalog, ServerWorld world,
+            BlockPos anchor, Direction face, int normal, BrushLayerStencil.Layer layer,
+            TerrainBrushSettings settings, SectionVoxelVisitSet natureVisited, LayerWorkspace workspace) {
         if(natureVisited!=null)return captureNatureVolumeLayer(
                 catalog,world,anchor,face,normal,layer,settings,natureVisited,workspace);
         int halo=layer.halo();
@@ -399,9 +415,6 @@ final class SurfaceSampler {
         }
         // Do not run a potentially expensive neighborhood filter for an empty layer.
         return hasPaintTarget ? buffers.snapshot(halo,face,settings.internalBlocksInfluence) : null;
-        } finally {
-            if (!workspace.retainChunksForPass) workspace.worldChunks.clear();
-        }
     }
 
     /** Nature tools need only real, exposed, natural surfaces, not a full

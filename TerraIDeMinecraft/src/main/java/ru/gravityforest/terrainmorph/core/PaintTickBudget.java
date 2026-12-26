@@ -14,11 +14,10 @@ public final class PaintTickBudget {
     public static final int STARVATION_TICKS = 8;
     public static final long RESCUE_PAINT_NS = 1_000_000L;
 
-    // Give editing a bounded slice even when vanilla rendering/ticking has
-    // consumed the nominal 46 ms ceiling. This is an explicit latency/throughput
-    // tradeoff, not a claim that a loaded server will retain 20 TPS.
+    // Let an overloaded tick finish by default. An explicit reserve still
+    // opts into lower editing latency at the cost of extra tick time.
     public static final int RESERVED_PAINT_MS = Math.clamp(
-            Integer.getInteger("terraide.paint.reserveMs",4),0,12);
+            Integer.getInteger("terraide.paint.reserveMs",0),0,12);
     private PaintTickBudget() { }
     public static long paintDeadline(long tickStartNs,long nowNs,boolean directBrush) {
         return withReserve(deadline(tickStartNs,nowNs,directBrush),nowNs,RESERVED_PAINT_MS);
@@ -57,5 +56,11 @@ public final class PaintTickBudget {
 
     public static boolean hasBudget(long deadlineNs, long nowNs) {
         return deadlineNs > nowNs;
+    }
+
+    // Layers are indivisible. Always allow the first one; use the previous
+    // duration to avoid starting a similar layer just before the deadline.
+    public static boolean fitsNextLayer(long deadlineNs, long nowNs, long lastLayerNs) {
+        return deadlineNs - nowNs > Math.max(0L, lastLayerNs);
     }
 }

@@ -211,15 +211,21 @@ public final class SurfaceExposureCacheMockTest{
   LoadedWorldChunkCache chunks=new LoadedWorldChunkCache();
   LayerNeighborVisibilityCache layer=new LayerNeighborVisibilityCache();
   BlockPos.Mutable cursor=new BlockPos.Mutable();Direction[] faces=Direction.values();
+  LayerNeighborVisibilityCache volume=new LayerNeighborVisibilityCache();
   for(int batch=0;batch<10;batch++){
+   volume.reset();
+   volume.beginLayer(batch%3,true);
    chunks.clear();layer.reset();
    for(int i=0;i<1600;i++){
     int x=random.nextInt(68)-34,z=random.nextInt(68)-34,y=62+random.nextInt(7);
     Direction face=faces[random.nextInt(faces.length)];
     boolean before=SurfaceExposure.isExposed(world,x,y,z,62,68,cursor,face,chunks);
     boolean cached=SurfaceExposure.isExposed(world,x,y,z,62,68,cursor,face,chunks,layer);
+    boolean rolling=SurfaceExposure.isExposed(world,x,y,z,62,68,cursor,face,chunks,volume);
+    check(before==rolling,"volume parity batch="+batch+" at "+x+","+y+","+z+" "+face);
     check(before==cached,"random parity batch="+batch+" at "+x+","+y+","+z+" "+face);
     cursor.set(x,y,z);
+    check(chunks.read(world,cursor)==volume.readCenter(world,cursor,chunks),"volume center");
     // Reuse must return exactly the same state, including null for unloaded
     // chunks. It must never create or load a missing chunk.
     check(chunks.read(world,cursor)==layer.readCenter(world,cursor,chunks),

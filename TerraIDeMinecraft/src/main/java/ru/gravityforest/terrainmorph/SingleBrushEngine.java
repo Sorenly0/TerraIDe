@@ -47,9 +47,8 @@ final class SingleBrushEngine {
         int[] uv = sparse ? layerPlan.offsets() : layer.packedUv();
         int count = sparse ? planned : uv.length;
         if(count==0)return;
-        // The memo cannot outlive a layer: world writes from previous slices
-        // may have changed their neighbours and collision geometry.
-        neighborVisibility.reset();
+        // Empty layers may reuse normal neighbors until the first write.
+        neighborVisibility.beginLayer(faceAxis, settings.radius >= 6);
         // Read all states in this layer through the same loaded-chunk cache.
         // The scheduler releases the chunk references at the end of its pass.
         BlockState target=settings.paintBlock.getDefaultState();
@@ -81,7 +80,7 @@ final class SingleBrushEngine {
             if(!ru.gravityforest.terrainmorph.core.HeightRangeMask.allows(
                     settings.heightMaskEnabled,settings.natureMinY,settings.natureMaxY,y))continue;
             cursor.set(x,y,z);
-            BlockState before=directChunks.read(world,cursor);
+            BlockState before=neighborVisibility.readCenter(world,cursor,directChunks);
             if(before==null)continue;
             // Keep a bounded cache. On the rare very long stroke, clearing it
             // costs only extra reads, never missed painting or unbounded RAM.
@@ -142,8 +141,10 @@ final class SingleBrushEngine {
             }
             if(stroke.capped)break;
         }
-        drainSingleSectionBatch(world,sectionBatch,stroke,target,batchWriteCursor,directChunks);
-        neighborVisibility.reset();
+        if (!sectionBatch.isEmpty()) {
+            neighborVisibility.reset();
+            drainSingleSectionBatch(world,sectionBatch,stroke,target,batchWriteCursor,directChunks);
+        }
     }
 
     /**
