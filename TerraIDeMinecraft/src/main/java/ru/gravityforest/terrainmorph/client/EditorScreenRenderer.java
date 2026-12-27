@@ -107,7 +107,7 @@ final class EditorScreenRenderer {
         drawToolListHeading(context,"ИНСТРУМЕНТЫ",host.listX()+3,14,Math.max(8,host.listW()-10));
         context.fill(host.listX()+3,30,host.listX()+host.listW()-8,31,TerrainMorphScreen.BOOK_GOLD);
         host.drawReadableText(context,host.font(),
-                host.font().trimToWidth("TerraIDE 0.7.81",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
+                host.font().trimToWidth("TerraIDE 0.7.82",Math.max(60,host.toolW()-34)),host.toolX()+4,13,TerrainMorphScreen.WHITE);
         int titleWidth=Math.max(28,host.toolW()-12);
         host.drawFittedReadableText(context,TerrainMorphScreen.toolName(),host.toolX()+4,26,titleWidth,TerrainMorphScreen.ACCENT,1.0f);
         host.drawScaledReadableText(context,"ОБЩИЕ",host.toolX()+4,host.parameterTop()-16,TerrainMorphScreen.MUTED,0.82f);
@@ -411,25 +411,6 @@ final class EditorScreenRenderer {
                 }
             }
         }
-        if(mouseX>=host.toolX()+2 && mouseX<host.toolX()+host.toolW()-12 && mouseY>=host.historyTop()+29
-                && mouseY<host.historyTop()+30+host.historyRows()*14 && host.picker.mode==null && !host.manualOpen){
-            int row=(mouseY-(host.historyTop()+30))/14;
-            int idx=TerrainMorphScreen.OPERATIONS.size()-1-host.operationScroll-row;
-            if(row>=0 && row<host.historyRows() && idx>=0 && idx<TerrainMorphScreen.OPERATIONS.size()){
-                OperationTimeline.Action op=TerrainMorphScreen.OPERATIONS.get(idx);
-                String title=switch(op.abbreviation()){
-                    case "КСТ"->"Обычная кисть";case "ГРД"->"Градиентная кисть";
-                    case "ПРР"->"Природа";case "ТОН"->"Тон";case "СГЛ"->"Сглаживание";
-                    default->"Цветовая коррекция";};
-                String label=title+" · "+op.changedBlocks()+" блоков";
-                int tooltipW=Math.min(250,host.font().getWidth(label)+18);
-                int tx=Math.clamp(mouseX+12,4,Math.max(4,host.width-tooltipW-4));
-                int ty=Math.clamp(mouseY+10,4,Math.max(4,host.height-29));
-                context.fill(tx,ty,tx+tooltipW,ty+23,TerrainMorphScreen.PANEL_ALT);
-                context.fill(tx,ty,tx+tooltipW,ty+1,TerrainMorphScreen.ACCENT);
-                host.drawReadableText(context,host.font(),label,tx+7,ty+7,TerrainMorphScreen.WHITE);
-            }
-        }
         if(host.picker.mode!=null){
             context.fill(0,0,host.width,host.height,0x99000000);
             host.drawMaskDialog(context);
@@ -669,27 +650,7 @@ final class EditorScreenRenderer {
         }
     }
 
-    void renderEditorTip(DrawContext context,int mx,int my) {
-        if(host.mc()==null)return;
-        HelpTip hovered=null;
-        for(HelpTip tip:host.helpTips) {
-            if(mx>=tip.x()&&mx<tip.x()+tip.w()&&my>=tip.y()&&my<tip.y()+tip.h()) {
-                hovered=tip;break;
-            }
-        }
-        if(hovered==null || host.anyModalOpen())return;
-        long handle=host.mc().getWindow().getHandle();
-        boolean expanded=GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_LEFT_SHIFT)==GLFW.GLFW_PRESS ||
-                GLFW.glfwGetKey(handle,GLFW.GLFW_KEY_RIGHT_SHIFT)==GLFW.GLFW_PRESS;
-        String detail=hovered.description();
-        String brief=detail;
-        int titleSeparator=brief.indexOf(" — ");
-        if(titleSeparator>=0) brief=brief.substring(0,titleSeparator);
-        else {int separator=brief.indexOf(". ");if(separator>=0)brief=brief.substring(0,separator+1);}
-        if(brief.length()>105)brief=brief.substring(0,102)+"…";
-        String content=expanded ? detail : brief+"  §7[Shift: подробнее]";
-        
-        int widthLimit=Math.min(expanded?340:228,Math.max(110,host.width-22));
+    private java.util.List<String> wrapTip(String content,int widthLimit) {
         java.util.List<String> lines=new java.util.ArrayList<>();
         for(String segment:content.split("\\n")) {
             StringBuilder line=new StringBuilder();
@@ -703,11 +664,60 @@ final class EditorScreenRenderer {
             }
             if(!line.isEmpty())lines.add(line.toString());
         }
+        return lines;
+    }
+
+    private HelpTip pendingTip;
+    private long hoverStart;
+    private java.util.List<String> wrappedTip;
+    private int wrapWidth;
+
+    private HelpTip tipAt(int mouseX,int mouseY) {
+        if(mouseX>=host.toolX()+2 && mouseX<host.toolX()+host.toolW()-12 && mouseY>=host.historyTop()+30
+                && mouseY<host.historyTop()+30+host.historyRows()*14 && host.picker.mode==null && !host.manualOpen){
+            int row=(mouseY-(host.historyTop()+30))/14;
+            int idx=TerrainMorphScreen.OPERATIONS.size()-1-host.operationScroll-row;
+            if(row>=0 && row<host.historyRows() && idx>=0 && idx<TerrainMorphScreen.OPERATIONS.size()){
+                OperationTimeline.Action op=TerrainMorphScreen.OPERATIONS.get(idx);
+                String title=switch(op.abbreviation()){
+                    case "КСТ"->"Обычная кисть";case "ГРД"->"Градиентная кисть";
+                    case "ПРР"->"Природа";case "ТОН"->"Тон";case "СГЛ"->"Сглаживание";
+                    default->"Цветовая коррекция";};
+                String label=title+" · "+op.changedBlocks()+" блоков";
+                return new HelpTip(host.toolX(),host.historyTop()+30+row*14,host.toolW(),14,label);
+            }
+        }
+        for(HelpTip tip:host.helpTips)
+            if(mouseX>=tip.x() && mouseX<tip.x()+tip.w() && mouseY>=tip.y() && mouseY<tip.y()+tip.h())return tip;
+        return null;
+    }
+
+    void renderEditorTip(DrawContext context,int mx,int my) {
+        HelpTip hovered=TerrainMorphScreen.SETTINGS.hoverTips && !host.anyModalOpen()
+                && !host.cameraController.dragging() && !TerrainMorphClient.paintingNow()
+                && host.mc()!=null && host.mc().isWindowFocused()
+                && GLFW.glfwGetMouseButton(host.mc().getWindow().getHandle(),0)!=GLFW.GLFW_PRESS
+                ? tipAt(mx,my) : null;
+        if(!java.util.Objects.equals(pendingTip,hovered)){
+            pendingTip=hovered;
+            wrappedTip=null;
+            hoverStart=System.nanoTime();
+        }
+        if(hovered==null || System.nanoTime()-hoverStart<1_500_000_000L)return;
+        int widthLimit=Math.min(340,Math.max(60,host.width-22));
+        if(wrappedTip==null || widthLimit!=wrapWidth) {
+            wrapWidth=widthLimit;
+            wrappedTip=wrapTip(hovered.description(),widthLimit);
+        }
+        var lines=wrappedTip;
+        int widest=0;
+        for(String line:lines)widest=Math.max(widest,host.font().getWidth(EditorFont.body(line)));
+        widthLimit=Math.min(widthLimit,widest+18);
         if(lines.isEmpty())return;
         int visible=Math.min(lines.size(),Math.max(1,(host.height-22)/12));
         int boxH=visible*12+14;
-        int x=Math.clamp(mx+13,5,Math.max(5,host.width-widthLimit-5));
-        int y=Math.clamp(my+15,5,Math.max(5,host.height-boxH-5));
+        int x=Math.clamp(mx+13+widthLimit>host.width-5?mx-widthLimit-13:mx+13,5,Math.max(5,host.width-widthLimit-5));
+        int y=Math.clamp(my+15+boxH>host.height-5?my-boxH-10:my+15,5,Math.max(5,host.height-boxH-5));
         context.fill(x,y,x+widthLimit,y+boxH,TerrainMorphScreen.PANEL);
         context.fill(x,y,x+widthLimit,y+1,TerrainMorphScreen.ACCENT);
         context.fill(x,y,x+1,y+boxH,TerrainMorphScreen.BORDER);

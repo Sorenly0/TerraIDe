@@ -63,12 +63,12 @@ final class EditorCameraController {
         GLFW.glfwSetCursorPos(handle, originalCursorX, originalCursorY);
     }
 
-    void updateFrame(MinecraftClient client,boolean movement,int speed,boolean shift,boolean invert) {
+    void updateFrame(MinecraftClient client,boolean movement,int speed,boolean invert) {
         long frameTime = System.nanoTime();
         if (client != null) {
             look(client,invert);
             double elapsed = lastFreeCameraFrame == 0 ? 0.0 : Math.clamp((frameTime - lastFreeCameraFrame) * 1.0e-9, 0.0, 0.05);
-            EditorFreeCamera.updateFrame(client, movement,speed,elapsed,shift);
+            EditorFreeCamera.updateFrame(client, movement,speed,elapsed);
         }
         lastFreeCameraFrame = frameTime;
     }

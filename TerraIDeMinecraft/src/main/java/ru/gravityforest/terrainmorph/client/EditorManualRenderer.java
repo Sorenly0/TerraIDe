@@ -37,7 +37,7 @@ final class EditorManualRenderer {
         int mx=(width-mw)/2,my=(height-mh)/2;
         context.fill(mx-2,my-2,mx+mw+2,my+mh+2,EditorPalette.BORDER);
         context.fill(mx,my,mx+mw,my+mh,EditorPalette.PANEL);
-        drawReadableText(context, textRenderer,Text.literal("TerraIDE 0.7.75 • Руководство и клавиши"),mx+12,my+13,WHITE);
+        drawReadableText(context, textRenderer,Text.literal("TerraIDE   /   Настройки и справка"),mx+12,my+13,WHITE);
         drawReadableText(context, textRenderer,Text.literal("×"),mx+mw-22,my+13,WHITE);
         String[] tabs={"Клавиши","Природа","Палитра","Интерфейс","Защита","Инструменты","Коррекция"};
         int tabW=(mw-20)/tabs.length;
@@ -52,11 +52,11 @@ final class EditorManualRenderer {
                     x+(tabW-textRenderer.getWidth(EditorFont.body(tabLabel)))/2,y+7,WHITE,false);
         }
         String info=switch(manualPage) {
-            case 0 -> "G — закрыть редактор. I — инверсия управления. B — взять кубический блок под курсором. Alt+H — справка; Alt+N — Природа; Alt+P — пресеты; Alt+C — настройки цвета; Alt+T — режим импорта; Alt+R — новый узор природы. Alt+B — взять палитру участка; Alt+V — HSV-подбор; Alt+O — подсветка на рельефе; Alt+J — до/после; Alt+Q — равные доли; Alt+L — анализ. Ctrl+Z / Ctrl+Y — перемещение по истории мазков. Ctrl+Alt+Z / Ctrl+Alt+Y — история палитры. ПКМ по миру — рисование. ЛКМ в мире — поворот камеры. Shift при наведении — развёрнутая справка. Колёсико над списком — прокрутка, над миром в полёте — движение к цели.";
+            case 0 -> "G — закрыть редактор. I — инверсия управления. B — взять кубический блок под курсором. Alt+H — справка; Alt+N — Природа; Alt+P — пресеты; Alt+C — настройки цвета; Alt+T — режим импорта; Alt+R — новый узор природы. Alt+B — взять палитру участка; Alt+V — HSV-подбор; Alt+O — подсветка на рельефе; Alt+J — до/после; Alt+Q — равные доли; Alt+L — анализ. Ctrl+Z / Ctrl+Y — перемещение по истории мазков. Ctrl+Alt+Z / Ctrl+Alt+Y — история палитры. ПКМ по миру — рисование. ЛКМ в мире — поворот камеры. Shift — вниз, пробел — вверх. Колёсико над списком — прокрутка, над миром в полёте — движение к цели.";
             case 1 -> "Axiom используется для формы земли и гор, TerrainMorph — только для замены существующих блоков. Во вкладке ПРИРОДА каждая кисть имеет собственные параметры. Страница Кисть содержит общие дальность, радиус и силу; Характер, Фактура и Зона меняют художественные правила текущего инструмента. Лесная почва теперь отдаёт приоритет подзолу и земле, а мох кладёт небольшими пятнами во влажных местах.";
             case 2 -> "Справа две вкладки: HSV-подбор и маска по блокам. Градиент: перетаскивай иконки блоков для изменения порядка. Ctrl+клик выделяет несколько ступеней; Delete удаляет выделенные. Импорт по умолчанию добавляет новые блоки. Режимы импорта: добавить, заменить, смешать доли, добавить с сортировкой. По светлоте, Порядок ΔOK и OKLab/OKLCH помогают уменьшать визуальные скачки. Только полноценные кубические блоки. Ctrl+Alt+Z отменяет редактирование палитры независимо от мира.";
             case 4 -> "Защита: «Влиять на другие блоки» включает обычные обновления соседей. Без галочки TerraIDE записывает состояние напрямую, не проверяя опору соседних блоков. Игровые тики и физика сущностей продолжают работать.";
-            case 3 -> "Цветовой 3D-слой над рельефом включается сочетанием Alt+O. Он показывает примерную замену, но не полноценные текстуры блоков. Alt+O переключает цвет/маску/выкл, Alt+J временно показывает оригинал для сравнения. Серверный /terrainfx preview3d рассчитывает свою, авторитетную оценку без изменения мира. Тёмная непрозрачная тема обеспечивает читаемость на любом фоне. Левая панель содержит инструменты и общие настройки и параметры инструмента одной прокручиваемой колонкой, правая — HSV-подбор с градиентом и маску по блокам. У обычной кисти выбирается конкретный блок; у градиентной — собственная палитра. Остальные инструменты подбирают материалы автоматически. В списке действует колёсико мыши. Shift над кнопкой открывает расширенную подсказку. Большой монитор 2560×1440 не гарантирует одинаковое число GUI-пикселей: масштаб Minecraft настраивается отдельно.";
+            case 3 -> "Над миром\nCtrl + колесо — радиус кисти. Alt + колесо — сила с шагом 5%.\nB — взять блок под курсором. ПКМ — рисовать.\n\nПредпросмотр\nAlt + O — цвет, маска или отключение. Alt + J — показать оригинал.\n\nКамера\nЛКМ — поворот. Пробел — вверх. Shift — вниз даже над панелями.";
             default -> "Всегда делай резервную копию карты. Nature Studio не создаёт воздух и не изменяет форму Axiom-рельефа. Маска ограничивает исходные блоки. У обычной кисти выбирается блок, у градиента — палитра; остальные инструменты используют автоматический подбор. Новая покраска может затронуть до 1 000 000 блоков за одно действие: проверяй сначала на маленьком участке. Большие действия могут задерживать игру, а ограниченная история — не сохранить каждое огромное изменение. Клавиша Esc закрывает эту справку.";
         };
         if(manualPage==0) {
@@ -78,6 +78,14 @@ final class EditorManualRenderer {
             String msg=rebindMessage;
             if(textRenderer.getWidth(EditorFont.body(msg))>mw-28)msg=textRenderer.trimToWidth(msg,mw-36)+"…";
             drawReadableText(context,textRenderer,msg,mx+17,my+mh-25,MUTED);
+        } else if(manualPage==3) {
+            int x=mx+16, y=my+72;
+            context.fill(x,y,mx+mw-16,y+24,settings.hoverTips?EditorPalette.ACTIVE:EditorPalette.RAISED);
+            drawReadableText(context,textRenderer,"Подсказки через 1,5 с",x+8,y+8,WHITE);
+            drawReadableText(context,textRenderer,settings.hoverTips?"Вкл":"Выкл",mx+mw-54,y+8,settings.hoverTips?EditorPalette.ACCENT:MUTED);
+            context.enableScissor(x,y+29,mx+mw-16,Math.max(y+30,my+mh-8));
+            context.drawWrappedText(textRenderer,EditorFont.body(info),x,y+36,mw-32,WHITE,false);
+            context.disableScissor();
         } else if(manualPage==2) {
             int x=mx+17,y=my+88,w=mw-34;
             drawReadableText(context,textRenderer,"Градиент — максимальное число блоков",x,my+73,WHITE);
@@ -144,7 +152,7 @@ final class EditorManualRenderer {
             if(manualToolIndex>=0 && manualToolIndex<list.length) {
                 Tool item=list[manualToolIndex];
                 drawReadableText(context,textRenderer,item.title,mx+20,my+110,ACCENT);
-                context.drawWrappedText(textRenderer,EditorFont.body(item.help+"  Настройки расположены в единой панели под общими параметрами, а для природных кистей: общие настройки, характеристики, фактура и зона без переключения вкладок. Shift над инструментом показывает подробную теорию."),
+                context.drawWrappedText(textRenderer,EditorFont.body(item.help+"  Настройки расположены в единой панели под общими параметрами, а для природных кистей: общие настройки, характеристики, фактура и зона без переключения вкладок. Задержи курсор на инструменте для справки."),
                         mx+20,my+131,mw-40,WHITE,false);
                 drawReadableText(context,textRenderer,"◀ Назад к инструментам",mx+20,my+mh-28,ACCENT);
             } else {

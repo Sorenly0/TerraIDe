@@ -26,11 +26,9 @@ public final class EditorChromeRenderer {
             if (!widget.visible) continue;
             int x = widget.getX(), y = widget.getY(), w = widget.getWidth(), h = widget.getHeight();
             if (y + h > screenHeight || x + w > screenWidth) continue;
-            boolean rightButton = x >= rightX - 2 && x < rightX + rightWidth + 2;
-            int fill = widget.isHovered() ? EditorPalette.HOVER
-                    : rightButton ? EditorPalette.PANEL_ALT : theme.panel();
-            context.fill(x, y, x + w, y + h, EditorPalette.BORDER);
-            context.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
+            int fill = widget.isHovered() ? EditorPalette.HOVER : EditorPalette.PANEL_ALT;
+            context.fill(x,y,x+w,y+h,fill);
+            if(widget.isHovered())context.fill(x,y,x+2,y+h,theme.accent());
             String label = item.label();
             int color = item.warning() ? EditorPalette.WARNING : theme.white();
             int maxTextWidth = Math.max(4, w - 10);
@@ -64,14 +62,12 @@ public final class EditorChromeRenderer {
             int x = widget.getX(), y = widget.getY(), w = widget.getWidth(), h = widget.getHeight();
             boolean active = selectedMode.equals(tab.mode());
             int fill = active ? EditorPalette.ACTIVE : widget.isHovered() ? EditorPalette.HOVER : theme.panel();
-            context.fill(x, y, x + w, y + h, EditorPalette.BORDER);
-            context.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
+            context.fill(x,y,x+w,y+h,fill);
             int iconSize = Math.min(16, Math.min(w, h) - 8);
             context.drawTexture(RenderPipelines.GUI_TEXTURED, tab.texture(),
                     x + (w - iconSize) / 2, y + (h - iconSize) / 2,
                     0, 0, iconSize, iconSize, 64, 64, 64, 64);
-            if (active) context.fill(x + 4, y + h - 2, x + w - 4, y + h - 1, theme.accent());
-            context.fill(x + 1, y + 1, x + w - 1, y + 2, EditorPalette.BORDER);
+            if (active) context.fill(x + 3, y + h - 2, x + w - 3, y + h, theme.accent());
         }
     }
 
@@ -85,14 +81,12 @@ public final class EditorChromeRenderer {
             boolean maskActive = item.toolId().equals("mask_source") ? PaintMask.CUSTOM.equals(sourceMask)
                     : item.toolId().equals("mask_target") && PaintMask.CUSTOM.equals(targetMask);
             int fill = active ? EditorPalette.ACTIVE : widget.isHovered() ? EditorPalette.HOVER : theme.panel();
-            context.fill(x, y, x + w, y + h, EditorPalette.BORDER);
-            context.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
-            if (active) context.fill(x + 1, y + 1, x + 3, y + h - 1, theme.accent());
+            context.fill(x,y,x+w,y+h,fill);
+            if (active) context.fill(x + 3, y + h - 2, x + w - 3, y + h, theme.accent());
             int pad = w <= 18 ? 2 : 4;
             context.drawTexture(RenderPipelines.GUI_TEXTURED, item.texture(), x + pad, y + pad,
                     0.0f, 0.0f, w - pad * 2, h - pad * 2, 64, 64, 64, 64);
-            if (maskActive && !active) context.fill(x + 4, y + h - 2, x + w - 4, y + h - 1, theme.accent());
-            context.fill(x + 1, y + 1, x + w - 1, y + 2, EditorPalette.BORDER);
+            if (maskActive && !active) context.fill(x + 3, y + h - 2, x + w - 3, y + h, theme.accent());
         }
     }
 

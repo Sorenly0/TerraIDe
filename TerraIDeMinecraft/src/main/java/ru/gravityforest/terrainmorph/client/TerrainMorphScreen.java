@@ -221,7 +221,7 @@ public final class TerrainMorphScreen extends Screen {
         return java.util.Map.copyOf(icons);
     }
 
-    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.81")); }
+    public TerrainMorphScreen() { super(Text.literal("TerraIDE 0.7.82")); }
     public static String toolName() {
         for (Tool t : tools()) if (t.id.equals(SETTINGS.tool)) return t.title;
         return SETTINGS.tool;
@@ -1108,23 +1108,7 @@ public final class TerrainMorphScreen extends Screen {
 
     void renderGradientPopupForeground(DrawContext context,int mouseX,int mouseY,float delta) {screenRenderer.renderGradientPopupForeground(context,mouseX,mouseY,delta);}
 
-    boolean shiftTooltipActive() {
-        if (client == null || anyModalOpen()) return false;
-        long handle = client.getWindow().getHandle();
-        boolean shift = GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-                || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-        if (!shift) return false;
-        double scale = client.getWindow().getScaleFactor();
-        double x = client.mouse.getX() / scale, y = client.mouse.getY() / scale;
-        if (!isWorld(x, y)) return true;
-        for (HelpTip tip : helpTips) {
-            if (x >= tip.x() && x < tip.x() + tip.w()
-                    && y >= tip.y() && y < tip.y() + tip.h()) return true;
-        }
-        return false;
-    }
-
-    public void updateCameraForWorldFrame(){cameraController.updateFrame(client,!anyModalOpen()&&!textInputActive(),SETTINGS.cameraFlySpeed,shiftTooltipActive(),SETTINGS.invertCamera);}
+    public void updateCameraForWorldFrame(){cameraController.updateFrame(client,!anyModalOpen()&&!textInputActive(),SETTINGS.cameraFlySpeed,SETTINGS.invertCamera);}
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {screenRenderer.render(context,mouseX,mouseY,delta);}
     void applyCorrectionSetting(int index) {

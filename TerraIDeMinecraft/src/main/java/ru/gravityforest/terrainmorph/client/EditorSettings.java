@@ -118,6 +118,7 @@ final class EditorSettings {
     boolean paletteSettingsOpen = false;
     final List<Integer> gradientWeights = new ArrayList<>(List.of(20, 20, 20, 20, 20));
     boolean invertCamera = true;
+    boolean hoverTips = true;
     TextureColorMath.Statistic statistic = TextureColorMath.Statistic.MEDIAN;
     final Set<String> selected = new HashSet<>();
     String searchText = "";
@@ -293,6 +294,7 @@ final class EditorSettings {
             mode = p.getProperty("mode", mode);
             biome = p.getProperty("biome", biome);
             showGlazed = Boolean.parseBoolean(p.getProperty("showGlazed", "false"));
+            hoverTips = Boolean.parseBoolean(p.getProperty("hoverTips", "true"));
             invertCamera = Boolean.parseBoolean(p.getProperty("invertCamera", "true"));
             statistic = "MEAN".equals(p.getProperty("statistic", "MEDIAN"))
                     ? TextureColorMath.Statistic.MEAN : TextureColorMath.Statistic.MEDIAN;
@@ -424,6 +426,7 @@ final class EditorSettings {
         p.setProperty("mode", mode);
         p.setProperty("biome", biome);
         p.setProperty("showGlazed", "" + showGlazed);
+        p.setProperty("hoverTips", Boolean.toString(hoverTips));
         p.setProperty("invertCamera", "" + invertCamera);
         p.setProperty("statistic", statistic.name());
         p.setProperty("selected", String.join(";", selected));

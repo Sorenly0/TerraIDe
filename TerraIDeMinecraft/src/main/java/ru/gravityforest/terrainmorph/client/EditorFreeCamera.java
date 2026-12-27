@@ -76,7 +76,7 @@ public final class EditorFreeCamera {
         synchronizeEntity();
     }
 
-    public static void updateFrame(MinecraftClient client, boolean movementAllowed, int speedSetting, double elapsedSeconds, boolean suppressDescend) {
+    public static void updateFrame(MinecraftClient client, boolean movementAllowed, int speedSetting, double elapsedSeconds) {
         if (camera == null || client == null || client.world != activeWorld) {
             if (camera != null) deactivate(client);
             return;
@@ -91,7 +91,7 @@ public final class EditorFreeCamera {
         long window = client.getWindow().getHandle();
         int forward = pressed(window, GLFW.GLFW_KEY_W) - pressed(window, GLFW.GLFW_KEY_S);
         int right = pressed(window, GLFW.GLFW_KEY_D) - pressed(window, GLFW.GLFW_KEY_A);
-        int up = pressed(window, GLFW.GLFW_KEY_SPACE) - (suppressDescend ? 0 : pressed(window, GLFW.GLFW_KEY_LEFT_SHIFT));
+        int up = pressed(window, GLFW.GLFW_KEY_SPACE) - Math.max(pressed(window, GLFW.GLFW_KEY_LEFT_SHIFT), pressed(window, GLFW.GLFW_KEY_RIGHT_SHIFT));
         if (forward == 0 && right == 0 && up == 0) {
             synchronizeEntity();
             syncServer(false);

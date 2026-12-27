@@ -66,6 +66,7 @@ public final class TerrainMorphClient implements ClientModInitializer {
             paintNoticeUntil=System.nanoTime()+10_000_000_000L;
         }
     }
+    static boolean paintingNow() { return painting; }
     public static boolean paintBusy() { return applyingPaint||HISTORY.busy(); }
     public static boolean historyBusy(){return HISTORY.busy();}
     public static void requestHistory(ru.gravityforest.terrainmorph.core.HistoryAction action){

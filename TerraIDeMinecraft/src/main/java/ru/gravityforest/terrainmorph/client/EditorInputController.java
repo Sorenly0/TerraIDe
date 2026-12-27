@@ -77,6 +77,10 @@ final class EditorInputController {
                 host.manualPage=Math.clamp((int)((click.x()-mx-10)/(double)(mw-20)*7),0,6);
                 host.manualToolIndex=-1;
                 host.rebindAction=null;
+            } else if(host.manualPage==3 && click.button()==0 && click.x()>=mx+16 && click.x()<mx+mw-16
+                    && click.y()>=my+72 && click.y()<my+96) {
+                TerrainMorphScreen.SETTINGS.hoverTips=!TerrainMorphScreen.SETTINGS.hoverTips;
+                TerrainMorphScreen.savePreferences();
             } else if(host.manualPage==6 && click.y()>=my+73 && click.y()<my+73+8*29
                     && click.x()>=mx+13 && click.x()<mx+mw-13) {
                 int column=click.x()<mx+mw/2?0:1;
@@ -325,6 +329,21 @@ final class EditorInputController {
         }
         if(host.mc()==null || host.mc().player==null)return true;
         if(verticalAmount==0)return true;
+        if((host.controlDown() || host.altDown()) && !host.textInputActive() && !TerrainMorphScreen.biomeMode()) {
+            if(TerrainMorphClient.paintingNow() || TerrainMorphClient.paintBusy())return true;
+            EditorSettings settings=TerrainMorphScreen.SETTINGS;
+            int step=(int)Math.signum(verticalAmount);
+            boolean radius=host.controlDown();
+            int old=radius?settings.radius:settings.strength;
+            int value=radius?Math.clamp(old+step,1,16):Math.clamp(old+step*5,0,100);
+            if(value!=old) {
+                if(radius)settings.radius=value;
+                else settings.strength=value;
+                host.sendSlider(radius?1:2);
+                TerrainMorphScreen.savePreferences();
+            }
+            return true;
+        }
         BlockHitResult hit=TerrainMorphClient.pickAtCursor(host.mc(),mouseX,mouseY,TerrainMorphScreen.SETTINGS.reach);
         net.minecraft.util.math.Vec3d direction;
         net.minecraft.util.math.Vec3d cameraEye=EditorFreeCamera.eyePosition();
